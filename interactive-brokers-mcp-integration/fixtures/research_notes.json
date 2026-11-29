@@ -1,0 +1,71 @@
+{
+  "as_of_utc": "2026-11-28T14:25:00Z",
+  "items": [
+    {
+      "symbol": "AZN.L",
+      "sector": "Healthcare",
+      "region": "UK",
+      "pe_ratio": "18.40",
+      "dividend_yield_pct": "2.15",
+      "expense_ratio_pct": "0.00",
+      "summary": "Synthetic fixture: large-cap UK biopharma issuer with diversified oncology and rare-disease revenue.",
+      "source": "synthetic_ibkr_research_feed",
+      "as_of_utc": "2026-11-28T14:20:00Z"
+    },
+    {
+      "symbol": "MSFT",
+      "sector": "Technology",
+      "region": "North America",
+      "pe_ratio": "31.20",
+      "dividend_yield_pct": "0.75",
+      "expense_ratio_pct": "0.00",
+      "summary": "Synthetic fixture: cloud infrastructure and enterprise software issuer quoted in USD.",
+      "source": "synthetic_ibkr_research_feed",
+      "as_of_utc": "2026-11-28T14:21:00Z"
+    },
+    {
+      "symbol": "ASML.AS",
+      "sector": "Technology",
+      "region": "Europe ex-UK",
+      "pe_ratio": "33.50",
+      "dividend_yield_pct": "0.90",
+      "expense_ratio_pct": "0.00",
+      "summary": "Synthetic fixture: European semiconductor lithography supplier with cyclical capital-expenditure sensitivity.",
+      "source": "synthetic_ibkr_research_feed",
+      "as_of_utc": "2026-11-28T14:22:00Z"
+    },
+    {
+      "symbol": "SHEL.L",
+      "sector": "Energy",
+      "region": "UK",
+      "pe_ratio": "10.10",
+      "dividend_yield_pct": "3.95",
+      "expense_ratio_pct": "0.00",
+      "summary": "Synthetic fixture: integrated energy major with commodity price sensitivity and GBP listing.",
+      "source": "synthetic_ibkr_research_feed",
+      "as_of_utc": "2026-11-28T14:22:30Z"
+    },
+    {
+      "symbol": "HSBA.L",
+      "sector": "Financials",
+      "region": "UK",
+      "pe_ratio": "7.80",
+      "dividend_yield_pct": "6.10",
+      "expense_ratio_pct": "0.00",
+      "summary": "Synthetic fixture: international UK-domiciled banking group exposed to interest-rate margins.",
+      "source": "synthetic_ibkr_research_feed",
+      "as_of_utc": "2026-11-28T14:23:00Z"
+    },
+    {
+      "symbol": "VWRL.L",
+      "sector": "Broad Equity ETF",
+      "region": "Global",
+      "pe_ratio": "19.10",
+      "dividend_yield_pct": "1.85",
+      "expense_ratio_pct": "0.22",
+      "summary": "Synthetic fixture: UCITS global all-cap equity ETF suitable as a diversified rebalance sleeve.",
+      "source": "synthetic_ibkr_research_feed",
+      "as_of_utc": "2026-11-28T14:24:00Z"
+    }
+  ]
+}

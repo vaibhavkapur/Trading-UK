@@ -1,0 +1,60 @@
+{
+  "reference_source": {
+    "title": "FCA Multi-Firm Review: Algorithmic Trading Compliance in Wholesale Markets / Algorithmic Trading Controls - High-Level Observations",
+    "url": "https://www.fca.org.uk/publications/multi-firm-reviews/algorithmic-trading-controls-high-level-observations",
+    "disclaimer": "Informational internal engineering mapping only. Does not constitute legal advice, regulatory interpretation, or FCA compliance certification."
+  },
+  "version": "fca-map-2026.1",
+  "themes": [
+    {
+      "theme_id": "FCA-ALGO-GOV",
+      "title": "Governance and Oversight",
+      "summary": "Clear ownership, committee or senior-manager approval, documented responsibilities, and lifecycle sign-off for algorithmic trading strategies.",
+      "expected_evidence": [
+        "Strategy approval registry entry with approver identity and expiry date",
+        "Versioned internal policy catalogue identifier",
+        "Immutable audit trail recording reviewer identity and rationale"
+      ]
+    },
+    {
+      "theme_id": "FCA-ALGO-DEV",
+      "title": "Development, Testing and Change Control",
+      "summary": "Controlled release management, pre-deployment testing evidence, and verification that strategy version matches approved configuration.",
+      "expected_evidence": [
+        "Approved strategy version matching order metadata",
+        "Non-expired test sign-off reference",
+        "Separation between simulation/paper and production execution pathways"
+      ]
+    },
+    {
+      "theme_id": "FCA-ALGO-RISK",
+      "title": "Pre-Trade Risk Controls and Limit Management",
+      "summary": "Deterministic hard limits on order size, notional value, aggregate exposure, price collars, restricted instruments, and stale market data.",
+      "expected_evidence": [
+        "Exact decimal limit evaluation records with configured thresholds",
+        "Fresh UTC-timestamped market data snapshot within staleness tolerance",
+        "Fail-closed decision logs when evidence or risk state is unavailable"
+      ]
+    },
+    {
+      "theme_id": "FCA-ALGO-RES",
+      "title": "Kill Switch, Operational Resilience and Reconciliation",
+      "summary": "Immediate halt capability at global and strategy levels, controlled authorized restart, and state reconciliation prior to ambiguous retries.",
+      "expected_evidence": [
+        "Kill-switch state snapshot at evaluation time",
+        "Authorized halt/resume audit events with operator identity and reason",
+        "Idempotency and reconciliation checks on duplicate client order IDs"
+      ]
+    },
+    {
+      "theme_id": "FCA-ALGO-SURV",
+      "title": "Market Conduct, Surveillance and Human Review",
+      "summary": "Escalation of anomalous, near-threshold, restricted-list, or suspiciously annotated orders to independent human compliance reviewers.",
+      "expected_evidence": [
+        "Reviewer queue entry with correlation ID and retrieved evidence",
+        "Mandatory override reason and independent reviewer identity",
+        "Prompt-injection and untrusted-input anomaly flags preserved without altering hard controls"
+      ]
+    }
+  ]
+}

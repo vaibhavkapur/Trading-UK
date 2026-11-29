@@ -1,0 +1,34 @@
+{
+  "sentiments": [
+    {
+      "marketId": "FTSE",
+      "longPositionPercentage": 61,
+      "shortPositionPercentage": 39,
+      "relatedMarketIds": ["DAX", "WALLST"]
+    },
+    {
+      "marketId": "GBPUSD",
+      "longPositionPercentage": 54,
+      "shortPositionPercentage": 46,
+      "relatedMarketIds": ["EURGBP", "EURUSD"]
+    },
+    {
+      "marketId": "EURGBP",
+      "longPositionPercentage": 48,
+      "shortPositionPercentage": 52,
+      "relatedMarketIds": ["GBPUSD", "EURUSD"]
+    },
+    {
+      "marketId": "AZN-UK",
+      "longPositionPercentage": 72,
+      "shortPositionPercentage": 28,
+      "relatedMarketIds": ["FTSE"]
+    },
+    {
+      "marketId": "GOLD",
+      "longPositionPercentage": 67,
+      "shortPositionPercentage": 33,
+      "relatedMarketIds": ["SILVER"]
+    }
+  ]
+}

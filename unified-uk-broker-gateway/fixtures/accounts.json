@@ -1,0 +1,57 @@
+{
+  "accounts": {
+    "ibkr": {
+      "account_id": "DU-IBKR-001",
+      "account_type": "MARGIN",
+      "base_currency": "GBP",
+      "cash_balances": {
+        "GBP": "100000.00",
+        "USD": "25000.00",
+        "EUR": "15000.00"
+      },
+      "margin_used_gbp": "0.00",
+      "margin_available_gbp": "100000.00"
+    },
+    "trading212": {
+      "account_id": "T212-ISA-001",
+      "account_type": "ISA",
+      "base_currency": "GBP",
+      "cash_balances": {
+        "GBP": "20000.00"
+      },
+      "margin_used_gbp": "0.00",
+      "margin_available_gbp": "0.00"
+    },
+    "ig": {
+      "account_id": "IG-CFD-001",
+      "account_type": "CFD",
+      "base_currency": "GBP",
+      "cash_balances": {
+        "GBP": "30000.00"
+      },
+      "margin_used_gbp": "0.00",
+      "margin_available_gbp": "30000.00"
+    },
+    "saxo": {
+      "account_id": "SAXO-SIM-001",
+      "account_type": "MARGIN",
+      "base_currency": "GBP",
+      "cash_balances": {
+        "GBP": "50000.00",
+        "EUR": "10000.00"
+      },
+      "margin_used_gbp": "0.00",
+      "margin_available_gbp": "50000.00"
+    },
+    "oanda": {
+      "account_id": "OANDA-PRAC-001",
+      "account_type": "FX_MARGIN",
+      "base_currency": "GBP",
+      "cash_balances": {
+        "GBP": "25000.00"
+      },
+      "margin_used_gbp": "0.00",
+      "margin_available_gbp": "25000.00"
+    }
+  }
+}

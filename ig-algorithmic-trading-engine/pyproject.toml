@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ig-algorithmic-trading-engine"
+version = "0.1.0"
+description = "Offline-first demo-only algorithmic execution service for IG derivatives with deal-reference confirmation, streaming health controls, and instrument-specific exposure modeling."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+api = [
+    "fastapi>=0.110.0",
+    "uvicorn>=0.29.0",
+]
+postgres = [
+    "psycopg[binary]>=3.1.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+ig-trading-engine = "ig_engine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

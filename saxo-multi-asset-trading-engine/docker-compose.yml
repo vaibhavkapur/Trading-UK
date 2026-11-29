@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: saxo
+      POSTGRES_PASSWORD: saxo_sim_only_change_me
+      POSTGRES_DB: saxo_sim
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U saxo -d saxo_sim"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  saxo-engine-api:
+    build: .
+    environment:
+      SAXO_MODE: local_mock
+      SAXO_ENVIRONMENT: SIM
+      SAXO_POSTGRES_DSN: postgresql://saxo:saxo_sim_only_change_me@postgres:5432/saxo_sim
+    command: ["uvicorn", "saxo_engine.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy

@@ -1,0 +1,35 @@
+name: Multi-Broker Agentic Trading Platform
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "multi-broker-agentic-trading-platform/**"
+      - ".github/workflows/multi-broker-agentic-trading-platform.yml"
+  pull_request:
+    paths:
+      - "multi-broker-agentic-trading-platform/**"
+      - ".github/workflows/multi-broker-agentic-trading-platform.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-demo:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: multi-broker-agentic-trading-platform
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit, integration, adversarial, and replay tests (zero external dependencies)
+        run: python3 scripts/run_tests.py
+      - name: Run offline multi-broker demo smoke check
+        run: python3 scripts/run_demo.py --output-dir /tmp/mbatp-ci-demo

@@ -1,0 +1,312 @@
+{
+  "provenance": {
+    "source": "synthetic_uk_eu_option_chain_v1",
+    "as_of": "2026-06-15T09:55:00Z",
+    "revision": "2026.06.15-r1",
+    "licence": "CC0-1.0 (synthetic redistributable fixture)",
+    "adjustment_convention": "continuous_dividend_yield_unadjusted"
+  },
+  "valuation_time": "2026-06-15T10:00:00Z",
+  "contracts": [
+    {
+      "contract": {
+        "contract_id": "UKX_20260918_C7800",
+        "underlying": "UKX",
+        "underlying_type": "EQUITY_INDEX",
+        "option_type": "CALL",
+        "strike": "7800",
+        "expiry": "2026-09-18T10:15:00Z",
+        "exercise_style": "EUROPEAN",
+        "currency": "GBP",
+        "multiplier": "10",
+        "exchange": "ICE_EUROPE",
+        "day_count": "ACT/365F"
+      },
+      "market": {
+        "underlying": "UKX",
+        "spot_or_forward": 8200.0,
+        "risk_free_rate": 0.045,
+        "dividend_yield": 0.036,
+        "volatility": 0.184,
+        "market_price": 551.185487,
+        "bid": 549.8075,
+        "ask": 552.5634
+      }
+    },
+    {
+      "contract": {
+        "contract_id": "UKX_20260918_C8000",
+        "underlying": "UKX",
+        "underlying_type": "EQUITY_INDEX",
+        "option_type": "CALL",
+        "strike": "8000",
+        "expiry": "2026-09-18T10:15:00Z",
+        "exercise_style": "EUROPEAN",
+        "currency": "GBP",
+        "multiplier": "10",
+        "exchange": "ICE_EUROPE",
+        "day_count": "ACT/365F"
+      },
+      "market": {
+        "underlying": "UKX",
+        "spot_or_forward": 8200.0,
+        "risk_free_rate": 0.045,
+        "dividend_yield": 0.036,
+        "volatility": 0.175,
+        "market_price": 409.831358,
+        "bid": 408.8068,
+        "ask": 410.856
+      }
+    },
+    {
+      "contract": {
+        "contract_id": "UKX_20260918_C8200",
+        "underlying": "UKX",
+        "underlying_type": "EQUITY_INDEX",
+        "option_type": "CALL",
+        "strike": "8200",
+        "expiry": "2026-09-18T10:15:00Z",
+        "exercise_style": "EUROPEAN",
+        "currency": "GBP",
+        "multiplier": "10",
+        "exchange": "ICE_EUROPE",
+        "day_count": "ACT/365F"
+      },
+      "market": {
+        "underlying": "UKX",
+        "spot_or_forward": 8200.0,
+        "risk_free_rate": 0.045,
+        "dividend_yield": 0.036,
+        "volatility": 0.168,
+        "market_price": 288.628519,
+        "bid": 287.907,
+        "ask": 289.3501
+      }
+    },
+    {
+      "contract": {
+        "contract_id": "UKX_20260918_P8200",
+        "underlying": "UKX",
+        "underlying_type": "EQUITY_INDEX",
+        "option_type": "PUT",
+        "strike": "8200",
+        "expiry": "2026-09-18T10:15:00Z",
+        "exercise_style": "EUROPEAN",
+        "currency": "GBP",
+        "multiplier": "10",
+        "exchange": "ICE_EUROPE",
+        "day_count": "ACT/365F"
+      },
+      "market": {
+        "underlying": "UKX",
+        "spot_or_forward": 8200.0,
+        "risk_free_rate": 0.045,
+        "dividend_yield": 0.036,
+        "volatility": 0.168,
+        "market_price": 269.619646,
+        "bid": 268.9456,
+        "ask": 270.2937
+      }
+    },
+    {
+      "contract": {
+        "contract_id": "UKX_20260918_C8400",
+        "underlying": "UKX",
+        "underlying_type": "EQUITY_INDEX",
+        "option_type": "CALL",
+        "strike": "8400",
+        "expiry": "2026-09-18T10:15:00Z",
+        "exercise_style": "EUROPEAN",
+        "currency": "GBP",
+        "multiplier": "10",
+        "exchange": "ICE_EUROPE",
+        "day_count": "ACT/365F"
+      },
+      "market": {
+        "underlying": "UKX",
+        "spot_or_forward": 8200.0,
+        "risk_free_rate": 0.045,
+        "dividend_yield": 0.036,
+        "volatility": 0.161,
+        "market_price": 190.71618,
+        "bid": 190.2394,
+        "ask": 191.193
+      }
+    },
+    {
+      "contract": {
+        "contract_id": "UKX_20260918_P8000",
+        "underlying": "UKX",
+        "underlying_type": "EQUITY_INDEX",
+        "option_type": "PUT",
+        "strike": "8000",
+        "expiry": "2026-09-18T10:15:00Z",
+        "exercise_style": "EUROPEAN",
+        "currency": "GBP",
+        "multiplier": "10",
+        "exchange": "ICE_EUROPE",
+        "day_count": "ACT/365F"
+      },
+      "market": {
+        "underlying": "UKX",
+        "spot_or_forward": 8200.0,
+        "risk_free_rate": 0.045,
+        "dividend_yield": 0.036,
+        "volatility": 0.175,
+        "market_price": 194.710103,
+        "bid": 194.2233,
+        "ask": 195.1969
+      }
+    },
+    {
+      "contract": {
+        "contract_id": "SX5E_20261218_C4950",
+        "underlying": "SX5E",
+        "underlying_type": "EQUITY_INDEX",
+        "option_type": "CALL",
+        "strike": "4950",
+        "expiry": "2026-12-18T11:00:00Z",
+        "exercise_style": "EUROPEAN",
+        "currency": "EUR",
+        "multiplier": "10",
+        "exchange": "EUREX",
+        "day_count": "ACT/365F"
+      },
+      "market": {
+        "underlying": "SX5E",
+        "spot_or_forward": 4950.0,
+        "risk_free_rate": 0.031,
+        "dividend_yield": 0.032,
+        "volatility": 0.185,
+        "market_price": 259.395632,
+        "bid": 258.7471,
+        "ask": 260.0441
+      }
+    },
+    {
+      "contract": {
+        "contract_id": "Z_20260918_C8200",
+        "underlying": "Z_SEP26",
+        "underlying_type": "FUTURES",
+        "option_type": "CALL",
+        "strike": "8200",
+        "expiry": "2026-09-18T10:15:00Z",
+        "exercise_style": "EUROPEAN",
+        "currency": "GBP",
+        "multiplier": "10",
+        "exchange": "ICE_EUROPE",
+        "day_count": "ACT/365F"
+      },
+      "market": {
+        "underlying": "Z_SEP26",
+        "spot_or_forward": 8220.0,
+        "risk_free_rate": 0.045,
+        "dividend_yield": 0.0,
+        "volatility": 0.169,
+        "market_price": 292.327829,
+        "bid": 291.597,
+        "ask": 293.0586
+      }
+    },
+    {
+      "contract": {
+        "contract_id": "Z_20260918_P8200",
+        "underlying": "Z_SEP26",
+        "underlying_type": "FUTURES",
+        "option_type": "PUT",
+        "strike": "8200",
+        "expiry": "2026-09-18T10:15:00Z",
+        "exercise_style": "EUROPEAN",
+        "currency": "GBP",
+        "multiplier": "10",
+        "exchange": "ICE_EUROPE",
+        "day_count": "ACT/365F"
+      },
+      "market": {
+        "underlying": "Z_SEP26",
+        "spot_or_forward": 8220.0,
+        "risk_free_rate": 0.045,
+        "dividend_yield": 0.0,
+        "volatility": 0.169,
+        "market_price": 272.560734,
+        "bid": 271.8793,
+        "ask": 273.2421
+      }
+    },
+    {
+      "contract": {
+        "contract_id": "FESX_20261218_C5000",
+        "underlying": "FESX_DEC26",
+        "underlying_type": "FUTURES",
+        "option_type": "CALL",
+        "strike": "5000",
+        "expiry": "2026-12-18T11:00:00Z",
+        "exercise_style": "EUROPEAN",
+        "currency": "EUR",
+        "multiplier": "10",
+        "exchange": "EUREX",
+        "day_count": "ACT/365F"
+      },
+      "market": {
+        "underlying": "FESX_DEC26",
+        "spot_or_forward": 4945.0,
+        "risk_free_rate": 0.031,
+        "dividend_yield": 0.0,
+        "volatility": 0.182,
+        "market_price": 231.546658,
+        "bid": 230.9678,
+        "ask": 232.1255
+      }
+    },
+    {
+      "contract": {
+        "contract_id": "AZN_20260918_C125",
+        "underlying": "AZN.L",
+        "underlying_type": "EQUITY",
+        "option_type": "CALL",
+        "strike": "125",
+        "expiry": "2026-09-18T15:30:00Z",
+        "exercise_style": "EUROPEAN",
+        "currency": "GBP",
+        "multiplier": "100",
+        "exchange": "ICE_EUROPE",
+        "day_count": "ACT/365F"
+      },
+      "market": {
+        "underlying": "AZN.L",
+        "spot_or_forward": 124.5,
+        "risk_free_rate": 0.045,
+        "dividend_yield": 0.019,
+        "volatility": 0.245,
+        "market_price": 6.420934,
+        "bid": 6.3959,
+        "ask": 6.4459
+      }
+    },
+    {
+      "contract": {
+        "contract_id": "UKX_20260612_C8000_EXP",
+        "underlying": "UKX",
+        "underlying_type": "EQUITY_INDEX",
+        "option_type": "CALL",
+        "strike": "8000",
+        "expiry": "2026-06-12T10:15:00Z",
+        "exercise_style": "EUROPEAN",
+        "currency": "GBP",
+        "multiplier": "10",
+        "exchange": "ICE_EUROPE",
+        "day_count": "ACT/365F"
+      },
+      "market": {
+        "underlying": "UKX",
+        "spot_or_forward": 8200.0,
+        "risk_free_rate": 0.045,
+        "dividend_yield": 0.036,
+        "volatility": 0.17,
+        "market_price": null,
+        "bid": null,
+        "ask": null
+      }
+    }
+  ]
+}

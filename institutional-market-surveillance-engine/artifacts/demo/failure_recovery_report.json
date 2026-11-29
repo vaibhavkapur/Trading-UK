@@ -1,0 +1,56 @@
+{
+  "run_id": "RUN-7E1DF732EB9F",
+  "config_version": "1.0.0",
+  "correlation_id": "CORR-DEMO-FAILREC-001",
+  "dataset_name": "failure_recovery_drill",
+  "disclaimer": "SURVEILLANCE INDICATOR ONLY \u2014 NOT CONFIRMED MISCONDUCT. This record flags an observable order-flow pattern for human compliance review and does not constitute a determination of market abuse, intent, or regulatory breach.",
+  "ingestion_stats": {
+    "raw_events_received": 10,
+    "canonical_events_accepted": 4,
+    "duplicates_dropped": 2,
+    "out_of_order_reordered": 3,
+    "malformed_events_rejected": 4,
+    "missing_identifier_events": 0,
+    "pii_violations_rejected": 1
+  },
+  "reconstructed_orders": 2,
+  "alerts_generated": 1,
+  "suppressed_duplicate_alerts": 0,
+  "benign_suppressions_count": 0,
+  "data_quality_observations_count": 0,
+  "cases_created": 1,
+  "alerts_by_indicator": {
+    "IND-PST-02": 1
+  },
+  "alerts_by_severity": {
+    "HIGH": 1
+  },
+  "benign_suppressions": [],
+  "data_quality_observations": [],
+  "rejected_records": [
+    {
+      "raw_index": 0,
+      "event_id": "FAIL-PII-01",
+      "reason": "Forbidden unmasked PII fields present: email",
+      "pii_violation": true
+    },
+    {
+      "raw_index": 3,
+      "event_id": "FAIL-GBX-01",
+      "reason": "Minor currency unit GBX rejected; normalize prices to major unit GBP before ingestion",
+      "pii_violation": false
+    },
+    {
+      "raw_index": 5,
+      "event_id": "FAIL-NAIVE-TS-01",
+      "reason": "Validation error: Naive timestamp rejected ('2026-03-10T09:15:01'); explicit UTC ('Z' or '+00:00') required",
+      "pii_violation": false
+    },
+    {
+      "raw_index": 9,
+      "event_id": "FAIL-NEG-QTY-01",
+      "reason": "Quantity cannot be negative",
+      "pii_violation": false
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "dataset_id": "uk_gilt_demo_portfolio_20260515",
+    "source": "Synthetic three-gilt UK sovereign duration ladder portfolio for offline scenario demonstration",
+    "as_of_utc": "2026-05-15T16:30:00Z",
+    "revision": "1.0.0-synthetic",
+    "licence": "CC0-1.0 (100% synthetic fixture)",
+    "adjustment_convention": "Long-only nominal holdings in GBP; T+1 settlement (2026-05-18)"
+  },
+  "portfolio_id": "UK_GILT_LADDER_DEMO",
+  "base_currency": "GBP",
+  "trade_date": "2026-05-15",
+  "positions": [
+    {
+      "position_id": "POS-SHORT-2Y",
+      "isin": "GB00SYN00021",
+      "nominal_gbp": "3000000.00",
+      "book": "SHORT_END"
+    },
+    {
+      "position_id": "POS-BELLY-10Y",
+      "isin": "GB00SYN00104",
+      "nominal_gbp": "4000000.00",
+      "book": "BENCHMARK_10Y"
+    },
+    {
+      "position_id": "POS-LONG-30Y",
+      "isin": "GB00SYN00302",
+      "nominal_gbp": "2000000.00",
+      "book": "LONG_END"
+    }
+  ]
+}

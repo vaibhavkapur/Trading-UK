@@ -1,0 +1,47 @@
+{
+  "generatedAtUtc": "2026-11-28T10:00:00Z",
+  "positions": [
+    {
+      "ticker": "VUAGl_EQ",
+      "quantity": "80.00000000",
+      "averagePrice": "80.00",
+      "currentPrice": "84.50",
+      "currencyCode": "GBP",
+      "ppl": "360.00",
+      "fxPpl": "0.00",
+      "initialFillDate": "2026-06-15T09:15:00Z",
+      "frontend": "API",
+      "maxBuy": "4920.00000000",
+      "maxSell": "80.00000000",
+      "pieQuantity": "0.00000000"
+    },
+    {
+      "ticker": "ISFl_EQ",
+      "quantity": "400.00000000",
+      "averagePrice": "800.00",
+      "currentPrice": "812.50",
+      "currencyCode": "GBX",
+      "ppl": "50.00",
+      "fxPpl": "0.00",
+      "initialFillDate": "2026-08-20T10:30:00Z",
+      "frontend": "WEB",
+      "maxBuy": "24600.00000000",
+      "maxSell": "400.00000000",
+      "pieQuantity": "0.00000000"
+    },
+    {
+      "ticker": "VWRLl_EQ",
+      "quantity": "32.00000000",
+      "averagePrice": "105.25",
+      "currentPrice": "106.20",
+      "currencyCode": "GBP",
+      "ppl": "30.25",
+      "fxPpl": "0.00",
+      "initialFillDate": "2026-09-10T11:00:00Z",
+      "frontend": "API",
+      "maxBuy": "4968.00000000",
+      "maxSell": "32.00000000",
+      "pieQuantity": "0.00000000"
+    }
+  ]
+}

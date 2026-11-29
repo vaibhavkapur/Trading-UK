@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "interactive-brokers-mcp-integration"
+version = "0.1.0"
+description = "Read-only client-side portfolio, concentration, research, and local paper-only rebalance proposal workflow for IBKR's official MCP server."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+mcp = [
+    "mcp>=1.2.0",
+    "pydantic>=2.6.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+ibkr-mcp-workflow = "ibkr_mcp_client.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

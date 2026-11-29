@@ -1,0 +1,231 @@
+{
+  "provenance": {
+    "source": "analytic_bsm_black76_quantlib_compatible_benchmarks_v1",
+    "as_of": "2026-06-15T00:00:00Z",
+    "revision": "1.0.0",
+    "licence": "CC0-1.0 (synthetic redistributable benchmark fixture)",
+    "notes": "Reference values match closed-form BSM / Black-76 and QuantLib AnalyticEuropeanEngine / BlackCalculator conventions. When QuantLib is installed, quantlib_crosscheck.py automatically cross-checks live against QuantLib."
+  },
+  "cases": [
+    {
+      "case_id": "BSM_HULL_ATM_CALL",
+      "description": "Classic 1Y ATM call without dividends (matches QuantLib AnalyticEuropeanEngine)",
+      "model": "BSM",
+      "option_type": "CALL",
+      "spot_or_forward": 100.0,
+      "strike": 100.0,
+      "time_to_expiry": 1.0,
+      "risk_free_rate": 0.05,
+      "dividend_yield": 0.0,
+      "volatility": 0.2,
+      "expected": {
+        "price": 10.4505835722,
+        "delta": 0.6368306512,
+        "gamma": 0.0187620173,
+        "vega": 37.5240346917,
+        "theta": -6.4140275464,
+        "rho": 53.2324815454
+      }
+    },
+    {
+      "case_id": "BSM_HULL_ATM_PUT",
+      "description": "Classic 1Y ATM put without dividends",
+      "model": "BSM",
+      "option_type": "PUT",
+      "spot_or_forward": 100.0,
+      "strike": 100.0,
+      "time_to_expiry": 1.0,
+      "risk_free_rate": 0.05,
+      "dividend_yield": 0.0,
+      "volatility": 0.2,
+      "expected": {
+        "price": 5.5735260223,
+        "delta": -0.3631693488,
+        "gamma": 0.0187620173,
+        "vega": 37.5240346917,
+        "theta": -1.6578804239,
+        "rho": -41.8904609047
+      }
+    },
+    {
+      "case_id": "BSM_UKX_DIV_CALL",
+      "description": "FTSE 100 ITM 6M call with continuous dividend yield",
+      "model": "BSM",
+      "option_type": "CALL",
+      "spot_or_forward": 8200.0,
+      "strike": 8000.0,
+      "time_to_expiry": 0.5,
+      "risk_free_rate": 0.045,
+      "dividend_yield": 0.036,
+      "volatility": 0.18,
+      "expected": {
+        "price": 529.1779590835,
+        "delta": 0.6042631099,
+        "gamma": 0.0003596497,
+        "vega": 2176.4562680051,
+        "theta": -412.5437375907,
+        "rho": 2212.8897709335
+      }
+    },
+    {
+      "case_id": "BSM_UKX_DIV_PUT",
+      "description": "FTSE 100 OTM 6M put with continuous dividend yield",
+      "model": "BSM",
+      "option_type": "PUT",
+      "spot_or_forward": 8200.0,
+      "strike": 8000.0,
+      "time_to_expiry": 0.5,
+      "risk_free_rate": 0.045,
+      "dividend_yield": 0.036,
+      "volatility": 0.18,
+      "expected": {
+        "price": 297.4673912921,
+        "delta": -0.3778979225,
+        "gamma": 0.0003596497,
+        "vega": 2176.4562680051,
+        "theta": -350.4872289533,
+        "rho": -1698.1151778399
+      }
+    },
+    {
+      "case_id": "BSM_SX5E_OTM_CALL",
+      "description": "Euro Stoxx 50 OTM 3M call",
+      "model": "BSM",
+      "option_type": "CALL",
+      "spot_or_forward": 4950.0,
+      "strike": 5300.0,
+      "time_to_expiry": 0.25,
+      "risk_free_rate": 0.031,
+      "dividend_yield": 0.032,
+      "volatility": 0.21,
+      "expected": {
+        "price": 82.4252093877,
+        "delta": 0.2718892286,
+        "gamma": 0.00063581,
+        "vega": 817.8940005055,
+        "theta": -339.6144470399,
+        "rho": 315.8566180069
+      }
+    },
+    {
+      "case_id": "BSM_DEEP_ITM_PUT",
+      "description": "Deep ITM European put",
+      "model": "BSM",
+      "option_type": "PUT",
+      "spot_or_forward": 90.0,
+      "strike": 130.0,
+      "time_to_expiry": 0.75,
+      "risk_free_rate": 0.04,
+      "dividend_yield": 0.02,
+      "volatility": 0.25,
+      "expected": {
+        "price": 37.9923464242,
+        "delta": -0.9219260117,
+        "gamma": 0.0063442862,
+        "vega": 9.6353847198,
+        "theta": 1.5732632248,
+        "rho": -90.7242656107
+      }
+    },
+    {
+      "case_id": "BLACK76_Z_CALL",
+      "description": "FTSE 100 Future Black-76 call (matches QuantLib BlackCalculator)",
+      "model": "BLACK76",
+      "option_type": "CALL",
+      "spot_or_forward": 8220.0,
+      "strike": 8200.0,
+      "time_to_expiry": 0.25,
+      "risk_free_rate": 0.045,
+      "dividend_yield": 0.0,
+      "volatility": 0.17,
+      "expected": {
+        "price": 285.2056268672,
+        "delta": 0.5224537894,
+        "gamma": 0.0005631628,
+        "vega": 1617.2103526376,
+        "theta": -537.0172666878,
+        "rho": -71.3014067168
+      }
+    },
+    {
+      "case_id": "BLACK76_Z_PUT",
+      "description": "FTSE 100 Future Black-76 put",
+      "model": "BLACK76",
+      "option_type": "PUT",
+      "spot_or_forward": 8220.0,
+      "strike": 8200.0,
+      "time_to_expiry": 0.25,
+      "risk_free_rate": 0.045,
+      "dividend_yield": 0.0,
+      "volatility": 0.17,
+      "expected": {
+        "price": 265.4293659749,
+        "delta": -0.4663592552,
+        "gamma": 0.0005631628,
+        "vega": 1617.2103526376,
+        "theta": -537.9071984279,
+        "rho": -66.3573414937
+      }
+    },
+    {
+      "case_id": "BLACK76_FESX_CALL",
+      "description": "Euro Stoxx 50 Future Black-76 OTM call",
+      "model": "BLACK76",
+      "option_type": "CALL",
+      "spot_or_forward": 4945.0,
+      "strike": 5100.0,
+      "time_to_expiry": 0.5,
+      "risk_free_rate": 0.031,
+      "dividend_yield": 0.0,
+      "volatility": 0.19,
+      "expected": {
+        "price": 195.4953869647,
+        "delta": 0.4287393392,
+        "gamma": 0.0005834936,
+        "vega": 1355.4773344639,
+        "theta": -251.4803365522,
+        "rho": -97.7476934823
+      }
+    },
+    {
+      "case_id": "BSM_ZERO_VOL_CALL",
+      "description": "Zero-volatility deterministic discounted intrinsic edge case",
+      "model": "BSM",
+      "option_type": "CALL",
+      "spot_or_forward": 105.0,
+      "strike": 100.0,
+      "time_to_expiry": 0.5,
+      "risk_free_rate": 0.04,
+      "dividend_yield": 0.01,
+      "volatility": 0.0,
+      "expected": {
+        "price": 6.4564429846,
+        "delta": 0.9950124792,
+        "gamma": 0.0,
+        "vega": 0.0,
+        "theta": -2.8760315901,
+        "rho": 49.0099336653
+      }
+    },
+    {
+      "case_id": "BSM_EXPIRED_PUT",
+      "description": "At-expiry T=0 intrinsic payoff edge case",
+      "model": "BSM",
+      "option_type": "PUT",
+      "spot_or_forward": 92.0,
+      "strike": 100.0,
+      "time_to_expiry": 0.0,
+      "risk_free_rate": 0.04,
+      "dividend_yield": 0.01,
+      "volatility": 0.2,
+      "expected": {
+        "price": 8.0,
+        "delta": -1.0,
+        "gamma": 0.0,
+        "vega": 0.0,
+        "theta": 0.0,
+        "rho": 0.0
+      }
+    }
+  ]
+}

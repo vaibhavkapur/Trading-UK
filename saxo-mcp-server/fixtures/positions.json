@@ -1,0 +1,73 @@
+{
+  "fixtureVersion": "1.0.0",
+  "source": "synthetic-saxo-sim-fixtures",
+  "asOfUtc": "2026-11-28T10:00:00Z",
+  "positions": [
+    {
+      "positionId": "POS-SIM-0001",
+      "accountKey": "SIM-UK-MULTI-001",
+      "uic": 211,
+      "assetType": "Stock",
+      "symbol": "AZN:xlon",
+      "amount": "120",
+      "averageOpenPrice": "114.20",
+      "currency": "GBP",
+      "openTimestampUtc": "2026-11-10T09:15:00Z"
+    },
+    {
+      "positionId": "POS-SIM-0002",
+      "accountKey": "SIM-UK-MULTI-001",
+      "uic": 15810,
+      "assetType": "Etf",
+      "symbol": "ISF:xlon",
+      "amount": "1500",
+      "averageOpenPrice": "8.12",
+      "currency": "GBP",
+      "openTimestampUtc": "2026-11-12T10:30:00Z"
+    },
+    {
+      "positionId": "POS-SIM-0003",
+      "accountKey": "SIM-UK-MULTI-001",
+      "uic": 31,
+      "assetType": "FxSpot",
+      "symbol": "GBPUSD",
+      "amount": "10000",
+      "averageOpenPrice": "1.26850",
+      "currency": "USD",
+      "openTimestampUtc": "2026-11-25T14:20:00Z"
+    },
+    {
+      "positionId": "POS-SIM-0004",
+      "accountKey": "SIM-UK-MULTI-001",
+      "uic": 44102,
+      "assetType": "Bond",
+      "symbol": "UKT425_32",
+      "amount": "5000",
+      "averageOpenPrice": "98.40",
+      "currency": "GBP",
+      "openTimestampUtc": "2026-10-02T11:00:00Z"
+    },
+    {
+      "positionId": "POS-SIM-0005",
+      "accountKey": "SIM-UK-EQUITY-002",
+      "uic": 1489,
+      "assetType": "Stock",
+      "symbol": "HSBA:xlon",
+      "amount": "2000",
+      "averageOpenPrice": "7.15",
+      "currency": "GBP",
+      "openTimestampUtc": "2026-11-05T08:45:00Z"
+    },
+    {
+      "positionId": "POS-SIM-0006",
+      "accountKey": "SIM-UK-EQUITY-002",
+      "uic": 15810,
+      "assetType": "Etf",
+      "symbol": "ISF:xlon",
+      "amount": "1350",
+      "averageOpenPrice": "8.08",
+      "currency": "GBP",
+      "openTimestampUtc": "2026-11-18T13:10:00Z"
+    }
+  ]
+}

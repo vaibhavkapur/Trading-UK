@@ -1,0 +1,29 @@
+{
+  "configVersion": "2026.11.1",
+  "mode": "offline",
+  "accountCurrency": "GBP",
+  "timezone": "Europe/London",
+  "fixturesDir": "fixtures",
+  "auditLogPath": "artifacts/audit.jsonl",
+  "quoteFreshness": {
+    "maxQuoteAgeMs": 15000,
+    "maxFutureSkewMs": 2000,
+    "staleWarningMs": 8000
+  },
+  "riskPolicy": {
+    "requireStopLoss": true,
+    "allowGuaranteedStop": true,
+    "minStopDistanceBufferPoints": "0",
+    "maxPositionSize": "25",
+    "maxRiskPerTradeGbp": "500.00",
+    "maxSinglePositionExposureGbp": "50000.00",
+    "maxTotalExposureGbp": "120000.00",
+    "maxMarginUtilizationPct": "60.00",
+    "proposalTtlSeconds": 120
+  },
+  "streaming": {
+    "enabled": true,
+    "provider": "offline-replay",
+    "snapshotTtlMs": 15000
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "configVersion": "2026.11.1-demo-rest",
+  "mode": "demo-rest",
+  "accountCurrency": "GBP",
+  "timezone": "Europe/London",
+  "auditLogPath": "artifacts/audit-demo.jsonl",
+  "demoRest": {
+    "baseUrl": "https://demo-api.ig.com/gateway/deal",
+    "apiKeyEnvVar": "IG_DEMO_API_KEY",
+    "identifierEnvVar": "IG_DEMO_IDENTIFIER",
+    "passwordEnvVar": "IG_DEMO_PASSWORD",
+    "accountIdEnvVar": "IG_DEMO_ACCOUNT_ID",
+    "requestTimeoutMs": 10000,
+    "maxRequestsPerMinute": 25
+  },
+  "quoteFreshness": {
+    "maxQuoteAgeMs": 10000,
+    "maxFutureSkewMs": 2000,
+    "staleWarningMs": 5000
+  },
+  "riskPolicy": {
+    "requireStopLoss": true,
+    "allowGuaranteedStop": true,
+    "minStopDistanceBufferPoints": "0",
+    "maxPositionSize": "10",
+    "maxRiskPerTradeGbp": "250.00",
+    "maxSinglePositionExposureGbp": "30000.00",
+    "maxTotalExposureGbp": "75000.00",
+    "maxMarginUtilizationPct": "50.00",
+    "proposalTtlSeconds": 90
+  },
+  "streaming": {
+    "enabled": false,
+    "provider": "none",
+    "snapshotTtlMs": 10000
+  }
+}

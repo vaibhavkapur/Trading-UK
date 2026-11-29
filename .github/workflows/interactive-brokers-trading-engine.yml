@@ -1,0 +1,35 @@
+name: Interactive Brokers Trading Engine
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "interactive-brokers-trading-engine/**"
+      - ".github/workflows/interactive-brokers-trading-engine.yml"
+  pull_request:
+    paths:
+      - "interactive-brokers-trading-engine/**"
+      - ".github/workflows/interactive-brokers-trading-engine.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-demo:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: interactive-brokers-trading-engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run unit, integration, and replay tests
+        run: bash scripts/run_tests.sh
+      - name: Run offline portfolio demo smoke check
+        run: python3 scripts/run_demo.py
+      - name: Run deterministic replay smoke check
+        run: PYTHONPATH=src python3 -m ib_engine replay
+      - name: Validate offline configuration
+        run: PYTHONPATH=src python3 -m ib_engine check-config

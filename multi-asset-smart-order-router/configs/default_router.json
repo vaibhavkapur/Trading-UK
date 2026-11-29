@@ -1,0 +1,19 @@
+{
+  "config_version": "1.0.0-offline-sim",
+  "mode": "offline_simulation",
+  "seed": 42,
+  "cost_model": {
+    "max_fx_staleness_us": 5000000,
+    "latency_penalty_hundredths_bps_per_ms": 25
+  },
+  "risk_controls": {
+    "max_book_staleness_us": 2000000,
+    "max_parent_notional_rep": "25000000.000000",
+    "max_child_notional_rep": "10000000.000000",
+    "price_collar_bps": 500,
+    "max_consecutive_rejects": 3,
+    "max_consecutive_timeouts": 1,
+    "max_re_route_waves": 4,
+    "ack_timeout_us": 50000
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "account_id": "DEMO-CFD-001",
+  "account_name": "IG Demo Derivatives Account",
+  "account_type": "CFD",
+  "currency": "GBP",
+  "balance": "50000.00",
+  "deposit": "0.00",
+  "profit_loss": "0.00",
+  "available": "50000.00",
+  "equity": "50000.00",
+  "updated_at_utc": "2026-11-28T09:00:00Z"
+}

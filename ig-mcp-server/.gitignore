@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+*.log
+artifacts/*.jsonl
+!artifacts/.gitkeep

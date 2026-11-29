@@ -1,0 +1,96 @@
+{
+  "fixture_label": "synthetic-uk-sim-market-v1",
+  "generated_at_utc": "2026-11-28T09:00:00Z",
+  "snapshots": {
+    "211:Stock": {
+      "uic": 211,
+      "asset_type": "Stock",
+      "currency": "GBP",
+      "source": "FIXTURE_FALLBACK",
+      "is_synthetic": true,
+      "fixture_label": "synthetic-uk-sim-market-v1",
+      "sequence": 100,
+      "timestamp_utc": "2026-11-28T09:00:00Z",
+      "bids": [
+        {"price": "118.40", "size": "250"},
+        {"price": "118.35", "size": "500"},
+        {"price": "118.30", "size": "1000"}
+      ],
+      "asks": [
+        {"price": "118.50", "size": "300"},
+        {"price": "118.55", "size": "450"},
+        {"price": "118.60", "size": "800"}
+      ]
+    },
+    "212:Stock": {
+      "uic": 212,
+      "asset_type": "Stock",
+      "currency": "GBP",
+      "source": "SIM_DELAYED",
+      "is_synthetic": false,
+      "fixture_label": null,
+      "sequence": 200,
+      "timestamp_utc": "2026-11-28T09:00:00Z",
+      "bids": [
+        {"price": "26.82", "size": "1200"},
+        {"price": "26.81", "size": "2500"}
+      ],
+      "asks": [
+        {"price": "26.84", "size": "1000"},
+        {"price": "26.85", "size": "1800"}
+      ]
+    },
+    "31:FxSpot": {
+      "uic": 31,
+      "asset_type": "FxSpot",
+      "currency": "USD",
+      "source": "SIM_REALTIME",
+      "is_synthetic": false,
+      "fixture_label": null,
+      "sequence": 1,
+      "timestamp_utc": "2026-11-28T09:00:00Z",
+      "bids": [
+        {"price": "1.27380", "size": "1000000"},
+        {"price": "1.27370", "size": "2000000"}
+      ],
+      "asks": [
+        {"price": "1.27400", "size": "1000000"},
+        {"price": "1.27410", "size": "2000000"}
+      ]
+    },
+    "21:FxSpot": {
+      "uic": 21,
+      "asset_type": "FxSpot",
+      "currency": "GBP",
+      "source": "SIM_REALTIME",
+      "is_synthetic": false,
+      "fixture_label": null,
+      "sequence": 1,
+      "timestamp_utc": "2026-11-28T09:00:00Z",
+      "bids": [
+        {"price": "0.84180", "size": "1000000"}
+      ],
+      "asks": [
+        {"price": "0.84200", "size": "1000000"}
+      ]
+    },
+    "211:Etf": {
+      "uic": 211,
+      "asset_type": "Etf",
+      "currency": "GBP",
+      "source": "FIXTURE_FALLBACK",
+      "is_synthetic": true,
+      "fixture_label": "synthetic-uk-sim-market-v1",
+      "sequence": 50,
+      "timestamp_utc": "2026-11-28T09:00:00Z",
+      "bids": [
+        {"price": "8.14", "size": "5000"},
+        {"price": "8.13", "size": "8000"}
+      ],
+      "asks": [
+        {"price": "8.15", "size": "4500"},
+        {"price": "8.16", "size": "7000"}
+      ]
+    }
+  }
+}

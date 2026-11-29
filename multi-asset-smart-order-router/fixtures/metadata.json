@@ -1,0 +1,20 @@
+{
+  "dataset_name": "multi-asset-sor-synthetic-fixtures",
+  "revision": "1.0.0",
+  "license": "CC0-1.0 / MIT (100% synthetic, original fixtures)",
+  "as_of_utc": "2026-11-28T00:00:00Z",
+  "timestamp_semantics": "UTC integer nanoseconds since Unix epoch (1970-01-01T00:00:00Z)",
+  "currency_conventions": {
+    "GBX": "Pence sterling minor unit (100 GBX = 1.000000 GBP exact)",
+    "GBP": "Pound sterling",
+    "EUR": "Euro",
+    "USD": "US Dollar"
+  },
+  "rounding_conventions": {
+    "buy_costs_and_fees": "Ceil (conservative worst-case cost)",
+    "sell_proceeds": "Floor (conservative worst-case proceeds)",
+    "lot_quantization": "Floor to integer multiple of instrument lot_size",
+    "tick_alignment": "Buy limit rounded Ceil to tick; Sell limit rounded Floor to tick"
+  },
+  "provenance": "Deterministically constructed offline synthetic L2 snapshots, deltas, FX quotes, and parent orders for UK Equity, EU Equity, FX Spot, and UK Gilt routing benchmarks. Contains zero proprietary data, zero credentials, and zero live market feeds."
+}

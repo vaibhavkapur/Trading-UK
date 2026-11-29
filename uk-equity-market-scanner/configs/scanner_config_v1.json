@@ -1,0 +1,39 @@
+{
+  "config_version": "1.0.0",
+  "mode": "offline_simulation",
+  "timezone": "UTC",
+  "market_timezone": "Europe/London",
+  "base_currency": "GBP",
+  "supported_exchange_currencies": ["GBX", "GBP"],
+  "gbx_per_gbp": "100",
+  "rounding": {
+    "price_gbp_places": "0.0001",
+    "money_gbp_places": "0.01",
+    "ratio_places": "0.0001",
+    "mode": "ROUND_HALF_UP"
+  },
+  "freshness": {
+    "max_quote_age_seconds": 900,
+    "max_ohlcv_age_days": 4,
+    "max_fundamental_age_days": 540,
+    "require_published_before_as_of": true
+  },
+  "metrics": {
+    "adv_window_days": 20,
+    "volatility_window_days": 20,
+    "trading_days_per_year": 252,
+    "momentum_windows_days": [5, 20, 60],
+    "min_volatility_observations": 10,
+    "float_tolerance": 1e-9
+  },
+  "alerts": {
+    "default_window_seconds": 86400,
+    "max_alerts_per_scan": 500
+  },
+  "data_governance": {
+    "default_licence": "SYNTHETIC-OFFLINE-CC0-DEMO",
+    "adjustment_convention": "split_adjusted_close_no_dividend_reinvestment",
+    "allow_live_network": false
+  },
+  "fixtures_dir": "fixtures"
+}

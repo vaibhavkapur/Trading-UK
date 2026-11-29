@@ -1,0 +1,39 @@
+name: UK Equity Market Scanner
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "uk-equity-market-scanner/**"
+      - ".github/workflows/uk-equity-market-scanner.yml"
+  pull_request:
+    paths:
+      - "uk-equity-market-scanner/**"
+      - ".github/workflows/uk-equity-market-scanner.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: uk-equity-market-scanner
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit, PIT, DSL, alert, and integration tests
+        run: ./scripts/run_tests.sh
+      - name: Run offline portfolio demo and verify artifacts
+        run: |
+          ./scripts/run_demo.sh --output-dir /tmp/uk-scanner-demo-ci
+          test -s /tmp/uk-scanner-demo-ci/liquidity_momentum_screen.csv
+          test -s /tmp/uk-scanner-demo-ci/liquidity_momentum_screen_dashboard.html
+          test -s /tmp/uk-scanner-demo-ci/scanner_store.sqlite3
+          test -s /tmp/uk-scanner-demo-ci/audit_trail.jsonl

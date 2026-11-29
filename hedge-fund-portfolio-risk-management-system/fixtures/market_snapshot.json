@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0.0",
+  "as_of_date": "2026-06-15",
+  "as_of_timestamp": "2026-06-15T16:30:00+01:00",
+  "base_currency": "GBP",
+  "fx_rates_to_gbp": {
+    "GBP": {
+      "rate": "1.000000",
+      "timestamp": "2026-06-15T16:30:00+01:00",
+      "source": "SYNTH_WM_REUTERS"
+    },
+    "USD": {
+      "rate": "0.785000",
+      "timestamp": "2026-06-15T16:15:00+01:00",
+      "source": "SYNTH_WM_REUTERS"
+    },
+    "EUR": {
+      "rate": "0.852000",
+      "timestamp": "2026-06-15T16:15:00+01:00",
+      "source": "SYNTH_WM_REUTERS"
+    }
+  },
+  "quotes": {
+    "AZN.L": {
+      "price": "118.50",
+      "currency": "GBP",
+      "timestamp": "2026-06-15T16:28:00+01:00",
+      "adv_units": "2100000",
+      "bid_ask_bps": 4.0,
+      "modified_duration": 0.0,
+      "delta": 1.0,
+      "gamma": 0.0,
+      "underlying_price": "118.50",
+      "factor_betas": {
+        "UK_EQUITY": 0.85,
+        "US_EQUITY": 0.15,
+        "EU_EQUITY": 0.05,
+        "TECH_GROWTH": 0.05
+      }
+    },
+    "SHEL.L": {
+      "price": "27.40",
+      "currency": "GBP",
+      "timestamp": "2026-06-15T16:28:00+01:00",
+      "adv_units": "9500000",
+      "bid_ask_bps": 3.5,
+      "modified_duration": 0.0,
+      "delta": 1.0,
+      "gamma": 0.0,
+      "underlying_price": "27.40",
+      "factor_betas": {
+        "UK_EQUITY": 1.05,
+        "US_EQUITY": 0.1,
+        "EU_EQUITY": 0.1,
+        "TECH_GROWTH": -0.1
+      }
+    },
+    "HSBA.L": {
+      "price": "7.25",
+      "currency": "GBP",
+      "timestamp": "2026-06-15T16:28:00+01:00",
+      "adv_units": "18000000",
+      "bid_ask_bps": 5.0,
+      "modified_duration": 0.0,
+      "delta": 1.0,
+      "gamma": 0.0,
+      "underlying_price": "7.25",
+      "factor_betas": {
+        "UK_EQUITY": 1.15,
+        "US_EQUITY": 0.1,
+        "EU_EQUITY": 0.1,
+        "TECH_GROWTH": -0.05
+      }
+    },
+    "BARC.L": {
+      "price": "2.35",
+      "currency": "GBP",
+      "timestamp": "2026-06-15T16:28:00+01:00",
+      "adv_units": "35000000",
+      "bid_ask_bps": 6.0,
+      "modified_duration": 0.0,
+      "delta": 1.0,
+      "gamma": 0.0,
+      "underlying_price": "2.35",
+      "factor_betas": {
+        "UK_EQUITY": 1.3,
+        "US_EQUITY": 0.1,
+        "EU_EQUITY": 0.15,
+        "TECH_GROWTH": -0.05
+      }
+    },
+    "VOD.L": {
+      "price": "0.72",
+      "currency": "GBP",
+      "timestamp": "2026-06-15T16:28:00+01:00",
+      "adv_units": "45000000",
+      "bid_ask_bps": 8.0,
+      "modified_duration": 0.0,
+      "delta": 1.0,
+      "gamma": 0.0,
+      "underlying_price": "0.72",
+      "factor_betas": {
+        "UK_EQUITY": 0.75,
+        "US_EQUITY": 0.05,
+        "EU_EQUITY": 0.15,
+        "TECH_GROWTH": 0.0
+      }
+    },
+    "MSFT.US": {
+      "price": "425.00",
+      "currency": "USD",
+      "timestamp": "2026-06-15T16:25:00+01:00",
+      "adv_units": "21000000",
+      "bid_ask_bps": 2.0,
+      "modified_duration": 0.0,
+      "delta": 1.0,
+      "gamma": 0.0,
+      "underlying_price": "425.00",
+      "factor_betas": {
+        "UK_EQUITY": 0.1,
+        "US_EQUITY": 1.05,
+        "EU_EQUITY": 0.05,
+        "TECH_GROWTH": 1.15
+      }
+    },
+    "NVDA.US": {
+      "price": "128.00",
+      "currency": "USD",
+      "timestamp": "2026-06-15T16:25:00+01:00",
+      "adv_units": "42000000",
+      "bid_ask_bps": 3.0,
+      "modified_duration": 0.0,
+      "delta": 1.0,
+      "gamma": 0.0,
+      "underlying_price": "128.00",
+      "factor_betas": {
+        "UK_EQUITY": 0.1,
+        "US_EQUITY": 1.45,
+        "EU_EQUITY": 0.05,
+        "TECH_GROWTH": 1.75
+      }
+    },
+    "TSLA.US": {
+      "price": "245.00",
+      "currency": "USD",
+      "timestamp": "2026-06-15T16:25:00+01:00",
+      "adv_units": "65000000",
+      "bid_ask_bps": 4.0,
+      "modified_duration": 0.0,
+      "delta": 1.0,
+      "gamma": 0.0,
+      "underlying_price": "245.00",
+      "factor_betas": {
+        "UK_EQUITY": 0.05,
+        "US_EQUITY": 1.6,
+        "EU_EQUITY": 0.05,
+        "TECH_GROWTH": 1.5
+      }
+    },
+    "ASML.AS": {
+      "price": "840.00",
+      "currency": "EUR",
+      "timestamp": "2026-06-15T16:20:00+01:00",
+      "adv_units": "550000",
+      "bid_ask_bps": 5.5,
+      "modified_duration": 0.0,
+      "delta": 1.0,
+      "gamma": 0.0,
+      "underlying_price": "840.00",
+      "factor_betas": {
+        "UK_EQUITY": 0.1,
+        "US_EQUITY": 0.35,
+        "EU_EQUITY": 1.1,
+        "TECH_GROWTH": 1.4
+      }
+    },
+    "UKT_425_2034": {
+      "price": "98.50",
+      "currency": "GBP",
+      "timestamp": "2026-06-15T16:15:00+01:00",
+      "adv_units": "42000000",
+      "bid_ask_bps": 6.0,
+      "modified_duration": 7.2,
+      "delta": 1.0,
+      "gamma": 0.0,
+      "underlying_price": "98.50",
+      "factor_betas": {
+        "UK_RATES_BP": -0.00072
+      }
+    },
+    "UST_450_2034": {
+      "price": "96.40",
+      "currency": "USD",
+      "timestamp": "2026-06-15T16:15:00+01:00",
+      "adv_units": "85000000",
+      "bid_ask_bps": 3.0,
+      "modified_duration": 7.5,
+      "delta": 1.0,
+      "gamma": 0.0,
+      "underlying_price": "96.40",
+      "factor_betas": {
+        "US_RATES_BP": -0.00075
+      }
+    },
+    "UKX_DEC26_P8000": {
+      "price": "145.00",
+      "currency": "GBP",
+      "timestamp": "2026-06-15T16:29:00+01:00",
+      "adv_units": "70",
+      "bid_ask_bps": 45.0,
+      "modified_duration": 0.0,
+      "delta": -0.28,
+      "gamma": 0.00035,
+      "underlying_price": "8200.00",
+      "factor_betas": {
+        "UK_EQUITY": -1.0
+      }
+    }
+  }
+}

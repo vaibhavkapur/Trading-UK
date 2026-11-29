@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gbp-foreign-exchange-trading-engine"
+version = "0.1.0"
+description = "Offline-first GBP/USD, EUR/GBP and GBP/JPY spread-aware FX backtester, currency exposure engine, and local paper trading simulator."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+analytics = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "duckdb>=0.10",
+]
+api = [
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+gbp-fx = "gbp_fx.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v"

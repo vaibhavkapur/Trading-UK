@@ -1,0 +1,70 @@
+{
+  "asOf": "2026-11-26T10:30:00.000Z",
+  "source": "synthetic-offline-fixture",
+  "prices": [
+    {
+      "instrument": "GBP_USD",
+      "time": "2026-11-26T10:29:58.000Z",
+      "bid": "1.27400",
+      "ask": "1.27420",
+      "tradeable": true,
+      "status": "tradeable"
+    },
+    {
+      "instrument": "EUR_GBP",
+      "time": "2026-11-26T10:29:58.000Z",
+      "bid": "0.83480",
+      "ask": "0.83500",
+      "tradeable": true,
+      "status": "tradeable"
+    },
+    {
+      "instrument": "EUR_USD",
+      "time": "2026-11-26T10:29:58.000Z",
+      "bid": "1.06360",
+      "ask": "1.06380",
+      "tradeable": true,
+      "status": "tradeable"
+    },
+    {
+      "instrument": "USD_JPY",
+      "time": "2026-11-26T10:29:58.000Z",
+      "bid": "151.400",
+      "ask": "151.420",
+      "tradeable": true,
+      "status": "tradeable"
+    },
+    {
+      "instrument": "GBP_JPY",
+      "time": "2026-11-26T10:29:58.000Z",
+      "bid": "192.900",
+      "ask": "192.930",
+      "tradeable": true,
+      "status": "tradeable"
+    },
+    {
+      "instrument": "USD_CHF",
+      "time": "2026-11-26T10:29:58.000Z",
+      "bid": "0.88200",
+      "ask": "0.88220",
+      "tradeable": true,
+      "status": "tradeable"
+    },
+    {
+      "instrument": "AUD_USD",
+      "time": "2026-11-26T10:29:58.000Z",
+      "bid": "0.65100",
+      "ask": "0.65120",
+      "tradeable": true,
+      "status": "tradeable"
+    },
+    {
+      "instrument": "XAU_USD",
+      "time": "2026-11-26T10:29:58.000Z",
+      "bid": "2640.50",
+      "ask": "2641.10",
+      "tradeable": true,
+      "status": "tradeable"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{"seq": 1, "timestamp": "2026-10-15T09:00:00Z", "type": "quote", "con_id": 26559801, "bid": "2648.50", "ask": "2650.00", "last": "2649.50", "bid_size": "1200", "ask_size": "1500"}
+{"seq": 2, "timestamp": "2026-10-15T09:00:01Z", "type": "quote", "con_id": 26559802, "bid": "11840.00", "ask": "11846.00", "last": "11844.00", "bid_size": "400", "ask_size": "350"}
+{"seq": 3, "timestamp": "2026-10-15T09:00:02Z", "type": "submit_order", "intent_id": "replay-shel-001", "correlation_id": "corr-replay-001", "symbol": "SHEL", "primary_exchange": "LSE", "currency": "GBX", "side": "BUY", "order_type": "LMT", "quantity": "200", "limit_price": "2650.00", "auto_fill": false}
+{"seq": 4, "timestamp": "2026-10-15T09:00:03Z", "type": "inject_disconnect", "reason": "simulated_tws_socket_reset"}
+{"seq": 5, "timestamp": "2026-10-15T09:00:04Z", "type": "reconnect"}
+{"seq": 6, "timestamp": "2026-10-15T09:00:05Z", "type": "quote", "con_id": 26559801, "bid": "2649.00", "ask": "2650.00", "last": "2650.00", "bid_size": "1000", "ask_size": "1100"}
+{"seq": 7, "timestamp": "2026-10-15T09:00:06Z", "type": "simulate_fill", "intent_id": "replay-shel-001", "exec_id": "EX-REPLAY-0001", "fill_qty": "80", "fill_price": "2649.50"}
+{"seq": 8, "timestamp": "2026-10-15T09:00:07Z", "type": "simulate_duplicate_fill", "intent_id": "replay-shel-001", "exec_id": "EX-REPLAY-0001", "fill_qty": "80", "fill_price": "2649.50"}
+{"seq": 9, "timestamp": "2026-10-15T09:00:08Z", "type": "cancel_order", "intent_id": "replay-shel-001"}
+{"seq": 10, "timestamp": "2026-10-15T09:00:09Z", "type": "quote", "con_id": 26559802, "bid": "11842.00", "ask": "11846.00", "last": "11844.00", "bid_size": "300", "ask_size": "320"}
+{"seq": 11, "timestamp": "2026-10-15T09:00:10Z", "type": "submit_order", "intent_id": "replay-azn-002", "correlation_id": "corr-replay-002", "symbol": "AZN", "primary_exchange": "LSE", "currency": "GBX", "side": "BUY", "order_type": "LMT", "quantity": "50", "limit_price": "11846.00", "auto_fill": true}
+{"seq": 12, "timestamp": "2026-10-15T09:00:11Z", "type": "reconcile"}

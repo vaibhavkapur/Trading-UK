@@ -1,0 +1,66 @@
+{
+  "accountId": "101-004-0000000-001",
+  "lastTransactionID": "1005",
+  "transactions": [
+    {
+      "id": "1001",
+      "time": "2026-11-24T08:00:00.000Z",
+      "type": "CREATE",
+      "accountBalance": "25000.00",
+      "reason": "PRACTICE_ACCOUNT_FUNDING",
+      "comment": "Initial synthetic practice balance"
+    },
+    {
+      "id": "1002",
+      "time": "2026-11-25T09:15:00.000Z",
+      "type": "ORDER_FILL",
+      "instrument": "GBP_USD",
+      "units": "10000",
+      "price": "1.26900",
+      "pl": "0.00",
+      "accountBalance": "25000.00",
+      "reason": "MARKET_ORDER",
+      "clientOrderId": "seed-gbpusd-1002",
+      "comment": "Practice long GBP/USD"
+    },
+    {
+      "id": "1003",
+      "time": "2026-11-25T11:40:00.000Z",
+      "type": "ORDER_FILL",
+      "instrument": "EUR_GBP",
+      "units": "-8000",
+      "price": "0.83900",
+      "pl": "0.00",
+      "accountBalance": "25000.00",
+      "reason": "MARKET_ORDER",
+      "clientOrderId": "seed-eurgbp-1003",
+      "comment": "Practice short EUR/GBP"
+    },
+    {
+      "id": "1004",
+      "time": "2026-11-25T14:20:00.000Z",
+      "type": "ORDER_FILL",
+      "instrument": "EUR_USD",
+      "units": "5000",
+      "price": "1.06600",
+      "pl": "0.00",
+      "accountBalance": "25000.00",
+      "reason": "MARKET_ORDER",
+      "clientOrderId": "seed-eurusd-1004",
+      "comment": "Practice long EUR/USD"
+    },
+    {
+      "id": "1005",
+      "time": "2026-11-26T08:05:00.000Z",
+      "type": "ORDER_FILL",
+      "instrument": "USD_JPY",
+      "units": "4000",
+      "price": "150.900",
+      "pl": "0.00",
+      "accountBalance": "25000.00",
+      "reason": "MARKET_ORDER",
+      "clientOrderId": "seed-usdjpy-1005",
+      "comment": "Practice long USD/JPY"
+    }
+  ]
+}

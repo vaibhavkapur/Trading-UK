@@ -1,0 +1,64 @@
+{
+  "market_data_id": "synthetic-uk-mkt-missing-fx",
+  "base_currency": "GBP",
+  "as_of_utc": "2026-11-28T16:30:00Z",
+  "synthetic_notice": "Failure-scenario fixture: USD FX rate omitted to verify NAV recommendation blocking.",
+  "fx_rates_to_gbp": {
+    "GBP": {
+      "rate": "1.000000",
+      "timestamp_utc": "2026-11-28T16:30:00Z",
+      "source": "identity_base_currency"
+    },
+    "EUR": {
+      "rate": "0.842000",
+      "timestamp_utc": "2026-11-28T16:00:00Z",
+      "source": "synthetic_boe_spot_fixture"
+    },
+    "JPY": {
+      "rate": "0.005200",
+      "timestamp_utc": "2026-11-28T16:00:00Z",
+      "source": "synthetic_boe_spot_fixture"
+    }
+  },
+  "prices": {
+    "UKX_ETF": {"price": "82.50", "currency": "GBP", "bid_ask_spread_bps": 4.0, "timestamp_utc": "2026-11-28T16:30:00Z", "source": "synthetic_lse_close"},
+    "AZN_SYN": {"price": "116.00", "currency": "GBP", "bid_ask_spread_bps": 8.0, "timestamp_utc": "2026-11-28T16:30:00Z", "source": "synthetic_lse_close"},
+    "SPX_ETF": {"price": "485.00", "currency": "USD", "bid_ask_spread_bps": 5.0, "timestamp_utc": "2026-11-28T16:00:00Z", "source": "synthetic_us_mid"},
+    "EZU_ETF": {"price": "52.40", "currency": "EUR", "bid_ask_spread_bps": 7.0, "timestamp_utc": "2026-11-28T16:00:00Z", "source": "synthetic_xetra_close"},
+    "TPX_ETF": {"price": "2850.00", "currency": "JPY", "bid_ask_spread_bps": 10.0, "timestamp_utc": "2026-11-28T06:00:00Z", "source": "synthetic_tse_close"},
+    "IGLT_ETF": {"price": "10.80", "currency": "GBP", "bid_ask_spread_bps": 5.0, "timestamp_utc": "2026-11-28T16:30:00Z", "source": "synthetic_lse_close"},
+    "GLD_ETC": {"price": "238.00", "currency": "USD", "bid_ask_spread_bps": 6.0, "timestamp_utc": "2026-11-28T16:00:00Z", "source": "synthetic_lbma_mid"},
+    "GBP_CASH": {"price": "1.00", "currency": "GBP", "bid_ask_spread_bps": 0.0, "timestamp_utc": "2026-11-28T16:30:00Z", "source": "cash_par"}
+  },
+  "benchmark": {
+    "benchmark_id": "UK_BALANCED_60_40_SYN",
+    "benchmark_name": "Synthetic UK 60/40 Multi-Asset GBP Benchmark",
+    "weights": {
+      "UKX_ETF": "0.1800",
+      "AZN_SYN": "0.0800",
+      "SPX_ETF": "0.2000",
+      "EZU_ETF": "0.0800",
+      "TPX_ETF": "0.0600",
+      "IGLT_ETF": "0.3000",
+      "GLD_ETC": "0.0500",
+      "GBP_CASH": "0.0500"
+    }
+  },
+  "risk_model": {
+    "model_id": "synthetic-annual-cov-v1",
+    "horizon_years": 1.0,
+    "expected_returns": {"UKX_ETF": 0.072, "AZN_SYN": 0.085, "SPX_ETF": 0.082, "EZU_ETF": 0.068, "TPX_ETF": 0.064, "IGLT_ETF": 0.044, "GLD_ETC": 0.048, "GBP_CASH": 0.042},
+    "volatilities": {"UKX_ETF": 0.145, "AZN_SYN": 0.235, "SPX_ETF": 0.165, "EZU_ETF": 0.170, "TPX_ETF": 0.160, "IGLT_ETF": 0.085, "GLD_ETC": 0.135, "GBP_CASH": 0.005},
+    "return_uncertainty_se": {"UKX_ETF": 0.028, "AZN_SYN": 0.052, "SPX_ETF": 0.032, "EZU_ETF": 0.034, "TPX_ETF": 0.033, "IGLT_ETF": 0.015, "GLD_ETC": 0.030, "GBP_CASH": 0.003},
+    "correlations": {
+      "UKX_ETF":  {"UKX_ETF": 1.00, "AZN_SYN": 0.58, "SPX_ETF": 0.72, "EZU_ETF": 0.80, "TPX_ETF": 0.56, "IGLT_ETF": 0.12, "GLD_ETC": 0.08, "GBP_CASH": 0.00},
+      "AZN_SYN":  {"UKX_ETF": 0.58, "AZN_SYN": 1.00, "SPX_ETF": 0.44, "EZU_ETF": 0.46, "TPX_ETF": 0.32, "IGLT_ETF": 0.08, "GLD_ETC": 0.05, "GBP_CASH": 0.00},
+      "SPX_ETF":  {"UKX_ETF": 0.72, "AZN_SYN": 0.44, "SPX_ETF": 1.00, "EZU_ETF": 0.76, "TPX_ETF": 0.62, "IGLT_ETF": 0.05, "GLD_ETC": 0.10, "GBP_CASH": 0.00},
+      "EZU_ETF":  {"UKX_ETF": 0.80, "AZN_SYN": 0.46, "SPX_ETF": 0.76, "EZU_ETF": 1.00, "TPX_ETF": 0.60, "IGLT_ETF": 0.10, "GLD_ETC": 0.09, "GBP_CASH": 0.00},
+      "TPX_ETF":  {"UKX_ETF": 0.56, "AZN_SYN": 0.32, "SPX_ETF": 0.62, "EZU_ETF": 0.60, "TPX_ETF": 1.00, "IGLT_ETF": 0.04, "GLD_ETC": 0.07, "GBP_CASH": 0.00},
+      "IGLT_ETF": {"UKX_ETF": 0.12, "AZN_SYN": 0.08, "SPX_ETF": 0.05, "EZU_ETF": 0.10, "TPX_ETF": 0.04, "IGLT_ETF": 1.00, "GLD_ETC": 0.22, "GBP_CASH": 0.15},
+      "GLD_ETC":  {"UKX_ETF": 0.08, "AZN_SYN": 0.05, "SPX_ETF": 0.10, "EZU_ETF": 0.09, "TPX_ETF": 0.07, "IGLT_ETF": 0.22, "GLD_ETC": 1.00, "GBP_CASH": 0.02},
+      "GBP_CASH": {"UKX_ETF": 0.00, "AZN_SYN": 0.00, "SPX_ETF": 0.00, "EZU_ETF": 0.00, "TPX_ETF": 0.00, "IGLT_ETF": 0.15, "GLD_ETC": 0.02, "GBP_CASH": 1.00}
+    }
+  }
+}

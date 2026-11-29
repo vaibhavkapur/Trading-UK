@@ -1,0 +1,26 @@
+{
+  "schema_version": "p27-control-event-v1",
+  "source_system": "fca-algorithmic-trading-control-engine-fixture",
+  "events": [
+    {
+      "event_id": "CTRL-EVT-0001",
+      "correlation_id": "CORR-P27-001",
+      "event_type": "STRATEGY_HALT_ACTIVATED",
+      "scope": "STRAT-FTSE-MR",
+      "triggered_by": "ops-risk-controller",
+      "reason": "Simulated rapid-fire message burst detected in Project 27 drill",
+      "policy_version": "2026.1.0",
+      "timestamp_utc": "2026-11-28T10:05:00Z"
+    },
+    {
+      "event_id": "CTRL-EVT-0002",
+      "correlation_id": "CORR-P27-002",
+      "event_type": "STRATEGY_HALT_CLEARED",
+      "scope": "STRAT-FTSE-MR",
+      "triggered_by": "head_of_compliance:alice.smith",
+      "reason": "Root cause verified and post-incident checklist completed",
+      "policy_version": "2026.1.0",
+      "timestamp_utc": "2026-11-28T10:15:00Z"
+    }
+  ]
+}

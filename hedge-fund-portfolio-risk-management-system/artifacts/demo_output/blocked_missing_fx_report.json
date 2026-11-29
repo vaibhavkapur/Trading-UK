@@ -1,0 +1,428 @@
+{
+  "correlation_id": "DEMO-20260615-FAULT-FX",
+  "generated_at": "2026-11-28T14:49:47.869822+00:00",
+  "fund_id": "THAMES_MA_LS_SYNTH",
+  "fund_name": "Thames Multi-Asset L/S Master Fund (Synthetic)",
+  "as_of_date": "2026-06-15",
+  "as_of_timestamp": "2026-06-15T16:30:00+01:00",
+  "base_currency": "GBP",
+  "valuation_timezone": "Europe/London",
+  "config_version": "1.0.0",
+  "config_hash": "2431a4378aa03c34",
+  "status": "BLOCKED",
+  "status_reason": "Blocked due to incomplete market data: missing_fx=['USD']",
+  "input_hashes": {
+    "positions": "4efd62a360ac2e5c",
+    "market_snapshot": "FAULT_INJECTED_NO_USD_FX",
+    "historical_returns": "f4e0f3d06294b3c0",
+    "stress_scenarios": "2ac0b7e6b41ca91e"
+  },
+  "snapshot": {
+    "fund_id": "THAMES_MA_LS_SYNTH",
+    "as_of_date": "2026-06-15",
+    "as_of_timestamp": "2026-06-15T16:30:00+01:00",
+    "base_currency": "GBP",
+    "valued_positions": [
+      {
+        "position": {
+          "instrument_id": "AZN.L",
+          "name": "AstraZeneca PLC",
+          "asset_class": "equity",
+          "sector": "Healthcare",
+          "region": "UK",
+          "currency": "GBP",
+          "quantity": "42000",
+          "contract_multiplier": "1",
+          "is_nonlinear": false,
+          "strategy_book": "UK_CORE_LS"
+        },
+        "price_local": "118.50",
+        "fx_rate_to_gbp": "1.000000",
+        "market_value_local": "4977000.00",
+        "market_value_gbp": "4977000.00",
+        "delta_exposure_gbp": "4977000.00",
+        "weight_nav_pct": 0.197820406258009,
+        "price_timestamp": "2026-06-15T16:28:00+01:00",
+        "fx_timestamp": "2026-06-15T16:30:00+01:00",
+        "quote": {
+          "instrument_id": "AZN.L",
+          "price": "118.50",
+          "currency": "GBP",
+          "timestamp": "2026-06-15T16:28:00+01:00",
+          "adv_units": "2100000",
+          "bid_ask_bps": 4.0,
+          "modified_duration": 0.0,
+          "delta": 1.0,
+          "gamma": 0.0,
+          "underlying_price": "118.50",
+          "factor_betas": {
+            "UK_EQUITY": 0.85,
+            "US_EQUITY": 0.15,
+            "EU_EQUITY": 0.05,
+            "TECH_GROWTH": 0.05
+          }
+        }
+      },
+      {
+        "position": {
+          "instrument_id": "SHEL.L",
+          "name": "Shell PLC",
+          "asset_class": "equity",
+          "sector": "Energy",
+          "region": "UK",
+          "currency": "GBP",
+          "quantity": "140000",
+          "contract_multiplier": "1",
+          "is_nonlinear": false,
+          "strategy_book": "UK_CORE_LS"
+        },
+        "price_local": "27.40",
+        "fx_rate_to_gbp": "1.000000",
+        "market_value_local": "3836000.00",
+        "market_value_gbp": "3836000.00",
+        "delta_exposure_gbp": "3836000.00",
+        "weight_nav_pct": 0.1524691738809971,
+        "price_timestamp": "2026-06-15T16:28:00+01:00",
+        "fx_timestamp": "2026-06-15T16:30:00+01:00",
+        "quote": {
+          "instrument_id": "SHEL.L",
+          "price": "27.40",
+          "currency": "GBP",
+          "timestamp": "2026-06-15T16:28:00+01:00",
+          "adv_units": "9500000",
+          "bid_ask_bps": 3.5,
+          "modified_duration": 0.0,
+          "delta": 1.0,
+          "gamma": 0.0,
+          "underlying_price": "27.40",
+          "factor_betas": {
+            "UK_EQUITY": 1.05,
+            "US_EQUITY": 0.1,
+            "EU_EQUITY": 0.1,
+            "TECH_GROWTH": -0.1
+          }
+        }
+      },
+      {
+        "position": {
+          "instrument_id": "HSBA.L",
+          "name": "HSBC Holdings PLC",
+          "asset_class": "equity",
+          "sector": "Financials",
+          "region": "UK",
+          "currency": "GBP",
+          "quantity": "420000",
+          "contract_multiplier": "1",
+          "is_nonlinear": false,
+          "strategy_book": "UK_CORE_LS"
+        },
+        "price_local": "7.25",
+        "fx_rate_to_gbp": "1.000000",
+        "market_value_local": "3045000.00",
+        "market_value_gbp": "3045000.00",
+        "delta_exposure_gbp": "3045000.00",
+        "weight_nav_pct": 0.12102936247852872,
+        "price_timestamp": "2026-06-15T16:28:00+01:00",
+        "fx_timestamp": "2026-06-15T16:30:00+01:00",
+        "quote": {
+          "instrument_id": "HSBA.L",
+          "price": "7.25",
+          "currency": "GBP",
+          "timestamp": "2026-06-15T16:28:00+01:00",
+          "adv_units": "18000000",
+          "bid_ask_bps": 5.0,
+          "modified_duration": 0.0,
+          "delta": 1.0,
+          "gamma": 0.0,
+          "underlying_price": "7.25",
+          "factor_betas": {
+            "UK_EQUITY": 1.15,
+            "US_EQUITY": 0.1,
+            "EU_EQUITY": 0.1,
+            "TECH_GROWTH": -0.05
+          }
+        }
+      },
+      {
+        "position": {
+          "instrument_id": "BARC.L",
+          "name": "Barclays PLC",
+          "asset_class": "equity",
+          "sector": "Financials",
+          "region": "UK",
+          "currency": "GBP",
+          "quantity": "-1100000",
+          "contract_multiplier": "1",
+          "is_nonlinear": false,
+          "strategy_book": "UK_CORE_LS"
+        },
+        "price_local": "2.35",
+        "fx_rate_to_gbp": "1.000000",
+        "market_value_local": "-2585000.00",
+        "market_value_gbp": "-2585000.00",
+        "delta_exposure_gbp": "-2585000.00",
+        "weight_nav_pct": -0.1027457806262715,
+        "price_timestamp": "2026-06-15T16:28:00+01:00",
+        "fx_timestamp": "2026-06-15T16:30:00+01:00",
+        "quote": {
+          "instrument_id": "BARC.L",
+          "price": "2.35",
+          "currency": "GBP",
+          "timestamp": "2026-06-15T16:28:00+01:00",
+          "adv_units": "35000000",
+          "bid_ask_bps": 6.0,
+          "modified_duration": 0.0,
+          "delta": 1.0,
+          "gamma": 0.0,
+          "underlying_price": "2.35",
+          "factor_betas": {
+            "UK_EQUITY": 1.3,
+            "US_EQUITY": 0.1,
+            "EU_EQUITY": 0.15,
+            "TECH_GROWTH": -0.05
+          }
+        }
+      },
+      {
+        "position": {
+          "instrument_id": "VOD.L",
+          "name": "Vodafone Group PLC",
+          "asset_class": "equity",
+          "sector": "Telecoms",
+          "region": "UK",
+          "currency": "GBP",
+          "quantity": "-2600000",
+          "contract_multiplier": "1",
+          "is_nonlinear": false,
+          "strategy_book": "UK_CORE_LS"
+        },
+        "price_local": "0.72",
+        "fx_rate_to_gbp": "1.000000",
+        "market_value_local": "-1872000.00",
+        "market_value_gbp": "-1872000.00",
+        "delta_exposure_gbp": "-1872000.00",
+        "weight_nav_pct": -0.07440622875527282,
+        "price_timestamp": "2026-06-15T16:28:00+01:00",
+        "fx_timestamp": "2026-06-15T16:30:00+01:00",
+        "quote": {
+          "instrument_id": "VOD.L",
+          "price": "0.72",
+          "currency": "GBP",
+          "timestamp": "2026-06-15T16:28:00+01:00",
+          "adv_units": "45000000",
+          "bid_ask_bps": 8.0,
+          "modified_duration": 0.0,
+          "delta": 1.0,
+          "gamma": 0.0,
+          "underlying_price": "0.72",
+          "factor_betas": {
+            "UK_EQUITY": 0.75,
+            "US_EQUITY": 0.05,
+            "EU_EQUITY": 0.15,
+            "TECH_GROWTH": 0.0
+          }
+        }
+      },
+      {
+        "position": {
+          "instrument_id": "ASML.AS",
+          "name": "ASML Holding NV",
+          "asset_class": "equity",
+          "sector": "Technology",
+          "region": "EU",
+          "currency": "EUR",
+          "quantity": "3800",
+          "contract_multiplier": "1",
+          "is_nonlinear": false,
+          "strategy_book": "GLOBAL_TECH_LS"
+        },
+        "price_local": "840.00",
+        "fx_rate_to_gbp": "0.852000",
+        "market_value_local": "3192000.00",
+        "market_value_gbp": "2719584.00",
+        "delta_exposure_gbp": "2719584.00",
+        "weight_nav_pct": 0.10809507971323712,
+        "price_timestamp": "2026-06-15T16:20:00+01:00",
+        "fx_timestamp": "2026-06-15T16:15:00+01:00",
+        "quote": {
+          "instrument_id": "ASML.AS",
+          "price": "840.00",
+          "currency": "EUR",
+          "timestamp": "2026-06-15T16:20:00+01:00",
+          "adv_units": "550000",
+          "bid_ask_bps": 5.5,
+          "modified_duration": 0.0,
+          "delta": 1.0,
+          "gamma": 0.0,
+          "underlying_price": "840.00",
+          "factor_betas": {
+            "UK_EQUITY": 0.1,
+            "US_EQUITY": 0.35,
+            "EU_EQUITY": 1.1,
+            "TECH_GROWTH": 1.4
+          }
+        }
+      },
+      {
+        "position": {
+          "instrument_id": "UKT_425_2034",
+          "name": "UK Gilt 4.25% 2034",
+          "asset_class": "rates",
+          "sector": "UK Sovereign",
+          "region": "UK",
+          "currency": "GBP",
+          "quantity": "6000000",
+          "contract_multiplier": "0.01",
+          "is_nonlinear": false,
+          "strategy_book": "MACRO_RATES"
+        },
+        "price_local": "98.50",
+        "fx_rate_to_gbp": "1.000000",
+        "market_value_local": "5910000.00",
+        "market_value_gbp": "5910000.00",
+        "delta_exposure_gbp": "5910000.00",
+        "weight_nav_pct": 0.23490427988443505,
+        "price_timestamp": "2026-06-15T16:15:00+01:00",
+        "fx_timestamp": "2026-06-15T16:30:00+01:00",
+        "quote": {
+          "instrument_id": "UKT_425_2034",
+          "price": "98.50",
+          "currency": "GBP",
+          "timestamp": "2026-06-15T16:15:00+01:00",
+          "adv_units": "42000000",
+          "bid_ask_bps": 6.0,
+          "modified_duration": 7.2,
+          "delta": 1.0,
+          "gamma": 0.0,
+          "underlying_price": "98.50",
+          "factor_betas": {
+            "UK_RATES_BP": -0.00072
+          }
+        }
+      },
+      {
+        "position": {
+          "instrument_id": "UKX_DEC26_P8000",
+          "name": "FTSE 100 Dec-26 8000 Put",
+          "asset_class": "equity_option",
+          "sector": "Index Hedge",
+          "region": "UK",
+          "currency": "GBP",
+          "quantity": "100",
+          "contract_multiplier": "10",
+          "is_nonlinear": true,
+          "strategy_book": "TAIL_HEDGE"
+        },
+        "price_local": "145.00",
+        "fx_rate_to_gbp": "1.000000",
+        "market_value_local": "145000.00",
+        "market_value_gbp": "145000.00",
+        "delta_exposure_gbp": "-2296000.00",
+        "weight_nav_pct": 0.005763302975168034,
+        "price_timestamp": "2026-06-15T16:29:00+01:00",
+        "fx_timestamp": "2026-06-15T16:30:00+01:00",
+        "quote": {
+          "instrument_id": "UKX_DEC26_P8000",
+          "price": "145.00",
+          "currency": "GBP",
+          "timestamp": "2026-06-15T16:29:00+01:00",
+          "adv_units": "70",
+          "bid_ask_bps": 45.0,
+          "modified_duration": 0.0,
+          "delta": -0.28,
+          "gamma": 0.00035,
+          "underlying_price": "8200.00",
+          "factor_betas": {
+            "UK_EQUITY": -1.0
+          }
+        }
+      }
+    ],
+    "valued_cash": [
+      {
+        "currency": "GBP",
+        "local_amount": "7450000.00",
+        "fx_rate_to_gbp": "1.000000",
+        "gbp_value": "7450000.00",
+        "fx_timestamp": "2026-06-15T16:30:00+01:00"
+      },
+      {
+        "currency": "EUR",
+        "local_amount": "1800000.00",
+        "fx_rate_to_gbp": "0.852000",
+        "gbp_value": "1533600.00",
+        "fx_timestamp": "2026-06-15T16:15:00+01:00"
+      }
+    ],
+    "total_cash_gbp": "8983600.00",
+    "total_positions_mv_gbp": "16175584.00",
+    "nav_gbp": "25159184.00",
+    "data_issues": [
+      {
+        "code": "MISSING_FX_RATE",
+        "severity": "ERROR",
+        "subject": "CASH:USD",
+        "message": "Missing FX rate to convert cash balance in USD to GBP."
+      },
+      {
+        "code": "MISSING_FX_RATE",
+        "severity": "ERROR",
+        "subject": "MSFT.US",
+        "message": "Missing FX rate USD/GBP for position MSFT.US."
+      },
+      {
+        "code": "MISSING_FX_RATE",
+        "severity": "ERROR",
+        "subject": "NVDA.US",
+        "message": "Missing FX rate USD/GBP for position NVDA.US."
+      },
+      {
+        "code": "MISSING_FX_RATE",
+        "severity": "ERROR",
+        "subject": "TSLA.US",
+        "message": "Missing FX rate USD/GBP for position TSLA.US."
+      },
+      {
+        "code": "MISSING_FX_RATE",
+        "severity": "ERROR",
+        "subject": "UST_450_2034",
+        "message": "Missing FX rate USD/GBP for position UST_450_2034."
+      }
+    ],
+    "missing_prices": [],
+    "missing_fx": [
+      "USD"
+    ],
+    "stale_quotes": [],
+    "is_complete": false,
+    "input_hashes": {
+      "positions": "4efd62a360ac2e5c",
+      "market_snapshot": "FAULT_INJECTED_NO_USD_FX",
+      "historical_returns": "f4e0f3d06294b3c0",
+      "stress_scenarios": "2ac0b7e6b41ca91e"
+    }
+  },
+  "exposure": null,
+  "var_es": null,
+  "liquidity": null,
+  "stress_results": [],
+  "backtest": null,
+  "limit_evaluations": [],
+  "breaches": [],
+  "methodology_notes": [
+    "GBP valuation uses exact Decimal arithmetic (2dp, ROUND_HALF_EVEN) at Europe/London close.",
+    "Currency exposures combine funded positions and cash balances to capture full economic FX risk.",
+    "Historical VaR uses Hyndman-Fan Type 7 linear interpolation; Historical ES uses the Rockafellar-Uryasev empirical tail expectation (guaranteeing ES >= VaR).",
+    "Parametric VaR/ES uses multivariate normal zero-mean short-horizon variance-covariance with Euler component VaR decomposition.",
+    "Stress scenarios apply multi-factor equity/rate shocks compounded with FX shocks, delta-gamma revaluation for nonlinear options, and stressed spread/impact liquidity haircuts.",
+    "VaR backtesting runs strict out-of-sample rolling historical windows with Kupiec POF unconditional coverage testing and Basel 250-day traffic-light classification."
+  ],
+  "uncertainty_disclosures": [
+    "Risk report blocked because required prices or FX rates are missing or invalid."
+  ],
+  "reconciliation_checks": {
+    "valuation_complete": false,
+    "missing_prices_count": 0,
+    "missing_fx_count": 1
+  }
+}

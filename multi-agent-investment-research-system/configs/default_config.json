@@ -1,0 +1,47 @@
+{
+  "config_name": "uk-equity-research-default",
+  "config_version": "1.0.0",
+  "mode": "OFFLINE_SIMULATION_READ_ONLY",
+  "currency": "GBP",
+  "rounding_mode": "ROUND_HALF_EVEN",
+  "timezone": "UTC",
+  "numeric_tolerances": {
+    "currency_gbp": "0.01",
+    "ratio_decimal": "0.0001",
+    "percentage_points": "0.01",
+    "conflict_rel_threshold": "0.005"
+  },
+  "data_freshness": {
+    "max_financial_statement_age_days": 400,
+    "max_market_snapshot_age_days": 14,
+    "max_announcement_age_days": 365
+  },
+  "safety_policy": {
+    "allow_broker_execution": false,
+    "allow_model_approval": false,
+    "require_source_or_uncertainty": true,
+    "enforce_as_of_filter": true,
+    "quarantine_prompt_injections": true,
+    "flag_all_source_conflicts": true,
+    "redact_secrets": true
+  },
+  "retrieval": {
+    "top_k_documents": 10,
+    "min_similarity_score": 0.05
+  },
+  "valuation_assumptions": {
+    "uk_risk_free_rate": "0.0425",
+    "equity_risk_premium": "0.0525",
+    "assumed_beta": "1.05",
+    "long_term_growth_rate": "0.0200",
+    "effective_tax_rate_fallback": "0.2500",
+    "note": "Synthetic UK FTSE 250 engineering peer assumptions for demonstration only."
+  },
+  "cost_model": {
+    "mode": "deterministic_local",
+    "input_cost_per_1k_tokens_gbp": "0.000000",
+    "output_cost_per_1k_tokens_gbp": "0.000000",
+    "simulated_llm_input_per_1k_gbp": "0.002000",
+    "simulated_llm_output_per_1k_gbp": "0.006000"
+  }
+}

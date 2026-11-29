@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "ticker": "AZNl_EQ",
+      "reference": "div-2026-11-20-azn",
+      "quantity": 10,
+      "amount": 18.50,
+      "grossAmountPerShare": 1.85,
+      "amountInEuro": 21.64,
+      "paidOn": "2026-11-20T08:00:00Z",
+      "type": "ORDINARY"
+    }
+  ],
+  "nextPagePath": null
+}

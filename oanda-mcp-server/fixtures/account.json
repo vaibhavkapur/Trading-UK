@@ -1,0 +1,39 @@
+{
+  "accountId": "101-004-0000000-001",
+  "alias": "UK FX Practice Sandbox",
+  "currency": "GBP",
+  "balance": "25000.00",
+  "marginRate": "0.0333",
+  "lastTransactionID": "1005",
+  "asOf": "2026-11-26T10:30:00.000Z",
+  "positions": [
+    {
+      "instrument": "GBP_USD",
+      "units": "10000",
+      "averagePrice": "1.26900",
+      "openedAt": "2026-11-25T09:15:00.000Z",
+      "tradeId": "1002"
+    },
+    {
+      "instrument": "EUR_GBP",
+      "units": "-8000",
+      "averagePrice": "0.83900",
+      "openedAt": "2026-11-25T11:40:00.000Z",
+      "tradeId": "1003"
+    },
+    {
+      "instrument": "EUR_USD",
+      "units": "5000",
+      "averagePrice": "1.06600",
+      "openedAt": "2026-11-25T14:20:00.000Z",
+      "tradeId": "1004"
+    },
+    {
+      "instrument": "USD_JPY",
+      "units": "4000",
+      "averagePrice": "150.900",
+      "openedAt": "2026-11-26T08:05:00.000Z",
+      "tradeId": "1005"
+    }
+  ]
+}

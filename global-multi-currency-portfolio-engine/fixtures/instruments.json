@@ -1,0 +1,38 @@
+{
+  "metadata": {
+    "source": "SYNTHETIC_REFERENCE_MASTER",
+    "as_of": "2026-01-05T08:00:00Z",
+    "revision": "rev-2026.01.05-1",
+    "licence": "CC0-1.0 (Synthetic engineering fixture; non-commercial demonstration data)",
+    "adjustment_convention": "Unadjusted trade prices; splits applied via explicit STOCK_SPLIT corporate action events."
+  },
+  "instruments": [
+    {
+      "instrument_id": "AZN.L",
+      "name": "AstraZeneca Synthetic UK Equity",
+      "asset_class": "EQUITY",
+      "exchange": "XLON",
+      "quote_currency": "GBP",
+      "settlement_days": 2,
+      "isin": "GB00SYNTHAZN1"
+    },
+    {
+      "instrument_id": "AAPL",
+      "name": "Apple Synthetic US Equity",
+      "asset_class": "EQUITY",
+      "exchange": "XNAS",
+      "quote_currency": "USD",
+      "settlement_days": 1,
+      "isin": "US00SYNTHAAPL"
+    },
+    {
+      "instrument_id": "SAP.DE",
+      "name": "SAP Synthetic DE Equity",
+      "asset_class": "EQUITY",
+      "exchange": "XETR",
+      "quote_currency": "EUR",
+      "settlement_days": 2,
+      "isin": "DE00SYNTHSAP1"
+    }
+  ]
+}

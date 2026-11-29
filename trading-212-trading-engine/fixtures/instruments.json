@@ -1,0 +1,68 @@
+[
+  {
+    "ticker": "VUAGl_EQ",
+    "type": "ETF",
+    "workingScheduleId": 10,
+    "isin": "IE00BFMXXD54",
+    "currencyCode": "GBP",
+    "name": "Vanguard S&P 500 UCITS ETF (Acc)",
+    "shortName": "VUAG",
+    "minTradeQuantity": 0.001,
+    "maxOpenQuantity": 50000,
+    "addedOn": "2020-05-14T08:00:00Z",
+    "extendedHours": false
+  },
+  {
+    "ticker": "AZNl_EQ",
+    "type": "STOCK",
+    "workingScheduleId": 10,
+    "isin": "GB0009895292",
+    "currencyCode": "GBX",
+    "name": "AstraZeneca PLC",
+    "shortName": "AZN",
+    "minTradeQuantity": 0.001,
+    "maxOpenQuantity": 10000,
+    "addedOn": "2019-04-24T08:00:00Z",
+    "extendedHours": false
+  },
+  {
+    "ticker": "HSBAl_EQ",
+    "type": "STOCK",
+    "workingScheduleId": 10,
+    "isin": "GB0005405286",
+    "currencyCode": "GBX",
+    "name": "HSBC Holdings plc",
+    "shortName": "HSBA",
+    "minTradeQuantity": 1,
+    "maxOpenQuantity": 100000,
+    "addedOn": "2019-04-24T08:00:00Z",
+    "extendedHours": false,
+    "allowFractional": false
+  },
+  {
+    "ticker": "AAPL_US_EQ",
+    "type": "STOCK",
+    "workingScheduleId": 20,
+    "isin": "US0378331005",
+    "currencyCode": "USD",
+    "name": "Apple Inc.",
+    "shortName": "AAPL",
+    "minTradeQuantity": 0.01,
+    "maxOpenQuantity": 5000,
+    "addedOn": "2019-04-24T13:30:00Z",
+    "extendedHours": true
+  },
+  {
+    "ticker": "VWRPl_EQ",
+    "type": "ETF",
+    "workingScheduleId": 10,
+    "isin": "IE00BK5BQT80",
+    "currencyCode": "GBP",
+    "name": "Vanguard FTSE All-World UCITS ETF (Acc)",
+    "shortName": "VWRP",
+    "minTradeQuantity": 0.01,
+    "maxOpenQuantity": 50000,
+    "addedOn": "2020-07-01T08:00:00Z",
+    "extendedHours": false
+  }
+]

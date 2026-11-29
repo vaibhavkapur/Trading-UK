@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0.0",
+  "fund_id": "THAMES_MA_LS_SYNTH",
+  "as_of_date": "2026-06-15",
+  "as_of_timestamp": "2026-06-15T16:30:00+01:00",
+  "base_currency": "GBP",
+  "cash_balances": [
+    {
+      "currency": "GBP",
+      "amount": "7450000.00"
+    },
+    {
+      "currency": "USD",
+      "amount": "-1500000.00"
+    },
+    {
+      "currency": "EUR",
+      "amount": "1800000.00"
+    }
+  ],
+  "positions": [
+    {
+      "instrument_id": "AZN.L",
+      "name": "AstraZeneca PLC",
+      "asset_class": "equity",
+      "sector": "Healthcare",
+      "region": "UK",
+      "currency": "GBP",
+      "quantity": "42000",
+      "contract_multiplier": "1",
+      "is_nonlinear": false,
+      "strategy_book": "UK_CORE_LS"
+    },
+    {
+      "instrument_id": "SHEL.L",
+      "name": "Shell PLC",
+      "asset_class": "equity",
+      "sector": "Energy",
+      "region": "UK",
+      "currency": "GBP",
+      "quantity": "140000",
+      "contract_multiplier": "1",
+      "is_nonlinear": false,
+      "strategy_book": "UK_CORE_LS"
+    },
+    {
+      "instrument_id": "HSBA.L",
+      "name": "HSBC Holdings PLC",
+      "asset_class": "equity",
+      "sector": "Financials",
+      "region": "UK",
+      "currency": "GBP",
+      "quantity": "420000",
+      "contract_multiplier": "1",
+      "is_nonlinear": false,
+      "strategy_book": "UK_CORE_LS"
+    },
+    {
+      "instrument_id": "BARC.L",
+      "name": "Barclays PLC",
+      "asset_class": "equity",
+      "sector": "Financials",
+      "region": "UK",
+      "currency": "GBP",
+      "quantity": "-1100000",
+      "contract_multiplier": "1",
+      "is_nonlinear": false,
+      "strategy_book": "UK_CORE_LS"
+    },
+    {
+      "instrument_id": "VOD.L",
+      "name": "Vodafone Group PLC",
+      "asset_class": "equity",
+      "sector": "Telecoms",
+      "region": "UK",
+      "currency": "GBP",
+      "quantity": "-2600000",
+      "contract_multiplier": "1",
+      "is_nonlinear": false,
+      "strategy_book": "UK_CORE_LS"
+    },
+    {
+      "instrument_id": "MSFT.US",
+      "name": "Microsoft Corp",
+      "asset_class": "equity",
+      "sector": "Technology",
+      "region": "US",
+      "currency": "USD",
+      "quantity": "11500",
+      "contract_multiplier": "1",
+      "is_nonlinear": false,
+      "strategy_book": "GLOBAL_TECH_LS"
+    },
+    {
+      "instrument_id": "NVDA.US",
+      "name": "NVIDIA Corp",
+      "asset_class": "equity",
+      "sector": "Technology",
+      "region": "US",
+      "currency": "USD",
+      "quantity": "26000",
+      "contract_multiplier": "1",
+      "is_nonlinear": false,
+      "strategy_book": "GLOBAL_TECH_LS"
+    },
+    {
+      "instrument_id": "TSLA.US",
+      "name": "Tesla Inc",
+      "asset_class": "equity",
+      "sector": "Consumer Discretionary",
+      "region": "US",
+      "currency": "USD",
+      "quantity": "-12000",
+      "contract_multiplier": "1",
+      "is_nonlinear": false,
+      "strategy_book": "GLOBAL_TECH_LS"
+    },
+    {
+      "instrument_id": "ASML.AS",
+      "name": "ASML Holding NV",
+      "asset_class": "equity",
+      "sector": "Technology",
+      "region": "EU",
+      "currency": "EUR",
+      "quantity": "3800",
+      "contract_multiplier": "1",
+      "is_nonlinear": false,
+      "strategy_book": "GLOBAL_TECH_LS"
+    },
+    {
+      "instrument_id": "UKT_425_2034",
+      "name": "UK Gilt 4.25% 2034",
+      "asset_class": "rates",
+      "sector": "UK Sovereign",
+      "region": "UK",
+      "currency": "GBP",
+      "quantity": "6000000",
+      "contract_multiplier": "0.01",
+      "is_nonlinear": false,
+      "strategy_book": "MACRO_RATES"
+    },
+    {
+      "instrument_id": "UST_450_2034",
+      "name": "US Treasury 4.50% 2034",
+      "asset_class": "rates",
+      "sector": "US Sovereign",
+      "region": "US",
+      "currency": "USD",
+      "quantity": "-4500000",
+      "contract_multiplier": "0.01",
+      "is_nonlinear": false,
+      "strategy_book": "MACRO_RATES"
+    },
+    {
+      "instrument_id": "UKX_DEC26_P8000",
+      "name": "FTSE 100 Dec-26 8000 Put",
+      "asset_class": "equity_option",
+      "sector": "Index Hedge",
+      "region": "UK",
+      "currency": "GBP",
+      "quantity": "100",
+      "contract_multiplier": "10",
+      "is_nonlinear": true,
+      "strategy_book": "TAIL_HEDGE"
+    }
+  ]
+}

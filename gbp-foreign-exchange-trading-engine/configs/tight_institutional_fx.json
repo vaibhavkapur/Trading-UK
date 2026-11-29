@@ -1,0 +1,50 @@
+{
+  "config_version": "1.0.0",
+  "mode": "offline_simulation",
+  "account_currency": "GBP",
+  "initial_cash_gbp": "100000.00",
+  "pairs": ["GBP/USD", "EUR/GBP", "GBP/JPY"],
+  "fixture_dir": "fixtures/synth_gbp_fx",
+  "report_dir": "reports",
+  "seed": 42,
+  "costs": {
+    "regime_name": "institutional_tight",
+    "spread_multiplier": "0.5",
+    "rollover_spread_multiplier": "1.4",
+    "off_hours_spread_multiplier": "1.1",
+    "slippage_pips": "0.05",
+    "enable_rollover": true,
+    "broker_financing_markup_bps": "15",
+    "wednesday_triple_rollover": true,
+    "annual_policy_rates": {
+      "GBP": "0.0475",
+      "USD": "0.0500",
+      "EUR": "0.0325",
+      "JPY": "0.0025"
+    }
+  },
+  "risk": {
+    "max_quote_staleness_seconds": 14400,
+    "max_single_pair_notional_gbp": "150000",
+    "max_gross_exposure_gbp": "300000",
+    "max_net_currency_exposure_gbp": "200000",
+    "min_free_margin_gbp": "5000",
+    "stop_out_margin_level_pct": "50",
+    "drawdown_circuit_breaker_pct": "0.10",
+    "flatten_on_circuit_breaker": false,
+    "block_weekend_and_rollover_fills": true,
+    "reject_reference_rates": true
+  },
+  "strategy": {
+    "trend_fast_window": 12,
+    "trend_slow_window": 48,
+    "trend_min_separation_bps": "10",
+    "mr_window": 24,
+    "mr_entry_z": "1.65",
+    "mr_exit_z": "0.25",
+    "vol_lookback_bars": 24,
+    "target_annual_vol": "0.10",
+    "bars_per_year": 1560,
+    "max_pair_leverage": "1.5"
+  }
+}

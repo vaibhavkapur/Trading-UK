@@ -1,0 +1,13 @@
+symbol,isin,name,sector,currency,quote_unit,exchange,stamp_duty_exempt
+ALBN,GB00SYN00011,Albion Industrial Holdings plc,Industrials,GBP,GBX,XLON,false
+BRMR,GB00SYN00029,Brammer Precision Systems plc,Industrials,GBP,GBX,XLON,false
+CRFT,GB00SYN00037,Croft Engineering Group plc,Industrials,GBP,GBX,XLON,false
+DRVN,GB00SYN00045,Derwent Aerospace plc,Industrials,GBP,GBX,XLON,false
+FNHV,GB00SYN00052,Fenhaven Asset Finance plc,Financials,GBP,GBX,XLON,false
+GRNT,GB00SYN00060,Grantham Capital Partners plc,Financials,GBP,GBX,XLON,false
+ELMH,GB00SYN00078,Elmhirst Specialist Insurance plc,Financials,GBP,GBX,XLON,false
+HLTN,GB00SYN00086,Halton Retail Brands plc,Consumer,GBP,GBX,XLON,false
+IVRY,GB00SYN00094,Ivory Leisure Group plc,Consumer,GBP,GBX,XLON,false
+JNSN,GB00SYN00102,Janson Food Services plc,Consumer,GBP,GBX,XLON,false
+KSTL,GB00SYN00110,Kestrel Logistics REIT plc,RealEstate,GBP,GBX,XLON,false
+LNDR,GB00SYN00128,Lindor Urban Properties plc,RealEstate,GBP,GBX,XLON,false

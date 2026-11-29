@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "dataset_id": "uk_england_wales_bank_holidays_2024_2030",
+    "source": "Synthetic calendar aligned with UK Government England & Wales statutory bank holiday schedule (GOV.UK public calendar rules)",
+    "as_of_utc": "2026-05-15T00:00:00Z",
+    "revision": "2026.1",
+    "licence": "Open Government Licence v3.0 / Public Domain calendar dates (synthetic forward projections 2027-2030)",
+    "adjustment_convention": "England & Wales (London) settlement calendar; Following business day for payment dates, unadjusted accrual periods"
+  },
+  "calendar_name": "UK_LONDON",
+  "holidays": [
+    "2024-01-01", "2024-03-29", "2024-04-01", "2024-05-06", "2024-05-27", "2024-08-26", "2024-12-25", "2024-12-26",
+    "2025-01-01", "2025-04-18", "2025-04-21", "2025-05-05", "2025-05-26", "2025-08-25", "2025-12-25", "2025-12-26",
+    "2026-01-01", "2026-04-03", "2026-04-06", "2026-05-04", "2026-05-25", "2026-08-31", "2026-12-25", "2026-12-28",
+    "2027-01-01", "2027-03-26", "2027-03-29", "2027-05-03", "2027-05-31", "2027-08-30", "2027-12-27", "2027-12-28",
+    "2028-01-03", "2028-04-14", "2028-04-17", "2028-05-01", "2028-05-29", "2028-08-28", "2028-12-25", "2028-12-26",
+    "2029-01-01", "2029-03-30", "2029-04-02", "2029-05-07", "2029-05-28", "2029-08-27", "2029-12-25", "2029-12-26",
+    "2030-01-01", "2030-04-19", "2030-04-22", "2030-05-06", "2030-05-27", "2030-08-26", "2030-12-25", "2030-12-26"
+  ]
+}

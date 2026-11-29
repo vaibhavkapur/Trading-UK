@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "source": "SYNTHETIC_EOD_PRICES",
+    "as_of": "2026-01-09T17:00:00Z",
+    "revision": "rev-2026.01.09-eod",
+    "licence": "CC0-1.0 (Synthetic equity closing prices for offline simulation)",
+    "adjustment_convention": "Raw exchange close prices; AAPL reflects 2-for-1 split effective 2026-01-07T08:00:00Z."
+  },
+  "prices": [
+    {"instrument_id": "AZN.L", "currency": "GBP", "price": "111.50", "as_of": "2026-01-05T17:00:00Z", "source": "SYNTHETIC_XLON", "revision": "1"},
+    {"instrument_id": "AAPL",  "currency": "USD", "price": "204.00", "as_of": "2026-01-05T17:00:00Z", "source": "SYNTHETIC_XNAS", "revision": "1"},
+    {"instrument_id": "SAP.DE","currency": "EUR", "price": "182.50", "as_of": "2026-01-05T17:00:00Z", "source": "SYNTHETIC_XETR", "revision": "1"},
+
+    {"instrument_id": "AZN.L", "currency": "GBP", "price": "112.00", "as_of": "2026-01-06T17:00:00Z", "source": "SYNTHETIC_XLON", "revision": "1"},
+    {"instrument_id": "AAPL",  "currency": "USD", "price": "212.00", "as_of": "2026-01-06T17:00:00Z", "source": "SYNTHETIC_XNAS", "revision": "1"},
+    {"instrument_id": "SAP.DE","currency": "EUR", "price": "184.00", "as_of": "2026-01-06T17:00:00Z", "source": "SYNTHETIC_XETR", "revision": "1"},
+
+    {"instrument_id": "AZN.L", "currency": "GBP", "price": "113.20", "as_of": "2026-01-07T17:00:00Z", "source": "SYNTHETIC_XLON", "revision": "1"},
+    {"instrument_id": "AAPL",  "currency": "USD", "price": "108.50", "as_of": "2026-01-07T17:00:00Z", "source": "SYNTHETIC_XNAS", "revision": "1"},
+    {"instrument_id": "SAP.DE","currency": "EUR", "price": "181.00", "as_of": "2026-01-07T17:00:00Z", "source": "SYNTHETIC_XETR", "revision": "1"},
+
+    {"instrument_id": "AZN.L", "currency": "GBP", "price": "113.80", "as_of": "2026-01-08T17:00:00Z", "source": "SYNTHETIC_XLON", "revision": "1"},
+    {"instrument_id": "AAPL",  "currency": "USD", "price": "111.00", "as_of": "2026-01-08T17:00:00Z", "source": "SYNTHETIC_XNAS", "revision": "1"},
+    {"instrument_id": "SAP.DE","currency": "EUR", "price": "185.50", "as_of": "2026-01-08T17:00:00Z", "source": "SYNTHETIC_XETR", "revision": "1"},
+
+    {"instrument_id": "AZN.L", "currency": "GBP", "price": "115.00", "as_of": "2026-01-09T17:00:00Z", "source": "SYNTHETIC_XLON", "revision": "1"},
+    {"instrument_id": "AAPL",  "currency": "USD", "price": "114.00", "as_of": "2026-01-09T17:00:00Z", "source": "SYNTHETIC_XNAS", "revision": "1"},
+    {"instrument_id": "SAP.DE","currency": "EUR", "price": "188.00", "as_of": "2026-01-09T17:00:00Z", "source": "SYNTHETIC_XETR", "revision": "1"}
+  ]
+}

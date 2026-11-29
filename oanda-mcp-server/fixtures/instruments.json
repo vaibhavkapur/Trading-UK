@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-11-26T10:30:00.000Z",
+  "source": "synthetic-offline-fixture",
+  "instruments": [
+    {
+      "name": "GBP_USD",
+      "type": "CURRENCY",
+      "displayName": "GBP/USD",
+      "baseCurrency": "GBP",
+      "quoteCurrency": "USD",
+      "pipLocation": -4,
+      "displayPrecision": 5,
+      "tradeUnitsPrecision": 0,
+      "minimumTradeSize": "1",
+      "maximumOrderUnits": "10000000",
+      "marginRate": "0.0333"
+    },
+    {
+      "name": "EUR_GBP",
+      "type": "CURRENCY",
+      "displayName": "EUR/GBP",
+      "baseCurrency": "EUR",
+      "quoteCurrency": "GBP",
+      "pipLocation": -4,
+      "displayPrecision": 5,
+      "tradeUnitsPrecision": 0,
+      "minimumTradeSize": "1",
+      "maximumOrderUnits": "10000000",
+      "marginRate": "0.0333"
+    },
+    {
+      "name": "EUR_USD",
+      "type": "CURRENCY",
+      "displayName": "EUR/USD",
+      "baseCurrency": "EUR",
+      "quoteCurrency": "USD",
+      "pipLocation": -4,
+      "displayPrecision": 5,
+      "tradeUnitsPrecision": 0,
+      "minimumTradeSize": "1",
+      "maximumOrderUnits": "10000000",
+      "marginRate": "0.0333"
+    },
+    {
+      "name": "USD_JPY",
+      "type": "CURRENCY",
+      "displayName": "USD/JPY",
+      "baseCurrency": "USD",
+      "quoteCurrency": "JPY",
+      "pipLocation": -2,
+      "displayPrecision": 3,
+      "tradeUnitsPrecision": 0,
+      "minimumTradeSize": "1",
+      "maximumOrderUnits": "10000000",
+      "marginRate": "0.0333"
+    },
+    {
+      "name": "GBP_JPY",
+      "type": "CURRENCY",
+      "displayName": "GBP/JPY",
+      "baseCurrency": "GBP",
+      "quoteCurrency": "JPY",
+      "pipLocation": -2,
+      "displayPrecision": 3,
+      "tradeUnitsPrecision": 0,
+      "minimumTradeSize": "1",
+      "maximumOrderUnits": "10000000",
+      "marginRate": "0.0333"
+    },
+    {
+      "name": "USD_CHF",
+      "type": "CURRENCY",
+      "displayName": "USD/CHF",
+      "baseCurrency": "USD",
+      "quoteCurrency": "CHF",
+      "pipLocation": -4,
+      "displayPrecision": 5,
+      "tradeUnitsPrecision": 0,
+      "minimumTradeSize": "1",
+      "maximumOrderUnits": "10000000",
+      "marginRate": "0.0500"
+    },
+    {
+      "name": "AUD_USD",
+      "type": "CURRENCY",
+      "displayName": "AUD/USD",
+      "baseCurrency": "AUD",
+      "quoteCurrency": "USD",
+      "pipLocation": -4,
+      "displayPrecision": 5,
+      "tradeUnitsPrecision": 0,
+      "minimumTradeSize": "1",
+      "maximumOrderUnits": "10000000",
+      "marginRate": "0.0500"
+    },
+    {
+      "name": "XAU_USD",
+      "type": "METAL",
+      "displayName": "Gold/USD",
+      "baseCurrency": "XAU",
+      "quoteCurrency": "USD",
+      "pipLocation": -2,
+      "displayPrecision": 2,
+      "tradeUnitsPrecision": 1,
+      "minimumTradeSize": "0.1",
+      "maximumOrderUnits": "10000.0",
+      "marginRate": "0.0500"
+    }
+  ]
+}

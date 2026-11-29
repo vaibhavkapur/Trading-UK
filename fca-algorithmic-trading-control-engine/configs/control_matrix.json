@@ -1,0 +1,147 @@
+{
+  "matrix_version": "1.0.0",
+  "effective_utc": "2026-01-15T00:00:00Z",
+  "reference_source": "FCA Multi-Firm Review: Algorithmic Trading Controls - High-Level Observations (https://www.fca.org.uk/publications/multi-firm-reviews/algorithmic-trading-controls-high-level-observations)",
+  "disclaimer": "Educational institutional engineering prototype mapping selected review themes to deterministic software controls. Not legal advice and not a certified regulatory compliance product.",
+  "applicability_assumptions": [
+    "Simulated UK cash-equity execution environment denominated in GBP with exact Decimal arithmetic.",
+    "Single-instance transactional SQLite risk store models the concurrency and atomicity semantics of a production PostgreSQL/Redis risk ledger.",
+    "No live venue connectivity; all execution outcomes come from an offline deterministic venue simulator.",
+    "Production deployment requires independent regulatory applicability review, MiFID II RTS 6 / FCA MAR & SYSC legal mapping, venue-specific certifications, and security hardening."
+  ],
+  "controls": [
+    {
+      "control_id": "FCA-GOV-01",
+      "theme": "Governance and Oversight",
+      "title": "Strategy Approval Registry and Deployment Gate",
+      "description": "Only strategies explicitly registered with APPROVED status and linked change approval records may submit risk-increasing order intents.",
+      "owner_role": "Algorithmic Trading Governance Committee",
+      "enforcement_point": "pre_trade.strategy_registry",
+      "failure_mode": "FAIL_CLOSED",
+      "required_evidence": [
+        "strategies.json registry snapshot",
+        "change_approval record with approver and test evidence digest",
+        "audit log entries linking strategy_id, strategy_version, and policy_version"
+      ]
+    },
+    {
+      "control_id": "FCA-GOV-02",
+      "theme": "Development, Testing and Change Management",
+      "title": "Versioned Policy Configuration and Change Approval Trail",
+      "description": "Every pre-trade limit policy carries an immutable version identifier, SHA-256 checksum, approver identity, and linked automated test evidence prior to activation.",
+      "owner_role": "Head of Electronic Trading Risk",
+      "enforcement_point": "governance.policy_registry",
+      "failure_mode": "FAIL_CLOSED",
+      "required_evidence": [
+        "policy_v*.json immutable snapshots",
+        "change approval sign-off records",
+        "CI automated test execution report"
+      ]
+    },
+    {
+      "control_id": "FCA-PTC-01",
+      "theme": "Pre-Trade Risk Controls",
+      "title": "Order Size and Order Notional Limits",
+      "description": "Deterministically enforces maximum share quantity and maximum GBP notional value per single order intent using exact Decimal arithmetic.",
+      "owner_role": "Pre-Trade Risk Controls Owner",
+      "enforcement_point": "pre_trade.size_and_notional",
+      "failure_mode": "REJECT_ORDER",
+      "required_evidence": [
+        "policy limit thresholds",
+        "per-order CheckResult records with correlation_id"
+      ]
+    },
+    {
+      "control_id": "FCA-PTC-02",
+      "theme": "Pre-Trade Risk Controls",
+      "title": "Dynamic Price Collar Validation",
+      "description": "Rejects limit order prices deviating beyond configured basis-point collars from a fresh reference mid-price.",
+      "owner_role": "Pre-Trade Risk Controls Owner",
+      "enforcement_point": "pre_trade.price_collar",
+      "failure_mode": "REJECT_ORDER",
+      "required_evidence": [
+        "reference quote timestamp and mid-price recorded on decision",
+        "computed basis-point deviation vs configured collar"
+      ]
+    },
+    {
+      "control_id": "FCA-PTC-03",
+      "theme": "Pre-Trade Risk Controls",
+      "title": "Restricted Instrument List Enforcement",
+      "description": "Blocks order intents targeting restricted, embargoed, or unapproved instruments before any exposure reservation.",
+      "owner_role": "Compliance Surveillance Lead",
+      "enforcement_point": "pre_trade.restricted_instruments",
+      "failure_mode": "REJECT_ORDER",
+      "required_evidence": [
+        "policy restricted_instruments list",
+        "rejection audit record with correlation_id"
+      ]
+    },
+    {
+      "control_id": "FCA-PTC-04",
+      "theme": "Pre-Trade Risk Controls",
+      "title": "Message Rate Throttling",
+      "description": "Enforces sliding-window order message rate limits per strategy and globally to prevent runaway loops and disorderly trading.",
+      "owner_role": "Electronic Trading Infrastructure Lead",
+      "enforcement_point": "pre_trade.message_rate",
+      "failure_mode": "REJECT_ORDER_AND_ALERT",
+      "required_evidence": [
+        "sliding window message counts",
+        "throttle rejection alerts and audit records"
+      ]
+    },
+    {
+      "control_id": "FCA-PTC-05",
+      "theme": "Pre-Trade Risk Controls",
+      "title": "Atomic Exposure Reservation and Aggregate Cap Enforcement",
+      "description": "Atomically reserves gross strategy and global notional exposure prior to simulated venue dispatch so concurrent intents cannot breach aggregate caps, releasing or reconciling reservations upon terminal outcomes.",
+      "owner_role": "Head of Electronic Trading Risk",
+      "enforcement_point": "risk_store.atomic_reservation",
+      "failure_mode": "FAIL_CLOSED",
+      "required_evidence": [
+        "reservation ledger state transitions",
+        "concurrency stress test proof"
+      ]
+    },
+    {
+      "control_id": "FCA-REL-01",
+      "theme": "Market Data Integrity and Fail-Closed Operation",
+      "title": "Stale Market Data and Unavailable Risk Store Protection",
+      "description": "Blocks new risk-increasing order intents whenever reference market data exceeds maximum staleness age, is missing, or the risk store is unreachable or degraded.",
+      "owner_role": "Site Reliability and Trading Controls Lead",
+      "enforcement_point": "pre_trade.freshness_and_store_health",
+      "failure_mode": "FAIL_CLOSED",
+      "required_evidence": [
+        "stale-quote rejection records",
+        "risk-store fault-injection test evidence",
+        "degraded fail-closed state transition alerts"
+      ]
+    },
+    {
+      "control_id": "FCA-REL-02",
+      "theme": "Kill Switch and Incident Management",
+      "title": "Per-Strategy and Global Kill Switch with Authorised Controlled Restart",
+      "description": "Supports immediate per-strategy and global halts that block all subsequent risk-increasing submissions, emit high-severity alerts, and require explicit authorised dual-verified restart parameters (operator, approver, incident ticket, reconciliation confirmation) to resume.",
+      "owner_role": "Head of Trading Operations",
+      "enforcement_point": "state_machine.kill_switch",
+      "failure_mode": "FAIL_CLOSED",
+      "required_evidence": [
+        "halt and restart audit events",
+        "incident drill transcript proving unauthorized restart rejection and authorized recovery"
+      ]
+    },
+    {
+      "control_id": "FCA-AUD-01",
+      "theme": "Record Keeping, Reconciliation and Audit Evidence",
+      "title": "Tamper-Evident Audit Trail, Idempotent Reconciliation and Evidence Pack",
+      "description": "Persists hash-chained audit logs recording inputs, policy versions, correlation IDs, decisions, alerts, and ambiguous-retry reconciliation outcomes, exportable as a reproducible evidence pack.",
+      "owner_role": "Regulatory Reporting and Audit Lead",
+      "enforcement_point": "audit.hash_chain_and_evidence_pack",
+      "failure_mode": "FAIL_CLOSED",
+      "required_evidence": [
+        "verified SHA-256 audit hash chain",
+        "exported evidence_pack.json with policy, approval, drill, and test manifests"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "ticker": "VUAGl_EQ",
+    "quantity": 20,
+    "averagePrice": 82.50,
+    "currentPrice": 85.25,
+    "ppl": 55.00,
+    "fxPpl": 0.00,
+    "initialFillDate": "2026-11-10T09:15:00Z",
+    "frontend": "API",
+    "maxBuy": 49980,
+    "maxSell": 20,
+    "pieQuantity": 0
+  },
+  {
+    "ticker": "AZNl_EQ",
+    "quantity": 10,
+    "averagePrice": 11200.00,
+    "currentPrice": 11550.00,
+    "ppl": 35.00,
+    "fxPpl": 0.00,
+    "initialFillDate": "2026-11-12T10:30:00Z",
+    "frontend": "API",
+    "maxBuy": 9990,
+    "maxSell": 10,
+    "pieQuantity": 0
+  },
+  {
+    "ticker": "AAPL_US_EQ",
+    "quantity": 10,
+    "averagePrice": 180.00,
+    "currentPrice": 186.00,
+    "ppl": 47.10,
+    "fxPpl": 0.00,
+    "initialFillDate": "2026-11-15T15:00:00Z",
+    "frontend": "API",
+    "maxBuy": 4990,
+    "maxSell": 10,
+    "pieQuantity": 0
+  }
+]

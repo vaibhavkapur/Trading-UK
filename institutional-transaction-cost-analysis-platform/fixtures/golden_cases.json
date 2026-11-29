@@ -1,0 +1,233 @@
+{
+  "dataset_name": "hand_calculated_golden_cases_v1",
+  "parent_orders": [
+    {
+      "parent_order_id": "GOLDEN-BUY-PARTIAL",
+      "instrument": "GOLD.L",
+      "side": "BUY",
+      "target_qty": "1000",
+      "currency": "GBP",
+      "decision_ts": "2026-03-18T09:00:00Z",
+      "arrival_ts": "2026-03-18T09:02:00Z",
+      "completion_ts": "2026-03-18T09:10:00Z",
+      "strategy": "VWAP_PASSIVE",
+      "schedule_id": "GOLDEN_SUITE",
+      "broker": "GOLDEN_BROKER",
+      "adv_shares": "50000"
+    },
+    {
+      "parent_order_id": "GOLDEN-SELL-IMPROVE-EUR",
+      "instrument": "EURO.DE",
+      "side": "SELL",
+      "target_qty": "1000",
+      "currency": "EUR",
+      "decision_ts": "2026-03-18T09:00:00Z",
+      "arrival_ts": "2026-03-18T09:00:00Z",
+      "completion_ts": "2026-03-18T09:06:00Z",
+      "strategy": "IS_AGGRESSIVE",
+      "schedule_id": "GOLDEN_SUITE",
+      "broker": "GOLDEN_BROKER",
+      "adv_shares": "200000"
+    },
+    {
+      "parent_order_id": "GOLDEN-GBX-PENCE",
+      "instrument": "PENCE.L",
+      "side": "BUY",
+      "target_qty": "10000",
+      "currency": "GBX",
+      "decision_ts": "2026-03-18T09:00:00Z",
+      "arrival_ts": "2026-03-18T09:00:00Z",
+      "completion_ts": "2026-03-18T09:05:00Z",
+      "strategy": "IS_AGGRESSIVE",
+      "schedule_id": "GOLDEN_SUITE",
+      "broker": "GOLDEN_BROKER",
+      "adv_shares": "500000"
+    },
+    {
+      "parent_order_id": "GOLDEN-FUTURE-QUOTE-BLOCKED",
+      "instrument": "NOLK.L",
+      "side": "BUY",
+      "target_qty": "1000",
+      "currency": "GBP",
+      "decision_ts": "2026-03-18T09:00:00Z",
+      "arrival_ts": "2026-03-18T09:00:00Z",
+      "completion_ts": "2026-03-18T09:05:00Z",
+      "strategy": "VWAP_PASSIVE",
+      "schedule_id": "GOLDEN_SUITE",
+      "broker": "GOLDEN_BROKER",
+      "adv_shares": "100000"
+    }
+  ],
+  "child_fills": [
+    {
+      "fill_id": "G-BUY-1",
+      "parent_order_id": "GOLDEN-BUY-PARTIAL",
+      "instrument": "GOLD.L",
+      "side": "BUY",
+      "fill_qty": "400",
+      "fill_price": "101.00",
+      "currency": "GBP",
+      "exec_ts": "2026-03-18T09:04:00Z",
+      "venue": "XLON",
+      "broker": "GOLDEN_BROKER",
+      "liquidity_flag": "AGGRESSIVE",
+      "fees": {
+        "commission": "20.00",
+        "venue_fee": "0",
+        "stamp_duty": "0",
+        "clearing_fee": "0"
+      }
+    },
+    {
+      "fill_id": "G-BUY-2",
+      "parent_order_id": "GOLDEN-BUY-PARTIAL",
+      "instrument": "GOLD.L",
+      "side": "BUY",
+      "fill_qty": "400",
+      "fill_price": "101.50",
+      "currency": "GBP",
+      "exec_ts": "2026-03-18T09:08:00Z",
+      "venue": "CHIX",
+      "broker": "GOLDEN_BROKER",
+      "liquidity_flag": "AGGRESSIVE",
+      "fees": {
+        "commission": "20.00",
+        "venue_fee": "10.00",
+        "stamp_duty": "0",
+        "clearing_fee": "0"
+      }
+    },
+    {
+      "fill_id": "G-SELL-1",
+      "parent_order_id": "GOLDEN-SELL-IMPROVE-EUR",
+      "instrument": "EURO.DE",
+      "side": "SELL",
+      "fill_qty": "1000",
+      "fill_price": "200.50",
+      "currency": "EUR",
+      "exec_ts": "2026-03-18T09:03:00Z",
+      "venue": "XETR",
+      "broker": "GOLDEN_BROKER",
+      "liquidity_flag": "PASSIVE",
+      "fees": {
+        "commission": "40.00",
+        "venue_fee": "0",
+        "stamp_duty": "0",
+        "clearing_fee": "0"
+      }
+    },
+    {
+      "fill_id": "G-GBX-1",
+      "parent_order_id": "GOLDEN-GBX-PENCE",
+      "instrument": "PENCE.L",
+      "side": "BUY",
+      "fill_qty": "10000",
+      "fill_price": "1002.0",
+      "currency": "GBX",
+      "exec_ts": "2026-03-18T09:02:00Z",
+      "venue": "XLON",
+      "broker": "GOLDEN_BROKER",
+      "liquidity_flag": "AGGRESSIVE",
+      "fees": {
+        "commission": "50.00",
+        "venue_fee": "0",
+        "stamp_duty": "0",
+        "clearing_fee": "0"
+      }
+    },
+    {
+      "fill_id": "G-NOLK-1",
+      "parent_order_id": "GOLDEN-FUTURE-QUOTE-BLOCKED",
+      "instrument": "NOLK.L",
+      "side": "BUY",
+      "fill_qty": "1000",
+      "fill_price": "50.00",
+      "currency": "GBP",
+      "exec_ts": "2026-03-18T09:02:00Z",
+      "venue": "XLON",
+      "broker": "GOLDEN_BROKER",
+      "liquidity_flag": "AGGRESSIVE",
+      "fees": {
+        "commission": "5.00"
+      }
+    }
+  ],
+  "market_quotes": [
+    {"instrument": "GOLD.L", "ts": "2026-03-18T08:59:50Z", "bid": "99.90", "ask": "100.10", "bid_size": "2000", "ask_size": "2000", "currency": "GBP"},
+    {"instrument": "GOLD.L", "ts": "2026-03-18T09:01:55Z", "bid": "100.40", "ask": "100.60", "bid_size": "2000", "ask_size": "2000", "currency": "GBP"},
+    {"instrument": "GOLD.L", "ts": "2026-03-18T09:06:00Z", "bid": "101.40", "ask": "101.60", "bid_size": "2000", "ask_size": "2000", "currency": "GBP"},
+    {"instrument": "EURO.DE", "ts": "2026-03-18T08:59:50Z", "bid": "199.90", "ask": "200.10", "bid_size": "1500", "ask_size": "1500", "currency": "EUR"},
+    {"instrument": "EURO.DE", "ts": "2026-03-18T09:03:00Z", "bid": "199.90", "ask": "200.10", "bid_size": "1500", "ask_size": "1500", "currency": "EUR"},
+    {"instrument": "PENCE.L", "ts": "2026-03-18T08:59:55Z", "bid": "999.0", "ask": "1001.0", "bid_size": "10000", "ask_size": "10000", "currency": "GBX"},
+    {"instrument": "PENCE.L", "ts": "2026-03-18T09:02:30Z", "bid": "1001.0", "ask": "1003.0", "bid_size": "10000", "ask_size": "10000", "currency": "GBX"},
+    {"instrument": "NOLK.L", "ts": "2026-03-18T09:00:01Z", "bid": "49.90", "ask": "50.10", "bid_size": "5000", "ask_size": "5000", "currency": "GBP"}
+  ],
+  "market_trades": [
+    {"instrument": "GOLD.L", "ts": "2026-03-18T09:03:00Z", "price": "100.50", "size": "500", "currency": "GBP", "venue": "XLON", "is_close_auction": false},
+    {"instrument": "GOLD.L", "ts": "2026-03-18T09:06:00Z", "price": "101.00", "size": "1000", "currency": "GBP", "venue": "XLON", "is_close_auction": false},
+    {"instrument": "GOLD.L", "ts": "2026-03-18T09:09:00Z", "price": "101.50", "size": "500", "currency": "GBP", "venue": "XLON", "is_close_auction": false},
+    {"instrument": "GOLD.L", "ts": "2026-03-18T16:35:00Z", "price": "102.00", "size": "50000", "currency": "GBP", "venue": "XLON", "is_close_auction": true},
+    {"instrument": "EURO.DE", "ts": "2026-03-18T09:01:00Z", "price": "200.00", "size": "300", "currency": "EUR", "venue": "XETR", "is_close_auction": false},
+    {"instrument": "EURO.DE", "ts": "2026-03-18T09:03:00Z", "price": "200.00", "size": "400", "currency": "EUR", "venue": "XETR", "is_close_auction": false},
+    {"instrument": "EURO.DE", "ts": "2026-03-18T09:05:00Z", "price": "200.00", "size": "300", "currency": "EUR", "venue": "XETR", "is_close_auction": false},
+    {"instrument": "EURO.DE", "ts": "2026-03-18T16:35:00Z", "price": "199.00", "size": "40000", "currency": "EUR", "venue": "XETR", "is_close_auction": true},
+    {"instrument": "PENCE.L", "ts": "2026-03-18T09:01:00Z", "price": "1000.0", "size": "2000", "currency": "GBX", "venue": "XLON", "is_close_auction": false},
+    {"instrument": "PENCE.L", "ts": "2026-03-18T09:02:00Z", "price": "1001.0", "size": "2000", "currency": "GBX", "venue": "XLON", "is_close_auction": false},
+    {"instrument": "PENCE.L", "ts": "2026-03-18T09:04:00Z", "price": "1002.0", "size": "2000", "currency": "GBX", "venue": "XLON", "is_close_auction": false},
+    {"instrument": "PENCE.L", "ts": "2026-03-18T16:35:00Z", "price": "1005.0", "size": "100000", "currency": "GBX", "venue": "XLON", "is_close_auction": true}
+  ],
+  "fx_rates": [
+    {"base_currency": "EUR", "quote_currency": "GBP", "ts": "2026-03-18T09:00:00Z", "rate": "0.850000", "source": "GOLDEN_FIX"}
+  ],
+  "expected_results": {
+    "GOLDEN-BUY-PARTIAL": {
+      "description": "BUY 1000 GBP, 800 filled (400@101.00, 400@101.50), Pd=100, Pa=100.5, Pc=102, fees=50 -> IS=145 bps",
+      "status": "VALID",
+      "benchmark_notional_reporting": "100000.000000",
+      "delay_cost_bps": "40.0000",
+      "execution_cost_bps": "60.0000",
+      "explicit_fees_bps": "5.0000",
+      "opportunity_cost_bps": "40.0000",
+      "total_is_bps": "145.0000",
+      "total_is_reporting": "1450.000000",
+      "arrival_slippage_bps": "74.6269",
+      "vwap_slippage_bps": "24.7525",
+      "twap_slippage_bps": "24.7525",
+      "close_slippage_bps": "-73.5294"
+    },
+    "GOLDEN-SELL-IMPROVE-EUR": {
+      "description": "SELL 1000 EUR @ 200.50 vs Pa=200.00 (FX=0.85 GBP/EUR), fees=40 EUR -> -23 bps (-391 GBP)",
+      "status": "VALID",
+      "benchmark_notional_reporting": "170000.000000",
+      "delay_cost_bps": "0.0000",
+      "execution_cost_bps": "-25.0000",
+      "explicit_fees_bps": "2.0000",
+      "opportunity_cost_bps": "0.0000",
+      "total_is_bps": "-23.0000",
+      "total_is_reporting": "-391.000000",
+      "arrival_slippage_bps": "-25.0000",
+      "vwap_slippage_bps": "-25.0000",
+      "twap_slippage_bps": "-25.0000",
+      "close_slippage_bps": "-75.3769"
+    },
+    "GOLDEN-GBX-PENCE": {
+      "description": "BUY 10000 GBX (1000p->10 GBP arrival, 1002p->10.02 GBP fill), fees=50 GBP -> +25 bps (+250 GBP)",
+      "status": "VALID",
+      "benchmark_notional_reporting": "100000.000000",
+      "delay_cost_bps": "0.0000",
+      "execution_cost_bps": "20.0000",
+      "explicit_fees_bps": "5.0000",
+      "opportunity_cost_bps": "0.0000",
+      "total_is_bps": "25.0000",
+      "total_is_reporting": "250.000000",
+      "arrival_slippage_bps": "20.0000"
+    },
+    "GOLDEN-FUTURE-QUOTE-BLOCKED": {
+      "description": "Quote arrives 1s AFTER arrival_ts; strict non-lookahead must block it and return INSUFFICIENT_DATA",
+      "status": "INSUFFICIENT_DATA",
+      "total_is_bps": null,
+      "arrival_slippage_bps": null,
+      "required_reason_codes": ["NO_PRIOR_QUOTE_LOOKAHEAD_BLOCKED"]
+    }
+  }
+}

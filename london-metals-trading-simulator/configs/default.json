@@ -1,0 +1,55 @@
+{
+  "config_version": "1.0.0",
+  "mode": "offline_simulation",
+  "disclaimer": "Simplified LME-inspired synthetic simulation only. Not exchange-certified and not live trading.",
+  "valuation_date": "2026-06-15",
+  "as_of_utc": "2026-06-15T09:00:00Z",
+  "timezone_convention": {
+    "timestamps": "UTC",
+    "calendar": "Europe/London"
+  },
+  "rounding": {
+    "money": "ROUND_HALF_EVEN",
+    "money_quantize": "0.01",
+    "price_quantize": "0.50",
+    "tonnage_to_lot": "ROUND_DOWN"
+  },
+  "numerical_tolerances": {
+    "curve_interpolation_usd_per_tonne": "0.01",
+    "pnl_reconciliation_usd": "0.01",
+    "carry_rate_abs_tol": "0.000001"
+  },
+  "initial_cash_usd": "5000000.00",
+  "risk_controls": {
+    "max_market_data_age_seconds": 300,
+    "max_order_lots": 100,
+    "max_net_lots_per_prompt": 40,
+    "max_gross_lots_per_metal": 120,
+    "max_single_prompt_concentration_ratio": "0.65",
+    "min_gross_lots_for_concentration_check": 20,
+    "max_unhedged_spread_leg_lots": 15,
+    "max_margin_utilization_ratio": "0.80"
+  },
+  "carry_assumptions": {
+    "annual_financing_rate": "0.0525",
+    "day_count_basis": 365,
+    "warehouse_rent_usd_per_tonne_per_day": {
+      "CU_SYN": "0.55",
+      "AL_SYN": "0.62",
+      "NI_SYN": "0.70"
+    }
+  },
+  "margin_model": {
+    "outright_initial_margin_rate": "0.10",
+    "spread_margin_credit": "0.75"
+  },
+  "market_generator": {
+    "seed": 20260615,
+    "depth_levels": 5,
+    "default_regime": "contango"
+  },
+  "storage": {
+    "backend": "auto",
+    "path": ":memory:"
+  }
+}

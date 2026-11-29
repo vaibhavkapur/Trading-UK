@@ -1,0 +1,49 @@
+{
+  "registry_version": "2026.01.0",
+  "strategies": [
+    {
+      "strategy_id": "UK-EQ-MM-01",
+      "strategy_version": "1.4.2",
+      "name": "UK Large-Cap Market Making Prototype",
+      "owner": "equity.mm.desk@demo.local",
+      "status": "APPROVED",
+      "approved_by": "governance.committee@demo.local",
+      "approved_utc": "2026-01-10T11:00:00Z",
+      "change_id": "CHG-STRAT-014",
+      "test_evidence_ref": "backtest-and-pretrade-sim-2026-01-09"
+    },
+    {
+      "strategy_id": "UK-EQ-VWAP-02",
+      "strategy_version": "2.1.0",
+      "name": "UK Cash Equity VWAP Execution Prototype",
+      "owner": "execution.desk@demo.local",
+      "status": "APPROVED",
+      "approved_by": "governance.committee@demo.local",
+      "approved_utc": "2026-01-12T14:20:00Z",
+      "change_id": "CHG-STRAT-019",
+      "test_evidence_ref": "vwap-regression-suite-2026-01-11"
+    },
+    {
+      "strategy_id": "UK-EQ-EXP-99",
+      "strategy_version": "0.3.0-rc1",
+      "name": "Experimental Momentum Strategy (Unapproved)",
+      "owner": "research.desk@demo.local",
+      "status": "TESTING",
+      "approved_by": null,
+      "approved_utc": null,
+      "change_id": "CHG-STRAT-099",
+      "test_evidence_ref": "pending"
+    },
+    {
+      "strategy_id": "UK-EQ-LEG-00",
+      "strategy_version": "0.9.5",
+      "name": "Retired Legacy Arbitrage Prototype",
+      "owner": "legacy.desk@demo.local",
+      "status": "RETIRED",
+      "approved_by": "governance.committee@demo.local",
+      "approved_utc": "2025-06-01T09:00:00Z",
+      "change_id": "CHG-STRAT-001",
+      "test_evidence_ref": "decommission-2025-12-20"
+    }
+  ]
+}

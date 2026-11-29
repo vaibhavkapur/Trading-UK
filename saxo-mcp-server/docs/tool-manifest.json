@@ -1,0 +1,471 @@
+{
+  "server": {
+    "name": "saxo-mcp-server",
+    "version": "0.1.0",
+    "environment": "SIM",
+    "liveTradingEnabled": false,
+    "modelSelfApprovalSupported": false
+  },
+  "toolCount": 10,
+  "tools": [
+    {
+      "name": "search_instruments",
+      "title": "Search Saxo SIM Instruments",
+      "description": "Search multi-asset Saxo SIM instruments by keyword, AssetType, or ExchangeId. Returns canonical (uic, assetType) identities and tick/lot specs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Keyword, symbol, description, or UIC substring"
+          },
+          "assetTypes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Stock",
+                "Etf",
+                "FxSpot",
+                "Bond",
+                "CfdOnStock",
+                "CfdOnIndex",
+                "CfdOnFutures",
+                "StockOption",
+                "FxForwards"
+              ]
+            },
+            "description": "Optional filter by one or more Saxo AssetTypes (e.g. Stock, Etf, FxSpot, Bond)"
+          },
+          "exchangeId": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "Optional exchange filter (e.g. LSE, SBFX)"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Max number of instruments to return (default 25)"
+          },
+          "accountKey": {
+            "type": "string",
+            "description": "Optional SIM accountKey to enforce account operation policy"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_account",
+      "title": "Get Saxo SIM Account Info",
+      "description": "Retrieve balances, margin metrics, policy permissions, and explicit SIM reporting/quote support status for one or all SIM accounts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "accountKey": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Specific SIM accountKey; omit to list and compare all configured SIM accounts"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_positions",
+      "title": "Get Saxo SIM Positions",
+      "description": "Retrieve open SIM positions with exact decimal cost basis, GBP exposure summary by asset class, and mark-to-market valuation where SIM quotes are available (unpriced positions are explicitly marked UNAVAILABLE).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "accountKey": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional SIM accountKey filter"
+          },
+          "assetType": {
+            "type": "string",
+            "enum": [
+              "Stock",
+              "Etf",
+              "FxSpot",
+              "Bond",
+              "CfdOnStock",
+              "CfdOnIndex",
+              "CfdOnFutures",
+              "StockOption",
+              "FxForwards"
+            ],
+            "description": "Optional AssetType filter"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_quote",
+      "title": "Get Saxo SIM Quote",
+      "description": "Fetch SIM quote for an exact (uic, assetType) pair where permitted. Rejects wrong AssetType for a UIC and marks missing/unentitled feeds UNAVAILABLE rather than fabricating prices.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "uic": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "description": "Saxo Universal Instrument Code (positive integer)"
+          },
+          "assetType": {
+            "type": "string",
+            "enum": [
+              "Stock",
+              "Etf",
+              "FxSpot",
+              "Bond",
+              "CfdOnStock",
+              "CfdOnIndex",
+              "CfdOnFutures",
+              "StockOption",
+              "FxForwards"
+            ],
+            "description": "Exact Saxo AssetType matching the UIC"
+          },
+          "accountKey": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional SIM accountKey to enforce account/asset quote permissions"
+          }
+        },
+        "required": [
+          "uic",
+          "assetType"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_capabilities",
+      "title": "Get SIM Capabilities & Auth Status",
+      "description": "Inspect redacted SIM OAuth token status, blocked live-endpoint guarantees, missing SIM reporting capabilities, and per-account/asset policies.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "propose_order",
+      "title": "Create Expiring SIM Order Proposal",
+      "description": "Preview and store an expiring SIM-only demo order proposal with explicit account, UIC/AssetType, exact decimal quantity, stale-data checks, and capability/risk limits. Requires out-of-band human approval before submission.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "accountKey": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Target SIM accountKey"
+          },
+          "uic": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "description": "Saxo UIC (positive integer)"
+          },
+          "assetType": {
+            "type": "string",
+            "enum": [
+              "Stock",
+              "Etf",
+              "FxSpot",
+              "Bond",
+              "CfdOnStock",
+              "CfdOnIndex",
+              "CfdOnFutures",
+              "StockOption",
+              "FxForwards"
+            ],
+            "description": "Exact Saxo AssetType matching the UIC"
+          },
+          "buySell": {
+            "type": "string",
+            "enum": [
+              "Buy",
+              "Sell"
+            ],
+            "description": "Order side: Buy or Sell"
+          },
+          "orderType": {
+            "type": "string",
+            "enum": [
+              "Market",
+              "Limit"
+            ],
+            "description": "Order type: Market or Limit"
+          },
+          "amount": {
+            "type": "string",
+            "pattern": "^(?:\\d+\\.?\\d*|\\.\\d+)$",
+            "description": "Exact decimal order quantity aligned with instrument lotSize"
+          },
+          "limitPrice": {
+            "$ref": "#/properties/amount",
+            "description": "Exact decimal limit price aligned with instrument tickSize (required for Limit orders, omitted for Market)"
+          },
+          "durationType": {
+            "type": "string",
+            "enum": [
+              "DayOrder",
+              "GoodTillCancel",
+              "ImmediateOrCancel"
+            ],
+            "default": "DayOrder",
+            "description": "Order duration"
+          },
+          "intent": {
+            "type": "string",
+            "const": "SIM_DEMO",
+            "description": "Must be literal \"SIM_DEMO\"; live execution is prohibited"
+          },
+          "ttlSeconds": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 900,
+            "description": "Proposal expiry TTL in seconds (clamped by policy)"
+          },
+          "externalReference": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Optional idempotent client reference for broker reconciliation"
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 240,
+            "description": "Human-readable rationale for the demo proposal"
+          }
+        },
+        "required": [
+          "accountKey",
+          "uic",
+          "assetType",
+          "buySell",
+          "orderType",
+          "amount",
+          "intent"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_proposal",
+      "title": "Get SIM Order Proposal",
+      "description": "Inspect the current state, payload hash, and expiration of a stored SIM order proposal.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "proposalId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Proposal ID returned by propose_order"
+          }
+        },
+        "required": [
+          "proposalId"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_proposals",
+      "title": "List SIM Order Proposals",
+      "description": "List stored SIM order proposals and their lifecycle states (refreshes expirations).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "accountKey": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional SIM accountKey filter"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "submit_approved_order",
+      "title": "Submit Human-Approved SIM Demo Order",
+      "description": "Submit an unexpired SIM demo order proposal ONLY with a cryptographically verified out-of-band human ApprovalReceipt. Re-checks capability policy, quote freshness, and reconciliation status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "proposalId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Proposal ID created by propose_order"
+          },
+          "intent": {
+            "type": "string",
+            "const": "SIM_DEMO",
+            "description": "Must be literal \"SIM_DEMO\""
+          },
+          "approvalReceipt": {
+            "type": "object",
+            "properties": {
+              "proposalId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "payloadHash": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "approverId": {
+                "type": "string",
+                "minLength": 3
+              },
+              "approvedAtUtc": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "expiresAtUtc": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "environment": {
+                "type": "string",
+                "const": "SIM"
+              },
+              "reason": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "signature": {
+                "type": "string",
+                "minLength": 32
+              }
+            },
+            "required": [
+              "proposalId",
+              "payloadHash",
+              "approverId",
+              "approvedAtUtc",
+              "expiresAtUtc",
+              "environment",
+              "signature"
+            ],
+            "additionalProperties": false,
+            "description": "Out-of-band HMAC-signed human approval receipt from TrustedApprovalBridge"
+          }
+        },
+        "required": [
+          "proposalId",
+          "intent"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "reconcile_proposal",
+      "title": "Reconcile Ambiguous SIM Order Proposal",
+      "description": "Query Saxo SIM by externalReference before retrying any proposal that encountered an ambiguous broker timeout, preventing duplicate demo orders.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "proposalId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Proposal ID to reconcile against SIM broker order ledger"
+          }
+        },
+        "required": [
+          "proposalId"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ]
+}

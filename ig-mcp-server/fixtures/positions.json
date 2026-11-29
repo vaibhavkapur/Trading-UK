@@ -1,0 +1,53 @@
+{
+  "account": {
+    "accountId": "DEMO-UK-001",
+    "accountName": "IG Demo Spread Bet & CFD Sandbox",
+    "accountType": "SPREADBET",
+    "environment": "OFFLINE_DEMO",
+    "currency": "GBP",
+    "balance": "25000.00",
+    "deposit": "1652.00",
+    "profitLoss": "142.50",
+    "available": "23490.50"
+  },
+  "positions": [
+    {
+      "dealId": "DIAAAA-DEMO-0001",
+      "dealReference": "REF-INIT-FTSE-001",
+      "epic": "IX.D.FTSE.DAILY.IP",
+      "instrumentName": "FTSE 100 Cash (£10) Spread Bet",
+      "productType": "SPREADBET",
+      "direction": "BUY",
+      "size": "2.0",
+      "openLevel": "8195.0",
+      "currentLevel": "8245.5",
+      "stopLevel": "8155.0",
+      "limitLevel": "8320.0",
+      "currency": "GBP",
+      "contractSize": "1",
+      "valueOfOnePip": "1",
+      "marginFactor": "0.05",
+      "controlledRisk": false,
+      "createdDateUtc": "2026-11-28T08:15:00.000Z"
+    },
+    {
+      "dealId": "DIAAAA-DEMO-0002",
+      "dealReference": "REF-INIT-GBPUSD-002",
+      "epic": "CS.D.GBPUSD.TODAY.IP",
+      "instrumentName": "GBP/USD Spot Spread Bet",
+      "productType": "SPREADBET",
+      "direction": "SELL",
+      "size": "1.5",
+      "openLevel": "12712.8",
+      "currentLevel": "12685.1",
+      "stopLevel": "12752.8",
+      "limitLevel": "12620.0",
+      "currency": "GBP",
+      "contractSize": "1",
+      "valueOfOnePip": "1",
+      "marginFactor": "0.0333",
+      "controlledRisk": false,
+      "createdDateUtc": "2026-11-28T09:05:00.000Z"
+    }
+  ]
+}

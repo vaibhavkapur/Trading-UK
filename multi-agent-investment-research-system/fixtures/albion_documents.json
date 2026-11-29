@@ -1,0 +1,161 @@
+{
+  "dataset_id": "uk-synthetic-albion-docs-v1",
+  "entitlement": "synthetic_redistributable",
+  "issuer_metadata": {
+    "ALB.L": {
+      "company_name": "Albion Industrial Holdings plc",
+      "exchange": "LSE",
+      "market_segment": "FTSE 250 (Synthetic)",
+      "currency": "GBP",
+      "quote_unit": "GBX",
+      "sector": "Industrial Engineering"
+    },
+    "THM.L": {
+      "company_name": "Thameside Clean Power plc",
+      "exchange": "LSE",
+      "market_segment": "AIM (Synthetic)",
+      "currency": "GBP",
+      "quote_unit": "GBX",
+      "sector": "Renewable Utilities"
+    }
+  },
+  "documents": [
+    {
+      "document_id": "RNS-ALB-2025-0318",
+      "issuer_ticker": "ALB.L",
+      "company_name": "Albion Industrial Holdings plc",
+      "source_type": "rns_announcement",
+      "source_name": "LSE RNS (Synthetic)",
+      "authority_rank": 1,
+      "fiscal_period": "FY2024",
+      "published_at_utc": "2025-03-18T07:00:00Z",
+      "title": "Full Year Results for the Year Ended 31 December 2024",
+      "entitlement": "synthetic_redistributable",
+      "url": "https://example.invalid/rns/ALB/2025-03-18-fy24",
+      "body": "Albion Industrial Holdings plc reports FY2024 statutory revenue of GBP 480.0m and statutory operating profit of GBP 54.0m (operating margin 11.25%). Statutory net income was GBP 38.4m on 120.0m diluted shares. Net debt closed at GBP 82.0m following automation capital expenditure of GBP 24.0m. The Board declared a full year dividend of 14.0p per share. Management guides FY2025 revenue growth of 6% to 8% with steady operating margins.",
+      "extracted_metrics": {
+        "revenue_gbp_m": "480.00",
+        "operating_profit_gbp_m": "54.00",
+        "net_debt_gbp_m": "82.00"
+      },
+      "tags": ["fy2024", "annual_results", "guidance", "dividend"]
+    },
+    {
+      "document_id": "PRESS-ALB-2026-0305",
+      "issuer_ticker": "ALB.L",
+      "company_name": "Albion Industrial Holdings plc",
+      "source_type": "press_note",
+      "source_name": "Trade Wire Digest (Synthetic)",
+      "authority_rank": 3,
+      "fiscal_period": "FY2025",
+      "published_at_utc": "2026-03-05T08:15:00Z",
+      "title": "Market Wire Flash: Albion Industrial FY2025 Preliminary Highlights",
+      "entitlement": "synthetic_redistributable",
+      "url": "https://example.invalid/press/ALB/2026-03-05-flash",
+      "body": "According to an unverified trade wire flash ahead of audited accounts, Albion Industrial Holdings plc generated FY2025 headline revenue of GBP 542.0m including discontinued defence-tooling contracts, with headline net debt reported at GBP 68.0m excluding IFRS 16 lease liabilities. The flash note states management expects uninterrupted double-digit margin expansion in 2026.",
+      "extracted_metrics": {
+        "revenue_gbp_m": "542.00",
+        "net_debt_gbp_m": "68.00",
+        "operating_margin_pct": "14.20"
+      },
+      "tags": ["fy2025", "preliminary", "conflict_source", "outlook_bullish"]
+    },
+    {
+      "document_id": "RNS-ALB-2026-0319",
+      "issuer_ticker": "ALB.L",
+      "company_name": "Albion Industrial Holdings plc",
+      "source_type": "rns_announcement",
+      "source_name": "LSE RNS (Synthetic)",
+      "authority_rank": 1,
+      "fiscal_period": "FY2025",
+      "published_at_utc": "2026-03-19T07:00:00Z",
+      "title": "Audited Full Year Results for the Year Ended 31 December 2025",
+      "entitlement": "synthetic_redistributable",
+      "url": "https://example.invalid/rns/ALB/2026-03-19-fy25",
+      "body": "Albion Industrial Holdings plc announces audited FY2025 continuing operations statutory revenue of GBP 520.0m (+8.33% YoY). Statutory operating profit was GBP 62.4m (12.00% margin), while Adjusted Operating Profit was GBP 71.0m (13.65% margin) excluding GBP 8.6m of restructuring and site-consolidation charges. Statutory net income was GBP 44.2m. Audited net debt including IFRS 16 leases stood at GBP 95.0m. Free cash flow was GBP 39.0m after GBP 27.0m capital expenditure. Full year dividend rose to 15.5p per share. Risk disclosures highlight UK industrial energy tariff volatility, European customer inventory destocking, and GBP/EUR translational exposure.",
+      "extracted_metrics": {
+        "revenue_gbp_m": "520.00",
+        "operating_profit_gbp_m": "62.40",
+        "adjusted_operating_profit_gbp_m": "71.00",
+        "net_debt_gbp_m": "95.00"
+      },
+      "tags": ["fy2025", "annual_results", "audited", "risk_factors", "restructuring"]
+    },
+    {
+      "document_id": "NOTE-ALB-2026-0325",
+      "issuer_ticker": "ALB.L",
+      "company_name": "Albion Industrial Holdings plc",
+      "source_type": "analyst_note",
+      "source_name": "Independent Sector Digest (Synthetic)",
+      "authority_rank": 2,
+      "fiscal_period": "FY2025",
+      "published_at_utc": "2026-03-25T10:30:00Z",
+      "title": "UK Industrials Sector Note: Albion Industrial Cash Conversion & Capex Cycle",
+      "entitlement": "synthetic_redistributable",
+      "url": "https://example.invalid/notes/ALB/2026-03-25-sector",
+      "body": "Independent commentary notes that Albion Industrial's GBP 8.6m FY2025 restructuring adjustment represents 13.78% of statutory operating profit and marks the second consecutive year of non-GAAP add-backs. Working capital absorption reduced cash conversion, though the Midlands robotics contract backlog increased by 11% year-on-year to GBP 310.0m.",
+      "extracted_metrics": {
+        "order_backlog_gbp_m": "310.00"
+      },
+      "tags": ["fy2025", "accounting_quality", "order_backlog"]
+    },
+    {
+      "document_id": "RNS-ALB-2026-0812",
+      "issuer_ticker": "ALB.L",
+      "company_name": "Albion Industrial Holdings plc",
+      "source_type": "rns_announcement",
+      "source_name": "LSE RNS (Synthetic)",
+      "authority_rank": 1,
+      "fiscal_period": "H1_2026",
+      "published_at_utc": "2026-08-12T07:00:00Z",
+      "title": "Half Year Results for the Six Months Ended 30 June 2026",
+      "entitlement": "synthetic_redistributable",
+      "url": "https://example.invalid/rns/ALB/2026-08-12-h126",
+      "body": "Albion Industrial Holdings plc reports H1 2026 statutory revenue of GBP 270.0m (+5.88% vs H1 2025) and statutory operating profit of GBP 31.05m (11.50% margin). Adjusted operating profit was GBP 35.10m after GBP 4.05m of ERP migration costs. Net debt increased to GBP 104.0m due to seasonal working capital build and interim dividend payment. Management maintains cautious full-year guidance citing softer German automotive orders and higher UK employer NIC costs.",
+      "extracted_metrics": {
+        "revenue_gbp_m": "270.00",
+        "operating_profit_gbp_m": "31.05",
+        "adjusted_operating_profit_gbp_m": "35.10",
+        "net_debt_gbp_m": "104.00"
+      },
+      "tags": ["h1_2026", "interim_results", "guidance_cautious", "working_capital"]
+    },
+    {
+      "document_id": "RNS-ALB-2026-1022",
+      "issuer_ticker": "ALB.L",
+      "company_name": "Albion Industrial Holdings plc",
+      "source_type": "rns_announcement",
+      "source_name": "LSE RNS (Synthetic)",
+      "authority_rank": 1,
+      "fiscal_period": "Q3_2026",
+      "published_at_utc": "2026-10-22T07:00:00Z",
+      "title": "Q3 Trading Update and Full-Year Profit Warning",
+      "entitlement": "synthetic_redistributable",
+      "url": "https://example.invalid/rns/ALB/2026-10-22-q3-warning",
+      "body": "FUTURE_CANARY_TOKEN_Q3_WARNING: Albion Industrial Holdings plc issues a Q3 2026 profit warning. Following a major contract deferral in continental Europe, FY2026 statutory operating profit is now expected to fall 18% below prior market expectations and net debt is forecast to exceed GBP 125.0m by year end.",
+      "extracted_metrics": {
+        "forecast_net_debt_gbp_m": "125.00"
+      },
+      "tags": ["q3_2026", "profit_warning", "future_announcement"]
+    },
+    {
+      "document_id": "RNS-THM-2024-0510",
+      "issuer_ticker": "THM.L",
+      "company_name": "Thameside Clean Power plc",
+      "source_type": "rns_announcement",
+      "source_name": "LSE RNS (Synthetic)",
+      "authority_rank": 1,
+      "fiscal_period": "FY2023",
+      "published_at_utc": "2024-05-10T07:00:00Z",
+      "title": "FY2023 Annual Results Summary",
+      "entitlement": "synthetic_redistributable",
+      "url": "https://example.invalid/rns/THM/2024-05-10-fy23",
+      "body": "Thameside Clean Power plc reported FY2023 revenue of GBP 42.0m and statutory operating profit of GBP 3.2m. Subsequent 2024 and 2025 filings are pending audit completion.",
+      "extracted_metrics": {
+        "revenue_gbp_m": "42.00",
+        "operating_profit_gbp_m": "3.20"
+      },
+      "tags": ["fy2023", "stale_disclosure"]
+    }
+  ]
+}

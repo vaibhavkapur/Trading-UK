@@ -1,0 +1,118 @@
+{
+  "scenario": "disconnect_and_recovery_replay",
+  "description": "Simulates an initial GBP_USD long fill, a duplicate transaction delivery, a stream disconnect blocking orders, missed financing + partial fill during disconnect, lastTransactionID catch-up and snapshot reconciliation, fresh quote validation, and final closing fill with GBP-base P&L attribution.",
+  "initial_time": "2026-06-10T08:00:02.000000000Z",
+  "disconnect_time": "2026-06-10T22:00:00.000000000Z",
+  "recovery_time": "2026-06-10T22:00:25.000000000Z",
+  "post_recovery_trade_time": "2026-06-10T22:00:30.000000000Z",
+  "missed_transactions_during_outage": [
+    {
+      "id": "103",
+      "time": "2026-06-10T22:00:05.000000000Z",
+      "accountID": "101-004-0000000-001",
+      "type": "DAILY_FINANCING",
+      "financing": "-3.8014",
+      "accountBalance": "49996.1986",
+      "positionFinancings": [
+        {
+          "instrument": "GBP_USD",
+          "financing": "-3.8014",
+          "openTradeFinancings": [
+            {
+              "tradeID": "102",
+              "financing": "-3.8014"
+            }
+          ]
+        }
+      ],
+      "reason": "WEDNESDAY_TRIPLE_ROLLOVER"
+    },
+    {
+      "id": "104",
+      "time": "2026-06-10T22:00:12.000000000Z",
+      "accountID": "101-004-0000000-001",
+      "type": "MARKET_ORDER",
+      "instrument": "GBP_USD",
+      "units": "-10000",
+      "timeInForce": "FOK",
+      "positionFill": "DEFAULT",
+      "reason": "CLIENT_ORDER",
+      "clientExtensions": {
+        "id": "demo-gbpusd-partial-close-002",
+        "comment": "Partial profit take during outage window"
+      }
+    },
+    {
+      "id": "105",
+      "time": "2026-06-10T22:00:12.040000000Z",
+      "accountID": "101-004-0000000-001",
+      "type": "ORDER_FILL",
+      "orderID": "104",
+      "instrument": "GBP_USD",
+      "units": "-10000",
+      "price": "1.27850",
+      "pl": "33.6332",
+      "financing": "0.0000",
+      "commission": "0.0000",
+      "accountBalance": "50029.8318",
+      "reason": "MARKET_ORDER",
+      "tradesClosed": [
+        {
+          "tradeID": "102",
+          "units": "-10000",
+          "price": "1.27850",
+          "realizedPL": "33.6332"
+        }
+      ],
+      "clientExtensions": {
+        "id": "demo-gbpusd-partial-close-002"
+      }
+    }
+  ],
+  "stale_quote_before_fresh_tick": {
+    "type": "PRICE",
+    "time": "2026-06-10T21:59:40.000000000Z",
+    "bids": [{"price": "1.27840", "liquidity": 10000000}],
+    "asks": [{"price": "1.27860", "liquidity": 10000000}],
+    "closeoutBid": "1.27825",
+    "closeoutAsk": "1.27875",
+    "status": "tradeable",
+    "tradeable": true,
+    "instrument": "GBP_USD"
+  },
+  "fresh_quotes_after_recovery": [
+    {
+      "type": "PRICE",
+      "time": "2026-06-10T22:00:26.000000000Z",
+      "bids": [{"price": "1.28120", "liquidity": 10000000}],
+      "asks": [{"price": "1.28140", "liquidity": 10000000}],
+      "closeoutBid": "1.28105",
+      "closeoutAsk": "1.28155",
+      "status": "tradeable",
+      "tradeable": true,
+      "instrument": "GBP_USD"
+    },
+    {
+      "type": "PRICE",
+      "time": "2026-06-10T22:00:26.100000000Z",
+      "bids": [{"price": "0.84900", "liquidity": 10000000}],
+      "asks": [{"price": "0.84920", "liquidity": 10000000}],
+      "closeoutBid": "0.84885",
+      "closeoutAsk": "0.84935",
+      "status": "tradeable",
+      "tradeable": true,
+      "instrument": "EUR_GBP"
+    },
+    {
+      "type": "PRICE",
+      "time": "2026-06-10T22:00:26.200000000Z",
+      "bids": [{"price": "156.600", "liquidity": 10000000}],
+      "asks": [{"price": "156.630", "liquidity": 10000000}],
+      "closeoutBid": "156.580",
+      "closeoutAsk": "156.650",
+      "status": "tradeable",
+      "tradeable": true,
+      "instrument": "USD_JPY"
+    }
+  ]
+}

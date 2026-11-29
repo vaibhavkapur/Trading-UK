@@ -1,0 +1,43 @@
+{
+  "dataset_type": "synthetic_uk_equities_reference",
+  "license": "Synthetic data created for offline FIX 4.4 gateway simulation; not live market data.",
+  "currency_convention": "Prices in major currency units (GBP, not GBX pence) to keep notional calculation explicit.",
+  "as_of_utc": "2026-11-28T12:00:00.000Z",
+  "instruments": {
+    "AZN.L": {
+      "description": "Synthetic UK Pharma Reference",
+      "currency": "GBP",
+      "reference_price": "112.50",
+      "tick_size": "0.02",
+      "lot_size": "1"
+    },
+    "HSBA.L": {
+      "description": "Synthetic UK Banking Reference",
+      "currency": "GBP",
+      "reference_price": "7.25",
+      "tick_size": "0.001",
+      "lot_size": "1"
+    },
+    "VOD.L": {
+      "description": "Synthetic UK Telecom Reference",
+      "currency": "GBP",
+      "reference_price": "0.72",
+      "tick_size": "0.0002",
+      "lot_size": "1"
+    },
+    "BARC.L": {
+      "description": "Synthetic UK Retail Bank Reference",
+      "currency": "GBP",
+      "reference_price": "2.48",
+      "tick_size": "0.0005",
+      "lot_size": "1"
+    },
+    "BP.L": {
+      "description": "Synthetic UK Energy Reference",
+      "currency": "GBP",
+      "reference_price": "4.35",
+      "tick_size": "0.0005",
+      "lot_size": "1"
+    }
+  }
+}

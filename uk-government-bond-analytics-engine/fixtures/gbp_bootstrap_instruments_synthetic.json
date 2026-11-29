@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "dataset_id": "gbp_bootstrap_instruments_synthetic_20260515",
+    "source": "Synthetic UK Treasury bill and conventional gilt benchmark quotes for curve bootstrapping",
+    "as_of_utc": "2026-05-15T16:30:00Z",
+    "revision": "1.0.0-synthetic",
+    "licence": "CC0-1.0 (100% synthetic fixture)",
+    "adjustment_convention": "T-bills simple ACT/365F discount; conventional gilts semi-annual ACT/ACT_ICMA clean price quotes"
+  },
+  "valuation_date": "2026-05-18",
+  "currency": "GBP",
+  "instruments": [
+    {
+      "instrument_id": "UKTB_3M",
+      "instrument_type": "TREASURY_BILL",
+      "maturity_date": "2026-08-18",
+      "simple_yield": 0.0442
+    },
+    {
+      "instrument_id": "UKTB_6M",
+      "instrument_type": "TREASURY_BILL",
+      "maturity_date": "2026-11-18",
+      "simple_yield": 0.0436
+    },
+    {
+      "instrument_id": "UKTB_12M",
+      "instrument_type": "TREASURY_BILL",
+      "maturity_date": "2027-05-18",
+      "simple_yield": 0.0428
+    },
+    {
+      "instrument_id": "UKT_2Y_BOOT",
+      "instrument_type": "CONVENTIONAL_GILT",
+      "isin": "GB00BOOT0021",
+      "coupon_rate": "0.0420",
+      "frequency": 2,
+      "issue_date": "2024-05-18",
+      "maturity_date": "2028-05-18",
+      "clean_price": "99.9600"
+    },
+    {
+      "instrument_id": "UKT_5Y_BOOT",
+      "instrument_type": "CONVENTIONAL_GILT",
+      "isin": "GB00BOOT0054",
+      "coupon_rate": "0.0435",
+      "frequency": 2,
+      "issue_date": "2021-05-18",
+      "maturity_date": "2031-05-18",
+      "clean_price": "99.9500"
+    },
+    {
+      "instrument_id": "UKT_10Y_BOOT",
+      "instrument_type": "CONVENTIONAL_GILT",
+      "isin": "GB00BOOT0104",
+      "coupon_rate": "0.0460",
+      "frequency": 2,
+      "issue_date": "2021-05-18",
+      "maturity_date": "2036-05-18",
+      "clean_price": "99.9200"
+    },
+    {
+      "instrument_id": "UKT_20Y_BOOT",
+      "instrument_type": "CONVENTIONAL_GILT",
+      "isin": "GB00BOOT0203",
+      "coupon_rate": "0.0485",
+      "frequency": 2,
+      "issue_date": "2021-05-18",
+      "maturity_date": "2046-05-18",
+      "clean_price": "99.3500"
+    },
+    {
+      "instrument_id": "UKT_30Y_BOOT",
+      "instrument_type": "CONVENTIONAL_GILT",
+      "isin": "GB00BOOT0302",
+      "coupon_rate": "0.0495",
+      "frequency": 2,
+      "issue_date": "2021-05-18",
+      "maturity_date": "2056-05-18",
+      "clean_price": "99.1000"
+    }
+  ]
+}

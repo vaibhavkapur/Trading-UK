@@ -1,0 +1,74 @@
+[
+  {
+    "con_id": 26559801,
+    "symbol": "SHEL",
+    "currency": "GBX",
+    "bid": "2648.50",
+    "ask": "2650.00",
+    "last": "2649.50",
+    "bid_size": "1200",
+    "ask_size": "1500",
+    "timestamp": "2026-10-15T09:00:00Z",
+    "source": "LSE_SIM_FIXTURE"
+  },
+  {
+    "con_id": 26559802,
+    "symbol": "AZN",
+    "currency": "GBX",
+    "bid": "11840.00",
+    "ask": "11846.00",
+    "last": "11844.00",
+    "bid_size": "400",
+    "ask_size": "350",
+    "timestamp": "2026-10-15T09:00:00Z",
+    "source": "LSE_SIM_FIXTURE"
+  },
+  {
+    "con_id": 26559803,
+    "symbol": "HSBA",
+    "currency": "GBX",
+    "bid": "678.20",
+    "ask": "678.50",
+    "last": "678.30",
+    "bid_size": "5000",
+    "ask_size": "4500",
+    "timestamp": "2026-10-15T08:59:30Z",
+    "source": "LSE_SIM_FIXTURE_STALE"
+  },
+  {
+    "con_id": 26559805,
+    "symbol": "RIO",
+    "currency": "GBX",
+    "bid": "5120.00",
+    "ask": "5122.00",
+    "last": "5121.00",
+    "bid_size": "800",
+    "ask_size": "900",
+    "timestamp": "2026-10-15T09:00:00Z",
+    "source": "LSE_SIM_FIXTURE"
+  },
+  {
+    "con_id": 26559807,
+    "symbol": "ULVR",
+    "currency": "GBX",
+    "bid": "4710.00",
+    "ask": "4712.00",
+    "last": "4711.00",
+    "bid_size": "600",
+    "ask_size": "700",
+    "timestamp": "2026-10-15T09:00:00Z",
+    "source": "LSE_SIM_FIXTURE"
+  },
+  {
+    "con_id": 12087797,
+    "symbol": "GBP",
+    "currency": "USD",
+    "bid": "1.29850",
+    "ask": "1.29865",
+    "last": "1.29860",
+    "bid_size": "500000",
+    "ask_size": "500000",
+    "timestamp": "2026-10-15T09:00:00Z",
+    "source": "IDEALPRO_SIM_FIXTURE"
+  }
+]

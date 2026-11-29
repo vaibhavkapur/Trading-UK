@@ -1,0 +1,49 @@
+{
+  "registry_version": "2026.11.v1",
+  "brokers": [
+    {
+      "broker_id": "ig_paper",
+      "display_name": "IG UK (Simulated Paper Adapter)",
+      "mode": "paper",
+      "endpoint": "mock://ig-paper.local",
+      "supported_currencies": ["GBP"],
+      "supported_order_types": ["LIMIT", "MARKET"],
+      "supported_instruments": ["LSE:AZN", "LSE:SHEL", "LSE:ULVR", "LSE:HSBA", "LSE:VOD"],
+      "commission_flat_gbp": "3.00",
+      "estimated_spread_bps": "6.0",
+      "lot_size": "1",
+      "tick_size": "0.01",
+      "max_order_notional_gbp": "50000.00",
+      "accounts": [
+        {
+          "account_id": "IG-PAPER-UK-001",
+          "currency": "GBP",
+          "mode": "paper",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "broker_id": "ibkr_paper",
+      "display_name": "Interactive Brokers UK (Simulated Paper Adapter)",
+      "mode": "paper",
+      "endpoint": "mock://ibkr-paper.local",
+      "supported_currencies": ["GBP"],
+      "supported_order_types": ["LIMIT", "MARKET"],
+      "supported_instruments": ["LSE:AZN", "LSE:SHEL", "LSE:ULVR", "LSE:HSBA", "LSE:LLOY", "LSE:ISF"],
+      "commission_flat_gbp": "1.50",
+      "estimated_spread_bps": "4.0",
+      "lot_size": "1",
+      "tick_size": "0.01",
+      "max_order_notional_gbp": "75000.00",
+      "accounts": [
+        {
+          "account_id": "DU-PAPER-UK-002",
+          "currency": "GBP",
+          "mode": "paper",
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}

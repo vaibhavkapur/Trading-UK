@@ -1,0 +1,31 @@
+{
+  "configVersion": "1.0.0-sim-oauth-example",
+  "mode": "sim-http",
+  "environment": "SIM",
+  "simBaseUrl": "https://gateway.saxobank.com/sim/openapi",
+  "oauth": {
+    "authorizationEndpoint": "https://sim.logonvalidation.net/authorize",
+    "tokenEndpoint": "https://sim.logonvalidation.net/token",
+    "redirectUri": "http://localhost:8787/callback",
+    "clientIdEnvVar": "SAXO_SIM_CLIENT_ID",
+    "clientSecretEnvVar": "SAXO_SIM_CLIENT_SECRET",
+    "accessTokenEnvVar": "SAXO_SIM_ACCESS_TOKEN",
+    "refreshTokenEnvVar": "SAXO_SIM_REFRESH_TOKEN",
+    "tokenExpirySkewSeconds": 60
+  },
+  "approvalBridge": {
+    "signingSecretEnvVar": "SAXO_APPROVAL_HMAC_SECRET"
+  },
+  "proposalPolicy": {
+    "defaultTtlSeconds": 300,
+    "maxTtlSeconds": 600,
+    "maxQuoteAgeSeconds": 60,
+    "requireFreshQuoteForMarketOrders": true,
+    "allowExecutionWithoutApproval": false
+  },
+  "notes": [
+    "NEVER place raw OAuth tokens, client secrets, or HMAC keys in this file.",
+    "Live Saxo hosts (gateway.saxobank.com/openapi/* without /sim/, live.logonvalidation.net) are unconditionally blocked by NetworkPolicy.",
+    "Check Saxo OpenAPI SIM entitlement and terms before enabling sim-http mode."
+  ]
+}

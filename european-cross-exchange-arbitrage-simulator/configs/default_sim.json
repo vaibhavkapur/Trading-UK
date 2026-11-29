@@ -1,0 +1,134 @@
+{
+  "config_version": "1.0.0-offline-sim",
+  "mode": "offline_simulation",
+  "seed": 20261015,
+  "reporting_currency": "EUR",
+  "venue_fees": [
+    {
+      "mic": "XLON",
+      "taker_fee_bps": "0.45",
+      "maker_fee_bps": "0.00",
+      "buy_tax_bps": "0.00",
+      "fixed_clearing_fee_eur": "0.08",
+      "settlement_transfer_bps": "0.60"
+    },
+    {
+      "mic": "XAMS",
+      "taker_fee_bps": "0.55",
+      "maker_fee_bps": "0.00",
+      "buy_tax_bps": "0.00",
+      "fixed_clearing_fee_eur": "0.10",
+      "settlement_transfer_bps": "0.60"
+    },
+    {
+      "mic": "XETR",
+      "taker_fee_bps": "0.48",
+      "maker_fee_bps": "0.00",
+      "buy_tax_bps": "0.00",
+      "fixed_clearing_fee_eur": "0.09",
+      "settlement_transfer_bps": "0.35"
+    },
+    {
+      "mic": "CHIX",
+      "taker_fee_bps": "0.30",
+      "maker_fee_bps": "-0.15",
+      "buy_tax_bps": "0.00",
+      "fixed_clearing_fee_eur": "0.07",
+      "settlement_transfer_bps": "0.35"
+    }
+  ],
+  "listings": [
+    {
+      "isin": "GB00BP6MXD84",
+      "mic": "XLON",
+      "local_symbol": "SHEL.L",
+      "quote_currency": "GBX",
+      "tick_size": "0.50",
+      "lot_size": 1,
+      "csd": "CREST (Euroclear UK & International)"
+    },
+    {
+      "isin": "GB00BP6MXD84",
+      "mic": "XAMS",
+      "local_symbol": "SHELL.AS",
+      "quote_currency": "EUR",
+      "tick_size": "0.005",
+      "lot_size": 1,
+      "csd": "Euroclear Nederland"
+    },
+    {
+      "isin": "DE0007164600",
+      "mic": "XETR",
+      "local_symbol": "SAP.DE",
+      "quote_currency": "EUR",
+      "tick_size": "0.02",
+      "lot_size": 1,
+      "csd": "Clearstream Banking Frankfurt"
+    },
+    {
+      "isin": "DE0007164600",
+      "mic": "CHIX",
+      "local_symbol": "SAPd.CHI",
+      "quote_currency": "EUR",
+      "tick_size": "0.02",
+      "lot_size": 1,
+      "csd": "EuroCCP / Cboe Clear Europe"
+    }
+  ],
+  "detector": {
+    "target_qty": 200,
+    "min_qty": 50,
+    "min_net_spread_bps": "1.00",
+    "min_net_profit_eur": "0.25",
+    "max_quote_age_ms": 150,
+    "max_fx_age_ms": 5000
+  },
+  "execution": {
+    "queue_erosion_pct_per_ms": 0.18,
+    "adverse_selection_bps_per_ms": 1.25,
+    "venue_reject_probability": 0.0,
+    "venue_latencies": [
+      {
+        "mic": "XLON",
+        "md_one_way_us": 220,
+        "order_one_way_us": 240,
+        "ack_one_way_us": 220,
+        "jitter_us": 35,
+        "matching_engine_us": 45
+      },
+      {
+        "mic": "XAMS",
+        "md_one_way_us": 380,
+        "order_one_way_us": 410,
+        "ack_one_way_us": 380,
+        "jitter_us": 55,
+        "matching_engine_us": 50
+      },
+      {
+        "mic": "XETR",
+        "md_one_way_us": 450,
+        "order_one_way_us": 480,
+        "ack_one_way_us": 450,
+        "jitter_us": 60,
+        "matching_engine_us": 50
+      },
+      {
+        "mic": "CHIX",
+        "md_one_way_us": 190,
+        "order_one_way_us": 210,
+        "ack_one_way_us": 190,
+        "jitter_us": 30,
+        "matching_engine_us": 35
+      }
+    ]
+  },
+  "risk": {
+    "max_abs_inventory_shares": 600,
+    "max_gross_notional_eur": "100000.00",
+    "max_drawdown_eur": "250.00",
+    "max_unwind_slippage_bps": "25.00",
+    "max_unwind_retries": 3,
+    "unwind_retry_delay_ms": 5,
+    "entry_cooldown_ms": 5
+  }
+}

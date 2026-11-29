@@ -1,0 +1,85 @@
+{
+  "account_id": "DU9990001",
+  "account_type": "PAPER_SIMULATION",
+  "base_currency": "GBP",
+  "as_of_utc": "2026-11-28T14:28:30Z",
+  "cash_balance": "4500.00",
+  "cash_balances_by_currency": {
+    "GBP": "3500.00",
+    "USD": "1250.00"
+  },
+  "positions": [
+    {
+      "symbol": "AZN.L",
+      "conid": "100001",
+      "name": "AstraZeneca PLC",
+      "exchange": "LSE",
+      "currency": "GBP",
+      "asset_class": "STK",
+      "sector": "Healthcare",
+      "region": "UK",
+      "quantity": "310",
+      "average_cost": "108.50"
+    },
+    {
+      "symbol": "MSFT",
+      "conid": "100002",
+      "name": "Microsoft Corporation",
+      "exchange": "NASDAQ",
+      "currency": "USD",
+      "asset_class": "STK",
+      "sector": "Technology",
+      "region": "North America",
+      "quantity": "95",
+      "average_cost": "390.00"
+    },
+    {
+      "symbol": "ASML.AS",
+      "conid": "100003",
+      "name": "ASML Holding N.V.",
+      "exchange": "AEB",
+      "currency": "EUR",
+      "asset_class": "STK",
+      "sector": "Technology",
+      "region": "Europe ex-UK",
+      "quantity": "20",
+      "average_cost": "680.00"
+    },
+    {
+      "symbol": "SHEL.L",
+      "conid": "100004",
+      "name": "Shell PLC",
+      "exchange": "LSE",
+      "currency": "GBP",
+      "asset_class": "STK",
+      "sector": "Energy",
+      "region": "UK",
+      "quantity": "420",
+      "average_cost": "25.40"
+    },
+    {
+      "symbol": "HSBA.L",
+      "conid": "100005",
+      "name": "HSBC Holdings PLC",
+      "exchange": "LSE",
+      "currency": "GBP",
+      "asset_class": "STK",
+      "sector": "Financials",
+      "region": "UK",
+      "quantity": "1400",
+      "average_cost": "6.30"
+    },
+    {
+      "symbol": "VWRL.L",
+      "conid": "100006",
+      "name": "Vanguard FTSE All-World UCITS ETF",
+      "exchange": "LSE",
+      "currency": "GBP",
+      "asset_class": "ETF",
+      "sector": "Broad Equity ETF",
+      "region": "Global",
+      "quantity": "80",
+      "average_cost": "102.00"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0.0",
+  "scenarios": [
+    {
+      "scenario_id": "STRESS_EQ_CRASH_15",
+      "name": "Global Equity Selloff (-15%)",
+      "category": "synthetic",
+      "description": "Broad developed-market equity drawdown of -15% with modest flight-to-quality in sovereign bonds and USD strength.",
+      "factor_shocks": {
+        "UK_EQUITY": -0.15,
+        "US_EQUITY": -0.15,
+        "EU_EQUITY": -0.15,
+        "TECH_GROWTH": -0.20,
+        "UK_RATES_BP": -25.0,
+        "US_RATES_BP": -30.0
+      },
+      "fx_shocks": {
+        "USD": 0.04,
+        "EUR": 0.01
+      },
+      "liquidity_spread_multiplier": 2.0
+    },
+    {
+      "scenario_id": "STRESS_GBP_DEPRECIATION_10",
+      "name": "Sterling Depreciation (-10% GBP vs USD/EUR)",
+      "category": "synthetic",
+      "description": "Acute sterling selloff (+10% foreign currency value in GBP terms), UK rates up 50bp, domestic UK equities mixed.",
+      "factor_shocks": {
+        "UK_EQUITY": -0.04,
+        "US_EQUITY": 0.00,
+        "EU_EQUITY": 0.00,
+        "TECH_GROWTH": 0.00,
+        "UK_RATES_BP": 50.0,
+        "US_RATES_BP": 5.0
+      },
+      "fx_shocks": {
+        "USD": 0.10,
+        "EUR": 0.10
+      },
+      "liquidity_spread_multiplier": 1.5
+    },
+    {
+      "scenario_id": "STRESS_GBP_SURGE_10",
+      "name": "Sterling Rally (+10% GBP vs USD/EUR)",
+      "category": "synthetic",
+      "description": "Sharp GBP appreciation (-10% foreign currency value in GBP terms) hurting unhedged USD/EUR assets and FTSE exporters.",
+      "factor_shocks": {
+        "UK_EQUITY": -0.05,
+        "US_EQUITY": 0.01,
+        "EU_EQUITY": 0.01,
+        "TECH_GROWTH": 0.01,
+        "UK_RATES_BP": 35.0,
+        "US_RATES_BP": 0.0
+      },
+      "fx_shocks": {
+        "USD": -0.10,
+        "EUR": -0.10
+      },
+      "liquidity_spread_multiplier": 1.5
+    },
+    {
+      "scenario_id": "STRESS_RATES_SHOCK_150BP",
+      "name": "Sovereign Rates Bear Steepener (+150bp)",
+      "category": "synthetic",
+      "description": "Parallel +150bp spike in UK Gilt and US Treasury yields with growth/tech equity derating.",
+      "factor_shocks": {
+        "UK_EQUITY": -0.06,
+        "US_EQUITY": -0.08,
+        "EU_EQUITY": -0.07,
+        "TECH_GROWTH": -0.12,
+        "UK_RATES_BP": 150.0,
+        "US_RATES_BP": 150.0
+      },
+      "fx_shocks": {
+        "USD": 0.02,
+        "EUR": -0.01
+      },
+      "liquidity_spread_multiplier": 2.5
+    },
+    {
+      "scenario_id": "STRESS_HIST_UK_GILT_2022",
+      "name": "Historical Replay: Sept 2022 UK Gilt & GBP Crisis",
+      "category": "historical",
+      "description": "Stylized replay of the Sept 2022 UK Mini-Budget dislocation: +120bp UK Gilt yield spike, -8% GBP vs USD, UK equities -7%.",
+      "factor_shocks": {
+        "UK_EQUITY": -0.07,
+        "US_EQUITY": -0.04,
+        "EU_EQUITY": -0.05,
+        "TECH_GROWTH": -0.06,
+        "UK_RATES_BP": 120.0,
+        "US_RATES_BP": 35.0
+      },
+      "fx_shocks": {
+        "USD": 0.08,
+        "EUR": 0.04
+      },
+      "liquidity_spread_multiplier": 3.0
+    },
+    {
+      "scenario_id": "STRESS_HIST_COVID_2020",
+      "name": "Historical Replay: Mar 2020 Liquidity & Equity Shock",
+      "category": "historical",
+      "description": "Stylized multi-asset shock inspired by March 2020: equities -22%, GBP weaker vs USD (+7% USD/GBP), wide bid-ask spreads.",
+      "factor_shocks": {
+        "UK_EQUITY": -0.22,
+        "US_EQUITY": -0.20,
+        "EU_EQUITY": -0.23,
+        "TECH_GROWTH": -0.18,
+        "UK_RATES_BP": -40.0,
+        "US_RATES_BP": -65.0
+      },
+      "fx_shocks": {
+        "USD": 0.07,
+        "EUR": 0.03
+      },
+      "liquidity_spread_multiplier": 4.0
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "config_version": "1.0.0",
+  "environment": "offline-local-simulation",
+  "disclaimer": "Educational institutional surveillance prototype. Flags observable order-flow indicators for human review only; does not classify alerts as proven market abuse or regulatory misconduct.",
+  "decimal_semantics": {
+    "currency": "GBP",
+    "price_unit": "major_currency_unit",
+    "price_quantum": "0.0001",
+    "quantity_quantum": "0.0001",
+    "notional_quantum": "0.01",
+    "ratio_quantum": "0.000001",
+    "rounding": "ROUND_HALF_EVEN",
+    "statistical_tolerance": "0.000001"
+  },
+  "timestamp_semantics": {
+    "timezone": "UTC",
+    "format": "ISO-8601-UTC",
+    "deterministic_sort_key": ["event_ts_utc", "venue_seq", "event_id"],
+    "stale_market_context_seconds": 5.0,
+    "max_future_skew_seconds": 1.0
+  },
+  "detectors": {
+    "unusual_cancellation_ratio": {
+      "indicator_id": "IND-UCR-01",
+      "enabled": true,
+      "window_seconds": 60,
+      "min_orders": 8,
+      "min_cancel_to_order_ratio": "0.85",
+      "max_fill_ratio": "0.10",
+      "short_lifetime_ms": 500,
+      "min_short_lifetime_cancel_share": "0.70",
+      "benign_context": {
+        "max_volatility_bps_for_standard_threshold": "35.0",
+        "volatility_elevated_cancel_ratio": "0.97",
+        "volatility_elevated_min_orders": 20,
+        "market_maker_roles": ["REGISTERED_MM", "LIQUIDITY_PROVIDER"],
+        "market_maker_min_orders": 25,
+        "market_maker_min_cancel_ratio": "0.96",
+        "market_maker_max_short_lifetime_ms": 150,
+        "exempt_market_states": ["AUCTION_OPEN", "AUCTION_CLOSE", "VOLATILITY_INTERRUPTION"]
+      }
+    },
+    "potential_self_trading": {
+      "indicator_id": "IND-PST-02",
+      "enabled": true,
+      "window_seconds": 30,
+      "min_matched_events": 1,
+      "min_self_match_notional_gbp": "1000.00",
+      "max_cross_latency_ms": 2500,
+      "identity_match_fields": ["beneficial_owner_id", "account_id", "trader_id"],
+      "distinct_desk_dampener": "0.20",
+      "allow_inferred_match_without_identifiers": false
+    },
+    "layering_like_pattern": {
+      "indicator_id": "IND-LAY-03",
+      "enabled": true,
+      "window_seconds": 45,
+      "min_layered_orders": 4,
+      "min_distinct_price_levels": 3,
+      "min_layer_to_exec_qty_ratio": "3.0",
+      "max_cancel_after_fill_ms": 3000,
+      "min_non_exec_cancel_ratio": "0.80",
+      "require_opposite_side_fill": true
+    }
+  },
+  "scoring": {
+    "deduplication_window_seconds": 120,
+    "min_alert_score": "35.00",
+    "severity_bands": {
+      "LOW": "35.00",
+      "MEDIUM": "60.00",
+      "HIGH": "80.00"
+    },
+    "missing_identifier_confidence_penalty": "0.25",
+    "stale_context_confidence_penalty": "0.15"
+  },
+  "privacy_and_retention": {
+    "pseudonymize_identifiers_in_exports": false,
+    "retain_raw_events_days": 180,
+    "retain_case_evidence_years": 5,
+    "forbidden_pii_fields": [
+      "email",
+      "national_id",
+      "passport_no",
+      "phone_number",
+      "home_address"
+    ]
+  }
+}

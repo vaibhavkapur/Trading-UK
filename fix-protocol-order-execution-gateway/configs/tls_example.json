@@ -1,0 +1,31 @@
+{
+  "config_version": "1.0.0-tls-example",
+  "mode": "offline_simulation_tls",
+  "dictionary_path": "configs/FIX44.xml",
+  "notes": "Example TLS 1.2+ configuration for local simulation. Generate dev certificates with scripts/generate_dev_certs.sh or provide paths via environment variables. Never commit private keys or production credentials.",
+  "session": {
+    "begin_string": "FIX.4.4",
+    "initiator_comp_id": "UK_BUY_OMS",
+    "acceptor_comp_id": "SIM_LSE_VENUE",
+    "host": "127.0.0.1",
+    "port": 9878,
+    "heartbeat_interval_sec": 10,
+    "sending_time_tolerance_sec": 120,
+    "socket_timeout_sec": 5.0,
+    "tls": {
+      "enabled": true,
+      "min_version": "TLSv1.2",
+      "ca_cert_env": "FIX_TLS_CA_CERT",
+      "ca_cert_default": "certs/ca.pem",
+      "server_cert_env": "FIX_TLS_SERVER_CERT",
+      "server_cert_default": "certs/server.pem",
+      "server_key_env": "FIX_TLS_SERVER_KEY",
+      "server_key_default": "certs/server.key",
+      "client_cert_env": "FIX_TLS_CLIENT_CERT",
+      "client_key_env": "FIX_TLS_CLIENT_KEY",
+      "require_client_cert": false,
+      "check_hostname": false,
+      "server_hostname": "localhost"
+    }
+  }
+}

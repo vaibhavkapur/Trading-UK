@@ -1,0 +1,131 @@
+{
+  "fixtureVersion": "1.0.0",
+  "source": "synthetic-saxo-sim-fixtures",
+  "quotes": [
+    {
+      "uic": 211,
+      "assetType": "Stock",
+      "status": "AVAILABLE",
+      "priceTypeBid": "Indicative",
+      "priceTypeAsk": "Indicative",
+      "bid": "116.45",
+      "ask": "116.55",
+      "mid": "116.50",
+      "currency": "GBP",
+      "delayedByMinutes": 15,
+      "marketState": "Open",
+      "quoteAgeOffsetSeconds": 12
+    },
+    {
+      "uic": 1489,
+      "assetType": "Stock",
+      "status": "AVAILABLE",
+      "priceTypeBid": "Indicative",
+      "priceTypeAsk": "Indicative",
+      "bid": "7.38",
+      "ask": "7.40",
+      "mid": "7.39",
+      "currency": "GBP",
+      "delayedByMinutes": 15,
+      "marketState": "Open",
+      "quoteAgeOffsetSeconds": 18
+    },
+    {
+      "uic": 3021,
+      "assetType": "Stock",
+      "status": "UNAVAILABLE",
+      "unavailableReason": "MISSING_ENTITLEMENT",
+      "message": "Real-time and delayed quotes for SHEL:xlon are not entitled on this Saxo SIM account.",
+      "currency": "GBP",
+      "marketState": "Unknown"
+    },
+    {
+      "uic": 15810,
+      "assetType": "Etf",
+      "status": "AVAILABLE",
+      "priceTypeBid": "Indicative",
+      "priceTypeAsk": "Indicative",
+      "bid": "8.24",
+      "ask": "8.26",
+      "mid": "8.25",
+      "currency": "GBP",
+      "delayedByMinutes": 15,
+      "marketState": "Open",
+      "quoteAgeOffsetSeconds": 8
+    },
+    {
+      "uic": 19442,
+      "assetType": "Etf",
+      "status": "AVAILABLE",
+      "priceTypeBid": "Indicative",
+      "priceTypeAsk": "Indicative",
+      "bid": "86.10",
+      "ask": "86.18",
+      "mid": "86.14",
+      "currency": "GBP",
+      "delayedByMinutes": 15,
+      "marketState": "Open",
+      "quoteAgeOffsetSeconds": 900
+    },
+    {
+      "uic": 31,
+      "assetType": "FxSpot",
+      "status": "AVAILABLE",
+      "priceTypeBid": "Tradable",
+      "priceTypeAsk": "Tradable",
+      "bid": "1.27410",
+      "ask": "1.27430",
+      "mid": "1.27420",
+      "currency": "USD",
+      "delayedByMinutes": 0,
+      "marketState": "Open",
+      "quoteAgeOffsetSeconds": 3
+    },
+    {
+      "uic": 21,
+      "assetType": "FxSpot",
+      "status": "AVAILABLE",
+      "priceTypeBid": "Tradable",
+      "priceTypeAsk": "Tradable",
+      "bid": "0.84190",
+      "ask": "0.84210",
+      "mid": "0.84200",
+      "currency": "GBP",
+      "delayedByMinutes": 0,
+      "marketState": "Open",
+      "quoteAgeOffsetSeconds": 4
+    },
+    {
+      "uic": 44102,
+      "assetType": "Bond",
+      "status": "UNAVAILABLE",
+      "unavailableReason": "NO_SIM_FEED",
+      "message": "Saxo SIM does not publish indicative quotes for UK Gilt bond UIC 44102.",
+      "currency": "GBP",
+      "marketState": "Unavailable"
+    },
+    {
+      "uic": 4911,
+      "assetType": "CfdOnIndex",
+      "status": "AVAILABLE",
+      "priceTypeBid": "Indicative",
+      "priceTypeAsk": "Indicative",
+      "bid": "8284.5",
+      "ask": "8285.5",
+      "mid": "8285.0",
+      "currency": "GBP",
+      "delayedByMinutes": 0,
+      "marketState": "Open",
+      "quoteAgeOffsetSeconds": 5
+    },
+    {
+      "uic": 88201,
+      "assetType": "StockOption",
+      "status": "UNAVAILABLE",
+      "unavailableReason": "NO_SIM_FEED",
+      "message": "Option chain pricing is unavailable in offline SIM fixtures.",
+      "currency": "GBP",
+      "marketState": "Unavailable"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "base_currency": "GBP",
+  "as_of_utc": "2026-11-28T14:29:15Z",
+  "fx_rates_to_base": {
+    "GBP": "1.000000",
+    "USD": "0.800000",
+    "EUR": "0.850000"
+  },
+  "snapshots": {
+    "AZN.L": {
+      "symbol": "AZN.L",
+      "currency": "GBP",
+      "last_price": "120.00",
+      "bid": "119.90",
+      "ask": "120.10",
+      "volume": 1245000,
+      "as_of_utc": "2026-11-28T14:29:10Z"
+    },
+    "MSFT": {
+      "symbol": "MSFT",
+      "currency": "USD",
+      "last_price": "420.00",
+      "bid": "419.80",
+      "ask": "420.20",
+      "volume": 14320000,
+      "as_of_utc": "2026-11-28T14:29:12Z"
+    },
+    "ASML.AS": {
+      "symbol": "ASML.AS",
+      "currency": "EUR",
+      "last_price": "700.00",
+      "bid": "699.50",
+      "ask": "700.50",
+      "volume": 612000,
+      "as_of_utc": "2026-11-28T14:29:05Z"
+    },
+    "SHEL.L": {
+      "symbol": "SHEL.L",
+      "currency": "GBP",
+      "last_price": "26.00",
+      "bid": "25.98",
+      "ask": "26.02",
+      "volume": 5100000,
+      "as_of_utc": "2026-11-28T14:29:08Z"
+    },
+    "HSBA.L": {
+      "symbol": "HSBA.L",
+      "currency": "GBP",
+      "last_price": "7.00",
+      "bid": "6.99",
+      "ask": "7.01",
+      "volume": 9800000,
+      "as_of_utc": "2026-11-28T14:29:11Z"
+    },
+    "VWRL.L": {
+      "symbol": "VWRL.L",
+      "currency": "GBP",
+      "last_price": "105.00",
+      "bid": "104.95",
+      "ask": "105.05",
+      "volume": 420000,
+      "as_of_utc": "2026-11-28T14:29:15Z"
+    },
+    "ISF.L": {
+      "symbol": "ISF.L",
+      "currency": "GBP",
+      "last_price": "8.20",
+      "bid": "8.19",
+      "ask": "8.21",
+      "volume": 3250000,
+      "as_of_utc": "2026-11-28T14:29:14Z"
+    }
+  }
+}

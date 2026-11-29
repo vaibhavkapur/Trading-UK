@@ -1,0 +1,35 @@
+{
+  "config_version": "1.0.0-local-sim",
+  "mode": "offline_simulation",
+  "dictionary_path": "configs/FIX44.xml",
+  "session": {
+    "begin_string": "FIX.4.4",
+    "initiator_comp_id": "UK_BUY_OMS",
+    "acceptor_comp_id": "SIM_LSE_VENUE",
+    "host": "127.0.0.1",
+    "port": 0,
+    "heartbeat_interval_sec": 5,
+    "sending_time_tolerance_sec": 120,
+    "socket_timeout_sec": 2.0,
+    "tls": {
+      "enabled": false
+    }
+  },
+  "storage": {
+    "backend": "sqlite",
+    "initiator_db": "runtime/initiator_state.db",
+    "acceptor_db": "runtime/acceptor_state.db",
+    "trace_log": "runtime/protocol_trace.jsonl"
+  },
+  "controls": {
+    "max_order_qty": "100000",
+    "max_order_notional_gbp": "5000000.00",
+    "max_price_deviation_bps": "500",
+    "max_market_data_age_sec": 300,
+    "allowed_currencies": ["GBP", "EUR", "USD"],
+    "allowed_symbols": ["AZN.L", "HSBA.L", "VOD.L", "BARC.L", "BP.L"],
+    "enforce_stale_data_check": true,
+    "price_scale_decimals": 6,
+    "notional_scale_decimals": 2
+  }
+}

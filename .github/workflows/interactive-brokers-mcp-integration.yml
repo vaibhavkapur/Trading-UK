@@ -1,0 +1,43 @@
+name: Interactive Brokers MCP Integration
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "interactive-brokers-mcp-integration/**"
+      - ".github/workflows/interactive-brokers-mcp-integration.yml"
+  pull_request:
+    paths:
+      - "interactive-brokers-mcp-integration/**"
+      - ".github/workflows/interactive-brokers-mcp-integration.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-demo:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: interactive-brokers-mcp-integration
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run unit, contract, security, and integration tests
+        run: python3 scripts/run_tests.py
+
+      - name: Run offline evaluation suite
+        run: python3 scripts/run_eval.py
+
+      - name: Verify clean-checkout offline demo
+        run: python3 scripts/run_demo.py

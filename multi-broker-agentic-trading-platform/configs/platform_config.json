@@ -1,0 +1,44 @@
+{
+  "config_version": "1.0.0",
+  "policy_version": "2026.11.v1",
+  "environment": "offline_simulation",
+  "base_currency": "GBP",
+  "rounding_mode": "ROUND_HALF_EVEN",
+  "timezone": "UTC",
+  "freshness": {
+    "max_quote_age_seconds": 300,
+    "max_research_age_seconds": 86400
+  },
+  "approval": {
+    "ttl_seconds": 300,
+    "allowed_approver_roles": ["human_approver", "risk_officer"],
+    "forbidden_approver_roles": ["research_agent", "planner_agent", "llm", "system"],
+    "require_distinct_approver": true
+  },
+  "risk_limits": {
+    "max_single_order_notional_gbp": "25000.00",
+    "max_instrument_weight_pct": "35.00",
+    "max_broker_exposure_pct": "65.00",
+    "max_gross_exposure_gbp": "150000.00",
+    "min_cash_buffer_gbp": "5000.00",
+    "max_orders_per_session": 20
+  },
+  "network_policy": {
+    "default_action": "deny",
+    "allow_external_network": false,
+    "allowed_hosts": ["127.0.0.1", "localhost"],
+    "allowed_schemes": ["mock", "http"],
+    "permanently_denied_hosts": [
+      "api.ig.com",
+      "demo-api.ig.com",
+      "api.ibkr.com",
+      "api-fxtrade.oanda.com",
+      "gateway.saxobank.com",
+      "live.trading212.com"
+    ]
+  },
+  "reconciliation": {
+    "block_reroute_on_pending": true,
+    "require_reconcile_before_retry": true
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "config_version": "1.0.0",
+  "mode": "offline_simulation",
+  "currency": "GBP",
+  "timezone": "Europe/London",
+  "initial_capital_gbp": "1000000.00",
+  "fixtures_dir": "fixtures/ftse250_synthetic_v1",
+  "universe": {
+    "min_adv_gbp": "1500000.00",
+    "max_spread_bps": "35.0",
+    "min_price_gbp": "1.00",
+    "max_stale_days": 1,
+    "require_index_member": true
+  },
+  "research": {
+    "min_overlap_days": 120,
+    "coint_pvalue_threshold": 0.05,
+    "multiple_testing_method": "benjamini_hochberg",
+    "fdr_alpha": 0.10,
+    "min_half_life_days": 2.0,
+    "max_half_life_days": 45.0,
+    "adf_max_lags": 2,
+    "rolling_window_days": 60,
+    "same_sector_only": true,
+    "numerical_tolerance": 1e-9
+  },
+  "strategy": {
+    "z_entry": 2.0,
+    "z_exit": 0.4,
+    "z_stop": 3.5,
+    "max_holding_days": 30,
+    "cooldown_days_after_stop": 5,
+    "cooldown_days_after_leg_risk": 3,
+    "target_pair_notional_gbp": "100000.00"
+  },
+  "execution": {
+    "execution_delay_bars": 1,
+    "max_adv_participation": "0.05",
+    "commission_bps": "2.0",
+    "stamp_duty_bps": "50.0",
+    "apply_stamp_duty_on_long_buys": true,
+    "impact_bps_per_pct_adv": "5.0",
+    "max_leg_imbalance_ratio": "0.10",
+    "leg_risk_recovery_policy": "unwind_excess",
+    "max_recovery_retries": 1
+  },
+  "borrow": {
+    "require_locate": true,
+    "max_borrow_fee_bps": "250.0",
+    "day_count_basis": 365
+  },
+  "risk": {
+    "max_pair_notional_gbp": "120000.00",
+    "max_gross_exposure_gbp": "400000.00",
+    "max_net_exposure_gbp": "40000.00",
+    "max_drawdown_pct": "0.08",
+    "max_open_pairs": 4
+  },
+  "walk_forward": {
+    "train_days": 160,
+    "test_days": 60,
+    "step_days": 60
+  }
+}

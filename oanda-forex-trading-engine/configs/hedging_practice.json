@@ -1,0 +1,35 @@
+{
+  "config_version": "1.0.0-hedging",
+  "environment": "practice",
+  "transport": "fixture",
+  "rest_base_url": "https://api-fxpractice.oanda.com",
+  "stream_base_url": "https://stream-fxpractice.oanda.com",
+  "account_id": "101-004-0000000-002",
+  "home_currency": "GBP",
+  "account_mode": "hedging",
+  "fixtures_dir": "fixtures",
+  "risk_limits": {
+    "max_instrument_notional_home": "100000.00",
+    "max_total_gross_exposure_home": "250000.00",
+    "max_net_currency_exposure_home": "150000.00",
+    "max_order_units": "200000",
+    "max_margin_utilization_pct": "50.00",
+    "margin_closeout_warning_pct": "40.00",
+    "margin_closeout_pct": "50.00",
+    "max_quote_age_seconds": 15,
+    "heartbeat_timeout_seconds": 10
+  },
+  "execution": {
+    "require_tradeable_quote": true,
+    "require_fresh_quote_after_recovery": true,
+    "block_orders_on_stream_disconnect": true,
+    "default_commission_per_million_home": "0.00"
+  },
+  "financing": {
+    "rollover_hour_utc": 22,
+    "day_count_basis": 365,
+    "use_instrument_rates": true,
+    "fallback_long_rate": "-0.0250",
+    "fallback_short_rate": "-0.0150"
+  }
+}

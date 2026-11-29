@@ -1,0 +1,20 @@
+{
+  "configVersion": "1.0.0",
+  "mode": "fixture",
+  "environment": "practice",
+  "restBaseUrl": "https://api-fxpractice.oanda.com",
+  "streamBaseUrl": "https://stream-fxpractice.oanda.com",
+  "accountId": "101-004-0000000-001",
+  "accountCurrency": "GBP",
+  "quoteMaxAgeMs": 30000,
+  "proposalTtlMs": 120000,
+  "fixtureDir": "fixtures",
+  "riskLimits": {
+    "maxSingleOrderNotionalGbp": "5000.00",
+    "maxGrossExposureGbp": "50000.00",
+    "maxNetCurrencyExposureGbp": "25000.00",
+    "maxMarginUtilizationPct": "35.00",
+    "maxRiskPerTradePct": "1.50",
+    "maxSpreadPips": "5.0"
+  }
+}

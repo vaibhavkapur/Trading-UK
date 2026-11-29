@@ -1,0 +1,35 @@
+name: Unified UK Broker Gateway
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "unified-uk-broker-gateway/**"
+      - ".github/workflows/unified-uk-broker-gateway.yml"
+  pull_request:
+    paths:
+      - "unified-uk-broker-gateway/**"
+      - ".github/workflows/unified-uk-broker-gateway.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-demo:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: unified-uk-broker-gateway
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run unit, contract, integration, and fault-injection tests
+        run: bash scripts/run_tests.sh
+      - name: Run offline portfolio demo smoke check
+        run: python3 scripts/run_demo.py
+      - name: Validate offline configuration and live-endpoint guardrails
+        run: PYTHONPATH=src python3 -m uk_broker_gateway check-config
+      - name: Validate generated OpenAPI 3.1 specification
+        run: PYTHONPATH=src python3 -m uk_broker_gateway export-openapi --check

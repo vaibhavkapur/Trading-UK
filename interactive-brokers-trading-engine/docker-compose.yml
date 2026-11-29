@@ -1,0 +1,24 @@
+services:
+  ib-engine:
+    build: .
+    container_name: ib-trading-engine
+    environment:
+      PYTHONPATH: /app/src
+      IB_ENABLE_PAPER_CONNECTION: "false"
+    ports:
+      - "8080:8080"
+    command: ["python3", "-m", "ib_engine", "dashboard", "--host", "0.0.0.0", "--port", "8080"]
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: ib-engine-postgres
+    environment:
+      POSTGRES_USER: ib_engine
+      POSTGRES_PASSWORD: localdev_change_me
+      POSTGRES_DB: ib_engine
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./docs/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro

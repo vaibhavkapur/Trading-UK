@@ -1,0 +1,17 @@
+[
+  {
+    "id": 700001,
+    "strategy": "QUANTITY",
+    "type": "LIMIT",
+    "ticker": "VWRPl_EQ",
+    "quantity": 5,
+    "filledQuantity": 0,
+    "value": null,
+    "filledValue": null,
+    "limitPrice": 100.00,
+    "stopPrice": null,
+    "status": "NEW",
+    "timeValidity": "GOOD_TILL_CANCEL",
+    "creationTime": "2026-11-28T09:05:00Z"
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "config_version": "1.0.0",
+  "mode": "offline_simulation",
+  "currency": "GBP",
+  "timezone": "UTC",
+  "settlement_lag_business_days": 1,
+  "ex_dividend_business_days": 7,
+  "default_day_count": "ACT/ACT_ICMA",
+  "default_compounding_frequency": 2,
+  "price_quote_basis": "100.00",
+  "rounding": {
+    "money_dp": 2,
+    "price_per_100_dp": 6,
+    "accrued_per_100_dp": 6,
+    "yield_dp": 8,
+    "rounding_mode": "ROUND_HALF_UP"
+  },
+  "numerical_tolerances": {
+    "ytm_solver_tol": 1e-12,
+    "price_roundtrip_tol": 1e-6,
+    "accrued_tol": 1e-6,
+    "dv01_fd_rel_tol": 5e-4,
+    "dv01_bump_bps": 0.5,
+    "key_rate_bump_bps": 1.0,
+    "bootstrap_tol": 1e-11,
+    "quantlib_price_tol": 1e-5,
+    "quantlib_yield_tol": 1e-7
+  },
+  "controls": {
+    "max_market_data_age_hours": 72,
+    "allow_index_linked_gilts": false,
+    "portfolio_max_dv01_gbp": "25000.00",
+    "portfolio_max_25bp_loss_gbp": "650000.00",
+    "max_single_gilt_weight": 0.60
+  },
+  "curve": {
+    "default_interpolation": "cubic_spline_zero",
+    "key_rate_pillars_years": [2.0, 5.0, 10.0, 20.0, 30.0]
+  },
+  "fixtures": {
+    "uk_bank_holidays": "fixtures/uk_bank_holidays.json",
+    "gilt_metadata": "fixtures/dmo_gilts_synthetic.json",
+    "boe_yield_curve": "fixtures/boe_nominal_curve_synthetic.json",
+    "bootstrap_instruments": "fixtures/gbp_bootstrap_instruments_synthetic.json",
+    "portfolio_positions": "fixtures/portfolio_positions.json",
+    "quantlib_benchmarks": "fixtures/quantlib_reference_benchmarks.json"
+  }
+}

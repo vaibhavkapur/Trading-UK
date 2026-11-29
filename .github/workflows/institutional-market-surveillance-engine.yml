@@ -1,0 +1,36 @@
+name: Institutional Market Surveillance Engine
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "institutional-market-surveillance-engine/**"
+      - ".github/workflows/institutional-market-surveillance-engine.yml"
+  pull_request:
+    paths:
+      - "institutional-market-surveillance-engine/**"
+      - ".github/workflows/institutional-market-surveillance-engine.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: institutional-market-surveillance-engine
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit, detector, case-management, failure-mode, and evaluation tests
+        run: ./scripts/run_tests.sh
+      - name: Run held-out precision/recall evaluation
+        run: ./scripts/run_evaluation.sh --output-dir /tmp/surveillance-eval-ci
+      - name: Run offline portfolio demo and verify evidence output
+        run: ./scripts/run_demo.sh --output-dir /tmp/surveillance-demo-ci

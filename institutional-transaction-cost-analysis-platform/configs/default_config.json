@@ -1,0 +1,44 @@
+{
+  "config_version": "1.0.0",
+  "environment": "offline_simulation",
+  "reporting_currency": "GBP",
+  "rounding_mode": "ROUND_HALF_EVEN",
+  "bps_precision": 4,
+  "money_precision": 6,
+  "price_precision": 6,
+  "max_quote_age_seconds": 60,
+  "max_fx_age_seconds": 3600,
+  "min_vwap_trades": 3,
+  "min_twap_quotes": 2,
+  "min_bucket_sample_size": 3,
+  "markout_horizons_seconds": [60, 300],
+  "order_size_adv_buckets": {
+    "small_max_pct_adv": "0.01",
+    "medium_max_pct_adv": "0.05"
+  },
+  "market_regime_thresholds": {
+    "wide_spread_bps": "12.0",
+    "volatile_realized_vol_bps": "25.0",
+    "illiquid_min_top_book_notional_gbp": "25000"
+  },
+  "reconciliation": {
+    "allow_overfill": false,
+    "overfill_tolerance_qty": "0",
+    "deduplicate_child_fills": true,
+    "reject_duplicate_parent_fee_overlap": true
+  },
+  "statistical_tolerances": {
+    "bps_abs_tolerance": "0.0005",
+    "money_abs_tolerance": "0.0001"
+  },
+  "minor_currency_scales": {
+    "GBX": {
+      "major_currency": "GBP",
+      "divisor": "100"
+    },
+    "GBp": {
+      "major_currency": "GBP",
+      "divisor": "100"
+    }
+  }
+}

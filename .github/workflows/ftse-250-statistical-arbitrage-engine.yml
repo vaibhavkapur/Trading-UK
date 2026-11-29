@@ -1,0 +1,51 @@
+name: FTSE 250 Statistical Arbitrage Engine
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ftse-250-statistical-arbitrage-engine/**"
+      - ".github/workflows/ftse-250-statistical-arbitrage-engine.yml"
+  pull_request:
+    paths:
+      - "ftse-250-statistical-arbitrage-engine/**"
+      - ".github/workflows/ftse-250-statistical-arbitrage-engine.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-offline-stdlib:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ftse-250-statistical-arbitrage-engine
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run zero-dependency offline unit and integration tests
+        run: python3 scripts/run_tests.py
+      - name: Run clean-checkout offline demo
+        run: python3 scripts/run_demo.py
+
+  test-analytics-stack:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ftse-250-statistical-arbitrage-engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install optional analytics and test stack
+        run: pip install -e ".[analytics,dev]"
+      - name: Run pytest with statsmodels and DuckDB enabled
+        run: pytest -v
+      - name: Run CLI demo
+        run: ftse250-statarb --config configs/default.json demo

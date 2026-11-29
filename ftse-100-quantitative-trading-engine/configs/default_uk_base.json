@@ -1,0 +1,51 @@
+{
+  "config_version": "1.0.0",
+  "index_name": "SYNTH_FTSE100",
+  "initial_capital_gbp": "1000000.00",
+  "mode": "offline_simulation",
+  "signal": {
+    "strategy": "momentum_trend",
+    "lookback_days": 126,
+    "skip_days": 10,
+    "fast_ma_days": 20,
+    "slow_ma_days": 100,
+    "vol_lookback_days": 20,
+    "min_history_days": 130
+  },
+  "portfolio": {
+    "top_n": 8,
+    "weighting": "inverse_vol",
+    "rebalance_frequency": "monthly",
+    "max_single_weight": "0.20",
+    "max_sector_weight": "0.40",
+    "cash_buffer": "0.02",
+    "min_trade_notional_gbp": "250.00",
+    "exit_on_index_removal": true
+  },
+  "costs": {
+    "name": "uk_base",
+    "half_spread_bps": "5.0",
+    "commission_bps": "5.0",
+    "min_commission_gbp": "5.00",
+    "sdrt_bps": "50.0",
+    "ptm_levy_gbp": "1.00",
+    "ptm_threshold_gbp": "10000.00"
+  },
+  "risk_controls": {
+    "max_stale_calendar_days": 5,
+    "max_single_order_notional_gbp": "250000.00",
+    "max_daily_turnover": "2.00",
+    "max_single_position_weight": "0.25",
+    "allow_shorting": false,
+    "require_reconciliation_on_retry": true
+  },
+  "walk_forward": {
+    "train_days": 252,
+    "validation_days": 126,
+    "test_days": 126,
+    "step_days": 126,
+    "expanding_train": true,
+    "candidate_lookbacks": [63, 126, 189],
+    "candidate_top_n": [6, 8, 10]
+  }
+}

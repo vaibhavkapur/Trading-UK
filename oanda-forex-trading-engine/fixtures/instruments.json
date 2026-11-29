@@ -1,0 +1,140 @@
+{
+  "instruments": [
+    {
+      "name": "GBP_USD",
+      "type": "CURRENCY",
+      "displayName": "GBP/USD",
+      "pipLocation": -4,
+      "displayPrecision": 5,
+      "tradeUnitsPrecision": 0,
+      "minimumTradeSize": "1",
+      "maximumTrailingStopDistance": "1.00000",
+      "minimumTrailingStopDistance": "0.00050",
+      "maximumPositionSize": "0",
+      "maximumOrderUnits": "100000000",
+      "marginRate": "0.0333",
+      "financing": {
+        "longRate": "-0.0185",
+        "shortRate": "-0.0095",
+        "financingDaysOfWeek": [
+          {"dayOfWeek": "MONDAY", "daysCharged": 1},
+          {"dayOfWeek": "TUESDAY", "daysCharged": 1},
+          {"dayOfWeek": "WEDNESDAY", "daysCharged": 3},
+          {"dayOfWeek": "THURSDAY", "daysCharged": 1},
+          {"dayOfWeek": "FRIDAY", "daysCharged": 1},
+          {"dayOfWeek": "SATURDAY", "daysCharged": 0},
+          {"dayOfWeek": "SUNDAY", "daysCharged": 0}
+        ]
+      }
+    },
+    {
+      "name": "EUR_GBP",
+      "type": "CURRENCY",
+      "displayName": "EUR/GBP",
+      "pipLocation": -4,
+      "displayPrecision": 5,
+      "tradeUnitsPrecision": 0,
+      "minimumTradeSize": "1",
+      "maximumTrailingStopDistance": "1.00000",
+      "minimumTrailingStopDistance": "0.00050",
+      "maximumPositionSize": "0",
+      "maximumOrderUnits": "100000000",
+      "marginRate": "0.0333",
+      "financing": {
+        "longRate": "-0.0310",
+        "shortRate": "0.0065",
+        "financingDaysOfWeek": [
+          {"dayOfWeek": "MONDAY", "daysCharged": 1},
+          {"dayOfWeek": "TUESDAY", "daysCharged": 1},
+          {"dayOfWeek": "WEDNESDAY", "daysCharged": 3},
+          {"dayOfWeek": "THURSDAY", "daysCharged": 1},
+          {"dayOfWeek": "FRIDAY", "daysCharged": 1},
+          {"dayOfWeek": "SATURDAY", "daysCharged": 0},
+          {"dayOfWeek": "SUNDAY", "daysCharged": 0}
+        ]
+      }
+    },
+    {
+      "name": "EUR_USD",
+      "type": "CURRENCY",
+      "displayName": "EUR/USD",
+      "pipLocation": -4,
+      "displayPrecision": 5,
+      "tradeUnitsPrecision": 0,
+      "minimumTradeSize": "1",
+      "maximumTrailingStopDistance": "1.00000",
+      "minimumTrailingStopDistance": "0.00050",
+      "maximumPositionSize": "0",
+      "maximumOrderUnits": "100000000",
+      "marginRate": "0.0333",
+      "financing": {
+        "longRate": "-0.0340",
+        "shortRate": "0.0080",
+        "financingDaysOfWeek": [
+          {"dayOfWeek": "MONDAY", "daysCharged": 1},
+          {"dayOfWeek": "TUESDAY", "daysCharged": 1},
+          {"dayOfWeek": "WEDNESDAY", "daysCharged": 3},
+          {"dayOfWeek": "THURSDAY", "daysCharged": 1},
+          {"dayOfWeek": "FRIDAY", "daysCharged": 1},
+          {"dayOfWeek": "SATURDAY", "daysCharged": 0},
+          {"dayOfWeek": "SUNDAY", "daysCharged": 0}
+        ]
+      }
+    },
+    {
+      "name": "USD_JPY",
+      "type": "CURRENCY",
+      "displayName": "USD/JPY",
+      "pipLocation": -2,
+      "displayPrecision": 3,
+      "tradeUnitsPrecision": 0,
+      "minimumTradeSize": "1",
+      "maximumTrailingStopDistance": "100.000",
+      "minimumTrailingStopDistance": "0.050",
+      "maximumPositionSize": "0",
+      "maximumOrderUnits": "100000000",
+      "marginRate": "0.0333",
+      "financing": {
+        "longRate": "0.0290",
+        "shortRate": "-0.0560",
+        "financingDaysOfWeek": [
+          {"dayOfWeek": "MONDAY", "daysCharged": 1},
+          {"dayOfWeek": "TUESDAY", "daysCharged": 1},
+          {"dayOfWeek": "WEDNESDAY", "daysCharged": 3},
+          {"dayOfWeek": "THURSDAY", "daysCharged": 1},
+          {"dayOfWeek": "FRIDAY", "daysCharged": 1},
+          {"dayOfWeek": "SATURDAY", "daysCharged": 0},
+          {"dayOfWeek": "SUNDAY", "daysCharged": 0}
+        ]
+      }
+    },
+    {
+      "name": "GBP_JPY",
+      "type": "CURRENCY",
+      "displayName": "GBP/JPY",
+      "pipLocation": -2,
+      "displayPrecision": 3,
+      "tradeUnitsPrecision": 0,
+      "minimumTradeSize": "1",
+      "maximumTrailingStopDistance": "100.000",
+      "minimumTrailingStopDistance": "0.050",
+      "maximumPositionSize": "0",
+      "maximumOrderUnits": "100000000",
+      "marginRate": "0.0500",
+      "financing": {
+        "longRate": "0.0260",
+        "shortRate": "-0.0520",
+        "financingDaysOfWeek": [
+          {"dayOfWeek": "MONDAY", "daysCharged": 1},
+          {"dayOfWeek": "TUESDAY", "daysCharged": 1},
+          {"dayOfWeek": "WEDNESDAY", "daysCharged": 3},
+          {"dayOfWeek": "THURSDAY", "daysCharged": 1},
+          {"dayOfWeek": "FRIDAY", "daysCharged": 1},
+          {"dayOfWeek": "SATURDAY", "daysCharged": 0},
+          {"dayOfWeek": "SUNDAY", "daysCharged": 0}
+        ]
+      }
+    }
+  ],
+  "lastTransactionID": "100"
+}

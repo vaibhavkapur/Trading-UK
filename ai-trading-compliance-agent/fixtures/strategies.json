@@ -1,0 +1,69 @@
+{
+  "registry_version": "strat-reg-2026.1",
+  "strategies": {
+    "STRAT-FTSE-MOM": {
+      "strategy_id": "STRAT-FTSE-MOM",
+      "name": "FTSE 100 Momentum Paper Strategy",
+      "owner": "quant-desk-uk-sim",
+      "approval_status": "APPROVED",
+      "approved_version": "1.2.0",
+      "approved_by": "compliance-committee-uk",
+      "approved_at_utc": "2026-01-10T09:00:00Z",
+      "approval_expires_utc": "2027-01-10T09:00:00Z",
+      "test_signoff_ref": "QA-SIGNOFF-2026-014",
+      "allowed_instruments": ["AZN.L", "BARC.L", "HSBA.L", "ULVR.L", "BP.L", "LLOY.L", "SANCTIONED.L"],
+      "max_order_quantity": "10000",
+      "max_order_notional_gbp": "250000.00",
+      "daily_notional_cap_gbp": "750000.00",
+      "price_collar_bps": "250"
+    },
+    "STRAT-FTSE-MR": {
+      "strategy_id": "STRAT-FTSE-MR",
+      "name": "FTSE 100 Mean Reversion Demo Strategy",
+      "owner": "stat-arb-uk-sim",
+      "approval_status": "APPROVED",
+      "approved_version": "2.0.1",
+      "approved_by": "compliance-committee-uk",
+      "approved_at_utc": "2026-02-01T08:30:00Z",
+      "approval_expires_utc": "2027-02-01T08:30:00Z",
+      "test_signoff_ref": "QA-SIGNOFF-2026-029",
+      "allowed_instruments": ["SHEL.L", "VOD.L", "AZN.L", "BP.L"],
+      "max_order_quantity": "8000",
+      "max_order_notional_gbp": "200000.00",
+      "daily_notional_cap_gbp": "600000.00",
+      "price_collar_bps": "200"
+    },
+    "STRAT-PENDING-EVID": {
+      "strategy_id": "STRAT-PENDING-EVID",
+      "name": "Experimental Opening Auction Prototype",
+      "owner": "quant-research-sim",
+      "approval_status": "PENDING_EVIDENCE",
+      "approved_version": "0.9.0",
+      "approved_by": null,
+      "approved_at_utc": null,
+      "approval_expires_utc": null,
+      "test_signoff_ref": null,
+      "allowed_instruments": ["AZN.L", "BP.L"],
+      "max_order_quantity": "2000",
+      "max_order_notional_gbp": "50000.00",
+      "daily_notional_cap_gbp": "100000.00",
+      "price_collar_bps": "150"
+    },
+    "STRAT-EXPIRED": {
+      "strategy_id": "STRAT-EXPIRED",
+      "name": "Legacy Closing Cross Strategy",
+      "owner": "legacy-desk-sim",
+      "approval_status": "APPROVED",
+      "approved_version": "1.0.0",
+      "approved_by": "compliance-committee-uk",
+      "approved_at_utc": "2025-01-01T09:00:00Z",
+      "approval_expires_utc": "2026-01-01T09:00:00Z",
+      "test_signoff_ref": "QA-SIGNOFF-2025-003",
+      "allowed_instruments": ["BP.L"],
+      "max_order_quantity": "5000",
+      "max_order_notional_gbp": "100000.00",
+      "daily_notional_cap_gbp": "300000.00",
+      "price_collar_bps": "200"
+    }
+  }
+}

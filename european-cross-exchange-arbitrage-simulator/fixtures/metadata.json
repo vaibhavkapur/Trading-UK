@@ -1,0 +1,33 @@
+{
+  "dataset_version": "1.0.0",
+  "source": "Deterministic synthetic European L2 order-book generator (src/io/fixtures.rs)",
+  "as_of_utc": "2026-10-15T09:00:00Z",
+  "revision": "rev-1",
+  "licence": "CC0-1.0 / MIT (100% synthetic, explicitly redistributable)",
+  "disclaimer": "Synthetic simulation fixtures only. Not historical exchange data and must not be interpreted as expected live returns.",
+  "conventions": {
+    "timestamps": "UTC nanoseconds since Unix epoch (exchange_ts_ns)",
+    "prices": "Exact decimal strings parsed into 10^-6 scaled integers (Fixed6); XLON quoted in GBX pence (0.01 GBP), XAMS/XETR/CHIX quoted in EUR",
+    "quantities": "Integer share counts",
+    "adjustments": "Unadjusted synthetic continuous trading session; zero corporate actions",
+    "tax_assumption": "Default config assumes recognised market-maker SDRT exemption (buy_tax_bps = 0.00); non-exempt UK equity buyers face 50 bps SDRT on XLON buys, which can be enabled in config"
+  },
+  "files": [
+    {
+      "path": "fixtures/xlon_xams_dual_listing.ndjson",
+      "isin": "GB00BP6MXD84",
+      "venues": ["XLON", "XAMS"],
+      "currencies": ["GBX", "EUR"],
+      "seed": 20261015,
+      "episodes": 60
+    },
+    {
+      "path": "fixtures/xetr_chix_fragmented.ndjson",
+      "isin": "DE0007164600",
+      "venues": ["XETR", "CHIX"],
+      "currencies": ["EUR"],
+      "seed": 20261015,
+      "episodes": 40
+    }
+  ]
+}

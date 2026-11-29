@@ -1,0 +1,19 @@
+[package]
+name = "eu-cross-exchange-arb-sim"
+version = "0.1.0"
+edition = "2021"
+description = "Deterministic European cross-exchange arbitrage simulator with L2 order books, latency, FX, fees, and leg-risk controls"
+license = "MIT"
+
+[lib]
+name = "eu_arb_sim"
+path = "src/lib.rs"
+
+[[bin]]
+name = "eu-arb-sim"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

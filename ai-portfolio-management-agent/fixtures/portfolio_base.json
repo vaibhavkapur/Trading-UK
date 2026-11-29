@@ -1,0 +1,81 @@
+{
+  "portfolio_id": "uk-core-gbp-demo-001",
+  "portfolio_name": "Synthetic UK Balanced GBP Portfolio",
+  "base_currency": "GBP",
+  "as_of_utc": "2026-11-28T16:30:00Z",
+  "synthetic_notice": "Synthetic fixture data for offline engineering demonstration only.",
+  "positions": [
+    {
+      "ticker": "UKX_ETF",
+      "name": "Synthetic FTSE 100 Core UCITS ETF",
+      "asset_class": "equity",
+      "sector": "uk_equity",
+      "currency": "GBP",
+      "quantity": "420.0000",
+      "uk_stamp_duty_applicable": false
+    },
+    {
+      "ticker": "AZN_SYN",
+      "name": "Synthetic UK Biopharma PLC",
+      "asset_class": "equity",
+      "sector": "healthcare",
+      "currency": "GBP",
+      "quantity": "500.0000",
+      "uk_stamp_duty_applicable": true
+    },
+    {
+      "ticker": "SPX_ETF",
+      "name": "Synthetic US Large Cap UCITS ETF",
+      "asset_class": "equity",
+      "sector": "us_equity",
+      "currency": "USD",
+      "quantity": "205.0000",
+      "uk_stamp_duty_applicable": false
+    },
+    {
+      "ticker": "EZU_ETF",
+      "name": "Synthetic Eurozone Broad Equity ETF",
+      "asset_class": "equity",
+      "sector": "eu_equity",
+      "currency": "EUR",
+      "quantity": "310.0000",
+      "uk_stamp_duty_applicable": false
+    },
+    {
+      "ticker": "TPX_ETF",
+      "name": "Synthetic Japan Core Equity ETF",
+      "asset_class": "equity",
+      "sector": "jp_equity",
+      "currency": "JPY",
+      "quantity": "650.0000",
+      "uk_stamp_duty_applicable": false
+    },
+    {
+      "ticker": "IGLT_ETF",
+      "name": "Synthetic UK Gilts All-Stocks ETF",
+      "asset_class": "fixed_income",
+      "sector": "uk_gilts",
+      "currency": "GBP",
+      "quantity": "3100.0000",
+      "uk_stamp_duty_applicable": false
+    },
+    {
+      "ticker": "GLD_ETC",
+      "name": "Synthetic Physical Gold ETC",
+      "asset_class": "commodity",
+      "sector": "commodities",
+      "currency": "USD",
+      "quantity": "95.0000",
+      "uk_stamp_duty_applicable": false
+    },
+    {
+      "ticker": "GBP_CASH",
+      "name": "GBP Settlement Cash Reserve",
+      "asset_class": "cash",
+      "sector": "cash",
+      "currency": "GBP",
+      "quantity": "3750.0000",
+      "uk_stamp_duty_applicable": false
+    }
+  ]
+}

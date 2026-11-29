@@ -1,0 +1,25 @@
+# Optional PostgreSQL reference stack for institutional DB testing.
+# Default offline demo and CI tests use built-in SQLite with zero external services.
+# Set POSTGRES_PASSWORD in your environment before running `docker compose up`.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: fix-gateway-postgres
+    environment:
+      POSTGRES_DB: fix_gateway
+      POSTGRES_USER: fix_gateway
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in environment}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - ./configs/postgres_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fix_gateway -d fix_gateway"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  pg_data:

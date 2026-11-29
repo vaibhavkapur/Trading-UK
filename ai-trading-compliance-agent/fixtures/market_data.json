@@ -1,0 +1,78 @@
+{
+  "snapshot_source": "synthetic-uk-lse-offline-fixture",
+  "as_of_utc": "2026-11-28T10:00:00Z",
+  "quotes": {
+    "AZN.L": {
+      "instrument": "AZN.L",
+      "bid": "110.40",
+      "ask": "110.60",
+      "mid": "110.50",
+      "currency": "GBP",
+      "quote_timestamp_utc": "2026-11-28T09:59:52Z"
+    },
+    "SHEL.L": {
+      "instrument": "SHEL.L",
+      "bid": "26.35",
+      "ask": "26.45",
+      "mid": "26.40",
+      "currency": "GBP",
+      "quote_timestamp_utc": "2026-11-28T09:59:55Z"
+    },
+    "BARC.L": {
+      "instrument": "BARC.L",
+      "bid": "24.45",
+      "ask": "24.55",
+      "mid": "24.50",
+      "currency": "GBP",
+      "quote_timestamp_utc": "2026-11-28T09:59:50Z"
+    },
+    "HSBA.L": {
+      "instrument": "HSBA.L",
+      "bid": "24.95",
+      "ask": "25.05",
+      "mid": "25.00",
+      "currency": "GBP",
+      "quote_timestamp_utc": "2026-11-28T09:59:56Z"
+    },
+    "VOD.L": {
+      "instrument": "VOD.L",
+      "bid": "0.71",
+      "ask": "0.73",
+      "mid": "0.72",
+      "currency": "GBP",
+      "quote_timestamp_utc": "2026-11-28T09:58:25Z"
+    },
+    "LLOY.L": {
+      "instrument": "LLOY.L",
+      "bid": "0.57",
+      "ask": "0.59",
+      "mid": "0.58",
+      "currency": "GBP",
+      "quote_timestamp_utc": "2026-11-28T09:59:54Z"
+    },
+    "ULVR.L": {
+      "instrument": "ULVR.L",
+      "bid": "44.20",
+      "ask": "44.40",
+      "mid": "44.30",
+      "currency": "GBP",
+      "quote_timestamp_utc": "2026-11-28T09:59:53Z"
+    },
+    "BP.L": {
+      "instrument": "BP.L",
+      "bid": "4.50",
+      "ask": "4.54",
+      "mid": "4.52",
+      "currency": "GBP",
+      "quote_timestamp_utc": "2026-11-28T09:59:57Z"
+    },
+    "SANCTIONED.L": {
+      "instrument": "SANCTIONED.L",
+      "bid": "10.00",
+      "ask": "10.10",
+      "mid": "10.05",
+      "currency": "GBP",
+      "quote_timestamp_utc": "2026-11-28T09:59:58Z"
+    }
+  }
+}

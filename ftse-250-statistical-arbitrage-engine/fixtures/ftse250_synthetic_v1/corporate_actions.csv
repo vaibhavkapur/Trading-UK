@@ -1,0 +1,6 @@
+symbol,ex_date,action_type,ratio,cash_dividend_gbp,notes
+ALBN,2024-06-10,SPLIT,2.0,0.0000,Synthetic 2-for-1 stock split
+ALBN,2024-05-10,CASH_DIVIDEND,1.0,0.1800,Synthetic interim cash dividend (18p)
+BRMR,2024-12-10,CASH_DIVIDEND,1.0,0.0950,Synthetic final cash dividend (9.5p)
+FNHV,2024-05-10,CASH_DIVIDEND,1.0,0.0800,Synthetic quarterly dividend (8p)
+GRNT,2024-12-10,CASH_DIVIDEND,1.0,0.0750,Synthetic semi-annual dividend (7.5p)

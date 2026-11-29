@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "synthetic-offline-fixtures",
+  "instruments": [
+    {
+      "canonical_symbol": "SHEL.L",
+      "name": "Shell plc (LSE Cash Equity)",
+      "product_class": "CASH_EQUITY",
+      "asset_class": "EQUITY",
+      "isin": "GB00BP6MXD84",
+      "mic": "XLON",
+      "quote_currency": "GBX",
+      "settlement_currency": "GBP",
+      "tick_size": "0.50",
+      "lot_size": "1",
+      "contract_multiplier": "1",
+      "uk_stamp_duty_applicable": true,
+      "broker_refs": {
+        "ibkr": {
+          "native_id": "26559801",
+          "native_symbol": "SHEL",
+          "exchange": "LSE",
+          "metadata": {"secType": "STK", "conId": 26559801}
+        },
+        "trading212": {
+          "native_id": "SHELl_EQ",
+          "native_symbol": "SHELl_EQ",
+          "exchange": "LSE",
+          "metadata": {"type": "STOCK", "fractional_min_qty": "0.001"}
+        },
+        "saxo": {
+          "native_id": "21749:Stock",
+          "native_symbol": "SHEL:xlon",
+          "exchange": "XLON",
+          "metadata": {"Uic": 21749, "AssetType": "Stock"}
+        }
+      }
+    },
+    {
+      "canonical_symbol": "AZN.L",
+      "name": "AstraZeneca plc (LSE Cash Equity)",
+      "product_class": "CASH_EQUITY",
+      "asset_class": "EQUITY",
+      "isin": "GB0009895292",
+      "mic": "XLON",
+      "quote_currency": "GBX",
+      "settlement_currency": "GBP",
+      "tick_size": "2.00",
+      "lot_size": "1",
+      "contract_multiplier": "1",
+      "uk_stamp_duty_applicable": true,
+      "broker_refs": {
+        "ibkr": {
+          "native_id": "26559802",
+          "native_symbol": "AZN",
+          "exchange": "LSE",
+          "metadata": {"secType": "STK", "conId": 26559802}
+        },
+        "trading212": {
+          "native_id": "AZNl_EQ",
+          "native_symbol": "AZNl_EQ",
+          "exchange": "LSE",
+          "metadata": {"type": "STOCK", "fractional_min_qty": "0.001"}
+        },
+        "saxo": {
+          "native_id": "21750:Stock",
+          "native_symbol": "AZN:xlon",
+          "exchange": "XLON",
+          "metadata": {"Uic": 21750, "AssetType": "Stock"}
+        }
+      }
+    },
+    {
+      "canonical_symbol": "VOD.L",
+      "name": "Vodafone Group plc (LSE Cash Equity)",
+      "product_class": "CASH_EQUITY",
+      "asset_class": "EQUITY",
+      "isin": "GB00BH4HKS39",
+      "mic": "XLON",
+      "quote_currency": "GBX",
+      "settlement_currency": "GBP",
+      "tick_size": "0.01",
+      "lot_size": "1",
+      "contract_multiplier": "1",
+      "uk_stamp_duty_applicable": true,
+      "broker_refs": {
+        "ibkr": {
+          "native_id": "26559804",
+          "native_symbol": "VOD",
+          "exchange": "LSE",
+          "metadata": {"secType": "STK", "conId": 26559804}
+        },
+        "trading212": {
+          "native_id": "VODl_EQ",
+          "native_symbol": "VODl_EQ",
+          "exchange": "LSE",
+          "metadata": {"type": "STOCK", "fractional_min_qty": "0.01"}
+        }
+      }
+    },
+    {
+      "canonical_symbol": "SHEL.CFD",
+      "name": "Shell plc Daily Funded CFD",
+      "product_class": "CFD",
+      "asset_class": "CFD_EQUITY",
+      "isin": null,
+      "mic": "OTC",
+      "quote_currency": "GBX",
+      "settlement_currency": "GBP",
+      "tick_size": "0.50",
+      "lot_size": "1",
+      "contract_multiplier": "1",
+      "margin_rate": "0.20",
+      "uk_stamp_duty_applicable": false,
+      "broker_refs": {
+        "ig": {
+          "native_id": "KA.D.SHEL.DAILY.IP",
+          "native_symbol": "KA.D.SHEL.DAILY.IP",
+          "exchange": "IG-OTC",
+          "metadata": {"epic": "KA.D.SHEL.DAILY.IP", "marketType": "SHARES", "guaranteedStopAllowed": true}
+        },
+        "saxo": {
+          "native_id": "31749:CfdOnStock",
+          "native_symbol": "SHEL:xlon.cfd",
+          "exchange": "SAXO-OTC",
+          "metadata": {"Uic": 31749, "AssetType": "CfdOnStock"}
+        }
+      }
+    },
+    {
+      "canonical_symbol": "UK100.CFD",
+      "name": "FTSE 100 Cash Index CFD",
+      "product_class": "CFD",
+      "asset_class": "CFD_INDEX",
+      "isin": null,
+      "mic": "OTC",
+      "quote_currency": "GBP",
+      "settlement_currency": "GBP",
+      "tick_size": "0.10",
+      "lot_size": "0.5",
+      "contract_multiplier": "10",
+      "margin_rate": "0.05",
+      "uk_stamp_duty_applicable": false,
+      "broker_refs": {
+        "ig": {
+          "native_id": "IX.D.FTSE.DAILY.IP",
+          "native_symbol": "IX.D.FTSE.DAILY.IP",
+          "exchange": "IG-OTC",
+          "metadata": {"epic": "IX.D.FTSE.DAILY.IP", "marketType": "INDICES", "guaranteedStopAllowed": true}
+        },
+        "saxo": {
+          "native_id": "4913:CfdOnIndex",
+          "native_symbol": "UK100.I",
+          "exchange": "SAXO-OTC",
+          "metadata": {"Uic": 4913, "AssetType": "CfdOnIndex"}
+        }
+      }
+    },
+    {
+      "canonical_symbol": "GBP_USD",
+      "name": "British Pound / US Dollar Spot FX",
+      "product_class": "FX",
+      "asset_class": "FX_SPOT",
+      "isin": null,
+      "mic": "OTC",
+      "quote_currency": "USD",
+      "settlement_currency": "USD",
+      "tick_size": "0.00001",
+      "lot_size": "1",
+      "contract_multiplier": "1",
+      "margin_rate": "0.0333",
+      "uk_stamp_duty_applicable": false,
+      "broker_refs": {
+        "oanda": {
+          "native_id": "GBP_USD",
+          "native_symbol": "GBP_USD",
+          "exchange": "OANDA-V20",
+          "metadata": {"instrument": "GBP_USD", "pipLocation": -4}
+        },
+        "saxo": {
+          "native_id": "31:FxSpot",
+          "native_symbol": "GBPUSD",
+          "exchange": "SAXO-FX",
+          "metadata": {"Uic": 31, "AssetType": "FxSpot"}
+        },
+        "ibkr": {
+          "native_id": "12087797",
+          "native_symbol": "GBP.USD",
+          "exchange": "IDEALPRO",
+          "metadata": {"secType": "CASH", "conId": 12087797}
+        }
+      }
+    },
+    {
+      "canonical_symbol": "EUR_GBP",
+      "name": "Euro / British Pound Spot FX",
+      "product_class": "FX",
+      "asset_class": "FX_SPOT",
+      "isin": null,
+      "mic": "OTC",
+      "quote_currency": "GBP",
+      "settlement_currency": "GBP",
+      "tick_size": "0.00001",
+      "lot_size": "1",
+      "contract_multiplier": "1",
+      "margin_rate": "0.0333",
+      "uk_stamp_duty_applicable": false,
+      "broker_refs": {
+        "oanda": {
+          "native_id": "EUR_GBP",
+          "native_symbol": "EUR_GBP",
+          "exchange": "OANDA-V20",
+          "metadata": {"instrument": "EUR_GBP", "pipLocation": -4}
+        },
+        "saxo": {
+          "native_id": "18:FxSpot",
+          "native_symbol": "EURGBP",
+          "exchange": "SAXO-FX",
+          "metadata": {"Uic": 18, "AssetType": "FxSpot"}
+        }
+      }
+    }
+  ]
+}

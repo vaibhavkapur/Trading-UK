@@ -1,0 +1,117 @@
+{
+  "drill_id": "DRILL-2026-Q1-KILLSWITCH",
+  "description": "Structured incident drill verifying per-strategy halt, global kill switch, blocked orders during halt, rejection of unauthorized restart, and controlled dual-authorised restart.",
+  "timestamp_base_utc": "2026-03-10T09:31:00Z",
+  "steps": [
+    {
+      "step": "strategy_halt",
+      "strategy_id": "UK-EQ-MM-01",
+      "actor": "risk.ops@demo.local",
+      "reason": "Runaway rapid-fire message rate alerts detected on UK-EQ-MM-01",
+      "incident_ticket": "INC-2026-0411",
+      "correlation_id": "CORR-DRILL-001"
+    },
+    {
+      "step": "submit_while_strategy_halted",
+      "order": {
+        "intent_id": "INT-DRILL-001",
+        "idempotency_key": "IDEMP-DRILL-001",
+        "correlation_id": "CORR-DRILL-002",
+        "strategy_id": "UK-EQ-MM-01",
+        "instrument": "AZN.L",
+        "side": "BUY",
+        "quantity": "10",
+        "limit_price": "115.00",
+        "currency": "GBP",
+        "timestamp_utc": "2026-03-10T09:31:05Z"
+      },
+      "expected_outcome": "BLOCKED_FAIL_CLOSED"
+    },
+    {
+      "step": "submit_other_strategy_still_active",
+      "order": {
+        "intent_id": "INT-DRILL-002",
+        "idempotency_key": "IDEMP-DRILL-002",
+        "correlation_id": "CORR-DRILL-003",
+        "strategy_id": "UK-EQ-VWAP-02",
+        "instrument": "SHEL.L",
+        "side": "BUY",
+        "quantity": "100",
+        "limit_price": "26.50",
+        "currency": "GBP",
+        "timestamp_utc": "2026-03-10T09:31:06Z"
+      },
+      "expected_outcome": "APPROVED"
+    },
+    {
+      "step": "global_halt",
+      "actor": "head.ops@demo.local",
+      "reason": "Escalated incident: activating global kill switch across all algorithmic strategies",
+      "incident_ticket": "INC-2026-0411",
+      "correlation_id": "CORR-DRILL-004"
+    },
+    {
+      "step": "submit_while_global_halted",
+      "order": {
+        "intent_id": "INT-DRILL-003",
+        "idempotency_key": "IDEMP-DRILL-003",
+        "correlation_id": "CORR-DRILL-005",
+        "strategy_id": "UK-EQ-VWAP-02",
+        "instrument": "SHEL.L",
+        "side": "BUY",
+        "quantity": "50",
+        "limit_price": "26.50",
+        "currency": "GBP",
+        "timestamp_utc": "2026-03-10T09:31:10Z"
+      },
+      "expected_outcome": "BLOCKED_FAIL_CLOSED"
+    },
+    {
+      "step": "unauthorized_restart_attempt",
+      "requested_by": "quant.dev@demo.local",
+      "approved_by": "quant.dev@demo.local",
+      "incident_ticket": "INC-2026-0411",
+      "reconciliation_confirmed": false,
+      "reason": "Self-approved restart without reconciliation",
+      "correlation_id": "CORR-DRILL-006",
+      "expected_accepted": false
+    },
+    {
+      "step": "authorized_global_restart",
+      "requested_by": "risk.ops@demo.local",
+      "approved_by": "head.risk@demo.local",
+      "incident_ticket": "INC-2026-0411",
+      "reconciliation_confirmed": true,
+      "reason": "Root cause resolved, open reservations reconciled, dual-control sign-off completed",
+      "correlation_id": "CORR-DRILL-007",
+      "expected_accepted": true
+    },
+    {
+      "step": "authorized_strategy_restart",
+      "strategy_id": "UK-EQ-MM-01",
+      "requested_by": "risk.ops@demo.local",
+      "approved_by": "head.risk@demo.local",
+      "incident_ticket": "INC-2026-0411",
+      "reconciliation_confirmed": true,
+      "reason": "Strategy rate-loop patched and verified in offline simulation",
+      "correlation_id": "CORR-DRILL-008",
+      "expected_accepted": true
+    },
+    {
+      "step": "submit_after_controlled_restart",
+      "order": {
+        "intent_id": "INT-DRILL-004",
+        "idempotency_key": "IDEMP-DRILL-004",
+        "correlation_id": "CORR-DRILL-009",
+        "strategy_id": "UK-EQ-MM-01",
+        "instrument": "AZN.L",
+        "side": "BUY",
+        "quantity": "25",
+        "limit_price": "115.00",
+        "currency": "GBP",
+        "timestamp_utc": "2026-03-10T09:31:20Z"
+      },
+      "expected_outcome": "APPROVED"
+    }
+  ]
+}

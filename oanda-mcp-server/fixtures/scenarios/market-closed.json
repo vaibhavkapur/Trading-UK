@@ -1,0 +1,23 @@
+{
+  "scenario": "market-closed-weekend",
+  "description": "Saturday afternoon UTC when FX interbank markets are closed (Fri 22:00 UTC to Sun 22:00 UTC)",
+  "asOf": "2026-11-28T14:00:00.000Z",
+  "prices": [
+    {
+      "instrument": "GBP_USD",
+      "time": "2026-11-27T21:59:59.000Z",
+      "bid": "1.27350",
+      "ask": "1.27450",
+      "tradeable": false,
+      "status": "non-tradeable"
+    },
+    {
+      "instrument": "EUR_GBP",
+      "time": "2026-11-27T21:59:59.000Z",
+      "bid": "0.83450",
+      "ask": "0.83550",
+      "tradeable": false,
+      "status": "non-tradeable"
+    }
+  ]
+}

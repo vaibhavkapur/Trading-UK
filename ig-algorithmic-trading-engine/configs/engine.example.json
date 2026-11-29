@@ -1,0 +1,55 @@
+{
+  "config_version": "2026.11.01-demo-v1",
+  "environment": "offline_mock",
+  "account_currency": "GBP",
+  "base_url": "mock://demo-api.ig.com/gateway/deal",
+  "stream_url": "mock://demo-apd.marketdatasystems.com",
+  "allowed_demo_hosts": [
+    "demo-api.ig.com",
+    "demo-apd.marketdatasystems.com",
+    "localhost",
+    "127.0.0.1"
+  ],
+  "session": {
+    "auth_mode": "oauth_v3",
+    "token_ttl_seconds": 60,
+    "refresh_skew_seconds": 10
+  },
+  "streaming": {
+    "max_quote_age_seconds": 5,
+    "reconnect_base_delay_seconds": 0.5,
+    "reconnect_max_delay_seconds": 8.0,
+    "max_reconnect_attempts": 5
+  },
+  "risk": {
+    "require_stop_loss": true,
+    "allow_close_on_edits_only": true,
+    "max_single_order_notional_gbp": "250000.00",
+    "max_instrument_exposure_gbp": "300000.00",
+    "max_total_gross_exposure_gbp": "500000.00",
+    "max_risk_per_trade_gbp": "1500.00",
+    "max_risk_per_trade_pct_equity": "3.00",
+    "max_margin_utilization_pct": "50.00",
+    "max_open_positions": 5
+  },
+  "confirmation": {
+    "poll_timeout_seconds": 5.0,
+    "poll_interval_seconds": 0.25,
+    "max_poll_attempts": 5
+  },
+  "strategy": {
+    "name": "sma_crossover_v1",
+    "epic": "CS.D.GBPUSD.MINI.IP",
+    "fast_window": 3,
+    "slow_window": 6,
+    "order_size": "2.0",
+    "stop_distance_points": "25.0",
+    "limit_distance_points": "50.0",
+    "guaranteed_stop": false
+  },
+  "fx_rates_to_gbp": {
+    "GBP": "1.000000",
+    "USD": "0.785000",
+    "EUR": "0.855000"
+  }
+}

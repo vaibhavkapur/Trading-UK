@@ -1,0 +1,58 @@
+[
+  {
+    "id": "AZN.L",
+    "isin": "GB0009895292",
+    "asset_class": "UK_EQUITY",
+    "default_quote_ccy": "GBX",
+    "settlement_ccy": "GBP",
+    "tick_size": "1.000000",
+    "lot_size": 1,
+    "min_order_qty": 10,
+    "min_notional": "100.000000",
+    "buy_tax_bps": 50,
+    "primary_venue": "XLON",
+    "eligible_venues": ["XLON", "CHIX", "TRQX"]
+  },
+  {
+    "id": "SAP.DE",
+    "isin": "DE0007164600",
+    "asset_class": "EU_EQUITY",
+    "default_quote_ccy": "EUR",
+    "settlement_ccy": "EUR",
+    "tick_size": "0.020000",
+    "lot_size": 1,
+    "min_order_qty": 5,
+    "min_notional": "100.000000",
+    "buy_tax_bps": 0,
+    "primary_venue": "XETR",
+    "eligible_venues": ["XETR", "CHIX", "TRQX"]
+  },
+  {
+    "id": "EUR/GBP",
+    "isin": "FX-EURGBP-SPOT",
+    "asset_class": "FX_SPOT",
+    "default_quote_ccy": "GBP",
+    "settlement_ccy": "GBP",
+    "tick_size": "0.000050",
+    "lot_size": 1000,
+    "min_order_qty": 10000,
+    "min_notional": "1000.000000",
+    "buy_tax_bps": 0,
+    "primary_venue": "EBSX",
+    "eligible_venues": ["EBSX", "LMAX", "CURX"]
+  },
+  {
+    "id": "UKT-4.25-2034",
+    "isin": "GB00BPCJD880",
+    "asset_class": "GOVT_BOND",
+    "default_quote_ccy": "GBP",
+    "settlement_ccy": "GBP",
+    "tick_size": "0.010000",
+    "lot_size": 100,
+    "min_order_qty": 100,
+    "min_notional": "1000.000000",
+    "buy_tax_bps": 0,
+    "primary_venue": "XLON",
+    "eligible_venues": ["XLON", "TRWB", "BTEC"]
+  }
+]

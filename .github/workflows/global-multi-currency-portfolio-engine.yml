@@ -1,0 +1,34 @@
+name: Global Multi-Currency Portfolio Engine
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "global-multi-currency-portfolio-engine/**"
+      - ".github/workflows/global-multi-currency-portfolio-engine.yml"
+  pull_request:
+    paths:
+      - "global-multi-currency-portfolio-engine/**"
+      - ".github/workflows/global-multi-currency-portfolio-engine.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: global-multi-currency-portfolio-engine
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit, integration, failure-mode, and property-based tests
+        run: ./scripts/run_tests.sh
+      - name: Run offline multi-currency portfolio demo and verify audit exports
+        run: ./scripts/run_demo.sh --output-dir /tmp/portfolio-engine-ci

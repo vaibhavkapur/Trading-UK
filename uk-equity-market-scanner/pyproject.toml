@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uk-equity-market-scanner"
+version = "0.1.0"
+description = "Offline-first UK equity screening and alert platform with point-in-time fundamentals, price freshness checks, and exact GBX/GBP normalization."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+api = [
+    "fastapi>=0.110.0",
+    "uvicorn>=0.29.0",
+]
+analytics = [
+    "duckdb>=0.10.0",
+]
+ui = [
+    "streamlit>=1.35.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+uk-equity-scanner = "uk_equity_scanner.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v"

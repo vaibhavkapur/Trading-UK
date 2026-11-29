@@ -1,0 +1,192 @@
+{
+  "schema_source": "Trading 212 Public API v0 (demo.trading212.com) documented payload contracts",
+  "pinned_version": "v0-2026-11",
+  "endpoints": {
+    "GET /api/v0/equity/account/info": {
+      "required_keys": ["id", "currencyCode"],
+      "sample": {
+        "id": 90123456,
+        "currencyCode": "GBP"
+      }
+    },
+    "GET /api/v0/equity/account/cash": {
+      "required_keys": ["free", "total", "ppl", "result", "invested", "pieCash", "blocked"],
+      "sample": {
+        "free": 5327.78,
+        "total": 10147.88,
+        "ppl": 137.10,
+        "result": 0.00,
+        "invested": 4183.00,
+        "pieCash": 0.00,
+        "blocked": 500.00
+      }
+    },
+    "GET /api/v0/equity/metadata/instruments": {
+      "item_required_keys": [
+        "ticker",
+        "type",
+        "workingScheduleId",
+        "isin",
+        "currencyCode",
+        "name",
+        "shortName",
+        "minTradeQuantity",
+        "maxOpenQuantity",
+        "addedOn"
+      ],
+      "sample": [
+        {
+          "ticker": "AZNl_EQ",
+          "type": "STOCK",
+          "workingScheduleId": 10,
+          "isin": "GB0009895292",
+          "currencyCode": "GBX",
+          "name": "AstraZeneca PLC",
+          "shortName": "AZN",
+          "minTradeQuantity": 0.001,
+          "maxOpenQuantity": 10000,
+          "addedOn": "2019-04-24T08:00:00Z"
+        }
+      ]
+    },
+    "GET /api/v0/equity/metadata/exchanges": {
+      "item_required_keys": ["id", "name", "workingSchedules"],
+      "sample": [
+        {
+          "id": 1,
+          "name": "London Stock Exchange",
+          "workingSchedules": [
+            {
+              "id": 10,
+              "timeEvents": [
+                {"date": "2026-11-28T08:00:00Z", "type": "OPEN"},
+                {"date": "2026-11-28T16:30:00Z", "type": "CLOSE"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "GET /api/v0/equity/portfolio": {
+      "item_required_keys": [
+        "ticker",
+        "quantity",
+        "averagePrice",
+        "currentPrice",
+        "ppl",
+        "fxPpl",
+        "initialFillDate",
+        "frontend",
+        "maxBuy",
+        "maxSell",
+        "pieQuantity"
+      ],
+      "sample": [
+        {
+          "ticker": "VUAGl_EQ",
+          "quantity": 20,
+          "averagePrice": 82.50,
+          "currentPrice": 85.25,
+          "ppl": 55.00,
+          "fxPpl": 0.00,
+          "initialFillDate": "2026-11-10T09:15:00Z",
+          "frontend": "API",
+          "maxBuy": 49980,
+          "maxSell": 20,
+          "pieQuantity": 0
+        }
+      ]
+    },
+    "POST /api/v0/equity/orders/limit": {
+      "required_keys": [
+        "id",
+        "strategy",
+        "type",
+        "ticker",
+        "quantity",
+        "filledQuantity",
+        "limitPrice",
+        "status",
+        "timeValidity",
+        "creationTime"
+      ],
+      "sample": {
+        "id": 700001,
+        "strategy": "QUANTITY",
+        "type": "LIMIT",
+        "ticker": "VWRPl_EQ",
+        "quantity": 5,
+        "filledQuantity": 0,
+        "value": null,
+        "filledValue": null,
+        "limitPrice": 100.00,
+        "stopPrice": null,
+        "status": "NEW",
+        "timeValidity": "GOOD_TILL_CANCEL",
+        "creationTime": "2026-11-28T09:05:00Z"
+      }
+    },
+    "GET /api/v0/equity/history/orders": {
+      "required_keys": ["items", "nextPagePath"],
+      "sample": {
+        "items": [
+          {
+            "id": 600002,
+            "type": "MARKET",
+            "ticker": "AZNl_EQ",
+            "orderedQuantity": 10,
+            "filledQuantity": 10,
+            "fillPrice": 11200.00,
+            "fillCost": 1120.00,
+            "fillCurrency": "GBP",
+            "status": "FILLED",
+            "dateCreated": "2026-11-12T10:29:59Z",
+            "dateExecuted": "2026-11-12T10:30:00Z",
+            "dateModified": "2026-11-12T10:30:00Z",
+            "taxes": [
+              {
+                "fillId": "fill-600002",
+                "name": "STAMP_DUTY",
+                "quantity": -5.60,
+                "timeCharged": "2026-11-12T10:30:00Z"
+              }
+            ]
+          }
+        ],
+        "nextPagePath": null
+      }
+    },
+    "GET /api/v0/equity/history/dividends": {
+      "required_keys": ["items", "nextPagePath"],
+      "sample": {
+        "items": [
+          {
+            "ticker": "AZNl_EQ",
+            "reference": "div-2026-11-20-azn",
+            "quantity": 10,
+            "amount": 18.50,
+            "grossAmountPerShare": 1.85,
+            "amountInEuro": 21.64,
+            "paidOn": "2026-11-20T08:00:00Z",
+            "type": "ORDINARY"
+          }
+        ],
+        "nextPagePath": null
+      }
+    },
+    "GET /api/v0/equity/history/transactions": {
+      "required_keys": ["items", "nextPagePath"],
+      "sample": {
+        "items": [
+          {
+            "type": "DEPOSIT",
+            "amount": 10000.00,
+            "reference": "dep-2026-11-01-init",
+            "dateTime": "2026-11-01T08:00:00Z"
+          }
+        ],
+        "nextPagePath": null
+      }
+    }
+  }
+}

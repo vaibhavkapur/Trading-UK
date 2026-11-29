@@ -1,0 +1,102 @@
+{
+  "config_version": "2026.11.1-official-template",
+  "mode": "official_readonly",
+  "base_currency": "GBP",
+  "timezone": "UTC",
+  "clock_override_utc": null,
+  "transport": {
+    "endpoint_url": "https://api.ibkr.com/mcp/v1",
+    "timeout_seconds": 15.0,
+    "allow_insecure_localhost": false,
+    "require_tls": true
+  },
+  "auth": {
+    "required_scopes": [
+      "portfolio:read",
+      "marketdata:read",
+      "research:read"
+    ],
+    "forbidden_scopes": [
+      "orders:write",
+      "orders:execute",
+      "funds:transfer",
+      "account:admin"
+    ],
+    "token_env_var": "IBKR_MCP_ACCESS_TOKEN",
+    "session_ttl_seconds": 900,
+    "require_user_mediated_consent": true
+  },
+  "allowlisted_tools": {
+    "ibkr_get_account_summary": {
+      "schema_version": "1.0.0",
+      "read_only": true,
+      "required_arguments": ["account_id"],
+      "allowed_arguments": ["account_id"],
+      "required_response_fields": [
+        "account_id",
+        "base_currency",
+        "net_liquidation",
+        "cash_balance",
+        "as_of_utc"
+      ]
+    },
+    "ibkr_get_positions": {
+      "schema_version": "1.0.0",
+      "read_only": true,
+      "required_arguments": ["account_id"],
+      "allowed_arguments": ["account_id"],
+      "required_response_fields": [
+        "account_id",
+        "positions",
+        "as_of_utc"
+      ]
+    },
+    "ibkr_get_market_snapshots": {
+      "schema_version": "1.0.0",
+      "read_only": true,
+      "required_arguments": ["symbols"],
+      "allowed_arguments": ["symbols", "base_currency"],
+      "required_response_fields": [
+        "snapshots",
+        "fx_rates_to_base",
+        "base_currency",
+        "as_of_utc"
+      ]
+    },
+    "ibkr_get_security_research": {
+      "schema_version": "1.0.0",
+      "read_only": true,
+      "required_arguments": ["symbols"],
+      "allowed_arguments": ["symbols"],
+      "required_response_fields": [
+        "items",
+        "as_of_utc"
+      ]
+    }
+  },
+  "risk_policy": {
+    "max_single_name_weight": "0.2000",
+    "max_sector_weight": "0.3500",
+    "min_cash_weight": "0.0300",
+    "max_hhi": "0.2000",
+    "max_data_age_seconds": 300,
+    "max_single_order_notional_gbp": "25000.00",
+    "max_total_turnover_weight": "0.3500",
+    "paper_only": true,
+    "allow_live_orders": false,
+    "allow_model_approval": false,
+    "diversifier_symbol": "VWRL.L",
+    "allowed_currencies": ["GBP", "USD", "EUR"],
+    "allowed_rebalance_symbols": [
+      "AZN.L",
+      "SHEL.L",
+      "HSBA.L",
+      "ULVR.L",
+      "MSFT",
+      "ASML.AS",
+      "VWRL.L",
+      "ISF.L"
+    ]
+  },
+  "fixtures": null
+}

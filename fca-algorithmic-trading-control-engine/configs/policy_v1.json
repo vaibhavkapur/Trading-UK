@@ -1,0 +1,55 @@
+{
+  "policy_version": "2026.01.0-v1",
+  "effective_utc": "2026-01-15T08:00:00Z",
+  "base_currency": "GBP",
+  "rounding_mode": "ROUND_HALF_EVEN",
+  "max_quote_age_seconds": 5,
+  "global_max_gross_notional_gbp": "250000.00",
+  "global_max_messages_per_window": 25,
+  "rate_limit_window_seconds": 10,
+  "default_price_collar_bps": "250",
+  "restricted_instruments": [
+    "EMBARGO.L",
+    "SANCTIONED.L",
+    "RESTRICTED-ETF.L"
+  ],
+  "strategy_limits": {
+    "UK-EQ-MM-01": {
+      "max_order_quantity": "1000",
+      "max_order_notional_gbp": "50000.00",
+      "max_gross_notional_gbp": "120000.00",
+      "price_collar_bps": "150",
+      "max_messages_per_window": 6,
+      "allowed_instruments": [
+        "AZN.L",
+        "HSBA.L",
+        "SHEL.L",
+        "ULVR.L",
+        "BARC.L"
+      ]
+    },
+    "UK-EQ-VWAP-02": {
+      "max_order_quantity": "2500",
+      "max_order_notional_gbp": "75000.00",
+      "max_gross_notional_gbp": "150000.00",
+      "price_collar_bps": "200",
+      "max_messages_per_window": 8,
+      "allowed_instruments": [
+        "AZN.L",
+        "HSBA.L",
+        "SHEL.L",
+        "ULVR.L",
+        "LLOY.L"
+      ]
+    }
+  },
+  "change_approval": {
+    "change_id": "CHG-2026-0001",
+    "requested_by": "quant.dev@demo.local",
+    "approved_by": "risk.officer@demo.local",
+    "approved_utc": "2026-01-14T16:30:00Z",
+    "ticket_ref": "CTRL-101",
+    "test_evidence_ref": "ci-build-2026-01-14-pass",
+    "summary": "Initial baseline pre-trade limits for offline UK equity simulation strategies."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "fixtureVersion": "1.0.0",
+  "source": "synthetic-saxo-sim-fixtures",
+  "asOfUtc": "2026-11-28T10:00:00Z",
+  "accounts": [
+    {
+      "accountKey": "SIM-UK-MULTI-001",
+      "accountId": "1001001",
+      "clientKey": "SIM-CLIENT-001",
+      "displayName": "UK Multi-Asset SIM",
+      "accountType": "Normal",
+      "environment": "SIM",
+      "currency": "GBP",
+      "active": true,
+      "cashBalance": "85420.50",
+      "totalValue": "119685.75",
+      "marginAvailableForTrading": "78210.25",
+      "marginUsedByCurrentPositions": "7210.25",
+      "unrealizedMarginProfitLoss": "1245.40",
+      "collateralAvailable": "92400.00",
+      "currencyPrecision": 2,
+      "simSupport": {
+        "realtimeExchangeQuotes": "UNAVAILABLE_IN_SIM_DEFAULT",
+        "delayedIndicativeQuotes": "PARTIAL",
+        "historicalPerformanceReporting": "NOT_AVAILABLE_IN_SIM",
+        "taxAndCorporateActionStatements": "NOT_AVAILABLE_IN_SIM",
+        "streamingSubscriptions": "OPTIONAL_SIM_ONLY",
+        "notes": "Saxo SIM accounts omit several production reporting endpoints and live Level-1 exchange feeds without explicit licensing."
+      }
+    },
+    {
+      "accountKey": "SIM-UK-EQUITY-002",
+      "accountId": "1001002",
+      "clientKey": "SIM-CLIENT-001",
+      "displayName": "UK Equity & ETF SIM",
+      "accountType": "EquityOnlySim",
+      "environment": "SIM",
+      "currency": "GBP",
+      "active": true,
+      "cashBalance": "42150.00",
+      "totalValue": "67890.00",
+      "marginAvailableForTrading": "42150.00",
+      "marginUsedByCurrentPositions": "0.00",
+      "unrealizedMarginProfitLoss": "640.00",
+      "collateralAvailable": "42150.00",
+      "currencyPrecision": 2,
+      "simSupport": {
+        "realtimeExchangeQuotes": "UNAVAILABLE_IN_SIM_DEFAULT",
+        "delayedIndicativeQuotes": "PARTIAL",
+        "historicalPerformanceReporting": "NOT_AVAILABLE_IN_SIM",
+        "taxAndCorporateActionStatements": "NOT_AVAILABLE_IN_SIM",
+        "streamingSubscriptions": "DISABLED",
+        "notes": "Read-mostly equity/ETF research SIM account. Demo execution restricted by local capability policy."
+      }
+    }
+  ]
+}

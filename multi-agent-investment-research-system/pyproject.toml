@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-agent-investment-research-system"
+version = "0.1.0"
+description = "Offline-first multi-agent UK equity investment research workflow with immutable point-in-time evidence, deterministic Decimal financial analysis, sceptic challenge, and adversarial document defenses."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+api = [
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "pydantic>=2.6",
+]
+db = [
+    "duckdb>=0.10",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+uk-research = "investment_research.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

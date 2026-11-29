@@ -1,0 +1,182 @@
+[
+  {
+    "venue_id": "XLON",
+    "name": "London Stock Exchange (SETS)",
+    "supported_assets": ["UK_EQUITY", "GOVT_BOND"],
+    "supported_order_types": ["LIMIT", "IOC", "FOK"],
+    "initial_status": "OPEN",
+    "one_way_latency_us": 420,
+    "jitter_us": 35,
+    "max_participation_bps": 10000,
+    "allows_short_sell": true,
+    "min_child_notional": "100.000000",
+    "stamp_duty_exempt": true,
+    "fee_schedule": {
+      "taker_hundredths_bps": 45,
+      "maker_hundredths_bps": 0,
+      "clearing_hundredths_bps": 10,
+      "fixed_ticket_fee": "0.500000",
+      "fee_ccy": "GBP"
+    }
+  },
+  {
+    "venue_id": "CHIX",
+    "name": "Cboe Europe DXE",
+    "supported_assets": ["UK_EQUITY", "EU_EQUITY"],
+    "supported_order_types": ["LIMIT", "IOC", "FOK"],
+    "initial_status": "OPEN",
+    "one_way_latency_us": 260,
+    "jitter_us": 20,
+    "max_participation_bps": 10000,
+    "allows_short_sell": true,
+    "min_child_notional": "100.000000",
+    "stamp_duty_exempt": true,
+    "fee_schedule": {
+      "taker_hundredths_bps": 30,
+      "maker_hundredths_bps": 0,
+      "clearing_hundredths_bps": 8,
+      "fixed_ticket_fee": "0.250000",
+      "fee_ccy": "GBP"
+    }
+  },
+  {
+    "venue_id": "TRQX",
+    "name": "Turquoise Europe Lit",
+    "supported_assets": ["UK_EQUITY", "EU_EQUITY"],
+    "supported_order_types": ["LIMIT", "IOC"],
+    "initial_status": "OPEN",
+    "one_way_latency_us": 310,
+    "jitter_us": 25,
+    "max_participation_bps": 10000,
+    "allows_short_sell": true,
+    "min_child_notional": "100.000000",
+    "stamp_duty_exempt": true,
+    "fee_schedule": {
+      "taker_hundredths_bps": 25,
+      "maker_hundredths_bps": 0,
+      "clearing_hundredths_bps": 8,
+      "fixed_ticket_fee": "0.200000",
+      "fee_ccy": "GBP"
+    }
+  },
+  {
+    "venue_id": "XETR",
+    "name": "Deutsche Boerse Xetra",
+    "supported_assets": ["EU_EQUITY"],
+    "supported_order_types": ["LIMIT", "IOC", "FOK"],
+    "initial_status": "OPEN",
+    "one_way_latency_us": 680,
+    "jitter_us": 45,
+    "max_participation_bps": 10000,
+    "allows_short_sell": true,
+    "min_child_notional": "100.000000",
+    "stamp_duty_exempt": true,
+    "fee_schedule": {
+      "taker_hundredths_bps": 48,
+      "maker_hundredths_bps": 0,
+      "clearing_hundredths_bps": 12,
+      "fixed_ticket_fee": "0.600000",
+      "fee_ccy": "EUR"
+    }
+  },
+  {
+    "venue_id": "EBSX",
+    "name": "EBS Market FX Spot",
+    "supported_assets": ["FX_SPOT"],
+    "supported_order_types": ["LIMIT", "IOC", "FOK"],
+    "initial_status": "OPEN",
+    "one_way_latency_us": 350,
+    "jitter_us": 30,
+    "max_participation_bps": 10000,
+    "allows_short_sell": true,
+    "min_child_notional": "1000.000000",
+    "stamp_duty_exempt": true,
+    "fee_schedule": {
+      "taker_hundredths_bps": 20,
+      "maker_hundredths_bps": 0,
+      "clearing_hundredths_bps": 2,
+      "fixed_ticket_fee": "0.000000",
+      "fee_ccy": "GBP"
+    }
+  },
+  {
+    "venue_id": "LMAX",
+    "name": "LMAX Institutional FX",
+    "supported_assets": ["FX_SPOT"],
+    "supported_order_types": ["LIMIT", "IOC"],
+    "initial_status": "OPEN",
+    "one_way_latency_us": 190,
+    "jitter_us": 15,
+    "max_participation_bps": 10000,
+    "allows_short_sell": true,
+    "min_child_notional": "1000.000000",
+    "stamp_duty_exempt": true,
+    "fee_schedule": {
+      "taker_hundredths_bps": 12,
+      "maker_hundredths_bps": 0,
+      "clearing_hundredths_bps": 2,
+      "fixed_ticket_fee": "0.000000",
+      "fee_ccy": "GBP"
+    }
+  },
+  {
+    "venue_id": "CURX",
+    "name": "Currenex Institutional FX",
+    "supported_assets": ["FX_SPOT"],
+    "supported_order_types": ["LIMIT", "IOC"],
+    "initial_status": "OPEN",
+    "one_way_latency_us": 480,
+    "jitter_us": 40,
+    "max_participation_bps": 10000,
+    "allows_short_sell": true,
+    "min_child_notional": "1000.000000",
+    "stamp_duty_exempt": true,
+    "fee_schedule": {
+      "taker_hundredths_bps": 25,
+      "maker_hundredths_bps": 0,
+      "clearing_hundredths_bps": 3,
+      "fixed_ticket_fee": "0.000000",
+      "fee_ccy": "GBP"
+    }
+  },
+  {
+    "venue_id": "TRWB",
+    "name": "Tradeweb Institutional Gilts",
+    "supported_assets": ["GOVT_BOND"],
+    "supported_order_types": ["LIMIT", "IOC"],
+    "initial_status": "OPEN",
+    "one_way_latency_us": 600,
+    "jitter_us": 50,
+    "max_participation_bps": 10000,
+    "allows_short_sell": true,
+    "min_child_notional": "1000.000000",
+    "stamp_duty_exempt": true,
+    "fee_schedule": {
+      "taker_hundredths_bps": 15,
+      "maker_hundredths_bps": 0,
+      "clearing_hundredths_bps": 5,
+      "fixed_ticket_fee": "1.500000",
+      "fee_ccy": "GBP"
+    }
+  },
+  {
+    "venue_id": "BTEC",
+    "name": "BrokerTec Sovereign CLOB",
+    "supported_assets": ["GOVT_BOND"],
+    "supported_order_types": ["LIMIT", "IOC", "FOK"],
+    "initial_status": "OPEN",
+    "one_way_latency_us": 290,
+    "jitter_us": 20,
+    "max_participation_bps": 10000,
+    "allows_short_sell": true,
+    "min_child_notional": "1000.000000",
+    "stamp_duty_exempt": true,
+    "fee_schedule": {
+      "taker_hundredths_bps": 10,
+      "maker_hundredths_bps": 0,
+      "clearing_hundredths_bps": 4,
+      "fixed_ticket_fee": "1.000000",
+      "fee_ccy": "GBP"
+    }
+  }
+]

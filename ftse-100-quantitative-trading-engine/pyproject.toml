@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ftse-100-quantitative-trading-engine"
+version = "0.1.0"
+description = "Offline-first systematic UK large-cap quantitative research and backtesting engine with point-in-time index membership, corporate actions, realistic UK transaction costs, and walk-forward validation."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+analytics = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "duckdb>=0.10",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+ftse-quant = "ftse_quant.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v"

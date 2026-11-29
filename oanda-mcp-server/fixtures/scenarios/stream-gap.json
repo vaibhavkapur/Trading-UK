@@ -1,0 +1,74 @@
+{
+  "scenario": "transaction-stream-gap",
+  "description": "Simulated transaction delta missing IDs 1007 and 1008 between 1006 and 1009",
+  "deltaTransactions": [
+    {
+      "id": "1006",
+      "time": "2026-11-26T10:31:00.000Z",
+      "type": "DAILY_FINANCING",
+      "instrument": "GBP_USD",
+      "pl": "-0.42",
+      "accountBalance": "24999.58",
+      "reason": "DAILY_FINANCING",
+      "comment": "Overnight swap adjustment"
+    },
+    {
+      "id": "1009",
+      "time": "2026-11-26T10:32:10.000Z",
+      "type": "ORDER_FILL",
+      "instrument": "GBP_USD",
+      "units": "2000",
+      "price": "1.27420",
+      "pl": "0.00",
+      "accountBalance": "24999.58",
+      "reason": "MARKET_ORDER",
+      "clientOrderId": "reconciled-order-1009",
+      "comment": "Order filled during stream disconnect"
+    }
+  ],
+  "fullSnapshotTransactions": [
+    {
+      "id": "1006",
+      "time": "2026-11-26T10:31:00.000Z",
+      "type": "DAILY_FINANCING",
+      "instrument": "GBP_USD",
+      "pl": "-0.42",
+      "accountBalance": "24999.58",
+      "reason": "DAILY_FINANCING",
+      "comment": "Overnight swap adjustment"
+    },
+    {
+      "id": "1007",
+      "time": "2026-11-26T10:31:30.000Z",
+      "type": "MARKET_ORDER",
+      "instrument": "GBP_USD",
+      "units": "2000",
+      "accountBalance": "24999.58",
+      "reason": "CLIENT_ORDER",
+      "clientOrderId": "reconciled-order-1009",
+      "comment": "Practice order accepted"
+    },
+    {
+      "id": "1008",
+      "time": "2026-11-26T10:31:31.000Z",
+      "type": "ORDER_CLIENT_EXTENSIONS_MODIFY",
+      "accountBalance": "24999.58",
+      "reason": "CLIENT_ORDER",
+      "clientOrderId": "reconciled-order-1009",
+      "comment": "Correlation tag attached"
+    },
+    {
+      "id": "1009",
+      "time": "2026-11-26T10:32:10.000Z",
+      "type": "ORDER_FILL",
+      "instrument": "GBP_USD",
+      "units": "2000",
+      "price": "1.27420",
+      "pl": "0.00",
+      "accountBalance": "24999.58",
+      "reason": "MARKET_ORDER",
+      "clientOrderId": "reconciled-order-1009",
+      "comment": "Order filled during stream disconnect"
+    }
+  ]
+}

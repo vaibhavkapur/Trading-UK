@@ -1,0 +1,40 @@
+name: GBP Foreign Exchange Trading Engine
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "gbp-foreign-exchange-trading-engine/**"
+      - ".github/workflows/gbp-foreign-exchange-trading-engine.yml"
+  pull_request:
+    paths:
+      - "gbp-foreign-exchange-trading-engine/**"
+      - ".github/workflows/gbp-foreign-exchange-trading-engine.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-demo:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: gbp-foreign-exchange-trading-engine
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run unit, replay, and integration tests
+        run: ./scripts/run_tests.sh
+
+      - name: Run offline synthetic demo
+        run: ./scripts/run_demo.sh

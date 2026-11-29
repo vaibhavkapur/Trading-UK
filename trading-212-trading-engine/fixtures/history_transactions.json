@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "type": "DEPOSIT",
+      "amount": 10000.00,
+      "reference": "dep-2026-11-01-init",
+      "dateTime": "2026-11-01T08:00:00Z"
+    }
+  ],
+  "nextPagePath": null
+}

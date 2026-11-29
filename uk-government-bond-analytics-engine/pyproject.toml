@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uk-government-bond-analytics-engine"
+version = "0.1.0"
+description = "Offline-first UK conventional gilt pricing, GBP yield curve bootstrapping, key-rate risk analytics, and scenario sensitivity engine."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+scientific = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "pandas>=2.0",
+]
+quantlib = [
+    "QuantLib>=1.33",
+]
+api = [
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "pydantic>=2.6",
+]
+dashboard = [
+    "streamlit>=1.32",
+]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+gilt-analytics = "gilt_analytics.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v"

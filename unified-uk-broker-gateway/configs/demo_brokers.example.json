@@ -1,0 +1,69 @@
+{
+  "config_version": "1.0.0-demo-template",
+  "environment": "demo_only",
+  "allow_live_brokers": false,
+  "base_currency": "GBP",
+  "storage": {
+    "backend": "sqlite",
+    "sqlite_path": "./gateway_demo.sqlite3",
+    "postgres_dsn_env": "GATEWAY_POSTGRES_DSN"
+  },
+  "risk_limits": {
+    "max_order_notional_gbp": "10000.00",
+    "max_order_quantity": "50000",
+    "max_quote_age_seconds": 5,
+    "price_collar_bps": 300
+  },
+  "circuit_breaker": {
+    "failure_threshold": 2,
+    "recovery_timeout_seconds": 30,
+    "half_open_max_probes": 1
+  },
+  "reconciliation": {
+    "cash_tolerance_gbp": "0.01",
+    "quantity_tolerance": "0.000001"
+  },
+  "brokers": {
+    "ibkr": {
+      "enabled": true,
+      "mode": "fixture",
+      "endpoint": "http://127.0.0.1:7497",
+      "account_id": "DU-IBKR-DEMO",
+      "credential_env": "IBKR_DEMO_TOKEN",
+      "credential_ttl_seconds": 3600
+    },
+    "trading212": {
+      "enabled": true,
+      "mode": "fixture",
+      "endpoint": "https://demo.trading212.com/api/v0",
+      "account_id": "T212-DEMO",
+      "credential_env": "T212_DEMO_API_KEY",
+      "credential_ttl_seconds": 3600
+    },
+    "ig": {
+      "enabled": true,
+      "mode": "fixture",
+      "endpoint": "https://demo-api.ig.com/gateway/deal",
+      "account_id": "IG-DEMO",
+      "credential_env": "IG_DEMO_API_KEY",
+      "credential_ttl_seconds": 3600
+    },
+    "saxo": {
+      "enabled": true,
+      "mode": "fixture",
+      "endpoint": "https://gateway.saxobank.com/sim/openapi",
+      "account_id": "SAXO-SIM",
+      "credential_env": "SAXO_SIM_TOKEN",
+      "credential_ttl_seconds": 1200
+    },
+    "oanda": {
+      "enabled": true,
+      "mode": "fixture",
+      "endpoint": "https://api-fxpractice.oanda.com/v3",
+      "account_id": "OANDA-PRACTICE",
+      "credential_env": "OANDA_PRACTICE_TOKEN",
+      "credential_ttl_seconds": 3600
+    }
+  },
+  "fixtures_dir": "fixtures"
+}

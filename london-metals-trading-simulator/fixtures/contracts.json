@@ -1,0 +1,46 @@
+{
+  "provenance": {
+    "source": "Synthetic LME-inspired contract metadata (verify official exchange specs before any real use)",
+    "as_of_utc": "2026-06-15T09:00:00Z",
+    "revision": "rev-2026-06-15-01",
+    "licence": "MIT (original synthetic fixtures)"
+  },
+  "contracts": [
+    {
+      "symbol": "CU_SYN",
+      "name": "Synthetic Grade A Copper Forward",
+      "inspired_by": "LME Copper (simplified synthetic specification)",
+      "currency": "USD",
+      "tonnes_per_lot": 25,
+      "tick_size": "0.50",
+      "reference_cash_price": "9400.00",
+      "default_half_spread": "2.00",
+      "warehouse_rent_per_tonne_day": "0.55",
+      "exchange_certified": false
+    },
+    {
+      "symbol": "AL_SYN",
+      "name": "Synthetic Primary Aluminium Forward",
+      "inspired_by": "LME Primary Aluminium (simplified synthetic specification)",
+      "currency": "USD",
+      "tonnes_per_lot": 25,
+      "tick_size": "0.50",
+      "reference_cash_price": "2480.00",
+      "default_half_spread": "1.50",
+      "warehouse_rent_per_tonne_day": "0.62",
+      "exchange_certified": false
+    },
+    {
+      "symbol": "NI_SYN",
+      "name": "Synthetic Primary Nickel Forward",
+      "inspired_by": "LME Nickel (simplified synthetic specification)",
+      "currency": "USD",
+      "tonnes_per_lot": 6,
+      "tick_size": "5.00",
+      "reference_cash_price": "17200.00",
+      "default_half_spread": "15.00",
+      "warehouse_rent_per_tonne_day": "0.70",
+      "exchange_certified": false
+    }
+  ]
+}

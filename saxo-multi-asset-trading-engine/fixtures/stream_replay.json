@@ -1,0 +1,100 @@
+{
+  "scenario": "fx_and_equity_stream_with_reset_and_reconnect",
+  "description": "Deterministic WebSocket frame sequence including normal deltas, a Saxo _resetsubscriptions control event, a dropped connection, snapshot re-sync, and post-reset deltas.",
+  "frames": [
+    {
+      "frame_type": "delta",
+      "reference_id": "sub-fx-gbpusd",
+      "uic": 31,
+      "asset_type": "FxSpot",
+      "sequence": 2,
+      "timestamp_utc": "2026-11-28T09:00:01Z",
+      "bid_updates": [{"price": "1.27390", "size": "1200000"}],
+      "ask_updates": [{"price": "1.27410", "size": "1500000"}]
+    },
+    {
+      "frame_type": "heartbeat",
+      "reference_id": "_heartbeat",
+      "timestamp_utc": "2026-11-28T09:00:02Z"
+    },
+    {
+      "frame_type": "delta",
+      "reference_id": "sub-fx-gbpusd",
+      "uic": 31,
+      "asset_type": "FxSpot",
+      "sequence": 3,
+      "timestamp_utc": "2026-11-28T09:00:03Z",
+      "bid_updates": [{"price": "1.27380", "size": "0"}],
+      "ask_updates": [{"price": "1.27400", "size": "900000"}]
+    },
+    {
+      "frame_type": "control_reset",
+      "reference_id": "_resetsubscriptions",
+      "target_reference_ids": ["sub-fx-gbpusd"],
+      "reason": "SIM backend state rollover",
+      "timestamp_utc": "2026-11-28T09:00:04Z",
+      "post_reset_snapshot": {
+        "uic": 31,
+        "asset_type": "FxSpot",
+        "currency": "USD",
+        "source": "SIM_REALTIME",
+        "is_synthetic": false,
+        "fixture_label": null,
+        "sequence": 10,
+        "timestamp_utc": "2026-11-28T09:00:05Z",
+        "bids": [
+          {"price": "1.27420", "size": "1500000"},
+          {"price": "1.27410", "size": "2500000"}
+        ],
+        "asks": [
+          {"price": "1.27440", "size": "1100000"},
+          {"price": "1.27450", "size": "2000000"}
+        ]
+      }
+    },
+    {
+      "frame_type": "delta",
+      "reference_id": "sub-fx-gbpusd",
+      "uic": 31,
+      "asset_type": "FxSpot",
+      "sequence": 11,
+      "timestamp_utc": "2026-11-28T09:00:06Z",
+      "bid_updates": [{"price": "1.27430", "size": "1800000"}],
+      "ask_updates": [{"price": "1.27440", "size": "950000"}]
+    },
+    {
+      "frame_type": "control_disconnect",
+      "reference_id": "_disconnect",
+      "reason": "Simulated WebSocket transport drop",
+      "timestamp_utc": "2026-11-28T09:00:07Z",
+      "post_reconnect_snapshot": {
+        "uic": 31,
+        "asset_type": "FxSpot",
+        "currency": "USD",
+        "source": "SIM_REALTIME",
+        "is_synthetic": false,
+        "fixture_label": null,
+        "sequence": 20,
+        "timestamp_utc": "2026-11-28T09:00:08Z",
+        "bids": [
+          {"price": "1.27450", "size": "1400000"},
+          {"price": "1.27440", "size": "2100000"}
+        ],
+        "asks": [
+          {"price": "1.27460", "size": "1300000"},
+          {"price": "1.27470", "size": "1900000"}
+        ]
+      }
+    },
+    {
+      "frame_type": "delta",
+      "reference_id": "sub-fx-gbpusd",
+      "uic": 31,
+      "asset_type": "FxSpot",
+      "sequence": 21,
+      "timestamp_utc": "2026-11-28T09:00:09Z",
+      "bid_updates": [{"price": "1.27450", "size": "1600000"}],
+      "ask_updates": [{"price": "1.27460", "size": "1100000"}]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "metadata": {
+    "source": "SYNTHETIC_CUSTODIAN_EOD",
+    "as_of": "2026-01-09T17:00:00Z",
+    "revision": "stmt-20260109-final",
+    "licence": "CC0-1.0 (Synthetic EOD custodian reconciliation statement)"
+  },
+  "settled_cash": {
+    "GBP": "33984.08",
+    "USD": "27504.62",
+    "EUR": "8143.00"
+  },
+  "pending_settlement_cash": {
+    "GBP": "5690.05",
+    "USD": "0.00",
+    "EUR": "0.00"
+  },
+  "positions": {
+    "AZN.L": "150",
+    "AAPL": "50",
+    "SAP.DE": "120"
+  }
+}

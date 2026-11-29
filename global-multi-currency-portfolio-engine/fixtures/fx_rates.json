@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "source": "BOE_SYNTHETIC_FX_SERIES",
+    "as_of": "2026-01-09T17:00:00Z",
+    "revision": "rev-2026.01.09-eod",
+    "licence": "CC0-1.0 (Synthetic FX quotes modelled on Bank of England statistical series structure; not live BoE data)",
+    "convention": "rate = units of quote_currency per 1 unit of base_currency; timestamps are UTC"
+  },
+  "rates": [
+    {"base_ccy": "GBP", "quote_ccy": "USD", "rate": "1.2500", "as_of": "2026-01-05T09:00:00Z", "source": "BOE_SYNTHETIC_FX", "revision": "1"},
+    {"base_ccy": "GBP", "quote_ccy": "EUR", "rate": "1.1800", "as_of": "2026-01-05T09:00:00Z", "source": "BOE_SYNTHETIC_FX", "revision": "1"},
+    {"base_ccy": "EUR", "quote_ccy": "CHF", "rate": "0.9400", "as_of": "2026-01-05T09:00:00Z", "source": "ECB_SYNTHETIC_FX", "revision": "1"},
+
+    {"base_ccy": "GBP", "quote_ccy": "USD", "rate": "1.2450", "as_of": "2026-01-05T17:00:00Z", "source": "BOE_SYNTHETIC_FX", "revision": "1"},
+    {"base_ccy": "GBP", "quote_ccy": "EUR", "rate": "1.1780", "as_of": "2026-01-05T17:00:00Z", "source": "BOE_SYNTHETIC_FX", "revision": "1"},
+    {"base_ccy": "EUR", "quote_ccy": "CHF", "rate": "0.9410", "as_of": "2026-01-05T17:00:00Z", "source": "ECB_SYNTHETIC_FX", "revision": "1"},
+
+    {"base_ccy": "GBP", "quote_ccy": "USD", "rate": "1.2400", "as_of": "2026-01-06T17:00:00Z", "source": "BOE_SYNTHETIC_FX", "revision": "1"},
+    {"base_ccy": "GBP", "quote_ccy": "EUR", "rate": "1.1750", "as_of": "2026-01-06T17:00:00Z", "source": "BOE_SYNTHETIC_FX", "revision": "1"},
+    {"base_ccy": "EUR", "quote_ccy": "CHF", "rate": "0.9390", "as_of": "2026-01-06T17:00:00Z", "source": "ECB_SYNTHETIC_FX", "revision": "1"},
+
+    {"base_ccy": "GBP", "quote_ccy": "USD", "rate": "1.2350", "as_of": "2026-01-07T17:00:00Z", "source": "BOE_SYNTHETIC_FX", "revision": "1"},
+    {"base_ccy": "GBP", "quote_ccy": "EUR", "rate": "1.1720", "as_of": "2026-01-07T17:00:00Z", "source": "BOE_SYNTHETIC_FX", "revision": "1"},
+    {"base_ccy": "EUR", "quote_ccy": "CHF", "rate": "0.9380", "as_of": "2026-01-07T17:00:00Z", "source": "ECB_SYNTHETIC_FX", "revision": "1"},
+
+    {"base_ccy": "GBP", "quote_ccy": "USD", "rate": "1.2420", "as_of": "2026-01-08T17:00:00Z", "source": "BOE_SYNTHETIC_FX", "revision": "1"},
+    {"base_ccy": "GBP", "quote_ccy": "EUR", "rate": "1.1760", "as_of": "2026-01-08T17:00:00Z", "source": "BOE_SYNTHETIC_FX", "revision": "1"},
+    {"base_ccy": "EUR", "quote_ccy": "CHF", "rate": "0.9420", "as_of": "2026-01-08T17:00:00Z", "source": "ECB_SYNTHETIC_FX", "revision": "1"},
+
+    {"base_ccy": "GBP", "quote_ccy": "USD", "rate": "1.2380", "as_of": "2026-01-09T11:00:00Z", "source": "BOE_SYNTHETIC_FX", "revision": "1"},
+    {"base_ccy": "GBP", "quote_ccy": "USD", "rate": "1.2360", "as_of": "2026-01-09T17:00:00Z", "source": "BOE_SYNTHETIC_FX", "revision": "1"},
+    {"base_ccy": "GBP", "quote_ccy": "EUR", "rate": "1.1700", "as_of": "2026-01-09T17:00:00Z", "source": "BOE_SYNTHETIC_FX", "revision": "1"},
+    {"base_ccy": "EUR", "quote_ccy": "CHF", "rate": "0.9375", "as_of": "2026-01-09T17:00:00Z", "source": "ECB_SYNTHETIC_FX", "revision": "1"}
+  ]
+}

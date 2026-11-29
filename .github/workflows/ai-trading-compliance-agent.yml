@@ -1,0 +1,32 @@
+name: AI Trading Compliance Agent
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ai-trading-compliance-agent/**"
+      - ".github/workflows/ai-trading-compliance-agent.yml"
+  pull_request:
+    paths:
+      - "ai-trading-compliance-agent/**"
+      - ".github/workflows/ai-trading-compliance-agent.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-demo:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai-trading-compliance-agent
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run unit, integration, and replay tests
+        run: python3 scripts/run_tests.py
+      - name: Run offline 10-order replay demo
+        run: python3 scripts/run_demo.py --output-dir /tmp/compliance-demo-output

@@ -1,0 +1,54 @@
+{
+  "policy_version": "2026.02.0-v2",
+  "effective_utc": "2026-02-01T08:00:00Z",
+  "base_currency": "GBP",
+  "rounding_mode": "ROUND_HALF_EVEN",
+  "max_quote_age_seconds": 3,
+  "global_max_gross_notional_gbp": "200000.00",
+  "global_max_messages_per_window": 20,
+  "rate_limit_window_seconds": 10,
+  "default_price_collar_bps": "200",
+  "restricted_instruments": [
+    "EMBARGO.L",
+    "SANCTIONED.L",
+    "RESTRICTED-ETF.L",
+    "WATCHLIST.L"
+  ],
+  "strategy_limits": {
+    "UK-EQ-MM-01": {
+      "max_order_quantity": "800",
+      "max_order_notional_gbp": "40000.00",
+      "max_gross_notional_gbp": "100000.00",
+      "price_collar_bps": "125",
+      "max_messages_per_window": 4,
+      "allowed_instruments": [
+        "AZN.L",
+        "HSBA.L",
+        "SHEL.L",
+        "ULVR.L"
+      ]
+    },
+    "UK-EQ-VWAP-02": {
+      "max_order_quantity": "2000",
+      "max_order_notional_gbp": "60000.00",
+      "max_gross_notional_gbp": "120000.00",
+      "price_collar_bps": "175",
+      "max_messages_per_window": 6,
+      "allowed_instruments": [
+        "AZN.L",
+        "HSBA.L",
+        "SHEL.L",
+        "ULVR.L"
+      ]
+    }
+  },
+  "change_approval": {
+    "change_id": "CHG-2026-0042",
+    "requested_by": "quant.dev@demo.local",
+    "approved_by": "head.risk@demo.local",
+    "approved_utc": "2026-01-31T17:15:00Z",
+    "ticket_ref": "CTRL-142",
+    "test_evidence_ref": "ci-build-2026-01-31-pass",
+    "summary": "Tightened staleness window to 3s, reduced notional caps, and added WATCHLIST.L to restricted instruments."
+  }
+}

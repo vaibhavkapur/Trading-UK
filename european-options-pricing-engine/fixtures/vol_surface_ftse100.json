@@ -1,0 +1,65 @@
+{
+  "provenance": {
+    "source": "synthetic_ftse100_vol_surface_v1",
+    "as_of": "2026-06-15T09:55:00Z",
+    "revision": "2026.06.15-r1",
+    "licence": "CC0-1.0 (synthetic redistributable fixture)",
+    "adjustment_convention": "continuous_dividend_yield_unadjusted"
+  },
+  "clean_surface": {
+    "underlying": "UKX",
+    "spot": 8200.0,
+    "model": "BSM",
+    "slices": [
+      {
+        "expiry_years": 0.1,
+        "risk_free_rate": 0.045,
+        "dividend_yield": 0.036,
+        "strikes": [7400.0, 7700.0, 8000.0, 8200.0, 8400.0, 8700.0, 9000.0],
+        "implied_vols": [0.1811, 0.1743, 0.1683, 0.1647, 0.1614, 0.1569, 0.1529]
+      },
+      {
+        "expiry_years": 0.25,
+        "risk_free_rate": 0.045,
+        "dividend_yield": 0.036,
+        "strikes": [7400.0, 7700.0, 8000.0, 8200.0, 8400.0, 8700.0, 9000.0],
+        "implied_vols": [0.1829, 0.1767, 0.1711, 0.1678, 0.1648, 0.1607, 0.1570]
+      },
+      {
+        "expiry_years": 0.5,
+        "risk_free_rate": 0.045,
+        "dividend_yield": 0.036,
+        "strikes": [7400.0, 7700.0, 8000.0, 8200.0, 8400.0, 8700.0, 9000.0],
+        "implied_vols": [0.1856, 0.1797, 0.1745, 0.1714, 0.1685, 0.1645, 0.1610]
+      },
+      {
+        "expiry_years": 1.0,
+        "risk_free_rate": 0.045,
+        "dividend_yield": 0.036,
+        "strikes": [7400.0, 7700.0, 8000.0, 8200.0, 8400.0, 8700.0, 9000.0],
+        "implied_vols": [0.1897, 0.1842, 0.1792, 0.1761, 0.1733, 0.1695, 0.1661]
+      }
+    ]
+  },
+  "arbitrage_surface": {
+    "underlying": "UKX",
+    "spot": 8200.0,
+    "model": "BSM",
+    "slices": [
+      {
+        "expiry_years": 0.25,
+        "risk_free_rate": 0.045,
+        "dividend_yield": 0.036,
+        "strikes": [7800.0, 8000.0, 8200.0, 8400.0, 8600.0],
+        "implied_vols": [0.1800, 0.1700, 0.2850, 0.1650, 0.1600]
+      },
+      {
+        "expiry_years": 0.5,
+        "risk_free_rate": 0.045,
+        "dividend_yield": 0.036,
+        "strikes": [7800.0, 8000.0, 8200.0, 8400.0, 8600.0],
+        "implied_vols": [0.1500, 0.1400, 0.1300, 0.1350, 0.1400]
+      }
+    ]
+  }
+}

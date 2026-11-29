@@ -1,0 +1,120 @@
+{
+  "provenance": {
+    "source": "Synthetic copper & aluminium forward spread replay script",
+    "as_of_utc": "2026-06-15T09:00:00Z",
+    "revision": "rev-2026-06-15-01",
+    "licence": "MIT (original synthetic fixtures)"
+  },
+  "replay_name": "copper_forward_spread_and_recovery_demo",
+  "valuation_date": "2026-06-15",
+  "seed": 20260615,
+  "events": [
+    {
+      "event_id": "evt-001",
+      "timestamp_utc": "2026-06-15T09:00:00Z",
+      "type": "MARKET_SNAPSHOT",
+      "regime": "contango",
+      "spot_shock_pct": "0.00",
+      "curve_slope_bps_per_month": "45",
+      "depth_overrides": {
+        "CU_SYN:2026-09-15": {
+          "bid_lots_per_level": [4, 2, 2, 2, 2],
+          "ask_lots_per_level": [4, 2, 2, 2, 2]
+        }
+      }
+    },
+    {
+      "event_id": "evt-002",
+      "timestamp_utc": "2026-06-15T09:01:00Z",
+      "type": "SUBMIT_OUTRIGHT",
+      "client_order_id": "ord-cu-outright-1",
+      "correlation_id": "corr-demo-001",
+      "symbol": "CU_SYN",
+      "prompt_date": "2026-09-15",
+      "side": "BUY",
+      "lots": 8,
+      "order_type": "LIMIT",
+      "limit_price": "9560.00"
+    },
+    {
+      "event_id": "evt-003",
+      "timestamp_utc": "2026-06-15T09:02:00Z",
+      "type": "SUBMIT_SPREAD",
+      "client_order_id": "ord-cu-spread-1",
+      "correlation_id": "corr-demo-002",
+      "symbol": "CU_SYN",
+      "near_prompt_date": "2026-06-17",
+      "far_prompt_date": "2026-09-15",
+      "strategy": "BORROW",
+      "lots": 10,
+      "order_type": "LIMIT",
+      "near_limit_price": "9406.00",
+      "far_limit_price": "9525.00"
+    },
+    {
+      "event_id": "evt-004",
+      "timestamp_utc": "2026-06-15T09:02:30Z",
+      "type": "SUBMIT_SPREAD",
+      "client_order_id": "ord-cu-spread-1",
+      "correlation_id": "corr-demo-002-retry",
+      "symbol": "CU_SYN",
+      "near_prompt_date": "2026-06-17",
+      "far_prompt_date": "2026-09-15",
+      "strategy": "BORROW",
+      "lots": 10,
+      "order_type": "LIMIT",
+      "near_limit_price": "9406.00",
+      "far_limit_price": "9525.00"
+    },
+    {
+      "event_id": "evt-005",
+      "timestamp_utc": "2026-06-15T09:03:00Z",
+      "type": "SUBMIT_OUTRIGHT",
+      "client_order_id": "ord-cu-bad-prompt",
+      "correlation_id": "corr-demo-003",
+      "symbol": "CU_SYN",
+      "prompt_date": "2026-08-31",
+      "side": "BUY",
+      "lots": 2,
+      "order_type": "MARKET"
+    },
+    {
+      "event_id": "evt-006",
+      "timestamp_utc": "2026-06-15T09:04:00Z",
+      "type": "SUBMIT_OUTRIGHT",
+      "client_order_id": "ord-al-outright-1",
+      "correlation_id": "corr-demo-004",
+      "symbol": "AL_SYN",
+      "prompt_date": "2026-09-15",
+      "side": "SELL",
+      "lots": 6,
+      "order_type": "MARKET"
+    },
+    {
+      "event_id": "evt-007",
+      "timestamp_utc": "2026-06-15T09:05:00Z",
+      "type": "MARKET_SNAPSHOT",
+      "regime": "backwardation",
+      "spot_shock_pct": "0.05",
+      "curve_slope_bps_per_month": "-90"
+    },
+    {
+      "event_id": "evt-008",
+      "timestamp_utc": "2026-06-15T09:06:00Z",
+      "type": "SUBMIT_OUTRIGHT",
+      "client_order_id": "ord-cu-recovery-hedge",
+      "correlation_id": "corr-demo-005",
+      "symbol": "CU_SYN",
+      "prompt_date": "2026-09-15",
+      "side": "SELL",
+      "lots": 6,
+      "order_type": "MARKET"
+    },
+    {
+      "event_id": "evt-009",
+      "timestamp_utc": "2026-06-15T17:00:00Z",
+      "type": "ACCRUE_CARRY",
+      "days": 1
+    }
+  ]
+}

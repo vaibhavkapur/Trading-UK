@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "London Stock Exchange",
+    "workingSchedules": [
+      {
+        "id": 10,
+        "timeEvents": [
+          {"date": "2026-11-28T08:00:00Z", "type": "OPEN"},
+          {"date": "2026-11-28T16:30:00Z", "type": "CLOSE"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "NASDAQ",
+    "workingSchedules": [
+      {
+        "id": 20,
+        "timeEvents": [
+          {"date": "2026-11-28T09:00:00Z", "type": "PRE_MARKET_OPEN"},
+          {"date": "2026-11-28T14:30:00Z", "type": "OPEN"},
+          {"date": "2026-11-28T21:00:00Z", "type": "CLOSE"},
+          {"date": "2026-11-29T01:00:00Z", "type": "AFTER_HOURS_CLOSE"}
+        ]
+      }
+    ]
+  }
+]

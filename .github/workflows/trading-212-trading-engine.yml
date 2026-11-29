@@ -1,0 +1,31 @@
+name: Trading 212 Trading Engine
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "trading-212-trading-engine/**"
+      - ".github/workflows/trading-212-trading-engine.yml"
+  pull_request:
+    paths:
+      - "trading-212-trading-engine/**"
+      - ".github/workflows/trading-212-trading-engine.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-demo:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: trading-212-trading-engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run unit, integration, and contract tests
+        run: ./scripts/run_tests.sh
+      - name: Run offline equity/ETF portfolio demo
+        run: python3 scripts/run_demo.py

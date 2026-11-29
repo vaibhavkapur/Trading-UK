@@ -1,0 +1,45 @@
+{
+  "as_of": "2026-11-28T10:00:00Z",
+  "quotes": [
+    {
+      "ticker": "VUAGl_EQ",
+      "currency": "GBP",
+      "bid": "85.20",
+      "ask": "85.30",
+      "last": "85.25",
+      "timestamp": "2026-11-28T10:00:00Z"
+    },
+    {
+      "ticker": "AZNl_EQ",
+      "currency": "GBX",
+      "bid": "11545.00",
+      "ask": "11555.00",
+      "last": "11550.00",
+      "timestamp": "2026-11-28T10:00:00Z"
+    },
+    {
+      "ticker": "HSBAl_EQ",
+      "currency": "GBX",
+      "bid": "699.50",
+      "ask": "700.50",
+      "last": "700.00",
+      "timestamp": "2026-11-28T10:00:00Z"
+    },
+    {
+      "ticker": "AAPL_US_EQ",
+      "currency": "USD",
+      "bid": "185.95",
+      "ask": "186.05",
+      "last": "186.00",
+      "timestamp": "2026-11-28T10:00:00Z"
+    },
+    {
+      "ticker": "VWRPl_EQ",
+      "currency": "GBP",
+      "bid": "104.10",
+      "ask": "104.20",
+      "last": "104.15",
+      "timestamp": "2026-11-28T10:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "config_version": "1.0.0",
+  "fund_id": "THAMES_MA_LS_SYNTH",
+  "fund_name": "Thames Multi-Asset L/S Master Fund (Synthetic)",
+  "base_currency": "GBP",
+  "valuation_timezone": "Europe/London",
+  "money_decimal_places": 2,
+  "rounding_mode": "ROUND_HALF_EVEN",
+  "data_quality": {
+    "max_price_age_minutes": 180,
+    "max_fx_age_minutes": 180,
+    "min_return_observations": 60,
+    "block_report_on_missing_data": true,
+    "block_report_on_stale_data": false
+  },
+  "var_settings": {
+    "confidence_levels": [0.95, 0.99],
+    "horizon_days": 1,
+    "annualization_days": 252,
+    "ewma_lambda": 0.94,
+    "parametric_method": "sample_covariance",
+    "historical_quantile_method": "linear_interpolation",
+    "numerical_tolerance": 1e-6
+  },
+  "liquidity": {
+    "max_adv_participation_rate": 0.20,
+    "stress_haircut_bps_per_dtl": 15.0,
+    "buckets_days": [1, 5, 10, 20]
+  },
+  "backtest": {
+    "confidence_level": 0.99,
+    "rolling_window_days": 120,
+    "kupiec_significance_level": 0.05
+  },
+  "limits": [
+    {
+      "limit_id": "LIM_GROSS_LEV",
+      "name": "Gross Leverage Ratio",
+      "metric": "gross_leverage",
+      "unit": "x_nav",
+      "soft_threshold": 1.60,
+      "hard_threshold": 2.00,
+      "escalation_owner": "Head of Risk",
+      "sla_minutes": 60
+    },
+    {
+      "limit_id": "LIM_NET_EXP",
+      "name": "Absolute Net Exposure (% NAV)",
+      "metric": "abs_net_exposure_pct_nav",
+      "unit": "pct_nav",
+      "soft_threshold": 0.65,
+      "hard_threshold": 0.80,
+      "escalation_owner": "Chief Investment Officer",
+      "sla_minutes": 60
+    },
+    {
+      "limit_id": "LIM_SINGLE_NAME_EQ",
+      "name": "Max Single-Name Equity Concentration (% NAV)",
+      "metric": "max_single_name_equity_pct_nav",
+      "unit": "pct_nav",
+      "soft_threshold": 0.18,
+      "hard_threshold": 0.22,
+      "escalation_owner": "Portfolio Manager",
+      "sla_minutes": 30
+    },
+    {
+      "limit_id": "LIM_VAR_99_1D",
+      "name": "1-Day 99% Historical VaR (% NAV)",
+      "metric": "hist_var_99_pct_nav",
+      "unit": "pct_nav",
+      "soft_threshold": 0.025,
+      "hard_threshold": 0.035,
+      "escalation_owner": "Chief Risk Officer",
+      "sla_minutes": 30
+    },
+    {
+      "limit_id": "LIM_ES_99_1D",
+      "name": "1-Day 99% Historical ES (% NAV)",
+      "metric": "hist_es_99_pct_nav",
+      "unit": "pct_nav",
+      "soft_threshold": 0.035,
+      "hard_threshold": 0.050,
+      "escalation_owner": "Chief Risk Officer",
+      "sla_minutes": 30
+    },
+    {
+      "limit_id": "LIM_STRESS_WORST",
+      "name": "Worst Stress Scenario Loss (% NAV)",
+      "metric": "worst_stress_loss_pct_nav",
+      "unit": "pct_nav",
+      "soft_threshold": 0.080,
+      "hard_threshold": 0.120,
+      "escalation_owner": "Risk Committee",
+      "sla_minutes": 15
+    },
+    {
+      "limit_id": "LIM_FX_NON_GBP",
+      "name": "Net Non-GBP Currency Exposure (% NAV)",
+      "metric": "abs_non_gbp_net_pct_nav",
+      "unit": "pct_nav",
+      "soft_threshold": 0.30,
+      "hard_threshold": 0.45,
+      "escalation_owner": "Head of Treasury & FX",
+      "sla_minutes": 60
+    },
+    {
+      "limit_id": "LIM_ILLIQUID_5D",
+      "name": "Positions Requiring >5 Days to Liquidate (% Gross)",
+      "metric": "illiquid_over_5d_pct_gross",
+      "unit": "pct_gross",
+      "soft_threshold": 0.15,
+      "hard_threshold": 0.25,
+      "escalation_owner": "Head of Trading",
+      "sla_minutes": 120
+    }
+  ]
+}

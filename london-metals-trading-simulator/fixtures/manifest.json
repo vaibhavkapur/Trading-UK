@@ -1,0 +1,18 @@
+{
+  "manifest_version": "1.0.0",
+  "data_source": "Synthetic generator (original portfolio fixtures; no exchange feed)",
+  "as_of_utc": "2026-06-15T09:00:00Z",
+  "revision": "rev-2026-06-15-01",
+  "licence": "CC0-1.0 / MIT (original synthetic data, freely redistributable)",
+  "exchange_affiliation": "None — simplified LME-inspired model; NOT exchange-certified",
+  "adjustment_conventions": {
+    "prices": "Synthetic USD per metric tonne, unadjusted forward quotes, tick size 0.50 USD/t",
+    "calendar": "Synthetic London bank holiday subset for 2026-2027",
+    "backtest_notice": "Synthetic scenario replays illustrate engineering and risk mechanics only, not expected returns."
+  },
+  "files": [
+    "contracts.json",
+    "holidays.json",
+    "copper_spread_replay.json"
+  ]
+}

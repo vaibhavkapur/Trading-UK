@@ -1,0 +1,34 @@
+{
+  "config_version": "1.0.0",
+  "index_name": "SYNTH_FTSE100",
+  "initial_capital_gbp": "1000000.00",
+  "mode": "offline_simulation",
+  "signal": {
+    "strategy": "momentum_trend",
+    "lookback_days": 126,
+    "skip_days": 10,
+    "fast_ma_days": 20,
+    "slow_ma_days": 100,
+    "vol_lookback_days": 20,
+    "min_history_days": 130
+  },
+  "portfolio": {
+    "top_n": 8,
+    "weighting": "inverse_vol",
+    "rebalance_frequency": "monthly",
+    "max_single_weight": "0.20",
+    "max_sector_weight": "0.40",
+    "cash_buffer": "0.02",
+    "min_trade_notional_gbp": "250.00",
+    "exit_on_index_removal": true
+  },
+  "costs": {
+    "name": "zero_cost",
+    "half_spread_bps": "0.0",
+    "commission_bps": "0.0",
+    "min_commission_gbp": "0.00",
+    "sdrt_bps": "0.0",
+    "ptm_levy_gbp": "0.00",
+    "ptm_threshold_gbp": "10000.00"
+  }
+}

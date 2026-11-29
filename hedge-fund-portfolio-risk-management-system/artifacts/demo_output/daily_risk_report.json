@@ -1,0 +1,1622 @@
+{
+  "correlation_id": "DEMO-20260615-DAILY",
+  "generated_at": "2026-11-28T14:49:47.855811+00:00",
+  "fund_id": "THAMES_MA_LS_SYNTH",
+  "fund_name": "Thames Multi-Asset L/S Master Fund (Synthetic)",
+  "as_of_date": "2026-06-15",
+  "as_of_timestamp": "2026-06-15T16:30:00+01:00",
+  "base_currency": "GBP",
+  "valuation_timezone": "Europe/London",
+  "config_version": "1.0.0",
+  "config_hash": "2431a4378aa03c34",
+  "status": "COMPLETE",
+  "status_reason": "All valuation, exposure, VaR/ES, stress, backtest, and limit checks completed.",
+  "input_hashes": {
+    "positions": "4efd62a360ac2e5c",
+    "market_snapshot": "00469ab58375344c",
+    "historical_returns": "f4e0f3d06294b3c0",
+    "stress_scenarios": "2ac0b7e6b41ca91e"
+  },
+  "snapshot": {
+    "fund_id": "THAMES_MA_LS_SYNTH",
+    "as_of_date": "2026-06-15",
+    "as_of_timestamp": "2026-06-15T16:30:00+01:00",
+    "base_currency": "GBP",
+    "valued_positions": [
+      {
+        "position": {
+          "instrument_id": "AZN.L",
+          "name": "AstraZeneca PLC",
+          "asset_class": "equity",
+          "sector": "Healthcare",
+          "region": "UK",
+          "currency": "GBP",
+          "quantity": "42000",
+          "contract_multiplier": "1",
+          "is_nonlinear": false,
+          "strategy_book": "UK_CORE_LS"
+        },
+        "price_local": "118.50",
+        "fx_rate_to_gbp": "1.000000",
+        "market_value_local": "4977000.00",
+        "market_value_gbp": "4977000.00",
+        "delta_exposure_gbp": "4977000.00",
+        "weight_nav_pct": 0.201354325293799,
+        "price_timestamp": "2026-06-15T16:28:00+01:00",
+        "fx_timestamp": "2026-06-15T16:30:00+01:00",
+        "quote": {
+          "instrument_id": "AZN.L",
+          "price": "118.50",
+          "currency": "GBP",
+          "timestamp": "2026-06-15T16:28:00+01:00",
+          "adv_units": "2100000",
+          "bid_ask_bps": 4.0,
+          "modified_duration": 0.0,
+          "delta": 1.0,
+          "gamma": 0.0,
+          "underlying_price": "118.50",
+          "factor_betas": {
+            "UK_EQUITY": 0.85,
+            "US_EQUITY": 0.15,
+            "EU_EQUITY": 0.05,
+            "TECH_GROWTH": 0.05
+          }
+        }
+      },
+      {
+        "position": {
+          "instrument_id": "SHEL.L",
+          "name": "Shell PLC",
+          "asset_class": "equity",
+          "sector": "Energy",
+          "region": "UK",
+          "currency": "GBP",
+          "quantity": "140000",
+          "contract_multiplier": "1",
+          "is_nonlinear": false,
+          "strategy_book": "UK_CORE_LS"
+        },
+        "price_local": "27.40",
+        "fx_rate_to_gbp": "1.000000",
+        "market_value_local": "3836000.00",
+        "market_value_gbp": "3836000.00",
+        "delta_exposure_gbp": "3836000.00",
+        "weight_nav_pct": 0.1551929258241939,
+        "price_timestamp": "2026-06-15T16:28:00+01:00",
+        "fx_timestamp": "2026-06-15T16:30:00+01:00",
+        "quote": {
+          "instrument_id": "SHEL.L",
+          "price": "27.40",
+          "currency": "GBP",
+          "timestamp": "2026-06-15T16:28:00+01:00",
+          "adv_units": "9500000",
+          "bid_ask_bps": 3.5,
+          "modified_duration": 0.0,
+          "delta": 1.0,
+          "gamma": 0.0,
+          "underlying_price": "27.40",
+          "factor_betas": {
+            "UK_EQUITY": 1.05,
+            "US_EQUITY": 0.1,
+            "EU_EQUITY": 0.1,
+            "TECH_GROWTH": -0.1
+          }
+        }
+      },
+      {
+        "position": {
+          "instrument_id": "HSBA.L",
+          "name": "HSBC Holdings PLC",
+          "asset_class": "equity",
+          "sector": "Financials",
+          "region": "UK",
+          "currency": "GBP",
+          "quantity": "420000",
+          "contract_multiplier": "1",
+          "is_nonlinear": false,
+          "strategy_book": "UK_CORE_LS"
+        },
+        "price_local": "7.25",
+        "fx_rate_to_gbp": "1.000000",
+        "market_value_local": "3045000.00",
+        "market_value_gbp": "3045000.00",
+        "delta_exposure_gbp": "3045000.00",
+        "weight_nav_pct": 0.1231914648421977,
+        "price_timestamp": "2026-06-15T16:28:00+01:00",
+        "fx_timestamp": "2026-06-15T16:30:00+01:00",
+        "quote": {
+          "instrument_id": "HSBA.L",
+          "price": "7.25",
+          "currency": "GBP",
+          "timestamp": "2026-06-15T16:28:00+01:00",
+          "adv_units": "18000000",
+          "bid_ask_bps": 5.0,
+          "modified_duration": 0.0,
+          "delta": 1.0,
+          "gamma": 0.0,
+          "underlying_price": "7.25",
+          "factor_betas": {
+            "UK_EQUITY": 1.15,
+            "US_EQUITY": 0.1,
+            "EU_EQUITY": 0.1,
+            "TECH_GROWTH": -0.05
+          }
+        }
+      },
+      {
+        "position": {
+          "instrument_id": "BARC.L",
+          "name": "Barclays PLC",
+          "asset_class": "equity",
+          "sector": "Financials",
+          "region": "UK",
+          "currency": "GBP",
+          "quantity": "-1100000",
+          "contract_multiplier": "1",
+          "is_nonlinear": false,
+          "strategy_book": "UK_CORE_LS"
+        },
+        "price_local": "2.35",
+        "fx_rate_to_gbp": "1.000000",
+        "market_value_local": "-2585000.00",
+        "market_value_gbp": "-2585000.00",
+        "delta_exposure_gbp": "-2585000.00",
+        "weight_nav_pct": -0.10458125997276882,
+        "price_timestamp": "2026-06-15T16:28:00+01:00",
+        "fx_timestamp": "2026-06-15T16:30:00+01:00",
+        "quote": {
+          "instrument_id": "BARC.L",
+          "price": "2.35",
+          "currency": "GBP",
+          "timestamp": "2026-06-15T16:28:00+01:00",
+          "adv_units": "35000000",
+          "bid_ask_bps": 6.0,
+          "modified_duration": 0.0,
+          "delta": 1.0,
+          "gamma": 0.0,
+          "underlying_price": "2.35",
+          "factor_betas": {
+            "UK_EQUITY": 1.3,
+            "US_EQUITY": 0.1,
+            "EU_EQUITY": 0.15,
+            "TECH_GROWTH": -0.05
+          }
+        }
+      },
+      {
+        "position": {
+          "instrument_id": "VOD.L",
+          "name": "Vodafone Group PLC",
+          "asset_class": "equity",
+          "sector": "Telecoms",
+          "region": "UK",
+          "currency": "GBP",
+          "quantity": "-2600000",
+          "contract_multiplier": "1",
+          "is_nonlinear": false,
+          "strategy_book": "UK_CORE_LS"
+        },
+        "price_local": "0.72",
+        "fx_rate_to_gbp": "1.000000",
+        "market_value_local": "-1872000.00",
+        "market_value_gbp": "-1872000.00",
+        "delta_exposure_gbp": "-1872000.00",
+        "weight_nav_pct": -0.07573544242515405,
+        "price_timestamp": "2026-06-15T16:28:00+01:00",
+        "fx_timestamp": "2026-06-15T16:30:00+01:00",
+        "quote": {
+          "instrument_id": "VOD.L",
+          "price": "0.72",
+          "currency": "GBP",
+          "timestamp": "2026-06-15T16:28:00+01:00",
+          "adv_units": "45000000",
+          "bid_ask_bps": 8.0,
+          "modified_duration": 0.0,
+          "delta": 1.0,
+          "gamma": 0.0,
+          "underlying_price": "0.72",
+          "factor_betas": {
+            "UK_EQUITY": 0.75,
+            "US_EQUITY": 0.05,
+            "EU_EQUITY": 0.15,
+            "TECH_GROWTH": 0.0
+          }
+        }
+      },
+      {
+        "position": {
+          "instrument_id": "MSFT.US",
+          "name": "Microsoft Corp",
+          "asset_class": "equity",
+          "sector": "Technology",
+          "region": "US",
+          "currency": "USD",
+          "quantity": "11500",
+          "contract_multiplier": "1",
+          "is_nonlinear": false,
+          "strategy_book": "GLOBAL_TECH_LS"
+        },
+        "price_local": "425.00",
+        "fx_rate_to_gbp": "0.785000",
+        "market_value_local": "4887500.00",
+        "market_value_gbp": "3836687.50",
+        "delta_exposure_gbp": "3836687.50",
+        "weight_nav_pct": 0.15522073998908026,
+        "price_timestamp": "2026-06-15T16:25:00+01:00",
+        "fx_timestamp": "2026-06-15T16:15:00+01:00",
+        "quote": {
+          "instrument_id": "MSFT.US",
+          "price": "425.00",
+          "currency": "USD",
+          "timestamp": "2026-06-15T16:25:00+01:00",
+          "adv_units": "21000000",
+          "bid_ask_bps": 2.0,
+          "modified_duration": 0.0,
+          "delta": 1.0,
+          "gamma": 0.0,
+          "underlying_price": "425.00",
+          "factor_betas": {
+            "UK_EQUITY": 0.1,
+            "US_EQUITY": 1.05,
+            "EU_EQUITY": 0.05,
+            "TECH_GROWTH": 1.15
+          }
+        }
+      },
+      {
+        "position": {
+          "instrument_id": "NVDA.US",
+          "name": "NVIDIA Corp",
+          "asset_class": "equity",
+          "sector": "Technology",
+          "region": "US",
+          "currency": "USD",
+          "quantity": "26000",
+          "contract_multiplier": "1",
+          "is_nonlinear": false,
+          "strategy_book": "GLOBAL_TECH_LS"
+        },
+        "price_local": "128.00",
+        "fx_rate_to_gbp": "0.785000",
+        "market_value_local": "3328000.00",
+        "market_value_gbp": "2612480.00",
+        "delta_exposure_gbp": "2612480.00",
+        "weight_nav_pct": 0.10569301742888165,
+        "price_timestamp": "2026-06-15T16:25:00+01:00",
+        "fx_timestamp": "2026-06-15T16:15:00+01:00",
+        "quote": {
+          "instrument_id": "NVDA.US",
+          "price": "128.00",
+          "currency": "USD",
+          "timestamp": "2026-06-15T16:25:00+01:00",
+          "adv_units": "42000000",
+          "bid_ask_bps": 3.0,
+          "modified_duration": 0.0,
+          "delta": 1.0,
+          "gamma": 0.0,
+          "underlying_price": "128.00",
+          "factor_betas": {
+            "UK_EQUITY": 0.1,
+            "US_EQUITY": 1.45,
+            "EU_EQUITY": 0.05,
+            "TECH_GROWTH": 1.75
+          }
+        }
+      },
+      {
+        "position": {
+          "instrument_id": "TSLA.US",
+          "name": "Tesla Inc",
+          "asset_class": "equity",
+          "sector": "Consumer Discretionary",
+          "region": "US",
+          "currency": "USD",
+          "quantity": "-12000",
+          "contract_multiplier": "1",
+          "is_nonlinear": false,
+          "strategy_book": "GLOBAL_TECH_LS"
+        },
+        "price_local": "245.00",
+        "fx_rate_to_gbp": "0.785000",
+        "market_value_local": "-2940000.00",
+        "market_value_gbp": "-2307900.00",
+        "delta_exposure_gbp": "-2307900.00",
+        "weight_nav_pct": -0.09337063438729329,
+        "price_timestamp": "2026-06-15T16:25:00+01:00",
+        "fx_timestamp": "2026-06-15T16:15:00+01:00",
+        "quote": {
+          "instrument_id": "TSLA.US",
+          "price": "245.00",
+          "currency": "USD",
+          "timestamp": "2026-06-15T16:25:00+01:00",
+          "adv_units": "65000000",
+          "bid_ask_bps": 4.0,
+          "modified_duration": 0.0,
+          "delta": 1.0,
+          "gamma": 0.0,
+          "underlying_price": "245.00",
+          "factor_betas": {
+            "UK_EQUITY": 0.05,
+            "US_EQUITY": 1.6,
+            "EU_EQUITY": 0.05,
+            "TECH_GROWTH": 1.5
+          }
+        }
+      },
+      {
+        "position": {
+          "instrument_id": "ASML.AS",
+          "name": "ASML Holding NV",
+          "asset_class": "equity",
+          "sector": "Technology",
+          "region": "EU",
+          "currency": "EUR",
+          "quantity": "3800",
+          "contract_multiplier": "1",
+          "is_nonlinear": false,
+          "strategy_book": "GLOBAL_TECH_LS"
+        },
+        "price_local": "840.00",
+        "fx_rate_to_gbp": "0.852000",
+        "market_value_local": "3192000.00",
+        "market_value_gbp": "2719584.00",
+        "delta_exposure_gbp": "2719584.00",
+        "weight_nav_pct": 0.11002612043395842,
+        "price_timestamp": "2026-06-15T16:20:00+01:00",
+        "fx_timestamp": "2026-06-15T16:15:00+01:00",
+        "quote": {
+          "instrument_id": "ASML.AS",
+          "price": "840.00",
+          "currency": "EUR",
+          "timestamp": "2026-06-15T16:20:00+01:00",
+          "adv_units": "550000",
+          "bid_ask_bps": 5.5,
+          "modified_duration": 0.0,
+          "delta": 1.0,
+          "gamma": 0.0,
+          "underlying_price": "840.00",
+          "factor_betas": {
+            "UK_EQUITY": 0.1,
+            "US_EQUITY": 0.35,
+            "EU_EQUITY": 1.1,
+            "TECH_GROWTH": 1.4
+          }
+        }
+      },
+      {
+        "position": {
+          "instrument_id": "UKT_425_2034",
+          "name": "UK Gilt 4.25% 2034",
+          "asset_class": "rates",
+          "sector": "UK Sovereign",
+          "region": "UK",
+          "currency": "GBP",
+          "quantity": "6000000",
+          "contract_multiplier": "0.01",
+          "is_nonlinear": false,
+          "strategy_book": "MACRO_RATES"
+        },
+        "price_local": "98.50",
+        "fx_rate_to_gbp": "1.000000",
+        "market_value_local": "5910000.00",
+        "market_value_gbp": "5910000.00",
+        "delta_exposure_gbp": "5910000.00",
+        "weight_nav_pct": 0.23910067560505366,
+        "price_timestamp": "2026-06-15T16:15:00+01:00",
+        "fx_timestamp": "2026-06-15T16:30:00+01:00",
+        "quote": {
+          "instrument_id": "UKT_425_2034",
+          "price": "98.50",
+          "currency": "GBP",
+          "timestamp": "2026-06-15T16:15:00+01:00",
+          "adv_units": "42000000",
+          "bid_ask_bps": 6.0,
+          "modified_duration": 7.2,
+          "delta": 1.0,
+          "gamma": 0.0,
+          "underlying_price": "98.50",
+          "factor_betas": {
+            "UK_RATES_BP": -0.00072
+          }
+        }
+      },
+      {
+        "position": {
+          "instrument_id": "UST_450_2034",
+          "name": "US Treasury 4.50% 2034",
+          "asset_class": "rates",
+          "sector": "US Sovereign",
+          "region": "US",
+          "currency": "USD",
+          "quantity": "-4500000",
+          "contract_multiplier": "0.01",
+          "is_nonlinear": false,
+          "strategy_book": "MACRO_RATES"
+        },
+        "price_local": "96.40",
+        "fx_rate_to_gbp": "0.785000",
+        "market_value_local": "-4338000.00",
+        "market_value_gbp": "-3405330.00",
+        "delta_exposure_gbp": "-3405330.00",
+        "weight_nav_pct": -0.13776932380002663,
+        "price_timestamp": "2026-06-15T16:15:00+01:00",
+        "fx_timestamp": "2026-06-15T16:15:00+01:00",
+        "quote": {
+          "instrument_id": "UST_450_2034",
+          "price": "96.40",
+          "currency": "USD",
+          "timestamp": "2026-06-15T16:15:00+01:00",
+          "adv_units": "85000000",
+          "bid_ask_bps": 3.0,
+          "modified_duration": 7.5,
+          "delta": 1.0,
+          "gamma": 0.0,
+          "underlying_price": "96.40",
+          "factor_betas": {
+            "US_RATES_BP": -0.00075
+          }
+        }
+      },
+      {
+        "position": {
+          "instrument_id": "UKX_DEC26_P8000",
+          "name": "FTSE 100 Dec-26 8000 Put",
+          "asset_class": "equity_option",
+          "sector": "Index Hedge",
+          "region": "UK",
+          "currency": "GBP",
+          "quantity": "100",
+          "contract_multiplier": "10",
+          "is_nonlinear": true,
+          "strategy_book": "TAIL_HEDGE"
+        },
+        "price_local": "145.00",
+        "fx_rate_to_gbp": "1.000000",
+        "market_value_local": "145000.00",
+        "market_value_gbp": "145000.00",
+        "delta_exposure_gbp": "-2296000.00",
+        "weight_nav_pct": 0.0058662602305808425,
+        "price_timestamp": "2026-06-15T16:29:00+01:00",
+        "fx_timestamp": "2026-06-15T16:30:00+01:00",
+        "quote": {
+          "instrument_id": "UKX_DEC26_P8000",
+          "price": "145.00",
+          "currency": "GBP",
+          "timestamp": "2026-06-15T16:29:00+01:00",
+          "adv_units": "70",
+          "bid_ask_bps": 45.0,
+          "modified_duration": 0.0,
+          "delta": -0.28,
+          "gamma": 0.00035,
+          "underlying_price": "8200.00",
+          "factor_betas": {
+            "UK_EQUITY": -1.0
+          }
+        }
+      }
+    ],
+    "valued_cash": [
+      {
+        "currency": "GBP",
+        "local_amount": "7450000.00",
+        "fx_rate_to_gbp": "1.000000",
+        "gbp_value": "7450000.00",
+        "fx_timestamp": "2026-06-15T16:30:00+01:00"
+      },
+      {
+        "currency": "USD",
+        "local_amount": "-1500000.00",
+        "fx_rate_to_gbp": "0.785000",
+        "gbp_value": "-1177500.00",
+        "fx_timestamp": "2026-06-15T16:15:00+01:00"
+      },
+      {
+        "currency": "EUR",
+        "local_amount": "1800000.00",
+        "fx_rate_to_gbp": "0.852000",
+        "gbp_value": "1533600.00",
+        "fx_timestamp": "2026-06-15T16:15:00+01:00"
+      }
+    ],
+    "total_cash_gbp": "7806100.00",
+    "total_positions_mv_gbp": "16911521.50",
+    "nav_gbp": "24717621.50",
+    "data_issues": [],
+    "missing_prices": [],
+    "missing_fx": [],
+    "stale_quotes": [],
+    "is_complete": true,
+    "input_hashes": {
+      "positions": "4efd62a360ac2e5c",
+      "market_snapshot": "00469ab58375344c",
+      "historical_returns": "f4e0f3d06294b3c0",
+      "stress_scenarios": "2ac0b7e6b41ca91e"
+    }
+  },
+  "exposure": {
+    "nav_gbp": "24717621.50",
+    "total_cash_gbp": "7806100.00",
+    "total_positions_mv_gbp": "16911521.50",
+    "long_exposure_gbp": "27081751.50",
+    "short_exposure_gbp": "-10170230.00",
+    "gross_exposure_gbp": "37251981.50",
+    "net_exposure_gbp": "16911521.50",
+    "delta_adjusted_gross_gbp": "39402981.50",
+    "delta_adjusted_net_gbp": "14470521.50",
+    "gross_leverage": 1.5071021902329882,
+    "net_leverage": 0.6841888690625026,
+    "abs_net_exposure_pct_nav": 0.6841888690625026,
+    "by_asset_class": [
+      {
+        "group": "equity",
+        "long_gbp": "21026751.50",
+        "short_gbp": "-6764900.00",
+        "gross_gbp": "27791651.50",
+        "net_gbp": "14261851.50",
+        "gross_pct_nav": 1.124365930597327,
+        "net_pct_nav": 0.5769912570268948
+      },
+      {
+        "group": "rates",
+        "long_gbp": "5910000.00",
+        "short_gbp": "-3405330.00",
+        "gross_gbp": "9315330.00",
+        "net_gbp": "2504670.00",
+        "gross_pct_nav": 0.3768699994050803,
+        "net_pct_nav": 0.10133135180502703
+      },
+      {
+        "group": "equity_option",
+        "long_gbp": "145000.00",
+        "short_gbp": "0.00",
+        "gross_gbp": "145000.00",
+        "net_gbp": "145000.00",
+        "gross_pct_nav": 0.0058662602305808425,
+        "net_pct_nav": 0.0058662602305808425
+      }
+    ],
+    "by_currency": [
+      {
+        "group": "GBP",
+        "long_gbp": "25363000.00",
+        "short_gbp": "-4457000.00",
+        "gross_gbp": "29820000.00",
+        "net_gbp": "20906000.00",
+        "gross_pct_nav": 1.206426759144281,
+        "net_pct_nav": 0.8457933543484352
+      },
+      {
+        "group": "USD",
+        "long_gbp": "6449167.50",
+        "short_gbp": "-6890730.00",
+        "gross_gbp": "13339897.50",
+        "net_gbp": "-441562.50",
+        "gross_pct_nav": 0.539691794374309,
+        "net_pct_nav": -0.017864279538385198
+      },
+      {
+        "group": "EUR",
+        "long_gbp": "4253184.00",
+        "short_gbp": "0.00",
+        "gross_gbp": "4253184.00",
+        "net_gbp": "4253184.00",
+        "gross_pct_nav": 0.17207092518995,
+        "net_pct_nav": 0.17207092518995
+      }
+    ],
+    "by_sector": [
+      {
+        "group": "Technology",
+        "long_gbp": "9168751.50",
+        "short_gbp": "0.00",
+        "gross_gbp": "9168751.50",
+        "net_gbp": "9168751.50",
+        "gross_pct_nav": 0.37093987785192034,
+        "net_pct_nav": 0.37093987785192034
+      },
+      {
+        "group": "UK Sovereign",
+        "long_gbp": "5910000.00",
+        "short_gbp": "0.00",
+        "gross_gbp": "5910000.00",
+        "net_gbp": "5910000.00",
+        "gross_pct_nav": 0.23910067560505366,
+        "net_pct_nav": 0.23910067560505366
+      },
+      {
+        "group": "Financials",
+        "long_gbp": "3045000.00",
+        "short_gbp": "-2585000.00",
+        "gross_gbp": "5630000.00",
+        "net_gbp": "460000.00",
+        "gross_pct_nav": 0.22777272481496652,
+        "net_pct_nav": 0.01861020486942888
+      },
+      {
+        "group": "Healthcare",
+        "long_gbp": "4977000.00",
+        "short_gbp": "0.00",
+        "gross_gbp": "4977000.00",
+        "net_gbp": "4977000.00",
+        "gross_pct_nav": 0.201354325293799,
+        "net_pct_nav": 0.201354325293799
+      },
+      {
+        "group": "Energy",
+        "long_gbp": "3836000.00",
+        "short_gbp": "0.00",
+        "gross_gbp": "3836000.00",
+        "net_gbp": "3836000.00",
+        "gross_pct_nav": 0.1551929258241939,
+        "net_pct_nav": 0.1551929258241939
+      },
+      {
+        "group": "US Sovereign",
+        "long_gbp": "0.00",
+        "short_gbp": "-3405330.00",
+        "gross_gbp": "3405330.00",
+        "net_gbp": "-3405330.00",
+        "gross_pct_nav": 0.13776932380002663,
+        "net_pct_nav": -0.13776932380002663
+      },
+      {
+        "group": "Consumer Discretionary",
+        "long_gbp": "0.00",
+        "short_gbp": "-2307900.00",
+        "gross_gbp": "2307900.00",
+        "net_gbp": "-2307900.00",
+        "gross_pct_nav": 0.09337063438729329,
+        "net_pct_nav": -0.09337063438729329
+      },
+      {
+        "group": "Telecoms",
+        "long_gbp": "0.00",
+        "short_gbp": "-1872000.00",
+        "gross_gbp": "1872000.00",
+        "net_gbp": "-1872000.00",
+        "gross_pct_nav": 0.07573544242515405,
+        "net_pct_nav": -0.07573544242515405
+      },
+      {
+        "group": "Index Hedge",
+        "long_gbp": "145000.00",
+        "short_gbp": "0.00",
+        "gross_gbp": "145000.00",
+        "net_gbp": "145000.00",
+        "gross_pct_nav": 0.0058662602305808425,
+        "net_pct_nav": 0.0058662602305808425
+      }
+    ],
+    "by_region": [
+      {
+        "group": "UK",
+        "long_gbp": "17913000.00",
+        "short_gbp": "-4457000.00",
+        "gross_gbp": "22370000.00",
+        "net_gbp": "13456000.00",
+        "gross_pct_nav": 0.905022354193748,
+        "net_pct_nav": 0.5443889493979022
+      },
+      {
+        "group": "US",
+        "long_gbp": "6449167.50",
+        "short_gbp": "-5713230.00",
+        "gross_gbp": "12162397.50",
+        "net_gbp": "735937.50",
+        "gross_pct_nav": 0.4920537156052818,
+        "net_pct_nav": 0.029773799230641995
+      },
+      {
+        "group": "EU",
+        "long_gbp": "2719584.00",
+        "short_gbp": "0.00",
+        "gross_gbp": "2719584.00",
+        "net_gbp": "2719584.00",
+        "gross_pct_nav": 0.11002612043395842,
+        "net_pct_nav": 0.11002612043395842
+      }
+    ],
+    "by_strategy_book": [
+      {
+        "group": "UK_CORE_LS",
+        "long_gbp": "11858000.00",
+        "short_gbp": "-4457000.00",
+        "gross_gbp": "16315000.00",
+        "net_gbp": "7401000.00",
+        "gross_pct_nav": 0.6600554183581134,
+        "net_pct_nav": 0.2994220135622677
+      },
+      {
+        "group": "GLOBAL_TECH_LS",
+        "long_gbp": "9168751.50",
+        "short_gbp": "-2307900.00",
+        "gross_gbp": "11476651.50",
+        "net_gbp": "6860851.50",
+        "gross_pct_nav": 0.46431051223921366,
+        "net_pct_nav": 0.277569243464627
+      },
+      {
+        "group": "MACRO_RATES",
+        "long_gbp": "5910000.00",
+        "short_gbp": "-3405330.00",
+        "gross_gbp": "9315330.00",
+        "net_gbp": "2504670.00",
+        "gross_pct_nav": 0.3768699994050803,
+        "net_pct_nav": 0.10133135180502703
+      },
+      {
+        "group": "TAIL_HEDGE",
+        "long_gbp": "145000.00",
+        "short_gbp": "0.00",
+        "gross_gbp": "145000.00",
+        "net_gbp": "145000.00",
+        "gross_pct_nav": 0.0058662602305808425,
+        "net_pct_nav": 0.0058662602305808425
+      }
+    ],
+    "factor_exposures_gbp": {
+      "EU_EQUITY": 3467005.78,
+      "TECH_GROWTH": 9171848.22,
+      "UK_EQUITY": 5500980.15,
+      "US_EQUITY": 6158382.28
+    },
+    "dv01_gbp": {
+      "UK_RATES_BP": -4255.2,
+      "US_RATES_BP": 2554.0
+    },
+    "single_name_concentrations": [
+      {
+        "instrument_id": "UKT_425_2034",
+        "name": "UK Gilt 4.25% 2034",
+        "asset_class": "rates",
+        "market_value_gbp": "5910000.00",
+        "abs_exposure_gbp": "5910000.00",
+        "pct_nav": 0.23910067560505366,
+        "abs_pct_nav": 0.23910067560505366,
+        "pct_gross": 0.15864927883097976
+      },
+      {
+        "instrument_id": "AZN.L",
+        "name": "AstraZeneca PLC",
+        "asset_class": "equity",
+        "market_value_gbp": "4977000.00",
+        "abs_exposure_gbp": "4977000.00",
+        "pct_nav": 0.201354325293799,
+        "abs_pct_nav": 0.201354325293799,
+        "pct_gross": 0.1336036312591855
+      },
+      {
+        "instrument_id": "MSFT.US",
+        "name": "Microsoft Corp",
+        "asset_class": "equity",
+        "market_value_gbp": "3836687.50",
+        "abs_exposure_gbp": "3836687.50",
+        "pct_nav": 0.15522073998908026,
+        "abs_pct_nav": 0.15522073998908026,
+        "pct_gross": 0.10299284348135951
+      },
+      {
+        "instrument_id": "SHEL.L",
+        "name": "Shell PLC",
+        "asset_class": "equity",
+        "market_value_gbp": "3836000.00",
+        "abs_exposure_gbp": "3836000.00",
+        "pct_nav": 0.1551929258241939,
+        "abs_pct_nav": 0.1551929258241939,
+        "pct_gross": 0.10297438808724846
+      },
+      {
+        "instrument_id": "UST_450_2034",
+        "name": "US Treasury 4.50% 2034",
+        "asset_class": "rates",
+        "market_value_gbp": "-3405330.00",
+        "abs_exposure_gbp": "3405330.00",
+        "pct_nav": -0.13776932380002663,
+        "abs_pct_nav": 0.13776932380002663,
+        "pct_gross": 0.09141339233189515
+      },
+      {
+        "instrument_id": "HSBA.L",
+        "name": "HSBC Holdings PLC",
+        "asset_class": "equity",
+        "market_value_gbp": "3045000.00",
+        "abs_exposure_gbp": "3045000.00",
+        "pct_nav": 0.1231914648421977,
+        "abs_pct_nav": 0.1231914648421977,
+        "pct_gross": 0.08174061828093628
+      },
+      {
+        "instrument_id": "ASML.AS",
+        "name": "ASML Holding NV",
+        "asset_class": "equity",
+        "market_value_gbp": "2719584.00",
+        "abs_exposure_gbp": "2719584.00",
+        "pct_nav": 0.11002612043395842,
+        "abs_pct_nav": 0.11002612043395842,
+        "pct_gross": 0.07300508296451291
+      },
+      {
+        "instrument_id": "NVDA.US",
+        "name": "NVIDIA Corp",
+        "asset_class": "equity",
+        "market_value_gbp": "2612480.00",
+        "abs_exposure_gbp": "2612480.00",
+        "pct_nav": 0.10569301742888165,
+        "abs_pct_nav": 0.10569301742888165,
+        "pct_gross": 0.07012996073779323
+      },
+      {
+        "instrument_id": "BARC.L",
+        "name": "Barclays PLC",
+        "asset_class": "equity",
+        "market_value_gbp": "-2585000.00",
+        "abs_exposure_gbp": "2585000.00",
+        "pct_nav": -0.10458125997276882,
+        "abs_pct_nav": 0.10458125997276882,
+        "pct_gross": 0.0693922818575436
+      },
+      {
+        "instrument_id": "TSLA.US",
+        "name": "Tesla Inc",
+        "asset_class": "equity",
+        "market_value_gbp": "-2307900.00",
+        "abs_exposure_gbp": "2307900.00",
+        "pct_nav": -0.09337063438729329,
+        "abs_pct_nav": 0.09337063438729329,
+        "pct_gross": 0.06195375137293032
+      },
+      {
+        "instrument_id": "VOD.L",
+        "name": "Vodafone Group PLC",
+        "asset_class": "equity",
+        "market_value_gbp": "-1872000.00",
+        "abs_exposure_gbp": "1872000.00",
+        "pct_nav": -0.07573544242515405,
+        "abs_pct_nav": 0.07573544242515405,
+        "pct_gross": 0.05025236040128496
+      },
+      {
+        "instrument_id": "UKX_DEC26_P8000",
+        "name": "FTSE 100 Dec-26 8000 Put",
+        "asset_class": "equity_option",
+        "market_value_gbp": "145000.00",
+        "abs_exposure_gbp": "145000.00",
+        "pct_nav": 0.0058662602305808425,
+        "abs_pct_nav": 0.0058662602305808425,
+        "pct_gross": 0.003892410394330299
+      }
+    ],
+    "max_single_name_pct_nav": 0.23910067560505366,
+    "max_single_name_equity_pct_nav": 0.201354325293799,
+    "hhi_gross": 0.10071067155101816,
+    "top_5_gross_pct": 0.5896335339906684,
+    "non_gbp_net_exposure_gbp": "3811621.50",
+    "abs_non_gbp_net_pct_nav": 0.1542066456515648,
+    "reconciliation_nav_diff_gbp": "0.00",
+    "reconciliation_gross_diff_gbp": "0.00",
+    "reconciliation_net_diff_gbp": "0.00"
+  },
+  "var_es": {
+    "metrics": [
+      {
+        "confidence_level": 0.95,
+        "horizon_days": 1,
+        "method": "historical",
+        "var_gbp": 396029.47,
+        "es_gbp": 532186.17,
+        "var_pct_nav": 0.016022151106100134,
+        "es_pct_nav": 0.02153063847100629,
+        "sample_size": 260
+      },
+      {
+        "confidence_level": 0.95,
+        "horizon_days": 1,
+        "method": "parametric_normal",
+        "var_gbp": 378165.52,
+        "es_gbp": 474234.81,
+        "var_pct_nav": 0.015299429882600066,
+        "es_pct_nav": 0.019186102306799426,
+        "sample_size": 260
+      },
+      {
+        "confidence_level": 0.99,
+        "horizon_days": 1,
+        "method": "historical",
+        "var_gbp": 565493.78,
+        "es_gbp": 751793.96,
+        "var_pct_nav": 0.02287816305870618,
+        "es_pct_nav": 0.030415303326797767,
+        "sample_size": 260
+      },
+      {
+        "confidence_level": 0.99,
+        "horizon_days": 1,
+        "method": "parametric_normal",
+        "var_gbp": 534846.71,
+        "es_gbp": 612754.9,
+        "var_pct_nav": 0.021638275648507684,
+        "es_pct_nav": 0.024790204683357086,
+        "sample_size": 260
+      }
+    ],
+    "component_var_99_gbp": {
+      "AZN.L": 110140.99,
+      "SHEL.L": 70982.47,
+      "HSBA.L": 63619.89,
+      "BARC.L": -35011.93,
+      "VOD.L": -20411.32,
+      "MSFT.US": 121562.45,
+      "NVDA.US": 156605.13,
+      "TSLA.US": -66414.99,
+      "ASML.AS": 138059.95,
+      "UKT_425_2034": -7813.26,
+      "UST_450_2034": 29280.25,
+      "UKX_DEC26_P8000": -28525.99,
+      "CASH_USD": 6314.43,
+      "CASH_EUR": -3541.34
+    },
+    "marginal_var_99_gbp": {
+      "AZN.L": 0.02213,
+      "SHEL.L": 0.018504,
+      "HSBA.L": 0.020893,
+      "BARC.L": 0.013544,
+      "VOD.L": 0.010903,
+      "MSFT.US": 0.031684,
+      "NVDA.US": 0.059945,
+      "TSLA.US": 0.028777,
+      "ASML.AS": 0.050765,
+      "UKT_425_2034": -0.001322,
+      "UST_450_2034": -0.008598,
+      "UKX_DEC26_P8000": -0.196731,
+      "CASH_USD": -0.005363,
+      "CASH_EUR": -0.002309
+    },
+    "portfolio_daily_vol": 0.009301392921481789,
+    "portfolio_annual_vol": 0.14765503510042408,
+    "assumption_metadata": {
+      "loss_sign_convention": "positive_values_represent_losses_in_GBP",
+      "horizon_days": 1,
+      "horizon_scaling": "native_1d",
+      "confidence_levels": [
+        0.95,
+        0.99
+      ],
+      "historical_quantile_method": "linear_interpolation",
+      "historical_es_method": "rockafellar_uryasev_empirical_tail_expectation",
+      "parametric_distribution": "multivariate_normal_zero_mean_short_horizon",
+      "parametric_covariance_method": "sample_covariance",
+      "ewma_lambda": null,
+      "sample_mean_daily_pnl_gbp": -2017.43,
+      "sample_size_days": 260,
+      "annualization_days": 252,
+      "numerical_tolerance": 1e-06,
+      "nonlinear_positions_present": true,
+      "nonlinear_treatment": "linear_return_proxy_for_var_delta_gamma_for_stress_full_reval_required_for_production"
+    },
+    "nonlinear_instruments": [
+      "UKX_DEC26_P8000"
+    ],
+    "nonlinear_warnings": [
+      "Position UKX_DEC26_P8000 (equity_option, delta=-0.280, gamma=0.00035) is nonlinear: parametric variance-covariance VaR/ES uses a linear return approximation and omits full option revaluation (gamma/vega/theta)."
+    ]
+  },
+  "liquidity": {
+    "positions": [
+      {
+        "instrument_id": "UKX_DEC26_P8000",
+        "abs_market_value_gbp": "145000.00",
+        "adv_units": "70",
+        "max_daily_units": "14.00",
+        "days_to_liquidate": 7.1429,
+        "bucket": "5-10d",
+        "bid_ask_bps": 45.0,
+        "est_liquidation_cost_gbp": "1662.32"
+      },
+      {
+        "instrument_id": "UKT_425_2034",
+        "abs_market_value_gbp": "5910000.00",
+        "adv_units": "42000000",
+        "max_daily_units": "8400000.00",
+        "days_to_liquidate": 0.7143,
+        "bucket": "<= 1d",
+        "bid_ask_bps": 6.0,
+        "est_liquidation_cost_gbp": "1773.00"
+      },
+      {
+        "instrument_id": "VOD.L",
+        "abs_market_value_gbp": "1872000.00",
+        "adv_units": "45000000",
+        "max_daily_units": "9000000.00",
+        "days_to_liquidate": 0.2889,
+        "bucket": "<= 1d",
+        "bid_ask_bps": 8.0,
+        "est_liquidation_cost_gbp": "748.80"
+      },
+      {
+        "instrument_id": "UST_450_2034",
+        "abs_market_value_gbp": "3405330.00",
+        "adv_units": "85000000",
+        "max_daily_units": "17000000.00",
+        "days_to_liquidate": 0.2647,
+        "bucket": "<= 1d",
+        "bid_ask_bps": 3.0,
+        "est_liquidation_cost_gbp": "510.80"
+      },
+      {
+        "instrument_id": "BARC.L",
+        "abs_market_value_gbp": "2585000.00",
+        "adv_units": "35000000",
+        "max_daily_units": "7000000.00",
+        "days_to_liquidate": 0.1571,
+        "bucket": "<= 1d",
+        "bid_ask_bps": 6.0,
+        "est_liquidation_cost_gbp": "775.50"
+      },
+      {
+        "instrument_id": "HSBA.L",
+        "abs_market_value_gbp": "3045000.00",
+        "adv_units": "18000000",
+        "max_daily_units": "3600000.00",
+        "days_to_liquidate": 0.1167,
+        "bucket": "<= 1d",
+        "bid_ask_bps": 5.0,
+        "est_liquidation_cost_gbp": "761.25"
+      },
+      {
+        "instrument_id": "AZN.L",
+        "abs_market_value_gbp": "4977000.00",
+        "adv_units": "2100000",
+        "max_daily_units": "420000.00",
+        "days_to_liquidate": 0.1,
+        "bucket": "<= 1d",
+        "bid_ask_bps": 4.0,
+        "est_liquidation_cost_gbp": "995.40"
+      },
+      {
+        "instrument_id": "SHEL.L",
+        "abs_market_value_gbp": "3836000.00",
+        "adv_units": "9500000",
+        "max_daily_units": "1900000.00",
+        "days_to_liquidate": 0.0737,
+        "bucket": "<= 1d",
+        "bid_ask_bps": 3.5,
+        "est_liquidation_cost_gbp": "671.30"
+      },
+      {
+        "instrument_id": "ASML.AS",
+        "abs_market_value_gbp": "2719584.00",
+        "adv_units": "550000",
+        "max_daily_units": "110000.00",
+        "days_to_liquidate": 0.0345,
+        "bucket": "<= 1d",
+        "bid_ask_bps": 5.5,
+        "est_liquidation_cost_gbp": "747.89"
+      },
+      {
+        "instrument_id": "NVDA.US",
+        "abs_market_value_gbp": "2612480.00",
+        "adv_units": "42000000",
+        "max_daily_units": "8400000.00",
+        "days_to_liquidate": 0.0031,
+        "bucket": "<= 1d",
+        "bid_ask_bps": 3.0,
+        "est_liquidation_cost_gbp": "391.87"
+      },
+      {
+        "instrument_id": "MSFT.US",
+        "abs_market_value_gbp": "3836687.50",
+        "adv_units": "21000000",
+        "max_daily_units": "4200000.00",
+        "days_to_liquidate": 0.0027,
+        "bucket": "<= 1d",
+        "bid_ask_bps": 2.0,
+        "est_liquidation_cost_gbp": "383.67"
+      },
+      {
+        "instrument_id": "TSLA.US",
+        "abs_market_value_gbp": "2307900.00",
+        "adv_units": "65000000",
+        "max_daily_units": "13000000.00",
+        "days_to_liquidate": 0.0009,
+        "bucket": "<= 1d",
+        "bid_ask_bps": 4.0,
+        "est_liquidation_cost_gbp": "461.58"
+      }
+    ],
+    "weighted_avg_dtl": 0.2243,
+    "max_dtl": 7.1429,
+    "bucket_breakdown_pct_gross": {
+      "5-10d": 0.003892410394330299,
+      "<= 1d": 0.9961075896056697
+    },
+    "illiquid_over_5d_pct_gross": 0.003892410394330299,
+    "total_normal_liquidation_cost_gbp": "9883.38"
+  },
+  "stress_results": [
+    {
+      "scenario_id": "STRESS_EQ_CRASH_15",
+      "name": "Global Equity Selloff (-15%)",
+      "category": "synthetic",
+      "description": "Broad developed-market equity drawdown of -15% with modest flight-to-quality in sovereign bonds and USD strength.",
+      "pnl_gbp": "-3874281.45",
+      "pnl_pct_nav": -0.15674167718766954,
+      "liquidity_cost_gbp": "19766.76",
+      "total_stressed_pnl_gbp": "-3894048.21",
+      "total_stressed_pnl_pct_nav": -0.15754138034681048,
+      "loss_pct_nav": 0.15754138034681048,
+      "by_asset_class_pnl_gbp": {
+        "cash_fx": "-31764.00",
+        "equity": "-4342157.03",
+        "equity_option": "609157.50",
+        "rates": "-109517.92"
+      },
+      "top_losers": [
+        [
+          "NVDA.US",
+          "-1498518.53"
+        ],
+        [
+          "MSFT.US",
+          "-1482496.05"
+        ],
+        [
+          "ASML.AS",
+          "-1380528.83"
+        ]
+      ],
+      "top_gainers": [
+        [
+          "TSLA.US",
+          "1239803.88"
+        ],
+        [
+          "UKX_DEC26_P8000",
+          "609157.50"
+        ],
+        [
+          "BARC.L",
+          "575162.50"
+        ]
+      ]
+    },
+    {
+      "scenario_id": "STRESS_GBP_DEPRECIATION_10",
+      "name": "Sterling Depreciation (-10% GBP vs USD/EUR)",
+      "category": "synthetic",
+      "description": "Acute sterling selloff (+10% foreign currency value in GBP terms), UK rates up 50bp, domestic UK equities mixed.",
+      "pnl_gbp": "-21968.78",
+      "pnl_pct_nav": -0.0008887902098508952,
+      "liquidity_cost_gbp": "14825.07",
+      "total_stressed_pnl_gbp": "-36793.85",
+      "total_stressed_pnl_pct_nav": -0.0014885675792065997,
+      "loss_pct_nav": 0.0014885675792065997,
+      "by_asset_class_pnl_gbp": {
+        "cash_fx": "35610.00",
+        "equity": "371000.03",
+        "equity_option": "110667.20",
+        "rates": "-539246.01"
+      },
+      "top_losers": [
+        [
+          "UST_450_2034",
+          "-326486.01"
+        ],
+        [
+          "TSLA.US",
+          "-225712.62"
+        ],
+        [
+          "UKT_425_2034",
+          "-212760.00"
+        ]
+      ],
+      "top_gainers": [
+        [
+          "MSFT.US",
+          "366787.33"
+        ],
+        [
+          "ASML.AS",
+          "259992.23"
+        ],
+        [
+          "NVDA.US",
+          "249753.09"
+        ]
+      ]
+    },
+    {
+      "scenario_id": "STRESS_GBP_SURGE_10",
+      "name": "Sterling Rally (+10% GBP vs USD/EUR)",
+      "category": "synthetic",
+      "description": "Sharp GBP appreciation (-10% foreign currency value in GBP terms) hurting unhedged USD/EUR assets and FTSE exporters.",
+      "pnl_gbp": "-601349.93",
+      "pnl_pct_nav": -0.024328794338079822,
+      "liquidity_cost_gbp": "14825.07",
+      "total_stressed_pnl_gbp": "-616175.00",
+      "total_stressed_pnl_pct_nav": -0.024928571707435523,
+      "loss_pct_nav": 0.024928571707435523,
+      "by_asset_class_pnl_gbp": {
+        "cash_fx": "-35610.00",
+        "equity": "-901558.43",
+        "equity_option": "144217.50",
+        "rates": "191601.00"
+      },
+      "top_losers": [
+        [
+          "MSFT.US",
+          "-323240.92"
+        ],
+        [
+          "ASML.AS",
+          "-214439.20"
+        ],
+        [
+          "AZN.L",
+          "-199080.00"
+        ]
+      ],
+      "top_gainers": [
+        [
+          "UST_450_2034",
+          "340533.00"
+        ],
+        [
+          "TSLA.US",
+          "170553.81"
+        ],
+        [
+          "BARC.L",
+          "162855.00"
+        ]
+      ]
+    },
+    {
+      "scenario_id": "STRESS_RATES_SHOCK_150BP",
+      "name": "Sovereign Rates Bear Steepener (+150bp)",
+      "category": "synthetic",
+      "description": "Parallel +150bp spike in UK Gilt and US Treasury yields with growth/tech equity derating.",
+      "pnl_gbp": "-2435751.13",
+      "pnl_pct_nav": -0.09854310334835413,
+      "liquidity_cost_gbp": "24708.45",
+      "total_stressed_pnl_gbp": "-2460459.58",
+      "total_stressed_pnl_pct_nav": -0.0995427322972803,
+      "loss_pct_nav": 0.0995427322972803,
+      "by_asset_class_pnl_gbp": {
+        "cash_fx": "-38886.00",
+        "equity": "-2261361.35",
+        "equity_option": "180121.20",
+        "rates": "-315624.98"
+      },
+      "top_losers": [
+        [
+          "NVDA.US",
+          "-841767.18"
+        ],
+        [
+          "MSFT.US",
+          "-829223.27"
+        ],
+        [
+          "ASML.AS",
+          "-778372.14"
+        ]
+      ],
+      "top_gainers": [
+        [
+          "TSLA.US",
+          "694193.24"
+        ],
+        [
+          "UST_450_2034",
+          "322655.02"
+        ],
+        [
+          "BARC.L",
+          "233942.50"
+        ]
+      ]
+    },
+    {
+      "scenario_id": "STRESS_HIST_UK_GILT_2022",
+      "name": "Historical Replay: Sept 2022 UK Gilt & GBP Crisis",
+      "category": "historical",
+      "description": "Stylized replay of the Sept 2022 UK Mini-Budget dislocation: +120bp UK Gilt yield spike, -8% GBP vs USD, UK equities -7%.",
+      "pnl_gbp": "-1637589.42",
+      "pnl_pct_nav": -0.06625190130045482,
+      "liquidity_cost_gbp": "29650.14",
+      "total_stressed_pnl_gbp": "-1667239.56",
+      "total_stressed_pnl_pct_nav": -0.06745145603916623,
+      "loss_pct_nav": 0.06745145603916623,
+      "by_asset_class_pnl_gbp": {
+        "cash_fx": "-32856.00",
+        "equity": "-1136602.43",
+        "equity_option": "218378.30",
+        "rates": "-686509.29"
+      },
+      "top_losers": [
+        [
+          "UKT_425_2034",
+          "-510624.00"
+        ],
+        [
+          "AZN.L",
+          "-353367.00"
+        ],
+        [
+          "ASML.AS",
+          "-343755.42"
+        ]
+      ],
+      "top_gainers": [
+        [
+          "BARC.L",
+          "257207.50"
+        ],
+        [
+          "UKX_DEC26_P8000",
+          "218378.30"
+        ],
+        [
+          "TSLA.US",
+          "214173.12"
+        ]
+      ]
+    },
+    {
+      "scenario_id": "STRESS_HIST_COVID_2020",
+      "name": "Historical Replay: Mar 2020 Liquidity & Equity Shock",
+      "category": "historical",
+      "description": "Stylized multi-asset shock inspired by March 2020: equities -22%, GBP weaker vs USD (+7% USD/GBP), wide bid-ask spreads.",
+      "pnl_gbp": "-4418960.95",
+      "pnl_pct_nav": -0.17877775780327407,
+      "liquidity_cost_gbp": "39533.52",
+      "total_stressed_pnl_gbp": "-4458494.47",
+      "total_stressed_pnl_pct_nav": -0.18037716412155594,
+      "loss_pct_nav": 0.18037716412155594,
+      "by_asset_class_pnl_gbp": {
+        "cash_fx": "-36417.00",
+        "equity": "-5211391.12",
+        "equity_option": "1074642.80",
+        "rates": "-245795.63"
+      },
+      "top_losers": [
+        [
+          "NVDA.US",
+          "-1601959.67"
+        ],
+        [
+          "ASML.AS",
+          "-1590711.88"
+        ],
+        [
+          "MSFT.US",
+          "-1580849.53"
+        ]
+      ],
+      "top_gainers": [
+        [
+          "TSLA.US",
+          "1350986.96"
+        ],
+        [
+          "UKX_DEC26_P8000",
+          "1074642.80"
+        ],
+        [
+          "BARC.L",
+          "856927.50"
+        ]
+      ]
+    }
+  ],
+  "backtest": {
+    "confidence_level": 0.99,
+    "rolling_window_days": 120,
+    "observations_tested": 140,
+    "exception_count": 3,
+    "expected_exceptions": 1.4,
+    "exception_rate": 0.02142857142857143,
+    "kupiec_lr_stat": 1.391382,
+    "kupiec_p_value": 0.238172,
+    "kupiec_rejected": false,
+    "basel_zone": "AMBER",
+    "consecutive_exceptions_max": 2,
+    "exception_dates": [
+      "2026-03-10",
+      "2026-05-22",
+      "2026-05-25"
+    ]
+  },
+  "limit_evaluations": [
+    {
+      "limit_id": "LIM_GROSS_LEV",
+      "name": "Gross Leverage Ratio",
+      "metric": "gross_leverage",
+      "unit": "x_nav",
+      "observed_value": 1.5071021902329882,
+      "soft_threshold": 1.6,
+      "hard_threshold": 2.0,
+      "utilization_pct": 75.36,
+      "severity": "OK",
+      "escalation_owner": "Head of Risk",
+      "sla_minutes": 60,
+      "message": "OK: Gross Leverage Ratio observed 1.5071 < soft threshold 1.6000 (x_nav)."
+    },
+    {
+      "limit_id": "LIM_NET_EXP",
+      "name": "Absolute Net Exposure (% NAV)",
+      "metric": "abs_net_exposure_pct_nav",
+      "unit": "pct_nav",
+      "observed_value": 0.6841888690625026,
+      "soft_threshold": 0.65,
+      "hard_threshold": 0.8,
+      "utilization_pct": 85.52,
+      "severity": "WARNING",
+      "escalation_owner": "Chief Investment Officer",
+      "sla_minutes": 60,
+      "message": "SOFT WARNING: Absolute Net Exposure (% NAV) observed 0.6842 >= soft threshold 0.6500 (pct_nav). Notify Chief Investment Officer."
+    },
+    {
+      "limit_id": "LIM_SINGLE_NAME_EQ",
+      "name": "Max Single-Name Equity Concentration (% NAV)",
+      "metric": "max_single_name_equity_pct_nav",
+      "unit": "pct_nav",
+      "observed_value": 0.201354325293799,
+      "soft_threshold": 0.18,
+      "hard_threshold": 0.22,
+      "utilization_pct": 91.52,
+      "severity": "WARNING",
+      "escalation_owner": "Portfolio Manager",
+      "sla_minutes": 30,
+      "message": "SOFT WARNING: Max Single-Name Equity Concentration (% NAV) observed 0.2014 >= soft threshold 0.1800 (pct_nav). Notify Portfolio Manager."
+    },
+    {
+      "limit_id": "LIM_VAR_99_1D",
+      "name": "1-Day 99% Historical VaR (% NAV)",
+      "metric": "hist_var_99_pct_nav",
+      "unit": "pct_nav",
+      "observed_value": 0.02287816305870618,
+      "soft_threshold": 0.025,
+      "hard_threshold": 0.035,
+      "utilization_pct": 65.37,
+      "severity": "OK",
+      "escalation_owner": "Chief Risk Officer",
+      "sla_minutes": 30,
+      "message": "OK: 1-Day 99% Historical VaR (% NAV) observed 0.0229 < soft threshold 0.0250 (pct_nav)."
+    },
+    {
+      "limit_id": "LIM_ES_99_1D",
+      "name": "1-Day 99% Historical ES (% NAV)",
+      "metric": "hist_es_99_pct_nav",
+      "unit": "pct_nav",
+      "observed_value": 0.030415303326797767,
+      "soft_threshold": 0.035,
+      "hard_threshold": 0.05,
+      "utilization_pct": 60.83,
+      "severity": "OK",
+      "escalation_owner": "Chief Risk Officer",
+      "sla_minutes": 30,
+      "message": "OK: 1-Day 99% Historical ES (% NAV) observed 0.0304 < soft threshold 0.0350 (pct_nav)."
+    },
+    {
+      "limit_id": "LIM_STRESS_WORST",
+      "name": "Worst Stress Scenario Loss (% NAV)",
+      "metric": "worst_stress_loss_pct_nav",
+      "unit": "pct_nav",
+      "observed_value": 0.18037716412155594,
+      "soft_threshold": 0.08,
+      "hard_threshold": 0.12,
+      "utilization_pct": 150.31,
+      "severity": "BREACH",
+      "escalation_owner": "Risk Committee",
+      "sla_minutes": 15,
+      "message": "HARD BREACH: Worst Stress Scenario Loss (% NAV) observed 0.1804 >= hard limit 0.1200 (pct_nav). Escalate to Risk Committee within 15m."
+    },
+    {
+      "limit_id": "LIM_FX_NON_GBP",
+      "name": "Net Non-GBP Currency Exposure (% NAV)",
+      "metric": "abs_non_gbp_net_pct_nav",
+      "unit": "pct_nav",
+      "observed_value": 0.1542066456515648,
+      "soft_threshold": 0.3,
+      "hard_threshold": 0.45,
+      "utilization_pct": 34.27,
+      "severity": "OK",
+      "escalation_owner": "Head of Treasury & FX",
+      "sla_minutes": 60,
+      "message": "OK: Net Non-GBP Currency Exposure (% NAV) observed 0.1542 < soft threshold 0.3000 (pct_nav)."
+    },
+    {
+      "limit_id": "LIM_ILLIQUID_5D",
+      "name": "Positions Requiring >5 Days to Liquidate (% Gross)",
+      "metric": "illiquid_over_5d_pct_gross",
+      "unit": "pct_gross",
+      "observed_value": 0.003892410394330299,
+      "soft_threshold": 0.15,
+      "hard_threshold": 0.25,
+      "utilization_pct": 1.56,
+      "severity": "OK",
+      "escalation_owner": "Head of Trading",
+      "sla_minutes": 120,
+      "message": "OK: Positions Requiring >5 Days to Liquidate (% Gross) observed 0.0039 < soft threshold 0.1500 (pct_gross)."
+    }
+  ],
+  "breaches": [
+    {
+      "breach_id": "BR-20260615-LIM_NET_EXP-457DC9",
+      "correlation_id": "DEMO-20260615-DAILY",
+      "as_of_date": "2026-06-15",
+      "limit_id": "LIM_NET_EXP",
+      "limit_name": "Absolute Net Exposure (% NAV)",
+      "metric": "abs_net_exposure_pct_nav",
+      "observed_value": 0.6841888690625026,
+      "threshold": 0.65,
+      "severity": "WARNING",
+      "escalation_owner": "Chief Investment Officer",
+      "sla_minutes": 60,
+      "status": "OPEN",
+      "created_at": "2026-11-28T14:49:47.855811+00:00",
+      "acknowledgement": null
+    },
+    {
+      "breach_id": "BR-20260615-LIM_SINGLE_NAME_EQ-821469",
+      "correlation_id": "DEMO-20260615-DAILY",
+      "as_of_date": "2026-06-15",
+      "limit_id": "LIM_SINGLE_NAME_EQ",
+      "limit_name": "Max Single-Name Equity Concentration (% NAV)",
+      "metric": "max_single_name_equity_pct_nav",
+      "observed_value": 0.201354325293799,
+      "threshold": 0.18,
+      "severity": "WARNING",
+      "escalation_owner": "Portfolio Manager",
+      "sla_minutes": 30,
+      "status": "OPEN",
+      "created_at": "2026-11-28T14:49:47.855811+00:00",
+      "acknowledgement": null
+    },
+    {
+      "breach_id": "BR-20260615-LIM_STRESS_WORST-26DDDF",
+      "correlation_id": "DEMO-20260615-DAILY",
+      "as_of_date": "2026-06-15",
+      "limit_id": "LIM_STRESS_WORST",
+      "limit_name": "Worst Stress Scenario Loss (% NAV)",
+      "metric": "worst_stress_loss_pct_nav",
+      "observed_value": 0.18037716412155594,
+      "threshold": 0.12,
+      "severity": "BREACH",
+      "escalation_owner": "Risk Committee",
+      "sla_minutes": 15,
+      "status": "OPEN",
+      "created_at": "2026-11-28T14:49:47.855811+00:00",
+      "acknowledgement": null
+    }
+  ],
+  "methodology_notes": [
+    "GBP valuation uses exact Decimal arithmetic (2dp, ROUND_HALF_EVEN) at Europe/London close.",
+    "Currency exposures combine funded positions and cash balances to capture full economic FX risk.",
+    "Historical VaR uses Hyndman-Fan Type 7 linear interpolation; Historical ES uses the Rockafellar-Uryasev empirical tail expectation (guaranteeing ES >= VaR).",
+    "Parametric VaR/ES uses multivariate normal zero-mean short-horizon variance-covariance with Euler component VaR decomposition.",
+    "Stress scenarios apply multi-factor equity/rate shocks compounded with FX shocks, delta-gamma revaluation for nonlinear options, and stressed spread/impact liquidity haircuts.",
+    "VaR backtesting runs strict out-of-sample rolling historical windows with Kupiec POF unconditional coverage testing and Basel 250-day traffic-light classification."
+  ],
+  "uncertainty_disclosures": [
+    "Synthetic offline fixture data is used for educational/prototype demonstration; outputs are not investment advice or production regulatory filings.",
+    "Historical VaR/ES assumes future loss distributions resemble the lookback sample and can understate regime shifts or liquidity dry-ups.",
+    "Parametric Normal VaR/ES understates fat tails (leptokurtosis), tail dependence, and option convexity.",
+    "ADV days-to-liquidate proxies assume constant market participation and can deteriorate sharply during market stress.",
+    "Position UKX_DEC26_P8000 (equity_option, delta=-0.280, gamma=0.00035) is nonlinear: parametric variance-covariance VaR/ES uses a linear return approximation and omits full option revaluation (gamma/vega/theta)."
+  ],
+  "reconciliation_checks": {
+    "valuation_complete": true,
+    "nav_reconciliation_diff_gbp": "0.00",
+    "nav_reconciled": true,
+    "gross_reconciliation_diff_gbp": "0.00",
+    "gross_reconciled": true,
+    "net_reconciliation_diff_gbp": "0.00",
+    "net_reconciled": true,
+    "component_var_99_sum_gbp": 534846.73,
+    "parametric_var_99_gbp": 534846.71,
+    "component_var_euler_reconciled": true
+  }
+}

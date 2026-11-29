@@ -1,0 +1,22 @@
+{
+  "epic": "CS.D.GBPUSD.MINI.IP",
+  "description": "Synthetic GBP/USD Mini CFD 1-second tick stream with an uptrend crossover (buy open), steady rally, and downtrend crossover (close).",
+  "ticks": [
+    {"seq": 1,  "timestamp_utc": "2026-11-28T09:00:01Z", "bid": "12748.0", "offer": "12750.0", "market_status": "TRADEABLE"},
+    {"seq": 2,  "timestamp_utc": "2026-11-28T09:00:02Z", "bid": "12745.0", "offer": "12747.0", "market_status": "TRADEABLE"},
+    {"seq": 3,  "timestamp_utc": "2026-11-28T09:00:03Z", "bid": "12742.0", "offer": "12744.0", "market_status": "TRADEABLE"},
+    {"seq": 4,  "timestamp_utc": "2026-11-28T09:00:04Z", "bid": "12739.0", "offer": "12741.0", "market_status": "TRADEABLE"},
+    {"seq": 5,  "timestamp_utc": "2026-11-28T09:00:05Z", "bid": "12737.0", "offer": "12739.0", "market_status": "TRADEABLE"},
+    {"seq": 6,  "timestamp_utc": "2026-11-28T09:00:06Z", "bid": "12736.0", "offer": "12738.0", "market_status": "TRADEABLE"},
+    {"seq": 7,  "timestamp_utc": "2026-11-28T09:00:07Z", "bid": "12741.0", "offer": "12743.0", "market_status": "TRADEABLE"},
+    {"seq": 8,  "timestamp_utc": "2026-11-28T09:00:08Z", "bid": "12749.0", "offer": "12751.0", "market_status": "TRADEABLE"},
+    {"seq": 9,  "timestamp_utc": "2026-11-28T09:00:09Z", "bid": "12757.0", "offer": "12759.0", "market_status": "TRADEABLE"},
+    {"seq": 10, "timestamp_utc": "2026-11-28T09:00:10Z", "bid": "12764.0", "offer": "12766.0", "market_status": "TRADEABLE"},
+    {"seq": 11, "timestamp_utc": "2026-11-28T09:00:11Z", "bid": "12770.0", "offer": "12772.0", "market_status": "TRADEABLE"},
+    {"seq": 12, "timestamp_utc": "2026-11-28T09:00:12Z", "bid": "12774.0", "offer": "12776.0", "market_status": "TRADEABLE"},
+    {"seq": 13, "timestamp_utc": "2026-11-28T09:00:13Z", "bid": "12771.0", "offer": "12773.0", "market_status": "TRADEABLE"},
+    {"seq": 14, "timestamp_utc": "2026-11-28T09:00:14Z", "bid": "12766.0", "offer": "12768.0", "market_status": "TRADEABLE"},
+    {"seq": 15, "timestamp_utc": "2026-11-28T09:00:15Z", "bid": "12760.0", "offer": "12762.0", "market_status": "TRADEABLE"},
+    {"seq": 16, "timestamp_utc": "2026-11-28T09:00:16Z", "bid": "12755.0", "offer": "12757.0", "market_status": "TRADEABLE"}
+  ]
+}

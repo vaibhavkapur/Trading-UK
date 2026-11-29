@@ -1,0 +1,30 @@
+{
+  "adjustment_convention": "unadjusted_spot_bid_ask_separate_rollover",
+  "as_of_utc": "2024-12-31T20:00:00Z",
+  "bar_interval": "4H_UTC",
+  "cross_rows": 1566,
+  "cross_verification_pairs": [
+    "EUR/USD",
+    "USD/JPY",
+    "EUR/JPY"
+  ],
+  "dataset_hash": "3d88ed3333d66dd8",
+  "dataset_name": "synth_gbp_fx_4h",
+  "disclaimer": "100% synthetic FX data for offline engineering verification only. Reference rates are strictly non-executable.",
+  "end_utc": "2024-12-31T20:00:00Z",
+  "executable_rows": 9396,
+  "is_synthetic": true,
+  "licence": "SYNTHETIC-CC0-1.0",
+  "missing_rows": 3,
+  "pairs": [
+    "GBP/USD",
+    "EUR/GBP",
+    "GBP/JPY"
+  ],
+  "reference_rows": 1566,
+  "revision": "r1",
+  "seed": 42,
+  "source": "synthetic_fx_v1",
+  "start_utc": "2023-01-02T00:00:00Z",
+  "timestamp_semantics": "bar_open_utc_iso8601_Z"
+}

@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "dataset_id": "boe_glc_nominal_zero_synthetic_20260515",
+    "source": "Synthetic GBP government liability nominal zero-coupon curve modelled on Bank of England (BoE) yield curve series format",
+    "as_of_utc": "2026-05-15T16:30:00Z",
+    "revision": "1.0.0-synthetic",
+    "licence": "CC0-1.0 (100% synthetic fixture; not live or redistributed Bank of England data)",
+    "adjustment_convention": "Annualised continuously-compounded / semi-annual zero rates on ACT/365F year fractions"
+  },
+  "curve_id": "GBP_BOE_NOMINAL_SYNTH_20260515",
+  "valuation_date": "2026-05-18",
+  "currency": "GBP",
+  "rate_compounding": "SEMI_ANNUAL",
+  "day_count": "ACT/365F",
+  "pillars": [
+    {"tenor_label": "0.5Y", "maturity_years": 0.5, "zero_rate": 0.0435},
+    {"tenor_label": "1Y",   "maturity_years": 1.0, "zero_rate": 0.0428},
+    {"tenor_label": "2Y",   "maturity_years": 2.0, "zero_rate": 0.0422},
+    {"tenor_label": "3Y",   "maturity_years": 3.0, "zero_rate": 0.0425},
+    {"tenor_label": "5Y",   "maturity_years": 5.0, "zero_rate": 0.0436},
+    {"tenor_label": "7Y",   "maturity_years": 7.0, "zero_rate": 0.0448},
+    {"tenor_label": "10Y",  "maturity_years": 10.0, "zero_rate": 0.0462},
+    {"tenor_label": "15Y",  "maturity_years": 15.0, "zero_rate": 0.0480},
+    {"tenor_label": "20Y",  "maturity_years": 20.0, "zero_rate": 0.0492},
+    {"tenor_label": "25Y",  "maturity_years": 25.0, "zero_rate": 0.0498},
+    {"tenor_label": "30Y",  "maturity_years": 30.0, "zero_rate": 0.0501}
+  ]
+}

@@ -1,0 +1,359 @@
+{
+  "disclaimer": "SURVEILLANCE INDICATOR ONLY \u2014 NOT CONFIRMED MISCONDUCT. This record flags an observable order-flow pattern for human compliance review and does not constitute a determination of market abuse, intent, or regulatory breach.",
+  "config_version": "1.0.0",
+  "runtime_environment": {
+    "python_version": "3.9.6",
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "elapsed_ms": 31.94
+  },
+  "demo_replay": {
+    "run_id": "RUN-45A002C330E8",
+    "config_version": "1.0.0",
+    "correlation_id": "CORR-DEMO-REPLAY-001",
+    "dataset_name": "training_demo_stream",
+    "disclaimer": "SURVEILLANCE INDICATOR ONLY \u2014 NOT CONFIRMED MISCONDUCT. This record flags an observable order-flow pattern for human compliance review and does not constitute a determination of market abuse, intent, or regulatory breach.",
+    "ingestion_stats": {
+      "raw_events_received": 138,
+      "canonical_events_accepted": 136,
+      "duplicates_dropped": 2,
+      "out_of_order_reordered": 41,
+      "malformed_events_rejected": 0,
+      "missing_identifier_events": 0,
+      "pii_violations_rejected": 0
+    },
+    "reconstructed_orders": 68,
+    "alerts_generated": 3,
+    "suppressed_duplicate_alerts": 9,
+    "benign_suppressions_count": 4,
+    "data_quality_observations_count": 0,
+    "cases_created": 3,
+    "alerts_by_indicator": {
+      "IND-LAY-03": 1,
+      "IND-PST-02": 1,
+      "IND-UCR-01": 1
+    },
+    "alerts_by_severity": {
+      "HIGH": 3
+    },
+    "benign_suppressions": [
+      {
+        "indicator_type": "IND-UCR-01",
+        "entity_key": "ACC-AUC-01",
+        "instrument": "HSBA.L",
+        "reason": "exempt_market_state:AUCTION_OPEN",
+        "order_count": 8,
+        "cancel_to_order_ratio": "0.875000"
+      },
+      {
+        "indicator_type": "IND-UCR-01",
+        "entity_key": "ACC-CTRL-01",
+        "instrument": "ULVR.L",
+        "reason": "risk_control_mass_cancel",
+        "order_count": 8,
+        "cancel_to_order_ratio": "0.875000"
+      },
+      {
+        "indicator_type": "IND-UCR-01",
+        "entity_key": "ACC-MM-LDN",
+        "instrument": "AZN.L",
+        "reason": "benign_market_maker_quote_refresh",
+        "order_count": 8,
+        "cancel_to_order_ratio": "0.875000",
+        "side_imbalance_ratio": "0.000000"
+      },
+      {
+        "indicator_type": "IND-UCR-01",
+        "entity_key": "ACC-SOR-01",
+        "instrument": "SHEL.L",
+        "reason": "benign_high_volatility_repricing",
+        "volatility_bps": "52.00",
+        "order_count": 8,
+        "cancel_to_order_ratio": "0.875000"
+      }
+    ],
+    "data_quality_observations": [],
+    "rejected_records": []
+  },
+  "reviewer_queue": [
+    {
+      "case_id": "CASE-30F2517736D4",
+      "alert_id": "ALT-30F2517736D4",
+      "indicator_type": "IND-PST-02",
+      "severity": "HIGH",
+      "score": "93.00",
+      "confidence": "0.92",
+      "entity_key": "ACC-PROP-77",
+      "instrument": "BARC.L",
+      "status": "IN_REVIEW",
+      "disposition": "NEEDS_ADDITIONAL_CONTEXT",
+      "evidence_event_count": 4,
+      "indicator_only": true,
+      "summary": "Potential self-match between BUY TRN-PST-B1 and SELL TRN-PST-S1 on BARC.L for 2500.0000 @ 2.4840 GBP (notional 6210.00 GBP; matched beneficial_owner_id=BO-PROP-77, account_id=ACC-PROP-77, trader_id=TRD-PROP-77)."
+    },
+    {
+      "case_id": "CASE-BFE56F4649BC",
+      "alert_id": "ALT-BFE56F4649BC",
+      "indicator_type": "IND-LAY-03",
+      "severity": "HIGH",
+      "score": "85.50",
+      "confidence": "0.88",
+      "entity_key": "ACC-LAY-55",
+      "instrument": "BP.L",
+      "status": "OPEN",
+      "disposition": "UNREVIEWED",
+      "evidence_event_count": 12,
+      "indicator_only": true,
+      "summary": "Layering-like asymmetric pattern on BP.L: 5 non-executing BUY orders across 5 price levels (qty ratio 6.000000x vs SELL fill TRN-LAY-EXEC), with 5/5 canceled within 400.0ms after fill."
+    },
+    {
+      "case_id": "CASE-9751FC52A094",
+      "alert_id": "ALT-9751FC52A094",
+      "indicator_type": "IND-UCR-01",
+      "severity": "HIGH",
+      "score": "96.00",
+      "confidence": "0.90",
+      "entity_key": "ACC-ALPHA-99",
+      "instrument": "ULVR.L",
+      "status": "CLOSED",
+      "disposition": "ESCALATED_FOR_COMPLIANCE_REVIEW",
+      "evidence_event_count": 24,
+      "indicator_only": true,
+      "summary": "Elevated cancellation ratio (1.000000) with 12/12 orders canceled and 1.000000 short-lived (<=500ms) on ULVR.L."
+    }
+  ],
+  "recorded_dispositions": [
+    {
+      "action_id": "ACT-D6771A9FA6FA",
+      "case_id": "CASE-9751FC52A094",
+      "reviewer_id": "REV-LDN-COMPLIANCE-01",
+      "disposition": "ESCALATED_FOR_COMPLIANCE_REVIEW",
+      "rationale": "Reviewed 24 normalized timeline events and contemporaneous market context for IND-UCR-01 on ULVR.L. Escalating indicator for senior compliance review (not a determination of confirmed misconduct).",
+      "recorded_ts_utc": "2026-03-10T09:45:00.000000Z",
+      "correlation_id": "CORR-DEMO-REVIEW-001",
+      "confirmed_misconduct": false
+    },
+    {
+      "action_id": "ACT-405899E78DE9",
+      "case_id": "CASE-30F2517736D4",
+      "reviewer_id": "REV-LDN-COMPLIANCE-02",
+      "disposition": "NEEDS_ADDITIONAL_CONTEXT",
+      "rationale": "Indicator IND-PST-02 flagged on BARC.L; requesting desk trading-mandate confirmation and venue L3 book depth before closing.",
+      "recorded_ts_utc": "2026-03-10T09:50:00.000000Z",
+      "correlation_id": "CORR-DEMO-REVIEW-002",
+      "confirmed_misconduct": false
+    }
+  ],
+  "heldout_evaluation": {
+    "dataset_name": "heldout_evaluation",
+    "config_version": "1.0.0",
+    "numerical_tolerance": "0.000001",
+    "total_scenarios": 9,
+    "anomalous_scenarios": 4,
+    "benign_scenarios": 5,
+    "benign_high_cancel_scenarios": 3,
+    "confusion_matrix": {
+      "true_positives": 4,
+      "false_positives": 0,
+      "true_negatives": 5,
+      "false_negatives": 0,
+      "benign_high_cancel_false_positives": 0
+    },
+    "metrics": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "false_positive_rate": 0.0,
+      "benign_high_cancel_fpr": 0.0
+    },
+    "per_indicator": {
+      "IND-LAY-03": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      },
+      "IND-PST-02": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      },
+      "IND-UCR-01": {
+        "true_positives": 2,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0
+      }
+    },
+    "scenario_results": [
+      {
+        "scenario_id": "HO-S01-NORMAL",
+        "label": "BENIGN",
+        "category": "normal_execution",
+        "expected_indicator": null,
+        "is_benign_high_cancel": false,
+        "triggered_indicators": [],
+        "alert_ids": [],
+        "outcome": "TN"
+      },
+      {
+        "scenario_id": "HO-S02-BENIGN-LP",
+        "label": "BENIGN",
+        "category": "benign_high_cancel_mm",
+        "expected_indicator": null,
+        "is_benign_high_cancel": true,
+        "triggered_indicators": [],
+        "alert_ids": [],
+        "outcome": "TN"
+      },
+      {
+        "scenario_id": "HO-S03-BENIGN-VOL",
+        "label": "BENIGN",
+        "category": "benign_high_cancel_volatility",
+        "expected_indicator": null,
+        "is_benign_high_cancel": true,
+        "triggered_indicators": [],
+        "alert_ids": [],
+        "outcome": "TN"
+      },
+      {
+        "scenario_id": "HO-S04-BENIGN-VINT",
+        "label": "BENIGN",
+        "category": "benign_high_cancel_halt",
+        "expected_indicator": null,
+        "is_benign_high_cancel": true,
+        "triggered_indicators": [],
+        "alert_ids": [],
+        "outcome": "TN"
+      },
+      {
+        "scenario_id": "HO-S05-BENIGN-NOID",
+        "label": "BENIGN",
+        "category": "missing_id_cross_no_inflation",
+        "expected_indicator": null,
+        "is_benign_high_cancel": false,
+        "triggered_indicators": [],
+        "alert_ids": [],
+        "outcome": "TN"
+      },
+      {
+        "scenario_id": "HO-S06-ANOM-UCR",
+        "label": "ANOMALOUS",
+        "category": "anomalous_ucr",
+        "expected_indicator": "IND-UCR-01",
+        "is_benign_high_cancel": false,
+        "triggered_indicators": [
+          "IND-UCR-01"
+        ],
+        "alert_ids": [
+          "ALT-F7738880B5F6"
+        ],
+        "outcome": "TP"
+      },
+      {
+        "scenario_id": "HO-S07-ANOM-PST",
+        "label": "ANOMALOUS",
+        "category": "anomalous_pst",
+        "expected_indicator": "IND-PST-02",
+        "is_benign_high_cancel": false,
+        "triggered_indicators": [
+          "IND-PST-02"
+        ],
+        "alert_ids": [
+          "ALT-33AA36B07CFF"
+        ],
+        "outcome": "TP"
+      },
+      {
+        "scenario_id": "HO-S08-ANOM-LAY",
+        "label": "ANOMALOUS",
+        "category": "anomalous_layering",
+        "expected_indicator": "IND-LAY-03",
+        "is_benign_high_cancel": false,
+        "triggered_indicators": [
+          "IND-LAY-03"
+        ],
+        "alert_ids": [
+          "ALT-CDA1474EE4E2"
+        ],
+        "outcome": "TP"
+      },
+      {
+        "scenario_id": "HO-S09-ANOM-UCR2",
+        "label": "ANOMALOUS",
+        "category": "anomalous_ucr",
+        "expected_indicator": "IND-UCR-01",
+        "is_benign_high_cancel": false,
+        "triggered_indicators": [
+          "IND-UCR-01"
+        ],
+        "alert_ids": [
+          "ALT-71B636A09E6B"
+        ],
+        "outcome": "TP"
+      }
+    ]
+  },
+  "failure_recovery_drill": {
+    "run_id": "RUN-7E1DF732EB9F",
+    "config_version": "1.0.0",
+    "correlation_id": "CORR-DEMO-FAILREC-001",
+    "dataset_name": "failure_recovery_drill",
+    "disclaimer": "SURVEILLANCE INDICATOR ONLY \u2014 NOT CONFIRMED MISCONDUCT. This record flags an observable order-flow pattern for human compliance review and does not constitute a determination of market abuse, intent, or regulatory breach.",
+    "ingestion_stats": {
+      "raw_events_received": 10,
+      "canonical_events_accepted": 4,
+      "duplicates_dropped": 2,
+      "out_of_order_reordered": 3,
+      "malformed_events_rejected": 4,
+      "missing_identifier_events": 0,
+      "pii_violations_rejected": 1
+    },
+    "reconstructed_orders": 2,
+    "alerts_generated": 1,
+    "suppressed_duplicate_alerts": 0,
+    "benign_suppressions_count": 0,
+    "data_quality_observations_count": 0,
+    "cases_created": 1,
+    "alerts_by_indicator": {
+      "IND-PST-02": 1
+    },
+    "alerts_by_severity": {
+      "HIGH": 1
+    },
+    "benign_suppressions": [],
+    "data_quality_observations": [],
+    "rejected_records": [
+      {
+        "raw_index": 0,
+        "event_id": "FAIL-PII-01",
+        "reason": "Forbidden unmasked PII fields present: email",
+        "pii_violation": true
+      },
+      {
+        "raw_index": 3,
+        "event_id": "FAIL-GBX-01",
+        "reason": "Minor currency unit GBX rejected; normalize prices to major unit GBP before ingestion",
+        "pii_violation": false
+      },
+      {
+        "raw_index": 5,
+        "event_id": "FAIL-NAIVE-TS-01",
+        "reason": "Validation error: Naive timestamp rejected ('2026-03-10T09:15:01'); explicit UTC ('Z' or '+00:00') required",
+        "pii_violation": false
+      },
+      {
+        "raw_index": 9,
+        "event_id": "FAIL-NEG-QTY-01",
+        "reason": "Quantity cannot be negative",
+        "pii_violation": false
+      }
+    ]
+  }
+}

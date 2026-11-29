@@ -1,0 +1,50 @@
+{
+  "config_version": "1.0.0",
+  "description": "Deterministic contango, backwardation, and margin shock stress scenarios for synthetic metals forward books.",
+  "scenarios": [
+    {
+      "name": "contango_base",
+      "description": "Normal contango forward curve with adequate synthetic warehouse inventory.",
+      "regime": "contango",
+      "spot_shock_pct": "0.00",
+      "curve_slope_bps_per_month": "45",
+      "annual_financing_rate": "0.0525",
+      "initial_margin_multiplier": "1.00",
+      "depth_scale": "1.00",
+      "horizon_days": 30
+    },
+    {
+      "name": "steep_contango_carry",
+      "description": "Surplus physical inventory widening contango and increasing financing/rent carry.",
+      "regime": "contango",
+      "spot_shock_pct": "-0.04",
+      "curve_slope_bps_per_month": "95",
+      "annual_financing_rate": "0.0650",
+      "initial_margin_multiplier": "1.15",
+      "depth_scale": "1.00",
+      "horizon_days": 30
+    },
+    {
+      "name": "backwardation_squeeze",
+      "description": "Tight nearby synthetic stocks driving sharp backwardation (near prompt trades above 3M).",
+      "regime": "backwardation",
+      "spot_shock_pct": "0.08",
+      "curve_slope_bps_per_month": "-110",
+      "annual_financing_rate": "0.0550",
+      "initial_margin_multiplier": "1.50",
+      "depth_scale": "0.60",
+      "horizon_days": 30
+    },
+    {
+      "name": "margin_shock_adverse",
+      "description": "Severe volatility spike combining -12% price move, backwardation flip, and 2.5x initial margin hike.",
+      "regime": "backwardation",
+      "spot_shock_pct": "-0.12",
+      "curve_slope_bps_per_month": "-85",
+      "annual_financing_rate": "0.0700",
+      "initial_margin_multiplier": "2.50",
+      "depth_scale": "0.40",
+      "horizon_days": 10
+    }
+  ]
+}

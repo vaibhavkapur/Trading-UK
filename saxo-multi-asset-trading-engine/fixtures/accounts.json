@@ -1,0 +1,62 @@
+{
+  "client": {
+    "client_key": "SIM_CLIENT_UK_001",
+    "client_id": "9001001",
+    "name": "UK Multi-Asset SIM Prototype",
+    "default_account_key": "ACC_MULTI_GBP_01",
+    "default_currency": "GBP",
+    "jurisdiction": "UK",
+    "legal_asset_types": ["Stock", "FxSpot", "Etf"]
+  },
+  "accounts": [
+    {
+      "account_key": "ACC_MULTI_GBP_01",
+      "account_id": "SIM-UK-MA-001",
+      "client_key": "SIM_CLIENT_UK_001",
+      "display_name": "UK Multi-Asset SIM Margin Account",
+      "account_type": "Normal",
+      "currency": "GBP",
+      "active": true,
+      "allowed_asset_types": ["Stock", "FxSpot", "Etf"],
+      "cash_balances": {
+        "GBP": "150000.00",
+        "USD": "60000.00",
+        "EUR": "25000.00"
+      },
+      "margin_available_gbp": "185000.00"
+    },
+    {
+      "account_key": "ACC_EQUITY_CASH_02",
+      "account_id": "SIM-UK-EQ-002",
+      "client_key": "SIM_CLIENT_UK_001",
+      "display_name": "UK Cash Equities Only SIM Account",
+      "account_type": "CashOnly",
+      "currency": "GBP",
+      "active": true,
+      "allowed_asset_types": ["Stock", "Etf"],
+      "cash_balances": {
+        "GBP": "50000.00"
+      },
+      "margin_available_gbp": "50000.00"
+    },
+    {
+      "account_key": "ACC_INACTIVE_03",
+      "account_id": "SIM-UK-OLD-003",
+      "client_key": "SIM_CLIENT_UK_001",
+      "display_name": "Suspended Legacy SIM Account",
+      "account_type": "Normal",
+      "currency": "GBP",
+      "active": false,
+      "allowed_asset_types": ["Stock"],
+      "cash_balances": {
+        "GBP": "0.00"
+      },
+      "margin_available_gbp": "0.00"
+    }
+  ],
+  "fx_rates_to_gbp": {
+    "GBP": "1.000000",
+    "USD": "0.785000",
+    "EUR": "0.842000"
+  }
+}

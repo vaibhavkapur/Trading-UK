@@ -1,0 +1,10 @@
+{
+  "as_of_utc": "2024-12-31T16:30:00Z",
+  "currency": "GBP",
+  "is_synthetic": true,
+  "licence": "SYNTHETIC-CC0-1.0",
+  "price_adjustment_convention": "Raw unadjusted OHLC stored; point-in-time split and total-return adjustments computed strictly using events with ex_date <= as_of_date.",
+  "revision": "v1.0-seed42",
+  "source": "synthetic-ftse-generator(seed=42)",
+  "timezone_name": "Europe/London"
+}

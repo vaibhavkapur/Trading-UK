@@ -1,0 +1,157 @@
+{
+  "dataset_name": "heldout_evaluation",
+  "config_version": "1.0.0",
+  "numerical_tolerance": "0.000001",
+  "total_scenarios": 9,
+  "anomalous_scenarios": 4,
+  "benign_scenarios": 5,
+  "benign_high_cancel_scenarios": 3,
+  "confusion_matrix": {
+    "true_positives": 4,
+    "false_positives": 0,
+    "true_negatives": 5,
+    "false_negatives": 0,
+    "benign_high_cancel_false_positives": 0
+  },
+  "metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "false_positive_rate": 0.0,
+    "benign_high_cancel_fpr": 0.0
+  },
+  "per_indicator": {
+    "IND-LAY-03": {
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "IND-PST-02": {
+      "true_positives": 1,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "IND-UCR-01": {
+      "true_positives": 2,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    }
+  },
+  "scenario_results": [
+    {
+      "scenario_id": "HO-S01-NORMAL",
+      "label": "BENIGN",
+      "category": "normal_execution",
+      "expected_indicator": null,
+      "is_benign_high_cancel": false,
+      "triggered_indicators": [],
+      "alert_ids": [],
+      "outcome": "TN"
+    },
+    {
+      "scenario_id": "HO-S02-BENIGN-LP",
+      "label": "BENIGN",
+      "category": "benign_high_cancel_mm",
+      "expected_indicator": null,
+      "is_benign_high_cancel": true,
+      "triggered_indicators": [],
+      "alert_ids": [],
+      "outcome": "TN"
+    },
+    {
+      "scenario_id": "HO-S03-BENIGN-VOL",
+      "label": "BENIGN",
+      "category": "benign_high_cancel_volatility",
+      "expected_indicator": null,
+      "is_benign_high_cancel": true,
+      "triggered_indicators": [],
+      "alert_ids": [],
+      "outcome": "TN"
+    },
+    {
+      "scenario_id": "HO-S04-BENIGN-VINT",
+      "label": "BENIGN",
+      "category": "benign_high_cancel_halt",
+      "expected_indicator": null,
+      "is_benign_high_cancel": true,
+      "triggered_indicators": [],
+      "alert_ids": [],
+      "outcome": "TN"
+    },
+    {
+      "scenario_id": "HO-S05-BENIGN-NOID",
+      "label": "BENIGN",
+      "category": "missing_id_cross_no_inflation",
+      "expected_indicator": null,
+      "is_benign_high_cancel": false,
+      "triggered_indicators": [],
+      "alert_ids": [],
+      "outcome": "TN"
+    },
+    {
+      "scenario_id": "HO-S06-ANOM-UCR",
+      "label": "ANOMALOUS",
+      "category": "anomalous_ucr",
+      "expected_indicator": "IND-UCR-01",
+      "is_benign_high_cancel": false,
+      "triggered_indicators": [
+        "IND-UCR-01"
+      ],
+      "alert_ids": [
+        "ALT-F7738880B5F6"
+      ],
+      "outcome": "TP"
+    },
+    {
+      "scenario_id": "HO-S07-ANOM-PST",
+      "label": "ANOMALOUS",
+      "category": "anomalous_pst",
+      "expected_indicator": "IND-PST-02",
+      "is_benign_high_cancel": false,
+      "triggered_indicators": [
+        "IND-PST-02"
+      ],
+      "alert_ids": [
+        "ALT-33AA36B07CFF"
+      ],
+      "outcome": "TP"
+    },
+    {
+      "scenario_id": "HO-S08-ANOM-LAY",
+      "label": "ANOMALOUS",
+      "category": "anomalous_layering",
+      "expected_indicator": "IND-LAY-03",
+      "is_benign_high_cancel": false,
+      "triggered_indicators": [
+        "IND-LAY-03"
+      ],
+      "alert_ids": [
+        "ALT-CDA1474EE4E2"
+      ],
+      "outcome": "TP"
+    },
+    {
+      "scenario_id": "HO-S09-ANOM-UCR2",
+      "label": "ANOMALOUS",
+      "category": "anomalous_ucr",
+      "expected_indicator": "IND-UCR-01",
+      "is_benign_high_cancel": false,
+      "triggered_indicators": [
+        "IND-UCR-01"
+      ],
+      "alert_ids": [
+        "ALT-71B636A09E6B"
+      ],
+      "outcome": "TP"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "scenario_set_id": "uk-gbp-stress-suite-v1",
+  "synthetic_notice": "Hypothetical deterministic stress scenarios for portfolio resilience comparison.",
+  "scenarios": [
+    {
+      "scenario_id": "base_case",
+      "name": "Base Case (Unshocked Valuation)",
+      "description": "Current market prices and FX rates with 1Y expected return carry.",
+      "asset_return_shocks": {},
+      "fx_shocks_to_gbp": {}
+    },
+    {
+      "scenario_id": "sterling_depreciation",
+      "name": "GBP Sterling Shock (-10% GBP)",
+      "description": "Sterling weakens 10% vs USD/EUR/JPY; UK gilts sell off while overseas-earning FTSE equities gain modestly.",
+      "asset_return_shocks": {
+        "UKX_ETF": 0.03,
+        "AZN_SYN": 0.05,
+        "SPX_ETF": 0.00,
+        "EZU_ETF": 0.00,
+        "TPX_ETF": 0.00,
+        "IGLT_ETF": -0.045,
+        "GLD_ETC": 0.02,
+        "GBP_CASH": 0.00
+      },
+      "fx_shocks_to_gbp": {
+        "USD": 0.10,
+        "EUR": 0.10,
+        "JPY": 0.10
+      }
+    },
+    {
+      "scenario_id": "uk_gilt_yield_spike",
+      "name": "UK Gilt Yield Spike (+150 bps)",
+      "description": "Sharp UK sovereign yield repricing depresses gilt duration and UK equities; sterling firms modestly.",
+      "asset_return_shocks": {
+        "UKX_ETF": -0.06,
+        "AZN_SYN": -0.04,
+        "SPX_ETF": -0.02,
+        "EZU_ETF": -0.03,
+        "TPX_ETF": -0.02,
+        "IGLT_ETF": -0.12,
+        "GLD_ETC": -0.02,
+        "GBP_CASH": 0.005
+      },
+      "fx_shocks_to_gbp": {
+        "USD": -0.02,
+        "EUR": -0.025,
+        "JPY": -0.015
+      }
+    },
+    {
+      "scenario_id": "global_equity_drawdown",
+      "name": "Global Equity Risk-Off (-20%)",
+      "description": "Broad risk-off equity drawdown with flight to UK gilts, gold, and USD/JPY safe havens.",
+      "asset_return_shocks": {
+        "UKX_ETF": -0.18,
+        "AZN_SYN": -0.16,
+        "SPX_ETF": -0.22,
+        "EZU_ETF": -0.21,
+        "TPX_ETF": -0.19,
+        "IGLT_ETF": 0.055,
+        "GLD_ETC": 0.08,
+        "GBP_CASH": 0.004
+      },
+      "fx_shocks_to_gbp": {
+        "USD": 0.06,
+        "EUR": -0.01,
+        "JPY": 0.08
+      }
+    },
+    {
+      "scenario_id": "single_name_healthcare_shock",
+      "name": "Single-Name Concentration Shock (-30% AZN_SYN)",
+      "description": "Idiosyncratic clinical/regulatory drawdown in the largest single equity position.",
+      "asset_return_shocks": {
+        "UKX_ETF": -0.03,
+        "AZN_SYN": -0.30,
+        "SPX_ETF": -0.01,
+        "EZU_ETF": -0.01,
+        "TPX_ETF": 0.00,
+        "IGLT_ETF": 0.01,
+        "GLD_ETC": 0.01,
+        "GBP_CASH": 0.00
+      },
+      "fx_shocks_to_gbp": {}
+    }
+  ]
+}

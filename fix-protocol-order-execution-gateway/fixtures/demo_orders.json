@@ -1,0 +1,78 @@
+{
+  "dataset_type": "synthetic_order_scenarios",
+  "description": "Deterministic paper order scenarios for the mock FIX 4.4 counterparty.",
+  "venue_rules": {
+    "AZN.L": {
+      "mode": "partial_then_rest",
+      "first_fill_ratio": "0.40",
+      "fill_price_offset": "-0.02"
+    },
+    "HSBA.L": {
+      "mode": "full_fill_two_tranches",
+      "tranche_ratios": ["0.50", "0.50"],
+      "price_offsets": ["-0.005", "0.000"]
+    },
+    "VOD.L": {
+      "mode": "rest_open"
+    },
+    "BARC.L": {
+      "mode": "full_fill_immediate",
+      "fill_price_offset": "0.000"
+    },
+    "BP.L": {
+      "mode": "reject",
+      "ord_rej_reason": 2,
+      "reject_text": "Simulated venue halt on BP.L"
+    }
+  },
+  "demo_orders": [
+    {
+      "cl_ord_id": "ORD-DEMO-001",
+      "account": "SIM-UK-EQ-01",
+      "symbol": "AZN.L",
+      "side": "1",
+      "ord_type": "2",
+      "order_qty": "1000",
+      "price": "112.60",
+      "currency": "GBP",
+      "time_in_force": "0",
+      "note": "Partial fill (400 @ 112.58), then cancel remaining 600"
+    },
+    {
+      "cl_ord_id": "ORD-DEMO-002",
+      "account": "SIM-UK-EQ-01",
+      "symbol": "HSBA.L",
+      "side": "2",
+      "ord_type": "2",
+      "order_qty": "2000",
+      "price": "7.24",
+      "currency": "GBP",
+      "time_in_force": "0",
+      "note": "Two-tranche full fill; followed by cancel attempt -> OrderCancelReject (Too late to cancel)"
+    },
+    {
+      "cl_ord_id": "ORD-DEMO-003",
+      "account": "SIM-UK-EQ-01",
+      "symbol": "VOD.L",
+      "side": "1",
+      "ord_type": "2",
+      "order_qty": "5000",
+      "price": "0.72",
+      "currency": "GBP",
+      "time_in_force": "0",
+      "note": "Rests open across initiator restart; then canceled cleanly after recovery"
+    },
+    {
+      "cl_ord_id": "ORD-DEMO-004",
+      "account": "SIM-UK-EQ-01",
+      "symbol": "BP.L",
+      "side": "1",
+      "ord_type": "2",
+      "order_qty": "500",
+      "price": "4.35",
+      "currency": "GBP",
+      "time_in_force": "0",
+      "note": "Counterparty venue reject scenario (OrdRejReason=2)"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": 600001,
+      "type": "MARKET",
+      "ticker": "VUAGl_EQ",
+      "orderedQuantity": 20,
+      "filledQuantity": 20,
+      "fillPrice": 82.50,
+      "fillCost": 1650.00,
+      "fillCurrency": "GBP",
+      "status": "FILLED",
+      "dateCreated": "2026-11-10T09:14:58Z",
+      "dateExecuted": "2026-11-10T09:15:00Z",
+      "dateModified": "2026-11-10T09:15:00Z",
+      "taxes": []
+    },
+    {
+      "id": 600002,
+      "type": "MARKET",
+      "ticker": "AZNl_EQ",
+      "orderedQuantity": 10,
+      "filledQuantity": 10,
+      "fillPrice": 11200.00,
+      "fillCost": 1120.00,
+      "fillCurrency": "GBP",
+      "status": "FILLED",
+      "dateCreated": "2026-11-12T10:29:59Z",
+      "dateExecuted": "2026-11-12T10:30:00Z",
+      "dateModified": "2026-11-12T10:30:00Z",
+      "taxes": [
+        {
+          "fillId": "fill-600002",
+          "name": "STAMP_DUTY",
+          "quantity": -5.60,
+          "timeCharged": "2026-11-12T10:30:00Z"
+        }
+      ]
+    },
+    {
+      "id": 600003,
+      "type": "MARKET",
+      "ticker": "AAPL_US_EQ",
+      "orderedQuantity": 10,
+      "filledQuantity": 10,
+      "fillPrice": 180.00,
+      "fillCost": 1413.00,
+      "fillCurrency": "GBP",
+      "status": "FILLED",
+      "dateCreated": "2026-11-15T14:59:58Z",
+      "dateExecuted": "2026-11-15T15:00:00Z",
+      "dateModified": "2026-11-15T15:00:00Z",
+      "taxes": [
+        {
+          "fillId": "fill-600003",
+          "name": "CURRENCY_CONVERSION_FEE",
+          "quantity": -2.12,
+          "timeCharged": "2026-11-15T15:00:00Z"
+        }
+      ]
+    }
+  ],
+  "nextPagePath": null
+}

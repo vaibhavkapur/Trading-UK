@@ -1,0 +1,49 @@
+{
+  "config_version": "1.0.0",
+  "mode": "offline_simulation",
+  "timezone": "UTC",
+  "day_count_convention": "ACT/365F",
+  "money_rounding": {
+    "currency_decimals": {
+      "GBP": 2,
+      "EUR": 2,
+      "USD": 2,
+      "GBX": 2
+    },
+    "unit_price_decimals": 6,
+    "rounding_mode": "ROUND_HALF_EVEN"
+  },
+  "numerical_tolerances": {
+    "price_abs_tol": 1e-9,
+    "parity_abs_tol": 1e-8,
+    "iv_price_tol": 1e-10,
+    "iv_vol_tol": 1e-10,
+    "iv_max_iterations": 100,
+    "iv_min_vol": 1e-6,
+    "iv_max_vol": 5.0,
+    "fd_delta_rel_tol": 1e-4,
+    "fd_gamma_rel_tol": 1e-3,
+    "fd_vega_rel_tol": 1e-4,
+    "fd_theta_rel_tol": 1e-3,
+    "fd_rho_rel_tol": 1e-4,
+    "arbitrage_tol": 1e-8,
+    "quantlib_price_abs_tol": 1e-6,
+    "quantlib_greek_abs_tol": 1e-5
+  },
+  "data_controls": {
+    "max_market_data_age_seconds": 86400,
+    "enforce_stale_data_check": true,
+    "supported_exercise_styles": ["EUROPEAN"]
+  },
+  "portfolio_limits": {
+    "max_abs_net_delta_notional": "25000000.00",
+    "max_abs_net_vega_per_1pct": "250000.00",
+    "max_gross_notional": "100000000.00"
+  },
+  "fixtures": {
+    "option_chain": "fixtures/uk_eu_option_chain.json",
+    "vol_surface": "fixtures/vol_surface_ftse100.json",
+    "portfolio": "fixtures/portfolio_positions.json",
+    "benchmarks": "fixtures/quantlib_reference_benchmarks.json"
+  }
+}

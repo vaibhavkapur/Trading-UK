@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.venv/
+venv/
+
+# Local artifacts / secrets (never commit secrets or local outputs)
+.env
+.env.*
+*.secret
+outputs/
+*.duckdb
+*.duckdb.wal
+*.sqlite3

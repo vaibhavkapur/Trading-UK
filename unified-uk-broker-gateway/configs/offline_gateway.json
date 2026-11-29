@@ -1,0 +1,64 @@
+{
+  "config_version": "1.0.0-offline-fixtures",
+  "environment": "offline_sim",
+  "allow_live_brokers": false,
+  "base_currency": "GBP",
+  "storage": {
+    "backend": "sqlite",
+    "sqlite_path": ":memory:",
+    "postgres_dsn_env": "GATEWAY_POSTGRES_DSN"
+  },
+  "risk_limits": {
+    "max_order_notional_gbp": "50000.00",
+    "max_order_quantity": "100000",
+    "max_quote_age_seconds": 5,
+    "price_collar_bps": 500
+  },
+  "circuit_breaker": {
+    "failure_threshold": 2,
+    "recovery_timeout_seconds": 30,
+    "half_open_max_probes": 1
+  },
+  "reconciliation": {
+    "cash_tolerance_gbp": "0.01",
+    "quantity_tolerance": "0.000001"
+  },
+  "brokers": {
+    "ibkr": {
+      "enabled": true,
+      "mode": "fixture",
+      "endpoint": "fixture://ibkr-uk-paper",
+      "account_id": "DU-IBKR-001",
+      "credential_ttl_seconds": 3600
+    },
+    "trading212": {
+      "enabled": true,
+      "mode": "fixture",
+      "endpoint": "fixture://t212-uk-demo",
+      "account_id": "T212-ISA-001",
+      "credential_ttl_seconds": 3600
+    },
+    "ig": {
+      "enabled": true,
+      "mode": "fixture",
+      "endpoint": "fixture://ig-uk-demo-cfd",
+      "account_id": "IG-CFD-001",
+      "credential_ttl_seconds": 3600
+    },
+    "saxo": {
+      "enabled": true,
+      "mode": "fixture",
+      "endpoint": "fixture://saxo-uk-sim",
+      "account_id": "SAXO-SIM-001",
+      "credential_ttl_seconds": 1800
+    },
+    "oanda": {
+      "enabled": true,
+      "mode": "fixture",
+      "endpoint": "fixture://oanda-practice-v20",
+      "account_id": "OANDA-PRAC-001",
+      "credential_ttl_seconds": 3600
+    }
+  },
+  "fixtures_dir": "fixtures"
+}

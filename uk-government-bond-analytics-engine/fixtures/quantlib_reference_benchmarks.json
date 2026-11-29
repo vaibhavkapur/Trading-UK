@@ -1,0 +1,167 @@
+{
+  "metadata": {
+    "dataset_id": "uk_gilt_quantlib_reference_benchmarks_v1",
+    "source": "Independent closed-form DMO Act/Act ICMA semi-annual reference values aligned with QuantLib FixedRateBond (ActualActual.ISMA, Semiannual, Compounded)",
+    "as_of_utc": "2026-05-15T16:30:00Z",
+    "revision": "1.0.0",
+    "licence": "CC0-1.0 (synthetic reference benchmark cases)",
+    "adjustment_convention": "ACT/ACT_ICMA unadjusted accrual, 7 UK business days ex-dividend, semi-annual compounding"
+  },
+  "cases": [
+    {
+      "case_id": "PAR_ON_COUPON_DATE_10Y",
+      "description": "10Y conventional gilt priced at YTM == coupon on exact coupon date (zero accrued, exact par)",
+      "gilt": {
+        "isin": "GB00SYN00104",
+        "short_name": "UKT 4.500% 07/09/2036",
+        "gilt_type": "CONVENTIONAL",
+        "currency": "GBP",
+        "coupon_rate": "0.04500",
+        "frequency": 2,
+        "day_count": "ACT/ACT_ICMA",
+        "issue_date": "2024-09-07",
+        "first_coupon_date": "2025-03-07",
+        "maturity_date": "2036-09-07",
+        "redemption_value": "100.00",
+        "ex_dividend_days": 7,
+        "settlement_lag_days": 1
+      },
+      "trade_date": "2026-03-06",
+      "settlement_date": "2026-03-07",
+      "input_ytm": 0.045,
+      "expected": {
+        "clean_price": 100.0,
+        "accrued_interest": 0.0,
+        "dirty_price": 100.0,
+        "macaulay_duration": 8.48185618,
+        "modified_duration": 8.29521387,
+        "convexity": 82.644705,
+        "is_ex_dividend": false
+      }
+    },
+    {
+      "case_id": "CUM_DIV_10Y_BENCHMARK",
+      "description": "10Y conventional gilt cum-dividend T+1 settlement",
+      "gilt": {
+        "isin": "GB00SYN00104",
+        "short_name": "UKT 4.500% 07/09/2036",
+        "gilt_type": "CONVENTIONAL",
+        "currency": "GBP",
+        "coupon_rate": "0.04500",
+        "frequency": 2,
+        "day_count": "ACT/ACT_ICMA",
+        "issue_date": "2024-09-07",
+        "first_coupon_date": "2025-03-07",
+        "maturity_date": "2036-09-07",
+        "redemption_value": "100.00",
+        "ex_dividend_days": 7,
+        "settlement_lag_days": 1
+      },
+      "trade_date": "2026-05-15",
+      "settlement_date": "2026-05-18",
+      "input_ytm": 0.046,
+      "expected": {
+        "clean_price": 99.18056,
+        "accrued_interest": 0.880435,
+        "dirty_price": 100.060995,
+        "macaulay_duration": 8.27618853,
+        "modified_duration": 8.09011586,
+        "convexity": 79.211683,
+        "is_ex_dividend": false
+      }
+    },
+    {
+      "case_id": "CUM_DIV_2Y_SHORT",
+      "description": "2Y conventional gilt cum-dividend T+1 settlement",
+      "gilt": {
+        "isin": "GB00SYN00021",
+        "short_name": "UKT 4.125% 22/07/2028",
+        "gilt_type": "CONVENTIONAL",
+        "currency": "GBP",
+        "coupon_rate": "0.04125",
+        "frequency": 2,
+        "day_count": "ACT/ACT_ICMA",
+        "issue_date": "2023-07-22",
+        "first_coupon_date": "2024-01-22",
+        "maturity_date": "2028-07-22",
+        "redemption_value": "100.00",
+        "ex_dividend_days": 7,
+        "settlement_lag_days": 1
+      },
+      "trade_date": "2026-05-15",
+      "settlement_date": "2026-05-18",
+      "input_ytm": 0.0425,
+      "expected": {
+        "clean_price": 99.7374,
+        "accrued_interest": 1.321823,
+        "dirty_price": 101.059224,
+        "macaulay_duration": 2.08036706,
+        "modified_duration": 2.03707913,
+        "convexity": 5.281256,
+        "is_ex_dividend": false
+      }
+    },
+    {
+      "case_id": "EX_DIV_5Y_NEGATIVE_ACCRUED",
+      "description": "5Y conventional gilt inside 7-business-day UK ex-dividend window (negative accrued interest)",
+      "gilt": {
+        "isin": "GB00SYN00054",
+        "short_name": "UKT 4.250% 07/06/2031",
+        "gilt_type": "CONVENTIONAL",
+        "currency": "GBP",
+        "coupon_rate": "0.04250",
+        "frequency": 2,
+        "day_count": "ACT/ACT_ICMA",
+        "issue_date": "2021-06-07",
+        "first_coupon_date": "2021-12-07",
+        "maturity_date": "2031-06-07",
+        "redemption_value": "100.00",
+        "ex_dividend_days": 7,
+        "settlement_lag_days": 1
+      },
+      "trade_date": "2026-05-29",
+      "settlement_date": "2026-06-01",
+      "input_ytm": 0.044,
+      "expected": {
+        "clean_price": 99.332119,
+        "accrued_interest": -0.070055,
+        "dirty_price": 99.262064,
+        "macaulay_duration": 4.57155386,
+        "modified_duration": 4.47314468,
+        "convexity": 23.379199,
+        "is_ex_dividend": true
+      }
+    },
+    {
+      "case_id": "CUM_DIV_30Y_ULTRA_LONG",
+      "description": "30Y conventional gilt with high duration and convexity",
+      "gilt": {
+        "isin": "GB00SYN00302",
+        "short_name": "UKT 4.750% 22/10/2056",
+        "gilt_type": "CONVENTIONAL",
+        "currency": "GBP",
+        "coupon_rate": "0.04750",
+        "frequency": 2,
+        "day_count": "ACT/ACT_ICMA",
+        "issue_date": "2025-10-22",
+        "first_coupon_date": "2026-04-22",
+        "maturity_date": "2056-10-22",
+        "redemption_value": "100.00",
+        "ex_dividend_days": 7,
+        "settlement_lag_days": 1
+      },
+      "trade_date": "2026-05-15",
+      "settlement_date": "2026-05-18",
+      "input_ytm": 0.05,
+      "expected": {
+        "clean_price": 96.109033,
+        "accrued_interest": 0.337432,
+        "dirty_price": 96.446465,
+        "macaulay_duration": 16.05108742,
+        "modified_duration": 15.65959748,
+        "convexity": 362.717831,
+        "is_ex_dividend": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+name: AI Portfolio Management Agent
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ai-portfolio-management-agent/**"
+      - ".github/workflows/ai-portfolio-management-agent.yml"
+  pull_request:
+    paths:
+      - "ai-portfolio-management-agent/**"
+      - ".github/workflows/ai-portfolio-management-agent.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-demo:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai-portfolio-management-agent
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit, integration, and replay tests (zero external dependencies)
+        run: python3 scripts/run_tests.py
+      - name: Run offline demo smoke check
+        run: python3 scripts/run_demo.py --output-dir /tmp/portfolio-agent-ci-demo

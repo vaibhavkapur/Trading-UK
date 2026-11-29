@@ -1,0 +1,50 @@
+{
+  "config_version": "1.0.0-offline-sim",
+  "mode": "simulator",
+  "base_currency": "GBP",
+  "initial_cash": {
+    "GBP": "100000.00",
+    "USD": "25000.00",
+    "EUR": "20000.00"
+  },
+  "session": {
+    "client_id": 101,
+    "account_id": "DU000001",
+    "starting_order_id": 1000,
+    "reconnect_max_attempts": 5,
+    "reconnect_base_delay_seconds": 0.1,
+    "reconnect_max_delay_seconds": 2.0
+  },
+  "pacing": {
+    "max_messages_per_second": 45,
+    "burst_capacity": 45,
+    "max_market_data_lines": 100
+  },
+  "market_data": {
+    "max_quote_age_seconds": 5.0,
+    "max_spread_bps": "250",
+    "require_entitlement": true
+  },
+  "risk": {
+    "max_order_quantity": "10000",
+    "max_order_notional_gbp": "25000.00",
+    "max_position_notional_gbp": "50000.00",
+    "max_open_orders": 20,
+    "max_price_collar_bps": "500",
+    "allow_short_selling": false,
+    "kill_switch_enabled": false
+  },
+  "fees": {
+    "commission_rate_bps": "5.0",
+    "min_commission_gbp": "3.00",
+    "uk_stamp_duty_rate": "0.005"
+  },
+  "storage": {
+    "journal_path": ":memory:"
+  },
+  "fixtures": {
+    "contracts_path": "fixtures/uk_contracts.json",
+    "quotes_path": "fixtures/uk_quotes.json",
+    "replay_path": "fixtures/replay_lse_session.jsonl"
+  }
+}

@@ -1,0 +1,47 @@
+name: FTSE 100 Quantitative Trading Engine
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ftse-100-quantitative-trading-engine/**"
+      - ".github/workflows/ftse-100-quantitative-trading-engine.yml"
+  pull_request:
+    paths:
+      - "ftse-100-quantitative-trading-engine/**"
+      - ".github/workflows/ftse-100-quantitative-trading-engine.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-demo:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ftse-100-quantitative-trading-engine
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run unit, integration, and replay tests (stdlib unittest)
+        run: PYTHONPATH=src python3 -m unittest discover -s tests -v
+
+      - name: Run tests with pytest
+        run: |
+          python3 -m pip install --upgrade pytest
+          PYTHONPATH=src pytest -v
+
+      - name: Run offline synthetic demo (no secrets required)
+        run: |
+          chmod +x scripts/run_demo.sh
+          ./scripts/run_demo.sh

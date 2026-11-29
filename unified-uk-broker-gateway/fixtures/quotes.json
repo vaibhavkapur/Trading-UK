@@ -1,0 +1,61 @@
+{
+  "reference_time_utc": "2026-11-28T10:00:00Z",
+  "quotes": {
+    "SHEL.L": {
+      "bid": "2649.00",
+      "ask": "2650.00",
+      "currency": "GBX",
+      "age_seconds": 1,
+      "entitled": true,
+      "freshness": "REALTIME"
+    },
+    "AZN.L": {
+      "bid": "11840.00",
+      "ask": "11844.00",
+      "currency": "GBX",
+      "age_seconds": 1,
+      "entitled": true,
+      "freshness": "REALTIME"
+    },
+    "VOD.L": {
+      "bid": "71.20",
+      "ask": "71.25",
+      "currency": "GBX",
+      "age_seconds": 45,
+      "entitled": true,
+      "freshness": "DELAYED_15M"
+    },
+    "SHEL.CFD": {
+      "bid": "2648.50",
+      "ask": "2650.50",
+      "currency": "GBX",
+      "age_seconds": 1,
+      "entitled": true,
+      "freshness": "REALTIME"
+    },
+    "UK100.CFD": {
+      "bid": "8245.50",
+      "ask": "8246.50",
+      "currency": "GBP",
+      "age_seconds": 1,
+      "entitled": true,
+      "freshness": "REALTIME"
+    },
+    "GBP_USD": {
+      "bid": "1.27480",
+      "ask": "1.27500",
+      "currency": "USD",
+      "age_seconds": 1,
+      "entitled": true,
+      "freshness": "REALTIME"
+    },
+    "EUR_GBP": {
+      "bid": "0.84190",
+      "ask": "0.84210",
+      "currency": "GBP",
+      "age_seconds": 1,
+      "entitled": true,
+      "freshness": "REALTIME"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+name: European Options Pricing Engine
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "european-options-pricing-engine/**"
+      - ".github/workflows/european-options-pricing-engine.yml"
+  pull_request:
+    paths:
+      - "european-options-pricing-engine/**"
+      - ".github/workflows/european-options-pricing-engine.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-stdlib:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    defaults:
+      run:
+        working-directory: european-options-pricing-engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit and integration tests (stdlib)
+        run: ./scripts/run_tests.sh
+      - name: Run offline demo smoke check
+        run: ./scripts/run_demo.sh
+
+  test-full-stack:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: european-options-pricing-engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install optional scientific, API, QuantLib and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[scientific,quantlib,api,dev]"
+      - name: Run pytest suite including QuantLib and FastAPI checks
+        run: pytest

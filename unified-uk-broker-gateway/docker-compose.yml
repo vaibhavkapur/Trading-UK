@@ -1,0 +1,23 @@
+services:
+  gateway:
+    build: .
+    environment:
+      PYTHONPATH: /app/src
+      GATEWAY_CONFIG: /app/configs/offline_gateway.json
+      GATEWAY_POSTGRES_DSN: postgresql://gateway:gateway@postgres:5432/uk_broker_gateway
+    ports:
+      - "8080:8080"
+    command: ["python3", "-m", "uk_broker_gateway", "serve", "--host", "0.0.0.0", "--port", "8080"]
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: gateway
+      POSTGRES_PASSWORD: gateway
+      POSTGRES_DB: uk_broker_gateway
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./docs/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro

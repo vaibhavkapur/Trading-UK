@@ -1,0 +1,162 @@
+{
+  "provenance": {
+    "source": "synthetic_uk_eu_portfolio_v1",
+    "as_of": "2026-06-15T09:55:00Z",
+    "revision": "2026.06.15-r1",
+    "licence": "CC0-1.0 (synthetic redistributable fixture)",
+    "adjustment_convention": "continuous_dividend_yield_unadjusted"
+  },
+  "valuation_time": "2026-06-15T10:00:00Z",
+  "positions": [
+    {
+      "position_id": "POS-UKX-01",
+      "book": "UK_INDEX_VOL",
+      "quantity": "15",
+      "contract": {
+        "contract_id": "UKX_20260918_C8200",
+        "underlying": "UKX",
+        "underlying_type": "EQUITY_INDEX",
+        "option_type": "CALL",
+        "strike": "8200",
+        "expiry": "2026-09-18T10:15:00Z",
+        "exercise_style": "EUROPEAN",
+        "currency": "GBP",
+        "multiplier": "10",
+        "exchange": "ICE_EUROPE",
+        "day_count": "ACT/365F"
+      },
+      "market": {
+        "underlying": "UKX",
+        "spot_or_forward": 8200.0,
+        "risk_free_rate": 0.045,
+        "dividend_yield": 0.036,
+        "volatility": 0.168
+      }
+    },
+    {
+      "position_id": "POS-UKX-02",
+      "book": "UK_INDEX_VOL",
+      "quantity": "-10",
+      "contract": {
+        "contract_id": "UKX_20260918_C8500",
+        "underlying": "UKX",
+        "underlying_type": "EQUITY_INDEX",
+        "option_type": "CALL",
+        "strike": "8500",
+        "expiry": "2026-09-18T10:15:00Z",
+        "exercise_style": "EUROPEAN",
+        "currency": "GBP",
+        "multiplier": "10",
+        "exchange": "ICE_EUROPE",
+        "day_count": "ACT/365F"
+      },
+      "market": {
+        "underlying": "UKX",
+        "spot_or_forward": 8200.0,
+        "risk_free_rate": 0.045,
+        "dividend_yield": 0.036,
+        "volatility": 0.159
+      }
+    },
+    {
+      "position_id": "POS-UKX-03",
+      "book": "UK_INDEX_VOL",
+      "quantity": "12",
+      "contract": {
+        "contract_id": "UKX_20260918_P7900",
+        "underlying": "UKX",
+        "underlying_type": "EQUITY_INDEX",
+        "option_type": "PUT",
+        "strike": "7900",
+        "expiry": "2026-09-18T10:15:00Z",
+        "exercise_style": "EUROPEAN",
+        "currency": "GBP",
+        "multiplier": "10",
+        "exchange": "ICE_EUROPE",
+        "day_count": "ACT/365F"
+      },
+      "market": {
+        "underlying": "UKX",
+        "spot_or_forward": 8200.0,
+        "risk_free_rate": 0.045,
+        "dividend_yield": 0.036,
+        "volatility": 0.181
+      }
+    },
+    {
+      "position_id": "POS-Z-04",
+      "book": "UK_FUTURES_VOL",
+      "quantity": "-8",
+      "contract": {
+        "contract_id": "Z_20260918_P8100",
+        "underlying": "Z_SEP26",
+        "underlying_type": "FUTURES",
+        "option_type": "PUT",
+        "strike": "8100",
+        "expiry": "2026-09-18T10:15:00Z",
+        "exercise_style": "EUROPEAN",
+        "currency": "GBP",
+        "multiplier": "10",
+        "exchange": "ICE_EUROPE",
+        "day_count": "ACT/365F"
+      },
+      "market": {
+        "underlying": "Z_SEP26",
+        "spot_or_forward": 8220.0,
+        "risk_free_rate": 0.045,
+        "dividend_yield": 0.0,
+        "volatility": 0.172
+      }
+    },
+    {
+      "position_id": "POS-SX5E-05",
+      "book": "EU_INDEX_VOL",
+      "quantity": "20",
+      "contract": {
+        "contract_id": "SX5E_20261218_C4950",
+        "underlying": "SX5E",
+        "underlying_type": "EQUITY_INDEX",
+        "option_type": "CALL",
+        "strike": "4950",
+        "expiry": "2026-12-18T11:00:00Z",
+        "exercise_style": "EUROPEAN",
+        "currency": "EUR",
+        "multiplier": "10",
+        "exchange": "EUREX",
+        "day_count": "ACT/365F"
+      },
+      "market": {
+        "underlying": "SX5E",
+        "spot_or_forward": 4950.0,
+        "risk_free_rate": 0.031,
+        "dividend_yield": 0.032,
+        "volatility": 0.185
+      }
+    },
+    {
+      "position_id": "POS-FESX-06",
+      "book": "EU_FUTURES_VOL",
+      "quantity": "-15",
+      "contract": {
+        "contract_id": "FESX_20261218_P4800",
+        "underlying": "FESX_DEC26",
+        "underlying_type": "FUTURES",
+        "option_type": "PUT",
+        "strike": "4800",
+        "expiry": "2026-12-18T11:00:00Z",
+        "exercise_style": "EUROPEAN",
+        "currency": "EUR",
+        "multiplier": "10",
+        "exchange": "EUREX",
+        "day_count": "ACT/365F"
+      },
+      "market": {
+        "underlying": "FESX_DEC26",
+        "spot_or_forward": 4945.0,
+        "risk_free_rate": 0.031,
+        "dividend_yield": 0.0,
+        "volatility": 0.194
+      }
+    }
+  ]
+}

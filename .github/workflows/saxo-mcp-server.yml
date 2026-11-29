@@ -1,0 +1,45 @@
+name: Saxo MCP Server
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "saxo-mcp-server/**"
+      - ".github/workflows/saxo-mcp-server.yml"
+  pull_request:
+    paths:
+      - "saxo-mcp-server/**"
+      - ".github/workflows/saxo-mcp-server.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: saxo-mcp-server
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      - name: Run unit, integration and replay tests
+        run: npm test
+
+      - name: Run offline portfolio demo
+        run: npm run demo

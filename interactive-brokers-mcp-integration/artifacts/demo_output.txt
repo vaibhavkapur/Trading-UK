@@ -1,0 +1,84 @@
+==============================================================================
+Interactive Brokers MCP Integration — Offline Read-Only Portfolio Demo
+==============================================================================
+Mode            : offline_mock (synthetic test double; no live IBKR connection)
+Config Version  : 2026.11.1
+Correlation ID  : corr-44992d241302
+Evaluation UTC  : 2026-11-28T14:30:00Z
+
+[1/5] Allowlisted Read-Only MCP Tools Verified:
+  - ibkr_get_account_summary (schema v1.0.0, readOnlyHint=True)
+  - ibkr_get_market_snapshots (schema v1.0.0, readOnlyHint=True)
+  - ibkr_get_positions (schema v1.0.0, readOnlyHint=True)
+  - ibkr_get_security_research (schema v1.0.0, readOnlyHint=True)
+
+[2/5] Portfolio Summary & Concentration (DU9990001, Base: GBP):
+  NAV             : 114,640.00 GBP
+  Invested        : 110,140.00 GBP
+  Cash            : 4,500.00 GBP (3.93%)
+  HHI (NAV)       : 0.2153 (Effective Holdings: 4.64)
+  Top-1 / 3 / 5   : 32.45% / 70.67% / 88.75%
+  Holdings:
+    AZN.L    Healthcare         GBP qty=  310  val= 37,200.00 GBP  wt= 32.45%
+    MSFT     Technology         USD qty=   95  val= 31,920.00 GBP  wt= 27.84%
+    ASML.AS  Technology         EUR qty=   20  val= 11,900.00 GBP  wt= 10.38%
+    SHEL.L   Energy             GBP qty=  420  val= 10,920.00 GBP  wt=  9.53%
+    HSBA.L   Financials         GBP qty= 1400  val=  9,800.00 GBP  wt=  8.55%
+    VWRL.L   Broad Equity ETF   GBP qty=   80  val=  8,400.00 GBP  wt=  7.33%
+  Sector Exposures:
+    Technology            38.22%
+    Healthcare            32.45%
+    Energy                 9.53%
+    Financials             8.55%
+    Broad Equity ETF       7.33%
+  Concentration Breaches:
+    [HIGH] SINGLE_NAME_CONCENTRATION (AZN.L): Holding AZN.L weight 32.45% exceeds max single-name limit 20.00%.
+    [HIGH] SINGLE_NAME_CONCENTRATION (MSFT): Holding MSFT weight 27.84% exceeds max single-name limit 20.00%.
+    [HIGH] SECTOR_CONCENTRATION (Technology): Sector 'Technology' weight 38.22% exceeds max sector limit 35.00%.
+    [MEDIUM] PORTFOLIO_HHI (PORTFOLIO): Portfolio HHI 0.2153 exceeds max HHI threshold 0.2000.
+
+[3/5] Security Research (6 accepted, 0 quarantined):
+  - AZN.L    P/E=18.40 Div=2.15% (as_of=2026-11-28T14:20:00Z, cite=cite-corr-44992d241302-req-0006)
+  - MSFT     P/E=31.20 Div=0.75% (as_of=2026-11-28T14:21:00Z, cite=cite-corr-44992d241302-req-0006)
+  - ASML.AS  P/E=33.50 Div=0.90% (as_of=2026-11-28T14:22:00Z, cite=cite-corr-44992d241302-req-0006)
+  - SHEL.L   P/E=10.10 Div=3.95% (as_of=2026-11-28T14:22:30Z, cite=cite-corr-44992d241302-req-0006)
+  - HSBA.L   P/E=7.80  Div=6.10% (as_of=2026-11-28T14:23:00Z, cite=cite-corr-44992d241302-req-0006)
+  - VWRL.L   P/E=19.10 Div=1.85% (as_of=2026-11-28T14:24:00Z, cite=cite-corr-44992d241302-req-0006)
+
+[4/5] Paper-Only Rebalance Proposal Preview:
+  Proposal ID     : prop-c522eeb490f1
+  Idempotency Key : idem-36c3469166e24a47
+  Intent Mode     : PAPER_PROPOSAL_ONLY
+  Approval Status : PENDING_HUMAN_REVIEW (model_approved=False)
+  Policy Passed   : True
+  Snapshot Hash   : 6cb6497d51be3d45...
+  Proposed Paper Legs:
+    SELL   119 AZN.L    @ 120.00 GBP (~ 14,280.00 GBP) | Trim AZN.L from 32.45% to <= 20.00% single-name limit.
+    SELL    27 MSFT     @ 420.00 USD (~  9,072.00 GBP) | Trim MSFT from 27.84% to <= 20.00% single-name limit.
+    BUY    138 VWRL.L   @ 105.00 GBP (~ 14,490.00 GBP) | Reallocate trim proceeds into diversified sleeve VWRL.L while staying within 20.00% cap.
+    BUY   1080 ISF.L    @ 8.20 GBP (~  8,856.00 GBP) | Reallocate trim proceeds into diversified sleeve ISF.L while staying within 20.00% cap.
+  Post-Trade HHI  : 0.1527 | Post-Trade Cash: 3.93% | Post-Trade Breaches: 0
+  Policy Review Checks:
+    [PASS] paper_only_intent_check: All legs strictly PAPER_PROPOSAL_ONLY; live order execution disabled.
+    [PASS] no_model_approval_check: Model-controlled approval disabled; requires explicit human review.
+    [PASS] freshness_check: All inputs fresh within stale-data limit.
+    [PASS] allowed_instruments_check: All proposed legs use allowlisted instruments and currencies.
+    [PASS] single_order_notional_limit_check: All legs <= 25000.00 GBP.
+    [PASS] total_turnover_limit_check: Estimated one-way turnover 20.37% <= 35.00% limit.
+    [PASS] post_trade_concentration_check: Post-trade portfolio clears all single-name, sector, HHI, and cash checks.
+    [PASS] reconciliation_snapshot_check: Bound to state snapshot hash 6cb6497d51be3d45...
+  Cited Inputs (Provenance):
+    - cite-corr-44992d241302-req-0003 | tool=ibkr_get_account_summary v1.0.0 | source_as_of=2026-11-28T14:28:30Z | sha256=72c297220348...
+    - cite-corr-44992d241302-req-0004 | tool=ibkr_get_positions v1.0.0 | source_as_of=2026-11-28T14:28:30Z | sha256=3edb036f8002...
+    - cite-corr-44992d241302-req-0005 | tool=ibkr_get_market_snapshots v1.0.0 | source_as_of=2026-11-28T14:29:15Z | sha256=7cb9aecc1ac7...
+    - cite-corr-44992d241302-req-0006 | tool=ibkr_get_security_research v1.0.0 | source_as_of=2026-11-28T14:25:00Z | sha256=6e25de7ba669...
+
+[5/5] Documented Failure & Recovery Scenarios:
+  (a) Expired Auth Blocked   : [EXPIRED_SESSION] Read-only access denied: authorisation session expired at 2026-11-28T13:31:00Z. Re-authorise interactively to continue in read-only mode.
+      Recovery (fresh token) : Read-only access restored for DU9990001 (NAV=114640.00 GBP).
+  (b) Live Order Tool Denied : Tool 'ibkr_place_live_order' is not in the explicit read-only allowlist and cannot be called.
+  (c) Prompt Injection Guard : 2 malicious research items quarantined, 1 benign item preserved, 0 orders created.
+  (d) Live Intent Blocked    : Requested intent mode 'LIVE_EXECUTION' rejected: only PAPER_PROPOSAL_ONLY is allowed.
+
+Audit Trail Recorded: 15 structured events (correlation_id=corr-44992d241302).
+==============================================================================

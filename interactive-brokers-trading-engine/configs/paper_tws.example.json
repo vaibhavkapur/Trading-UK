@@ -1,0 +1,48 @@
+{
+  "config_version": "1.0.0-paper-template",
+  "mode": "tws_paper",
+  "base_currency": "GBP",
+  "tws": {
+    "host": "127.0.0.1",
+    "port": 7497,
+    "client_id": 101,
+    "paper_only": true,
+    "allowed_ports": [7497, 4002],
+    "account_prefix": "DU"
+  },
+  "session": {
+    "client_id": 101,
+    "account_id": "DU_REPLACE_VIA_ENV",
+    "starting_order_id": 1,
+    "reconnect_max_attempts": 5,
+    "reconnect_base_delay_seconds": 1.0,
+    "reconnect_max_delay_seconds": 16.0
+  },
+  "pacing": {
+    "max_messages_per_second": 45,
+    "burst_capacity": 45,
+    "max_market_data_lines": 100
+  },
+  "market_data": {
+    "max_quote_age_seconds": 5.0,
+    "max_spread_bps": "250",
+    "require_entitlement": true
+  },
+  "risk": {
+    "max_order_quantity": "1000",
+    "max_order_notional_gbp": "10000.00",
+    "max_position_notional_gbp": "25000.00",
+    "max_open_orders": 10,
+    "max_price_collar_bps": "300",
+    "allow_short_selling": false,
+    "kill_switch_enabled": false
+  },
+  "fees": {
+    "commission_rate_bps": "5.0",
+    "min_commission_gbp": "3.00",
+    "uk_stamp_duty_rate": "0.005"
+  },
+  "storage": {
+    "journal_path": "ib_engine_paper_journal.sqlite3"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "files_sha256": {
+    "borrow_quotes.csv": "be03612ae09f6824a8509665afc0810b4fc6d8d88b651a8ee3b5db1422c1fed9",
+    "corporate_actions.csv": "9fe4b42e6e4683393fa8879d296f796102e0c459d9d618c6e522b4c3361489f9",
+    "instruments.csv": "dcb3150c1bf1f1942a2ef28d70f19f032a7917c3e3b1087589535e0053c9e643",
+    "market_bars.csv": "e04395b23933689864f3e5ecde2cc2f2f2794f59bd7f30c39f8a6a5fa8501f53",
+    "memberships.csv": "b9659b5a597d972b8e57c0ea2e0cfb760ef48f1639bd93d79def9b6a7e7222af"
+  },
+  "provenance": {
+    "as_of_timestamp": "2025-08-28T16:30:00+00:00",
+    "bar_timestamp_semantics": "End-of-day LSE closing auction 16:30 UK recorded as UTC ISO-8601",
+    "currency": "GBP",
+    "dataset_id": "ftse250_synthetic_v1",
+    "is_synthetic": true,
+    "licence": "MIT-SYNTHETIC-ONLY",
+    "notes": "Includes stable cointegrated pairs (ALBN/BRMR, FNHV/GRNT), regime-break pair (CRFT/DRVN), illiquid/no-locate pair (HLTN/IVRY), uncorrelated equities, 2-for-1 split, cash dividends, and index membership changes.",
+    "price_adjustment_convention": "Backwards split-and-dividend total-return adjustment anchored to final bar; raw prices preserved for execution",
+    "quote_unit_raw": "GBP (normalized from LSE GBX pence / 100)",
+    "revision": "1.0.0",
+    "seed": 20250250,
+    "source": "synthetic_generator:ftse250_statarb.data.synthetic",
+    "timezone": "Europe/London"
+  },
+  "scenario_markers": {
+    "partial_fill_stress_date": "2025-01-17",
+    "regime_break_date": "2024-11-19"
+  }
+}

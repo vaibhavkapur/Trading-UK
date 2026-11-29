@@ -1,0 +1,46 @@
+{
+  "demo_output_dir": "artifacts/demo_output",
+  "audit_db": "artifacts/demo_output/risk_audit.sqlite",
+  "reports_saved": [
+    {
+      "correlation_id": "DEMO-20260615-RECOVERY",
+      "fund_id": "THAMES_MA_LS_SYNTH",
+      "as_of_date": "2026-06-15",
+      "generated_at": "2026-11-28T14:49:47.872013+00:00",
+      "status": "COMPLETE",
+      "status_reason": "All valuation, exposure, VaR/ES, stress, backtest, and limit checks completed.",
+      "config_version": "1.0.0",
+      "nav_gbp": "24717621.50"
+    },
+    {
+      "correlation_id": "DEMO-20260615-FAULT-FX",
+      "fund_id": "THAMES_MA_LS_SYNTH",
+      "as_of_date": "2026-06-15",
+      "generated_at": "2026-11-28T14:49:47.869822+00:00",
+      "status": "BLOCKED",
+      "status_reason": "Blocked due to incomplete market data: missing_fx=['USD']",
+      "config_version": "1.0.0",
+      "nav_gbp": "25159184.00"
+    },
+    {
+      "correlation_id": "DEMO-20260615-DAILY",
+      "fund_id": "THAMES_MA_LS_SYNTH",
+      "as_of_date": "2026-06-15",
+      "generated_at": "2026-11-28T14:49:47.855811+00:00",
+      "status": "COMPLETE",
+      "status_reason": "All valuation, exposure, VaR/ES, stress, backtest, and limit checks completed.",
+      "config_version": "1.0.0",
+      "nav_gbp": "24717621.50"
+    }
+  ],
+  "open_breaches": [
+    "BR-20260615-LIM_NET_EXP-7B775C",
+    "BR-20260615-LIM_SINGLE_NAME_EQ-DA4358",
+    "BR-20260615-LIM_STRESS_WORST-D4F163",
+    "BR-20260615-LIM_NET_EXP-457DC9",
+    "BR-20260615-LIM_SINGLE_NAME_EQ-821469"
+  ],
+  "acknowledged_breaches": [
+    "BR-20260615-LIM_STRESS_WORST-26DDDF"
+  ]
+}

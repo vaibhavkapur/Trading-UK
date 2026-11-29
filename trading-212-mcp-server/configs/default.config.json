@@ -1,0 +1,31 @@
+{
+  "configVersion": "1.0.0",
+  "mode": "offline_fixture",
+  "transport": {
+    "baseUrl": "https://demo.trading212.com",
+    "fixturesDir": "./fixtures",
+    "requestTimeoutMs": 5000,
+    "allowExternalDemo": false
+  },
+  "account": {
+    "allowedAccountTypesForExecution": ["DEMO_INVEST"],
+    "defaultCurrency": "GBP",
+    "marketTimezone": "Europe/London"
+  },
+  "limits": {
+    "maxOrderQuantity": "500.00000000",
+    "maxOrderNotionalGbp": "10000.00",
+    "minOrderQuantity": "0.01000000",
+    "proposalTtlSeconds": 300,
+    "maxDataAgeSeconds": 300,
+    "allowedOrderTypes": ["MARKET", "LIMIT", "STOP", "STOP_LIMIT"],
+    "allowFractionalOnLimitOrders": false
+  },
+  "quota": {
+    "safetyBufferRequests": 0,
+    "minPollIntervalMs": 2000
+  },
+  "audit": {
+    "logFilePath": "./artifacts/audit.jsonl"
+  }
+}

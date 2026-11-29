@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "london-metals-trading-simulator"
+version = "0.1.0"
+description = "Offline-first simplified LME-inspired metals forward market discrete-event simulator with prompt-date calendar, lot sizing, calendar spread legging controls, and curve/margin stress analytics."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+analytics = [
+    "duckdb>=0.10.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+lme-sim = "lme_sim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v"

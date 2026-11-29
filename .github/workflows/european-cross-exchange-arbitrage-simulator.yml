@@ -1,0 +1,36 @@
+name: European Cross-Exchange Arbitrage Simulator
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "european-cross-exchange-arbitrage-simulator/**"
+      - ".github/workflows/european-cross-exchange-arbitrage-simulator.yml"
+  pull_request:
+    paths:
+      - "european-cross-exchange-arbitrage-simulator/**"
+      - ".github/workflows/european-cross-exchange-arbitrage-simulator.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-demo:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: european-cross-exchange-arbitrage-simulator
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run unit, integration, replay, and Python analytics tests
+        run: ./scripts/test.sh
+
+      - name: Run offline demo and latency sensitivity sweep
+        run: ./scripts/demo.sh
+
+      - name: Run throughput benchmark smoke check
+        run: ./target/release/eu-arb-sim bench --records 25000 --iterations 3

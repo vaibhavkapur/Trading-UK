@@ -1,0 +1,33 @@
+{
+  "config_version": "2026.11.0-demo",
+  "mode": "demo",
+  "base_url": "https://demo.trading212.com",
+  "fixtures_dir": "fixtures",
+  "database_path": "artifacts/t212_demo_journal.sqlite3",
+  "http_timeout_seconds": 10.0,
+  "max_rate_limit_retries": 2,
+  "max_retry_wait_seconds": 60.0,
+  "max_quote_age_seconds": 30,
+  "instrument_cache_ttl_seconds": 3600,
+  "reconciliation_tolerance_gbp": "0.02",
+  "risk_limits": {
+    "max_order_notional_gbp": "2500.00",
+    "max_position_notional_gbp": "10000.00",
+    "min_free_cash_buffer_gbp": "100.00",
+    "allow_extended_hours": false
+  },
+  "fx_rates_to_gbp": {
+    "GBP": "1.000000",
+    "GBX": "0.010000",
+    "USD": "0.785000",
+    "EUR": "0.855000"
+  },
+  "polling": {
+    "cash_interval_seconds": 3.0,
+    "portfolio_interval_seconds": 6.0,
+    "orders_interval_seconds": 6.0,
+    "max_consecutive_errors": 3,
+    "error_backoff_base_seconds": 2.0,
+    "error_backoff_max_seconds": 30.0
+  }
+}

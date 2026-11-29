@@ -1,0 +1,89 @@
+{
+  "configVersion": "1.0.0-offline-sim",
+  "mode": "offline-fixture",
+  "environment": "SIM",
+  "fixturesDir": "./fixtures",
+  "simBaseUrl": "https://gateway.saxobank.com/sim/openapi",
+  "oauth": {
+    "authorizationEndpoint": "https://sim.logonvalidation.net/authorize",
+    "tokenEndpoint": "https://sim.logonvalidation.net/token",
+    "redirectUri": "http://localhost:8787/callback",
+    "clientId": "sim-offline-fixture-client",
+    "tokenExpirySkewSeconds": 60
+  },
+  "proposalPolicy": {
+    "defaultTtlSeconds": 300,
+    "maxTtlSeconds": 900,
+    "maxQuoteAgeSeconds": 120,
+    "requireFreshQuoteForMarketOrders": true,
+    "allowExecutionWithoutApproval": false
+  },
+  "accountPolicies": {
+    "SIM-UK-MULTI-001": {
+      "accountKey": "SIM-UK-MULTI-001",
+      "enabled": true,
+      "allowedAssetTypes": ["Stock", "Etf", "FxSpot", "Bond", "CfdOnIndex"],
+      "allowedOperations": [
+        "search_instruments",
+        "get_account",
+        "get_positions",
+        "get_quote",
+        "propose_order",
+        "submit_approved_order"
+      ],
+      "allowedOrderTypes": ["Market", "Limit"],
+      "allowedCurrencies": ["GBP", "USD", "EUR"],
+      "maxOrderNotionalGbp": "25000.00",
+      "maxOrderQuantityByAssetType": {
+        "Stock": "500",
+        "Etf": "2000",
+        "FxSpot": "50000",
+        "Bond": "10000",
+        "CfdOnIndex": "5"
+      },
+      "maxOpenPositions": 25,
+      "perAssetOverrides": {
+        "Bond": {
+          "allowDemoOrderSubmission": false,
+          "reason": "Fixed-income execution disabled in SIM demo policy"
+        },
+        "CfdOnIndex": {
+          "allowDemoOrderSubmission": true,
+          "maxOrderNotionalGbp": "10000.00"
+        }
+      }
+    },
+    "SIM-UK-EQUITY-002": {
+      "accountKey": "SIM-UK-EQUITY-002",
+      "enabled": true,
+      "allowedAssetTypes": ["Stock", "Etf", "Bond"],
+      "allowedOperations": [
+        "search_instruments",
+        "get_account",
+        "get_positions",
+        "get_quote",
+        "propose_order"
+      ],
+      "allowedOrderTypes": ["Limit"],
+      "allowedCurrencies": ["GBP"],
+      "maxOrderNotionalGbp": "10000.00",
+      "maxOrderQuantityByAssetType": {
+        "Stock": "200",
+        "Etf": "1000",
+        "Bond": "5000"
+      },
+      "maxOpenPositions": 15,
+      "perAssetOverrides": {
+        "Bond": {
+          "allowDemoOrderSubmission": false,
+          "reason": "Read-only bond research on equity SIM account"
+        }
+      }
+    }
+  },
+  "fxRatesToGbp": {
+    "GBP": "1.000000",
+    "USD": "0.785000",
+    "EUR": "0.842000"
+  }
+}

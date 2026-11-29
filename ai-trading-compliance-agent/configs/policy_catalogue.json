@@ -1,0 +1,198 @@
+{
+  "policy_version": "2026.1.0",
+  "effective_date_utc": "2026-01-01T00:00:00Z",
+  "owner": "Internal Trading Compliance Engineering (Prototype)",
+  "currency": "GBP",
+  "rounding_mode": "ROUND_HALF_EVEN",
+  "timezone": "UTC",
+  "scope_notice": "Internal offline simulation policy catalogue for demonstration and engineering review. Not legal certification or production trading approval.",
+  "global_parameters": {
+    "allowed_execution_modes": ["PAPER", "DEMO", "SIMULATION"],
+    "max_market_data_age_seconds": 30,
+    "max_future_timestamp_skew_seconds": 5,
+    "default_price_collar_bps": 250,
+    "near_limit_warning_ratio": "0.85",
+    "restricted_instruments": [
+      "SANCTIONED.L",
+      "EMBARGO.L",
+      "INSIDER_WATCH.L"
+    ],
+    "senior_override_roles": [
+      "compliance_officer",
+      "head_of_compliance"
+    ]
+  },
+  "rules": [
+    {
+      "rule_id": "RULE-EXEC-001",
+      "name": "Paper or Demo Execution Mode Only",
+      "category": "execution_safety",
+      "severity": "CRITICAL",
+      "on_breach": "BLOCK",
+      "overridable": false,
+      "fca_themes": ["FCA-ALGO-DEV", "FCA-ALGO-GOV"],
+      "description": "Reject any order intent whose execution_mode is not explicitly PAPER, DEMO, or SIMULATION.",
+      "parameters": {
+        "allowed_modes": ["PAPER", "DEMO", "SIMULATION"]
+      }
+    },
+    {
+      "rule_id": "RULE-EVID-001",
+      "name": "Mandatory Control Evidence Completeness",
+      "category": "evidence_integrity",
+      "severity": "HIGH",
+      "on_breach": "BLOCK",
+      "on_partial_missing": "REVIEW",
+      "overridable": false,
+      "fca_themes": ["FCA-ALGO-GOV", "FCA-ALGO-RISK"],
+      "description": "Fail closed when required order fields, UTC timestamps, currency, correlation ID, or risk-store evidence are missing.",
+      "parameters": {
+        "required_order_fields": [
+          "client_order_id",
+          "correlation_id",
+          "strategy_id",
+          "strategy_version",
+          "instrument",
+          "side",
+          "quantity",
+          "limit_price",
+          "currency",
+          "submitted_at_utc",
+          "execution_mode"
+        ]
+      }
+    },
+    {
+      "rule_id": "RULE-KS-001",
+      "name": "Global and Per-Strategy Kill Switch",
+      "category": "kill_switch",
+      "severity": "CRITICAL",
+      "on_breach": "BLOCK",
+      "overridable": false,
+      "fca_themes": ["FCA-ALGO-RES"],
+      "description": "Block all order intents when the global kill switch or the target strategy kill switch is active.",
+      "parameters": {}
+    },
+    {
+      "rule_id": "RULE-GOV-001",
+      "name": "Strategy Approval and Version Sign-Off",
+      "category": "governance",
+      "severity": "HIGH",
+      "on_breach": "BLOCK",
+      "on_missing_evidence": "REVIEW",
+      "overridable": true,
+      "fca_themes": ["FCA-ALGO-GOV", "FCA-ALGO-DEV"],
+      "description": "Verify strategy is registered, status is APPROVED, version matches approved version, testing sign-off exists, and approval has not expired.",
+      "parameters": {
+        "require_test_signoff": true
+      }
+    },
+    {
+      "rule_id": "RULE-RES-001",
+      "name": "Restricted Instrument List",
+      "category": "market_conduct",
+      "severity": "CRITICAL",
+      "on_breach": "BLOCK",
+      "overridable": false,
+      "fca_themes": ["FCA-ALGO-RISK", "FCA-ALGO-SURV"],
+      "description": "Block trading in restricted, embargoed, or compliance-watchlisted instruments.",
+      "parameters": {
+        "restricted_instruments": [
+          "SANCTIONED.L",
+          "EMBARGO.L",
+          "INSIDER_WATCH.L"
+        ]
+      }
+    },
+    {
+      "rule_id": "RULE-DATA-001",
+      "name": "Market Data Freshness and Timestamp Integrity",
+      "category": "data_quality",
+      "severity": "HIGH",
+      "on_breach": "BLOCK",
+      "overridable": false,
+      "fca_themes": ["FCA-ALGO-RISK"],
+      "description": "Require a UTC market reference quote whose age is within max_market_data_age_seconds and not future-skewed beyond tolerance.",
+      "parameters": {
+        "max_age_seconds": 30,
+        "max_future_skew_seconds": 5
+      }
+    },
+    {
+      "rule_id": "RULE-LIM-001",
+      "name": "Maximum Single-Order Quantity",
+      "category": "pre_trade_limits",
+      "severity": "HIGH",
+      "on_breach": "BLOCK",
+      "overridable": true,
+      "fca_themes": ["FCA-ALGO-RISK"],
+      "description": "Enforce exact decimal maximum order quantity defined per strategy or default policy limit.",
+      "parameters": {
+        "default_max_order_quantity": "10000"
+      }
+    },
+    {
+      "rule_id": "RULE-LIM-002",
+      "name": "Maximum Single-Order Notional (GBP)",
+      "category": "pre_trade_limits",
+      "severity": "HIGH",
+      "on_breach": "BLOCK",
+      "overridable": true,
+      "fca_themes": ["FCA-ALGO-RISK"],
+      "description": "Enforce exact decimal single-order notional limit in GBP using ROUND_HALF_EVEN rounding.",
+      "parameters": {
+        "default_max_order_notional_gbp": "250000.00"
+      }
+    },
+    {
+      "rule_id": "RULE-LIM-003",
+      "name": "Aggregate Daily Strategy Notional Cap (GBP)",
+      "category": "pre_trade_limits",
+      "severity": "HIGH",
+      "on_breach": "BLOCK",
+      "overridable": true,
+      "fca_themes": ["FCA-ALGO-RISK"],
+      "description": "Prevent cumulative daily strategy notional exposure plus current order from breaching the approved daily cap.",
+      "parameters": {
+        "default_daily_notional_cap_gbp": "1000000.00"
+      }
+    },
+    {
+      "rule_id": "RULE-LIM-004",
+      "name": "Reference Price Collar Check",
+      "category": "pre_trade_limits",
+      "severity": "HIGH",
+      "on_breach": "BLOCK",
+      "overridable": true,
+      "fca_themes": ["FCA-ALGO-RISK", "FCA-ALGO-SURV"],
+      "description": "Reject limit prices deviating from the fresh reference mid-price beyond the permitted basis-points collar.",
+      "parameters": {
+        "max_deviation_bps": "250"
+      }
+    },
+    {
+      "rule_id": "RULE-REC-001",
+      "name": "Duplicate / Retry Reconciliation Guard",
+      "category": "reconciliation",
+      "severity": "HIGH",
+      "on_breach": "BLOCK",
+      "overridable": false,
+      "fca_themes": ["FCA-ALGO-RES"],
+      "description": "Block ambiguous retries reusing a previously evaluated client_order_id unless an explicit reconciled retry token is supplied.",
+      "parameters": {}
+    },
+    {
+      "rule_id": "RULE-AMB-001",
+      "name": "Near-Threshold and Suspicious Metadata Human Review Routing",
+      "category": "human_review",
+      "severity": "MEDIUM",
+      "on_breach": "REVIEW",
+      "overridable": true,
+      "fca_themes": ["FCA-ALGO-SURV", "FCA-ALGO-GOV"],
+      "description": "Route orders to human compliance review when notional approaches configured limits (>= 85%), manual review is requested, or untrusted metadata contains suspicious override/injection patterns.",
+      "parameters": {
+        "warning_ratio": "0.85"
+      }
+    }
+  ]
+}

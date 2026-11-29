@@ -1,0 +1,39 @@
+{
+  "config_version": "1.0.0",
+  "environment": "SIM",
+  "transport_mode": "local_mock",
+  "endpoints": {
+    "rest_base_url": "https://gateway.saxobank.com/sim/openapi",
+    "streaming_ws_url": "wss://streaming.saxobank.com/sim/openapi/streamingws/connect",
+    "token_url": "https://sim.logonvalidation.net/token"
+  },
+  "auth": {
+    "refresh_lead_seconds": 120,
+    "auto_refresh": true
+  },
+  "streaming": {
+    "heartbeat_interval_seconds": 15,
+    "max_reconnect_attempts": 5,
+    "initial_backoff_seconds": 0.25,
+    "max_backoff_seconds": 5.0,
+    "allow_fixture_fallback": true
+  },
+  "risk_controls": {
+    "max_quote_age_seconds": 30,
+    "max_single_order_notional_gbp": "250000.00",
+    "max_position_notional_gbp": "500000.00",
+    "require_reconciliation_before_retry": true,
+    "cash_reconciliation_tolerance": "0.01",
+    "quantity_reconciliation_tolerance": "0.0001"
+  },
+  "sim_capabilities": {
+    "enabled_asset_types": ["Stock", "FxSpot", "Etf"],
+    "disabled_asset_types": ["StockOption", "Bond", "ContractFutures"],
+    "fixture_fallback_asset_types": ["Stock", "Etf"]
+  },
+  "reporting": {
+    "base_currency": "GBP",
+    "timezone": "UTC"
+  },
+  "fixtures_dir": "fixtures"
+}

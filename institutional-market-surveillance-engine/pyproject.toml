@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "institutional-market-surveillance-engine"
+version = "0.1.0"
+description = "Offline-first market surveillance research prototype for flagging potentially anomalous order patterns for human review."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+analytics = [
+    "polars>=1.0.0",
+    "duckdb>=1.0.0",
+]
+api = [
+    "fastapi>=0.110.0",
+    "uvicorn>=0.29.0",
+]
+ui = [
+    "streamlit>=1.35.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+surveillance-engine = "surveillance_engine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

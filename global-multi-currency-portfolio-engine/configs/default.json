@@ -1,0 +1,26 @@
+{
+  "config_version": "1.0.0",
+  "portfolio_id": "UK-GLOBAL-DEMO-001",
+  "base_currency": "GBP",
+  "cost_basis_method": "FIFO",
+  "capitalize_trade_fees": false,
+  "allow_short_positions": false,
+  "rounding_mode": "ROUND_HALF_EVEN",
+  "internal_scale": 10,
+  "reconciliation_tolerance_gbp": "0.02",
+  "max_fx_staleness_hours": 72,
+  "max_price_staleness_hours": 72,
+  "currency_scales": {
+    "GBP": 2,
+    "USD": 2,
+    "EUR": 2,
+    "CHF": 2,
+    "JPY": 0
+  },
+  "storage": {
+    "backend": "sqlite",
+    "sqlite_path": ":memory:",
+    "postgres_dsn_env": "PORTFOLIO_POSTGRES_DSN"
+  },
+  "mode": "offline_simulation"
+}

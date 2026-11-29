@@ -1,0 +1,262 @@
+[
+  {
+    "context_id": "sim-ctx-001",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "Connected WebSocket streaming session with ContextId=sim-ctx-001",
+    "event_type": "WS_CONNECTED",
+    "instrument": null,
+    "reference_id": "_session",
+    "sequence": null,
+    "timestamp_utc": "2026-11-28T09:00:00Z"
+  },
+  {
+    "context_id": "sim-ctx-001",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "Subscribed 31:FxSpot via SIM_REALTIME (bid=1.27380, ask=1.27400)",
+    "event_type": "SUBSCRIPTION_ACTIVE",
+    "instrument": "31:FxSpot",
+    "reference_id": "sub-fx-gbpusd",
+    "sequence": 1,
+    "timestamp_utc": "2026-11-28T09:00:00Z"
+  },
+  {
+    "context_id": "sim-ctx-001",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "Subscribed 21:FxSpot via SIM_REALTIME (bid=0.84180, ask=0.84200)",
+    "event_type": "SUBSCRIPTION_ACTIVE",
+    "instrument": "21:FxSpot",
+    "reference_id": "sub-fx-eurgbp",
+    "sequence": 1,
+    "timestamp_utc": "2026-11-28T09:00:00Z"
+  },
+  {
+    "context_id": "sim-ctx-001",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "SIM market data unavailable (SIM market data entitlement unavailable for AZN:xlon (211:Stock)); activated labelled fixture 'synthetic-uk-sim-market-v1' (bid=118.40, ask=118.50)",
+    "event_type": "FIXTURE_FALLBACK_ACTIVATED",
+    "instrument": "211:Stock",
+    "reference_id": "_fixture",
+    "sequence": 100,
+    "timestamp_utc": "2026-11-28T09:00:00Z"
+  },
+  {
+    "context_id": "sim-ctx-001",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "Subscribed 212:Stock via SIM_DELAYED (bid=26.82, ask=26.84)",
+    "event_type": "SUBSCRIPTION_ACTIVE",
+    "instrument": "212:Stock",
+    "reference_id": "sub-eq-shel",
+    "sequence": 200,
+    "timestamp_utc": "2026-11-28T09:00:00Z"
+  },
+  {
+    "context_id": "sim-ctx-001",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "SIM market data unavailable (SIM market data entitlement unavailable for ISF:xlon (211:Etf)); activated labelled fixture 'synthetic-uk-sim-market-v1' (bid=8.14, ask=8.15)",
+    "event_type": "FIXTURE_FALLBACK_ACTIVATED",
+    "instrument": "211:Etf",
+    "reference_id": "_fixture",
+    "sequence": 50,
+    "timestamp_utc": "2026-11-28T09:00:00Z"
+  },
+  {
+    "context_id": "sim-ctx-001",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "Applied delta seq=2 (bid=1.27390, ask=1.27400)",
+    "event_type": "DELTA_APPLIED",
+    "instrument": "31:FxSpot",
+    "reference_id": "sub-fx-gbpusd",
+    "sequence": 2,
+    "timestamp_utc": "2026-11-28T09:00:09Z"
+  },
+  {
+    "context_id": "sim-ctx-001",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "Heartbeat received at 2026-11-28T09:00:02Z",
+    "event_type": "WS_HEARTBEAT",
+    "instrument": null,
+    "reference_id": "_heartbeat",
+    "sequence": null,
+    "timestamp_utc": "2026-11-28T09:00:09Z"
+  },
+  {
+    "context_id": "sim-ctx-001",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "Applied delta seq=3 (bid=1.27390, ask=1.27400)",
+    "event_type": "DELTA_APPLIED",
+    "instrument": "31:FxSpot",
+    "reference_id": "sub-fx-gbpusd",
+    "sequence": 3,
+    "timestamp_utc": "2026-11-28T09:00:09Z"
+  },
+  {
+    "context_id": "sim-ctx-001",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "Resetting subscriptions ['sub-fx-gbpusd'] (reason=SIM backend state rollover)",
+    "event_type": "CONTROL_RESET_SUBSCRIPTIONS",
+    "instrument": null,
+    "reference_id": "_resetsubscriptions",
+    "sequence": null,
+    "timestamp_utc": "2026-11-28T09:00:09Z"
+  },
+  {
+    "context_id": "sim-ctx-001",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "Subscribed 31:FxSpot via SIM_REALTIME (bid=1.27420, ask=1.27440)",
+    "event_type": "SUBSCRIPTION_ACTIVE",
+    "instrument": "31:FxSpot",
+    "reference_id": "sub-fx-gbpusd",
+    "sequence": 10,
+    "timestamp_utc": "2026-11-28T09:00:09Z"
+  },
+  {
+    "context_id": "sim-ctx-001",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "Re-synced book after reset (seq=10, bid=1.27420, ask=1.27440)",
+    "event_type": "SUBSCRIPTION_RESYNCED",
+    "instrument": "31:FxSpot",
+    "reference_id": "sub-fx-gbpusd",
+    "sequence": 10,
+    "timestamp_utc": "2026-11-28T09:00:09Z"
+  },
+  {
+    "context_id": "sim-ctx-001",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "Applied delta seq=11 (bid=1.27430, ask=1.27440)",
+    "event_type": "DELTA_APPLIED",
+    "instrument": "31:FxSpot",
+    "reference_id": "sub-fx-gbpusd",
+    "sequence": 11,
+    "timestamp_utc": "2026-11-28T09:00:09Z"
+  },
+  {
+    "context_id": "sim-ctx-001",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "Disconnected (Simulated WebSocket transport drop); scheduling reconnect #1 (backoff=0.25s)",
+    "event_type": "WS_DISCONNECTED",
+    "instrument": null,
+    "reference_id": "_disconnect",
+    "sequence": null,
+    "timestamp_utc": "2026-11-28T09:00:09Z"
+  },
+  {
+    "context_id": "sim-ctx-002",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "Connected WebSocket streaming session with ContextId=sim-ctx-002",
+    "event_type": "WS_CONNECTED",
+    "instrument": null,
+    "reference_id": "_session",
+    "sequence": null,
+    "timestamp_utc": "2026-11-28T09:00:09Z"
+  },
+  {
+    "context_id": "sim-ctx-002",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "Subscribed 31:FxSpot via SIM_REALTIME (bid=1.27450, ask=1.27460)",
+    "event_type": "SUBSCRIPTION_ACTIVE",
+    "instrument": "31:FxSpot",
+    "reference_id": "sub-fx-gbpusd",
+    "sequence": 20,
+    "timestamp_utc": "2026-11-28T09:00:09Z"
+  },
+  {
+    "context_id": "sim-ctx-002",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "Re-subscribed after reconnect on ContextId=sim-ctx-002 (seq=20, bid=1.27450, ask=1.27460)",
+    "event_type": "RECONNECT_RESUBSCRIBED",
+    "instrument": "31:FxSpot",
+    "reference_id": "sub-fx-gbpusd",
+    "sequence": 20,
+    "timestamp_utc": "2026-11-28T09:00:09Z"
+  },
+  {
+    "context_id": "sim-ctx-002",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "Subscribed 21:FxSpot via SIM_REALTIME (bid=0.84180, ask=0.84200)",
+    "event_type": "SUBSCRIPTION_ACTIVE",
+    "instrument": "21:FxSpot",
+    "reference_id": "sub-fx-eurgbp",
+    "sequence": 1,
+    "timestamp_utc": "2026-11-28T09:00:09Z"
+  },
+  {
+    "context_id": "sim-ctx-002",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "Re-subscribed after reconnect on ContextId=sim-ctx-002 (seq=1, bid=0.84180, ask=0.84200)",
+    "event_type": "RECONNECT_RESUBSCRIBED",
+    "instrument": "21:FxSpot",
+    "reference_id": "sub-fx-eurgbp",
+    "sequence": 1,
+    "timestamp_utc": "2026-11-28T09:00:09Z"
+  },
+  {
+    "context_id": "sim-ctx-002",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "SIM market data unavailable (SIM market data entitlement unavailable for AZN:xlon (211:Stock)); activated labelled fixture 'synthetic-uk-sim-market-v1' (bid=118.40, ask=118.50)",
+    "event_type": "FIXTURE_FALLBACK_ACTIVATED",
+    "instrument": "211:Stock",
+    "reference_id": "_fixture",
+    "sequence": 100,
+    "timestamp_utc": "2026-11-28T09:00:09Z"
+  },
+  {
+    "context_id": "sim-ctx-002",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "Re-subscribed after reconnect on ContextId=sim-ctx-002 (seq=100, bid=118.40, ask=118.50)",
+    "event_type": "RECONNECT_RESUBSCRIBED",
+    "instrument": "211:Stock",
+    "reference_id": "sub-eq-azn",
+    "sequence": 100,
+    "timestamp_utc": "2026-11-28T09:00:09Z"
+  },
+  {
+    "context_id": "sim-ctx-002",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "Subscribed 212:Stock via SIM_DELAYED (bid=26.82, ask=26.84)",
+    "event_type": "SUBSCRIPTION_ACTIVE",
+    "instrument": "212:Stock",
+    "reference_id": "sub-eq-shel",
+    "sequence": 200,
+    "timestamp_utc": "2026-11-28T09:00:09Z"
+  },
+  {
+    "context_id": "sim-ctx-002",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "Re-subscribed after reconnect on ContextId=sim-ctx-002 (seq=200, bid=26.82, ask=26.84)",
+    "event_type": "RECONNECT_RESUBSCRIBED",
+    "instrument": "212:Stock",
+    "reference_id": "sub-eq-shel",
+    "sequence": 200,
+    "timestamp_utc": "2026-11-28T09:00:09Z"
+  },
+  {
+    "context_id": "sim-ctx-002",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "SIM market data unavailable (SIM market data entitlement unavailable for ISF:xlon (211:Etf)); activated labelled fixture 'synthetic-uk-sim-market-v1' (bid=8.14, ask=8.15)",
+    "event_type": "FIXTURE_FALLBACK_ACTIVATED",
+    "instrument": "211:Etf",
+    "reference_id": "_fixture",
+    "sequence": 50,
+    "timestamp_utc": "2026-11-28T09:00:09Z"
+  },
+  {
+    "context_id": "sim-ctx-002",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "Re-subscribed after reconnect on ContextId=sim-ctx-002 (seq=50, bid=8.14, ask=8.15)",
+    "event_type": "RECONNECT_RESUBSCRIBED",
+    "instrument": "211:Etf",
+    "reference_id": "sub-etf-isf",
+    "sequence": 50,
+    "timestamp_utc": "2026-11-28T09:00:09Z"
+  },
+  {
+    "context_id": "sim-ctx-002",
+    "correlation_id": "demo-707c5eec88c6",
+    "detail": "Applied delta seq=21 (bid=1.27450, ask=1.27460)",
+    "event_type": "DELTA_APPLIED",
+    "instrument": "31:FxSpot",
+    "reference_id": "sub-fx-gbpusd",
+    "sequence": 21,
+    "timestamp_utc": "2026-11-28T09:00:09Z"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "epic": "IX.D.FTSE.CFD.IP",
+  "description": "Synthetic FTSE 100 Cash CFD tick stream with bullish crossover, streaming drop event, reconnection, and bearish crossover close.",
+  "ticks": [
+    {"seq": 1,  "timestamp_utc": "2026-11-28T09:05:01Z", "bid": "8254.0", "offer": "8256.0", "market_status": "TRADEABLE"},
+    {"seq": 2,  "timestamp_utc": "2026-11-28T09:05:02Z", "bid": "8250.0", "offer": "8252.0", "market_status": "TRADEABLE"},
+    {"seq": 3,  "timestamp_utc": "2026-11-28T09:05:03Z", "bid": "8246.0", "offer": "8248.0", "market_status": "TRADEABLE"},
+    {"seq": 4,  "timestamp_utc": "2026-11-28T09:05:04Z", "bid": "8243.0", "offer": "8245.0", "market_status": "TRADEABLE"},
+    {"seq": 5,  "timestamp_utc": "2026-11-28T09:05:05Z", "bid": "8241.0", "offer": "8243.0", "market_status": "TRADEABLE"},
+    {"seq": 6,  "timestamp_utc": "2026-11-28T09:05:06Z", "bid": "8240.0", "offer": "8242.0", "market_status": "TRADEABLE"},
+    {"seq": 7,  "timestamp_utc": "2026-11-28T09:05:07Z", "bid": "8248.0", "offer": "8250.0", "market_status": "TRADEABLE"},
+    {"seq": 8,  "timestamp_utc": "2026-11-28T09:05:08Z", "bid": "8258.0", "offer": "8260.0", "market_status": "TRADEABLE"},
+    {"seq": 9,  "timestamp_utc": "2026-11-28T09:05:09Z", "bid": "8268.0", "offer": "8270.0", "market_status": "TRADEABLE"},
+    {"seq": 10, "timestamp_utc": "2026-11-28T09:05:10Z", "bid": "8276.0", "offer": "8278.0", "market_status": "TRADEABLE"},
+    {"seq": 11, "timestamp_utc": "2026-11-28T09:05:11Z", "bid": "8272.0", "offer": "8274.0", "market_status": "TRADEABLE"},
+    {"seq": 12, "timestamp_utc": "2026-11-28T09:05:12Z", "bid": "8265.0", "offer": "8267.0", "market_status": "TRADEABLE"},
+    {"seq": 13, "timestamp_utc": "2026-11-28T09:05:13Z", "bid": "8256.0", "offer": "8258.0", "market_status": "TRADEABLE"},
+    {"seq": 14, "timestamp_utc": "2026-11-28T09:05:14Z", "bid": "8249.0", "offer": "8251.0", "market_status": "TRADEABLE"}
+  ]
+}

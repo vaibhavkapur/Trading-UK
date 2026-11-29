@@ -1,0 +1,36 @@
+name: Multi-Asset Smart Order Router
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "multi-asset-smart-order-router/**"
+      - ".github/workflows/multi-asset-smart-order-router.yml"
+  pull_request:
+    paths:
+      - "multi-asset-smart-order-router/**"
+      - ".github/workflows/multi-asset-smart-order-router.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-demo:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: multi-asset-smart-order-router
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run unit, integration, replay, and Python evaluation tests
+        run: ./scripts/test.sh
+
+      - name: Run offline portfolio demo and failure/recovery scenario
+        run: ./scripts/demo.sh
+
+      - name: Run throughput and latency benchmark smoke check
+        run: ./target/release/masor-cli bench --orders 2000 --iterations 3

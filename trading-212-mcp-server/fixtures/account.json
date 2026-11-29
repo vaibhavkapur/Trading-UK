@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "dataset": "synthetic-uk-t212-demo-v1",
+    "generatedAtUtc": "2026-11-28T10:00:00Z",
+    "note": "100% synthetic fixture data modeled after Trading 212 public v0 equity schemas. Not real market data."
+  },
+  "accountInfo": {
+    "id": 90012345,
+    "currencyCode": "GBP",
+    "accountType": "DEMO_INVEST"
+  },
+  "cash": {
+    "free": "12450.50",
+    "total": "25890.75",
+    "ppl": "440.25",
+    "result": "315.80",
+    "invested": "13000.00",
+    "pieCash": "0.00",
+    "blocked": "0.00"
+  }
+}

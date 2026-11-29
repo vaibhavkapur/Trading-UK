@@ -1,0 +1,23 @@
+{
+  "app_name": "ai-trading-compliance-agent",
+  "environment": "offline-demo",
+  "storage": {
+    "backend": "sqlite",
+    "sqlite_path": "./data/compliance_agent.db",
+    "postgres_dsn_env": "COMPLIANCE_DATABASE_URL"
+  },
+  "policy": {
+    "catalogue_path": "./configs/policy_catalogue.json",
+    "fca_themes_path": "./configs/fca_themes.json"
+  },
+  "llm": {
+    "provider": "offline_template",
+    "api_key_env": "COMPLIANCE_LLM_API_KEY",
+    "allow_decision_override": false
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8015
+  },
+  "disclaimer": "Offline engineering prototype. No live execution, no paid data feeds, no regulatory certification."
+}

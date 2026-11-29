@@ -1,0 +1,36 @@
+name: IG Algorithmic Trading Engine
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ig-algorithmic-trading-engine/**"
+      - ".github/workflows/ig-algorithmic-trading-engine.yml"
+  pull_request:
+    paths:
+      - "ig-algorithmic-trading-engine/**"
+      - ".github/workflows/ig-algorithmic-trading-engine.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ig-algorithmic-trading-engine
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit, integration, and failure-injection tests
+        run: ./scripts/run_tests.sh
+      - name: Run offline portfolio demo and verify lifecycle trace
+        run: ./scripts/run_demo.sh --output-dir /tmp/ig-demo-ci
+      - name: Verify safe demo smoke-check without credentials
+        run: PYTHONPATH=src python3 -m ig_engine.cli --root . smoke-demo

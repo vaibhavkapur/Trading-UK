@@ -1,0 +1,127 @@
+{
+  "fixture_version": "1.0.0",
+  "disclaimer": "Synthetic scenario labels for precision/recall evaluation of surveillance indicators only.",
+  "training": [
+    {
+      "scenario_id": "TRN-S01-NORMAL",
+      "label": "BENIGN",
+      "expected_indicator": null,
+      "category": "normal_execution",
+      "is_benign_high_cancel": false
+    },
+    {
+      "scenario_id": "TRN-S02-BENIGN-MM",
+      "label": "BENIGN",
+      "expected_indicator": null,
+      "category": "benign_high_cancel_mm",
+      "is_benign_high_cancel": true
+    },
+    {
+      "scenario_id": "TRN-S03-BENIGN-VOL",
+      "label": "BENIGN",
+      "expected_indicator": null,
+      "category": "benign_high_cancel_volatility",
+      "is_benign_high_cancel": true
+    },
+    {
+      "scenario_id": "TRN-S04-BENIGN-KS",
+      "label": "BENIGN",
+      "expected_indicator": null,
+      "category": "benign_high_cancel_kill_switch",
+      "is_benign_high_cancel": true
+    },
+    {
+      "scenario_id": "TRN-S05-ANOM-UCR",
+      "label": "ANOMALOUS",
+      "expected_indicator": "IND-UCR-01",
+      "category": "anomalous_ucr",
+      "is_benign_high_cancel": false
+    },
+    {
+      "scenario_id": "TRN-S06-ANOM-PST",
+      "label": "ANOMALOUS",
+      "expected_indicator": "IND-PST-02",
+      "category": "anomalous_pst",
+      "is_benign_high_cancel": false
+    },
+    {
+      "scenario_id": "TRN-S07-ANOM-LAY",
+      "label": "ANOMALOUS",
+      "expected_indicator": "IND-LAY-03",
+      "category": "anomalous_layering",
+      "is_benign_high_cancel": false
+    },
+    {
+      "scenario_id": "TRN-S08-BENIGN-AUC",
+      "label": "BENIGN",
+      "expected_indicator": null,
+      "category": "benign_high_cancel_auction",
+      "is_benign_high_cancel": true
+    }
+  ],
+  "heldout": [
+    {
+      "scenario_id": "HO-S01-NORMAL",
+      "label": "BENIGN",
+      "expected_indicator": null,
+      "category": "normal_execution",
+      "is_benign_high_cancel": false
+    },
+    {
+      "scenario_id": "HO-S02-BENIGN-LP",
+      "label": "BENIGN",
+      "expected_indicator": null,
+      "category": "benign_high_cancel_mm",
+      "is_benign_high_cancel": true
+    },
+    {
+      "scenario_id": "HO-S03-BENIGN-VOL",
+      "label": "BENIGN",
+      "expected_indicator": null,
+      "category": "benign_high_cancel_volatility",
+      "is_benign_high_cancel": true
+    },
+    {
+      "scenario_id": "HO-S04-BENIGN-VINT",
+      "label": "BENIGN",
+      "expected_indicator": null,
+      "category": "benign_high_cancel_halt",
+      "is_benign_high_cancel": true
+    },
+    {
+      "scenario_id": "HO-S05-BENIGN-NOID",
+      "label": "BENIGN",
+      "expected_indicator": null,
+      "category": "missing_id_cross_no_inflation",
+      "is_benign_high_cancel": false
+    },
+    {
+      "scenario_id": "HO-S06-ANOM-UCR",
+      "label": "ANOMALOUS",
+      "expected_indicator": "IND-UCR-01",
+      "category": "anomalous_ucr",
+      "is_benign_high_cancel": false
+    },
+    {
+      "scenario_id": "HO-S07-ANOM-PST",
+      "label": "ANOMALOUS",
+      "expected_indicator": "IND-PST-02",
+      "category": "anomalous_pst",
+      "is_benign_high_cancel": false
+    },
+    {
+      "scenario_id": "HO-S08-ANOM-LAY",
+      "label": "ANOMALOUS",
+      "expected_indicator": "IND-LAY-03",
+      "category": "anomalous_layering",
+      "is_benign_high_cancel": false
+    },
+    {
+      "scenario_id": "HO-S09-ANOM-UCR2",
+      "label": "ANOMALOUS",
+      "expected_indicator": "IND-UCR-01",
+      "category": "anomalous_ucr",
+      "is_benign_high_cancel": false
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "fixture_version": "1.0.0",
+  "description": "Synthetic UK equity reference quotes in GBP (not real-time or licensed market data).",
+  "reference_clock_utc": "2026-03-10T09:30:00Z",
+  "quotes": [
+    {
+      "instrument": "AZN.L",
+      "currency": "GBP",
+      "bid": "114.90",
+      "ask": "115.10",
+      "mid": "115.00",
+      "timestamp_utc": "2026-03-10T09:29:59Z",
+      "source": "SYNTHETIC_FIXTURE"
+    },
+    {
+      "instrument": "HSBA.L",
+      "currency": "GBP",
+      "bid": "6.79",
+      "ask": "6.81",
+      "mid": "6.80",
+      "timestamp_utc": "2026-03-10T09:29:59Z",
+      "source": "SYNTHETIC_FIXTURE"
+    },
+    {
+      "instrument": "SHEL.L",
+      "currency": "GBP",
+      "bid": "26.48",
+      "ask": "26.52",
+      "mid": "26.50",
+      "timestamp_utc": "2026-03-10T09:29:58Z",
+      "source": "SYNTHETIC_FIXTURE"
+    },
+    {
+      "instrument": "ULVR.L",
+      "currency": "GBP",
+      "bid": "44.95",
+      "ask": "45.05",
+      "mid": "45.00",
+      "timestamp_utc": "2026-03-10T09:29:59Z",
+      "source": "SYNTHETIC_FIXTURE"
+    },
+    {
+      "instrument": "BARC.L",
+      "currency": "GBP",
+      "bid": "2.49",
+      "ask": "2.51",
+      "mid": "2.50",
+      "timestamp_utc": "2026-03-10T09:29:40Z",
+      "source": "SYNTHETIC_FIXTURE"
+    },
+    {
+      "instrument": "EMBARGO.L",
+      "currency": "GBP",
+      "bid": "10.00",
+      "ask": "10.02",
+      "mid": "10.01",
+      "timestamp_utc": "2026-03-10T09:29:59Z",
+      "source": "SYNTHETIC_FIXTURE"
+    }
+  ]
+}

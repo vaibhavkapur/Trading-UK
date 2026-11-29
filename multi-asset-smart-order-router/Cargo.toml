@@ -1,0 +1,19 @@
+[package]
+name = "multi-asset-smart-order-router"
+version = "0.1.0"
+edition = "2021"
+description = "Deterministic multi-asset smart order router simulation with venue capability registry, L2 books, fees/FX cost model, child-order state machine, reconciliation gate, and baseline benchmarks"
+license = "MIT"
+
+[lib]
+name = "masor"
+path = "src/lib.rs"
+
+[[bin]]
+name = "masor-cli"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

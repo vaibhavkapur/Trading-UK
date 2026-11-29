@@ -1,0 +1,71 @@
+{
+  "catalog_version": "1.0.0",
+  "purpose": "Defines observable order-flow indicators for human surveillance review and explicitly documents analytical limitations. Indicators are screening heuristics, not determinations of market abuse.",
+  "reference_links": [
+    "https://www.fca.org.uk/markets/market-abuse",
+    "https://www.fca.org.uk/publications/multi-firm-reviews/algorithmic-trading-controls-high-level-observations"
+  ],
+  "indicators": [
+    {
+      "indicator_id": "IND-UCR-01",
+      "name": "Unusual Cancellation Ratio (Order-to-Cancel Burst)",
+      "pattern_family": "EXCESSIVE_CANCELLATIONS",
+      "observable_signals": [
+        "Elevated cancel-to-order ratio within a rolling time window",
+        "Very low fill-to-order ratio alongside high short-lived cancellation share",
+        "Persistence outside auction windows, volatility spikes, or registered market-making quote refreshes"
+      ],
+      "benign_explanations": [
+        "Registered market makers refreshing two-sided quotes during fast-moving markets",
+        "Smart order router (SOR) child-order re-pegging after top-of-book updates",
+        "Liquidity sweep cancellation during volatility interruptions or auction uncrossing",
+        "Risk-control or kill-switch mass-cancel events triggered by pre-trade safeguards"
+      ],
+      "limitations": [
+        "Order-to-trade ratios alone cannot distinguish aggressive quoting from manipulative intent",
+        "Requires accurate strategy-role metadata and contemporaneous volatility/spread context",
+        "Without full venue depth (L3), queue-position-driven cancellations can look similar to fleeting orders"
+      ]
+    },
+    {
+      "indicator_id": "IND-PST-02",
+      "name": "Potential Self-Trading / Wash-Like Execution Indicator",
+      "pattern_family": "POTENTIAL_SELF_TRADING",
+      "observable_signals": [
+        "Opposing buy and sell fills on the same instrument at matching or crossing prices within a tight time window",
+        "Shared beneficial_owner_id, account_id, or trader_id across opposing orders",
+        "Material matched notional value without offsetting economic risk transfer"
+      ],
+      "benign_explanations": [
+        "Independent trading desks or distinct algorithmic strategies under a common institutional legal entity crossing unintentionally",
+        "Internalisation or client-agency facilitation booked through an omnibus account when beneficial owner IDs are coarse",
+        "Missing or truncated counterparty/account identifiers creating ambiguity in match attribution"
+      ],
+      "limitations": [
+        "Cannot confirm absence of legitimate economic purpose or intent from execution records alone",
+        "If account_id, trader_id, and beneficial_owner_id are absent, self-match cannot be confirmed and must NOT be inferred aggressively",
+        "Requires cross-referencing against venue Self-Trade Prevention (STP) configuration and desk independence records"
+      ]
+    },
+    {
+      "indicator_id": "IND-LAY-03",
+      "name": "Layering / Spoofing-Like Asymmetric Order-Book Pattern",
+      "pattern_family": "LAYERING_LIKE_PATTERN",
+      "observable_signals": [
+        "Multiple non-executing orders placed across distinct price levels on one side of the book",
+        "Substantial aggregate layered quantity relative to an opposite-side execution",
+        "Rapid cancellation wave of the layered orders shortly after the opposite-side fill occurs"
+      ],
+      "benign_explanations": [
+        "Legitimate iceberg, ladder, or liquidity-seeking strategies adjusting resting quotes after an inventory shift",
+        "Dynamic hedging where an execution on one side invalidates resting passive orders on the opposite side",
+        "Automated spread capture or statistical arbitrage re-centering quotes around a new mid-price"
+      ],
+      "limitations": [
+        "Single-firm order flow lacks full consolidated market-wide order-book impact visibility",
+        "Price-impact causality cannot be proven purely from single-participant timestamps",
+        "Human review of communications, strategy code, and full book context is mandatory before escalation"
+      ]
+    }
+  ]
+}
