@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T13:17:29Z",
+  "generated_at": "2026-11-30T07:43:48Z",
   "stack": "docker-compose.yml (postgres, backend on internal-only network; gateway publishes one loopback port)",
   "container_runtime": [
     "3.12.8",

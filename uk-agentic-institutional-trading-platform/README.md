@@ -156,7 +156,7 @@ _Synthetic data. More screenshots: [sign-in](docs/screenshots/01-sign-in.png) ·
 
 ### Measured Verification Results
 
-Status below is what the recorded reports show, generated on this machine by `make verify POSTGRES=1`.
+Status below is what the recorded reports show, generated on the build machine by `make verify POSTGRES=1`, plus the CI and clean-checkout runs noted in the table.
 
 | Area | Status | Evidence |
 |---|---|---|
@@ -171,6 +171,7 @@ Status below is what the recorded reports show, generated on this machine by `ma
 | Scenarios | 12/12 pass: golden path, DEMO-B1…B10, adversarial safety demo; the golden path replays to identical hashes | `reports/scenario-report.json`, `reports/demo-report.json`, `tests/replay` |
 | Web terminal | 14 modules plus audit view on real API data; 102 component, formatter and contract tests; Playwright end-to-end flow passes on a fresh database | [frontend/README.md](frontend/README.md), `frontend/e2e/golden.spec.ts` |
 | Containers | Backend and gateway images build; backend has no outbound route (internal-only network), runs on PostgreSQL, and the golden path, MCP adapters and Rust tools pass inside the container | `reports/container-verification.json` |
+| CI and clean checkout | The GitHub Actions workflow passes on `ubuntu-24.04` with Python 3.9: lint, types, unit tests, sibling integrations with a PostgreSQL service, scenarios, terminal checks and a gitleaks secret scan. A fresh clone of the first pushed commit (`862a5aa`) ran `make setup`, `run_demo.sh` (same proposal hash, 23/23 checks), `run_tests.sh` and `make up`/`make down`. In that clone the PostgreSQL tests were skipped and the Playwright and container gates were not re-run | [CI workflow](../.github/workflows/uk-agentic-institutional-trading-platform.yml) |
 | Backend verification | 832 backend tests pass (unit 95, contract 618, security 39, replay 8, scenarios 45, integration 20, PostgreSQL 7); ruff and mypy clean; schema, fixture and inventory drift checks; release-bundle scan; egress guard | `reports/verification-report.json` |
 
 All 28 critical acceptance tests in the plan (C01–C28) map to passing tests, from offline start and egress (C01) through approval tampering, replay and expiry (C04–C06), concurrent limits on SQLite and PostgreSQL (C08), ambiguous acknowledgement (C11), crash and outbox replay (C13), replay determinism (C23), and multi-leg partial execution (C28). Eight mutation tests show that removing a gate (kill switch, policy recheck, nonce consumption, hash binding, atomic reservation, independence) makes the unsafe outcome happen.
@@ -197,7 +198,7 @@ The operator procedure is in [docs/runbook.md](docs/runbook.md).
 - **Dependency advisories.** `pip-audit` reports 8 unresolved advisories across `starlette`, `anyio`, and `pytest`. The lock file is resolved for Python 3.9 (the only interpreter on the build machine) and the fixed releases need a newer Python; re-resolve on Python 3.10+ to clear them. `npm audit` reports high/critical findings in development-only test tooling (vitest) and 2 moderate findings in shipped dependencies.
 - **Type checking** covers the flagship core; eight adapter modules at the untyped sibling boundary are excluded (listed in `backend/mypy.ini` and the verification report).
 - **Licensing.** Sixteen sibling projects declare no licence. That question is open before any redistribution.
-- **Not done:** demo video; real-model evaluation; PostgreSQL benchmarks; `cargo-audit` and a dedicated secret scanner (not installed on the build machine; the CI workflow runs gitleaks). Verification ran in the working tree, not from a clean checkout, and the GitHub Actions workflow has not yet been run.
+- **Not done:** demo video; real-model evaluation; PostgreSQL benchmarks; `cargo-audit` (not installed on the build machine or in CI). The dependency audits in CI are report-only: they write the known findings to the job summary and do not fail the job.
 
 ## Documentation
 

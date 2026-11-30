@@ -67,7 +67,9 @@ Critical controls C01–C28 each map to a passing test. Mutation tests remove on
 
 Benchmarks carry correctness checks and are machine-specific. The container profile runs the backend on an internal-only network with PostgreSQL.
 
-**Not done:** demo video, clean-checkout release verification, a run of the GitHub Actions workflow, real-model evaluation and PostgreSQL benchmarks.
+After the first push, the GitHub Actions workflow passed on `ubuntu-24.04` with Python 3.9 (`ubuntu-latest` no longer provides Python 3.9, which the dependency lock targets), and a fresh clone ran setup, the demo, the test script and the local services. That clone run found that `make down` left the terminal's dev server running, because the recorded process is `npm run dev` and the stop check looked only for `vite`; this is fixed.
+
+**Not done:** demo video, real-model evaluation and PostgreSQL benchmarks.
 
 ## 3. Verification Approach
 

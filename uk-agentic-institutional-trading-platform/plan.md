@@ -458,7 +458,7 @@ Each phase is a reviewable change with tests, updated documentation, a reproduci
 - [x] Define shared domain schemas, compatibility fixtures, errors, unit conventions and event envelope.
 - [x] Implement synthetic instrument registry, quote/FX snapshots, replay clock and deterministic dataset generation.
 - [x] Create Python API skeleton, DB migrations, durable event/outbox foundation and dependency-injected interfaces.
-- [x] Add one-command offline setup, test and demo skeleton; configure CI and cross-language contract checks. _(CI workflow installed at `.github/workflows/uk-agentic-institutional-trading-platform.yml`; not yet run on GitHub.)_
+- [x] Add one-command offline setup, test and demo skeleton; configure CI and cross-language contract checks. _(CI workflow at `.github/workflows/uk-agentic-institutional-trading-platform.yml`; passes on GitHub Actions.)_
 - [x] Test decimal serialization, GBX/GBP conversion, missing FX, calendar/DST and out-of-order/duplicate events.
 
 **Exit gate:** Identical fixture inputs produce compatible domain records across the languages used, and the app starts without secrets or external market access.
@@ -544,7 +544,7 @@ Each phase is a reviewable change with tests, updated documentation, a reproduci
 - [x] Compare against explicit baselines; report p50/p95/p99 where sample sizes justify them, throughput, errors, sample count and correctness checks.
 - [ ] Produce architecture diagram, screenshots, demo recording, integration map, test evidence, operational runbook and known limitations. _(Partial: everything except a demo recording. Screenshots are in `docs/screenshots/`.)_
 - [x] Update root `README.md` and `PLAN.md` to feature Project 31 while preserving the original 30 project entries and standalone commands.
-- [ ] Run release verification from clean checkout. Mark only proven capabilities implemented; publish redacted reports and synthetic data assumptions. _(Not done from a clean checkout: verification ran in the working tree. See `reports/verification-report.json`.)_
+- [x] Run release verification from clean checkout. Mark only proven capabilities implemented; publish redacted reports and synthetic data assumptions. _(A fresh clone of the pushed commit ran setup, the demo, the test script and `make up`/`make down`. The PostgreSQL, Playwright and container gates ran in the working tree and, for PostgreSQL, in CI; they were not re-run in the clone.)_
 
 **Exit gate:** A reproducible, reviewable flagship portfolio release with evidence-backed features and no unsupported production, performance or regulatory claims.
 
@@ -729,8 +729,8 @@ Include measured integration coverage and performance only after verification. D
 - [x] Research, portfolio, risk, human approval, simulated execution, reconciliation and post-trade reporting form a consistent end-to-end workflow.
 - [x] All critical acceptance tests pass, including concurrency, restart, approval replay and network isolation; no live execution path exists.
 - [x] Accounting and quantitative results are validated against independent reference calculations with documented tolerances.
-- [ ] Clean-checkout setup, offline demo, tests, reports and local UI are reproducible and documented. _(Documented and reproducible in the working tree; not re-verified from a clean checkout.)_
-- [ ] CI and security review run with results recorded; any unresolved findings or unverified capabilities are disclosed. _(Partial: every local gate ran and is recorded, with unresolved dependency advisories disclosed. The GitHub Actions workflow has not been run.)_
+- [x] Clean-checkout setup, offline demo, tests, reports and local UI are reproducible and documented. _(Verified from a fresh clone of the pushed commit; the browser end-to-end flow was run in the working tree only.)_
+- [x] CI and security review run with results recorded; any unresolved findings or unverified capabilities are disclosed. _(The GitHub Actions workflow passes, including a gitleaks secret scan. Dependency advisories remain unresolved and are disclosed in `README.md`; the CI audits are report-only.)_
 - [x] Root repository documentation highlights Project 31 and leaves standalone projects intact.
 - [x] No proprietary data, credentials, unsupported regulatory claims or unmeasured performance statements are published.
 

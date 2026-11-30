@@ -22,7 +22,9 @@ from typing import List, Optional
 
 ROOT = Path(__file__).resolve().parents[1]
 VAR = ROOT / "var"
-SERVICES = {"backend": "uk_trading.api.main", "frontend": "vite"}
+# Markers that must appear in the recorded process's command line before it is signalled. The terminal is
+# started through npm, so the recorded process is `npm run dev ...` and Vite is its child in the same group.
+SERVICES = {"backend": ("uk_trading.api.main",), "frontend": ("run dev", "vite")}
 
 
 def pid_file(name: str) -> Path:
@@ -46,7 +48,8 @@ def running(name: str) -> Optional[int]:
         pid = int(path.read_text(encoding="utf-8").strip())
     except ValueError:
         return None
-    return pid if SERVICES[name] in command_of(pid) else None
+    command = command_of(pid)
+    return pid if any(marker in command for marker in SERVICES[name]) else None
 
 
 def spawn(name: str, argv: List[str], cwd: Path, env: dict) -> int:

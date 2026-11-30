@@ -477,7 +477,7 @@
     "no real model provider is implemented; agent evaluation uses the deterministic planner and scripted outputs",
     "no broker, venue or market-data connectivity exists; every integration is fixture-verified only",
     "optional read-only/demo broker adapters: none exist, so there was nothing to review",
-    "release verification from a clean checkout: not performed (verified in the working tree only)",
+    "this report was produced in a working tree; the clean-checkout run (setup, demo, tests, local services) is described in README.md",
     "no demo video; screenshots are in docs/screenshots"
   ]
 }
