@@ -1,0 +1,87 @@
+{
+  "project_number": 8,
+  "project_dir": "trading-212-mcp-server",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "typescript",
+  "package": "trading-212-mcp-server",
+  "entry_points": [
+    "dist/src/index.js (built stdio MCP entry point used by the adapter: `node dist/src/index.js`)",
+    "npm start = tsx src/index.ts",
+    "package.json \"main\": dist/src/index.js; operator CLI `npm run approve` (scripts/approve-proposal.ts) is not used"
+  ],
+  "licence": "none declared (package.json is \"private\": true with no license field; no LICENSE file in the project or repository root)",
+  "test_command": "npm test",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 1.32,
+    "notes": "vitest run: 4 test files, 23 tests passed; vitest-reported duration 352 ms, 1.32 s wall. Node v20.20.2 (/opt/homebrew/bin/node), darwin/arm64, existing node_modules/ and dist/ (no npm install or build was run). Output captured to a scratch directory."
+  },
+  "demo_command": "npm run demo",
+  "demo_result": {
+    "exit_code": 0,
+    "duration_seconds": 0.41,
+    "notes": "stdout captured to a scratch directory; the demo disables its audit file and uses an in-memory proposal store, so nothing was written under the sibling tree. In-memory MCP client/server over synthetic fixtures: 7 tools registered; 3 open positions, total market value GBP 13,408.40, unrealised P&L GBP 440.40; proposal for a demo ETF order (estimated notional GBP 417.50); refusals without/with forged approval token; out-of-band approved demo order executed (order 7002001); replay refused; ISA account refusal and ambiguous-timeout reconciliation without a duplicate order; 13 audit records (SUCCESS=8, DENIED=4, ERROR=1). Matches the README apart from random ids and timings."
+  },
+  "interface": "mcp-stdio",
+  "public_api_used": [
+    "MCP initialize + tools/list over stdio (protocol 2024-11-05)",
+    "tools/call list_instruments {query?, type?, currencyCode?, cursor?, limit?}",
+    "tools/call get_account {}",
+    "tools/call get_positions {ticker?, cursor?, limit?}",
+    "tools/call list_orders {scope?, ticker?, cursor?, limit?}",
+    "tools/call get_rate_limits {}",
+    "env T212_MCP_CONFIG=<generated copy of configs/default.config.json with mode=offline_fixture, allowExternalDemo=false, absolute fixturesDir, no audit file>, T212_MCP_MODE=offline_fixture, T212_PROPOSAL_STORE_PATH=<temp dir>"
+  ],
+  "mcp_tools": {
+    "advertised": [
+      "approve_demo_order",
+      "get_account",
+      "get_positions",
+      "get_rate_limits",
+      "list_instruments",
+      "list_orders",
+      "propose_order"
+    ],
+    "read_only_allowlist": [
+      "get_account",
+      "get_positions",
+      "get_rate_limits",
+      "list_instruments",
+      "list_orders"
+    ],
+    "excluded": {
+      "propose_order": "creates and stores a demo order proposal",
+      "approve_demo_order": "submits a demo order when given an approval token"
+    }
+  },
+  "fixtures": [
+    "configs/default.config.json",
+    "fixtures/account.json",
+    "fixtures/instruments.json",
+    "fixtures/orders.json",
+    "fixtures/positions.json"
+  ],
+  "numerical_assumptions": [
+    "fixture dataset synthetic-uk-t212-demo-v1, generatedAtUtc 2026-11-28T10:00:00Z in every fixture file",
+    "exact BigInt scaled decimals: money 2dp, prices 4dp, quantities 8dp; GBX is converted to GBP by /100 with HALF_EVEN rounding",
+    "position market value = quantity x currentPrice (GBX/100 where applicable); totals are sums of per-position GBP values",
+    "per-endpoint quotas are enforced per server process (instruments 1 request / 50 s, account_info 1 / 30 s, account_cash 1 / 2 s, positions and active orders 1 / 5 s, order history 6 / 60 s)",
+    "snapshotTimestampUtc, timestampUtc and rate-limit reset times are taken from the server wall clock, not from the fixtures"
+  ],
+  "units_and_identifiers": "Tickers are Trading 212 instrument codes (AZNl_EQ, SHELl_EQ, ISFl_EQ, VUAGl_EQ, VWRLl_EQ, IGLTl_EQ) with shortName and ISIN; the adapter takes them from instrument.venue_ids['T212']. Each instrument carries currencyCode GBX (pence: AZN, SHEL, ISF, IGLT) or GBP (VUAG, VWRL); referencePrice and position prices are in that unit, every *Gbp field is GBP. Quantities are decimal strings with 8dp (fractional shares). Account currency GBP, account type DEMO_INVEST.",
+  "conflicts_and_gaps": [
+    "Fixtures are generated at 2026-11-28T10:00:00Z, after the flagship golden scenario clock (2026-11-27T09:30:00Z): evidence retrieved at the flagship clock is marked point_in_time.valid_for_supplied_clock=false with a LOOK-AHEAD limitation.",
+    "Tool results never expose the fixture generation time (the server stamps its wall clock), so the adapter reads generatedAtUtc from the fixture files for evidence effective/availability times.",
+    "Results contain wall-clock timestamps, random correlation ids and rate-limit counters; the adapter removes them from evidence payloads to stay deterministic and lists them in volatile_fields_removed.",
+    "Flagship universe coverage: AZN, SHEL and LSE ETFs (ISF, VUAG, VWRL, IGLT) only; HSBA, VOD, ULVR and BARC are absent (MissingMarketData). Instrument prices are static reference prices, not bid/ask quotes.",
+    "The per-process quota means a second list_instruments call in one server session returns RATE_LIMITED; the adapter uses one fresh process per call (multi-call sessions must not repeat an endpoint within its window).",
+    "propose_order and approve_demo_order are excluded from the adapter; order workflow belongs to the flagship execution service, not to MCP tools.",
+    "The default config would append an audit JSONL under the sibling's artifacts/ directory; the adapter's generated config disables the audit file so nothing is written into the sibling.",
+    "get_account reports executionEligible=true for the DEMO_INVEST fixture account; that refers to the sibling's own demo workflow and has no meaning for the flagship."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

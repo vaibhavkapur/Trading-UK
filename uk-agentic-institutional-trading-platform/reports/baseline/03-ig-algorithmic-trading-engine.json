@@ -1,0 +1,65 @@
+{
+  "project_number": 3,
+  "project_dir": "ig-algorithmic-trading-engine",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "ig_engine",
+  "entry_points": [
+    "ig-trading-engine = ig_engine.cli:main"
+  ],
+  "licence": "none declared",
+  "test_command": "./scripts/run_tests.sh",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 0.24,
+    "runner": "unittest",
+    "environment": "system /usr/bin/python3 (Python 3.9.6); pytest not installed there, so the scripts used their unittest path"
+  },
+  "demo_command": "./scripts/run_demo.sh --output-dir <scratch>/ig-demo",
+  "demo_result": {
+    "exit_code": 0,
+    "duration_seconds": 0.14,
+    "notes": "Ran with --output-dir pointing at a scratch directory instead of the default (git-ignored) artifacts/. 5 scenarios: GBP/USD SMA replay open/close, pre-trade rejections, broker-rejected confirmation, FTSE stream outage + reconnect + partial/full close, ambiguous timeout reconciliation; final_open_positions=0."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "ig_engine.config.load_config",
+    "ig_engine.catalogue.InstrumentCatalogue.from_fixture / get / list_all",
+    "ig_engine.exposure.ExposureCalculator.calculate_exposure",
+    "ig_engine.risk.RiskGuard.evaluate",
+    "ig_engine.execution.ExecutionService.submit_intent",
+    "ig_engine.broker.MockIGBroker / load_account_fixture / get_account",
+    "ig_engine.streaming.MockLightstreamerClient.connect / subscribe_* / publish_price_tick",
+    "ig_engine.auth.MockAuthBackend / SessionTokenManager.login",
+    "ig_engine.store.ExecutionStore.record_confirmation / get_confirmation",
+    "ig_engine.replay.ManualClock",
+    "ig_engine.types.OrderIntent / PriceTick / DealConfirmation / Instrument.entry_price"
+  ],
+  "fixtures": [
+    "fixtures/markets.json",
+    "fixtures/account.json",
+    "configs/engine.example.json"
+  ],
+  "numerical_assumptions": [
+    "notional (quote ccy) = size x value_of_one_pip x price; account notional = notional x FX rate; all quantised to 0.01 half-up",
+    "margin = account notional x margin_factor / 100 (PERCENTAGE) - 5% for FTSE EPICs",
+    "entry at offer (buy) / bid (sell)",
+    "risk caps: single order GBP 250,000, margin utilisation 50% of equity, margin <= available funds",
+    "spread-only: no commission or funding"
+  ],
+  "units_and_identifiers": "Instruments keyed by IG EPIC; prices in IG points scaled by scaling_factor (1 for indices, 10000 for FX); size is contracts for CFD (value_of_one_pip per contract per point, GBP 10 for FTSE cash CFD) and stake per point for spread bets (GBP 1 per point); account currency GBP.",
+  "conflicts_and_gaps": [
+    "Dealing rules, margin factors and point values are not in the flagship Instrument; they come from the sibling catalogue fixture, so only its 7 EPICs work.",
+    "Sibling requires a stop loss by default and the flagship Order has none; the adapter disables require_stop_loss, so stop-risk caps are not evaluated.",
+    "MockIGBroker fills LIMIT deals at market, so only MARKET is offered.",
+    "No partial opening fills; no stateless way to close/net deals.",
+    "With the default GBP 50,000 demo account a pure margin breach always coincides with the GBP 250,000 notional cap, so margin tests pass account_equity.",
+    "Sibling FX rates are static config values; the adapter refuses non-GBP EPICs unless the caller supplies a rate.",
+    "Deal references are uuid4-based inside the sibling; they are not exposed in adapter output."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

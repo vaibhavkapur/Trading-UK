@@ -1,0 +1,155 @@
+{
+  "$defs": {
+    "PolicyResult": {
+      "enum": [
+        "PASS",
+        "DENY"
+      ],
+      "title": "PolicyResult",
+      "type": "string"
+    },
+    "RuleFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Limit"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "observed": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "reason_code": {
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "passed",
+        "reason_code",
+        "message"
+      ],
+      "title": "RuleFinding",
+      "type": "object"
+    }
+  },
+  "$id": "https://trading-uk.example/contracts/1.0.0/PolicyDecision.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "decided_at": {
+      "format": "date-time",
+      "title": "Decided At",
+      "type": "string"
+    },
+    "decision_id": {
+      "title": "Decision Id",
+      "type": "string"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/RuleFinding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "input_versions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Input Versions",
+      "type": "object"
+    },
+    "policy_version": {
+      "title": "Policy Version",
+      "type": "string"
+    },
+    "proposal_hash": {
+      "title": "Proposal Hash",
+      "type": "string"
+    },
+    "proposal_id": {
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "reason_codes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Reason Codes",
+      "type": "array"
+    },
+    "reservation_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Reservation Ids",
+      "type": "array"
+    },
+    "result": {
+      "$ref": "#/$defs/PolicyResult"
+    },
+    "reviewer_requirements": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Reviewer Requirements",
+      "type": "array"
+    },
+    "stage": {
+      "default": "proposal",
+      "description": "proposal | pre-submission",
+      "title": "Stage",
+      "type": "string"
+    }
+  },
+  "required": [
+    "decision_id",
+    "proposal_id",
+    "proposal_hash",
+    "result",
+    "findings",
+    "reason_codes",
+    "policy_version",
+    "input_versions",
+    "decided_at",
+    "expires_at"
+  ],
+  "title": "PolicyDecision",
+  "type": "object",
+  "x-schema-version": "1.0.0"
+}

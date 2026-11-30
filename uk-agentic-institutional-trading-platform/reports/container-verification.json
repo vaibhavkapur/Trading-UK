@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-11-29T13:17:29Z",
+  "stack": "docker-compose.yml (postgres, backend on internal-only network; gateway publishes one loopback port)",
+  "container_runtime": [
+    "3.12.8",
+    "v20.18.1"
+  ],
+  "checks": [
+    {
+      "name": "backend container has no outbound route",
+      "passed": true,
+      "observed": {
+        "1.1.1.1:443": "BLOCKED OSError",
+        "93.184.216.34:80": "BLOCKED OSError",
+        "8.8.8.8:53": "BLOCKED OSError",
+        "dns:example.com": "BLOCKED gaierror"
+      }
+    },
+    {
+      "name": "backend reaches PostgreSQL on the internal network",
+      "passed": true,
+      "observed": "REACHED"
+    },
+    {
+      "name": "backend port is not published to the host",
+      "passed": true,
+      "observed": "invalid IP:0"
+    },
+    {
+      "name": "API healthy through the gateway on PostgreSQL in OFFLINE_SIMULATION",
+      "passed": true,
+      "observed": {
+        "status": "ok",
+        "mode": "OFFLINE_SIMULATION",
+        "database": "postgresql",
+        "policy_version": "pol-03c75212a9b27e1f",
+        "error": null
+      }
+    },
+    {
+      "name": "terminal is served by the gateway",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "golden path, MCP adapters and Rust tools pass inside the container",
+      "passed": true,
+      "observed": [
+        "Scenarios: 3/3 passed",
+        "  [PASS] DEMO-A    23/23 Golden path: multi-asset research to reconciled paper execution",
+        "  [PASS] DEMO-B4   15/15 Five MCP research adapters: validated reads, denied writes",
+        "  [PASS] DEMO-B8    8/8  European fragmented-venue simulation and route comparison"
+      ]
+    }
+  ],
+  "passed": true,
+  "limits": [
+    "verified on one machine with Docker Desktop; base images pinned by tag, not digest",
+    "the image installs backend/requirements.lock, which was resolved on Python 3.9"
+  ]
+}

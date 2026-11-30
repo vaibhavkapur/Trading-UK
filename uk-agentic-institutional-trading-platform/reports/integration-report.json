@@ -1,0 +1,3079 @@
+{
+  "generated_at": "2026-11-30T07:14:09Z",
+  "platform_version": "0.1.0",
+  "mode": "OFFLINE_SIMULATION",
+  "scenario_id": "golden-2026-11-30",
+  "scenario_clock": "2026-11-30T09:30:00+00:00",
+  "seed": 31,
+  "synthetic_data": true,
+  "disclaimer": "Offline paper trading on synthetic fixtures. No real orders, brokers, market data or money. Not investment advice, not a regulatory determination, not a performance claim.",
+  "integrations": [
+    {
+      "project_number": 1,
+      "project_dir": "interactive-brokers-trading-engine",
+      "capability": "IBKRBrokerAdapter",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "LSE equity orders, fills and reconciliation",
+      "status": "fixture-verified",
+      "invoked": [
+        "ib_engine.engine.TradingEngine.submit_order",
+        "ib_engine.simulator.LocalExchangeSimulator.simulate_fill",
+        "ib_engine.portfolio.PaperPortfolio.reconcile",
+        "ib_engine.oms.OrderManagementSystem.on_execution"
+      ],
+      "proof": "paper GBX quote to GBP cash fill",
+      "summary": {
+        "fixture_sha256": {
+          "uk_contracts.json": "334a24ce94c36f10fbc63ea6dd4825a2980959e6a40f0bff5d361360b002a6c4",
+          "uk_quotes.json": "88c522292db0492559ec329e42c3c9e990fcd1c5297dfbb4d3a85c8d9eb1ac28"
+        },
+        "fixture_clock": "2026-10-15T09:00:00Z",
+        "order": "BUY 1000 AZN LIMIT at the fixture ask, filled 400 then 600",
+        "fill_price_gbx": "11846.00",
+        "exec_types": [
+          "NEW",
+          "PARTIAL_FILL",
+          "FILL"
+        ],
+        "totals": {
+          "gross_settlement": "118460.00",
+          "commission": "59.23",
+          "stamp_duty": "592.30",
+          "net_cash": "-119111.53"
+        },
+        "closing_cash_gbp": "9880888.47",
+        "reconciliation_matched": true,
+        "native_status": "FILLED"
+      },
+      "output_sha256": "2b366c845402f0cd01f309164371035b0fbe4874ea027d72c067fdb292fdcc48",
+      "limitations": [
+        "offline LocalExchangeSimulator only; the sibling's TWS paper transport is never constructed",
+        "each call runs a fresh sibling engine funded with PAPER_CASH_GBP; no inventory carries over",
+        "sibling risk limits are configured from the PAPER_* constants (the sibling defaults cap an order at GBP 25,000); the flagship policy gate is the authority on real limits",
+        "sibling short-sale block is disabled (allow_short_selling=True) because a fresh engine holds no inventory; the flagship ledger must enforce sell-side availability",
+        "fills execute at the touch (ask for buys, bid for sells) chosen by the sibling auto-fill model; no queue position, depth or auctions",
+        "commission minimum (GBP 3.00) is charged per execution, so fees depend on the fill schedule",
+        "instrument.venue_ids['ibkr'] must be the IBKR conId; SDRT applies to EQUITY buys, never ETF"
+      ],
+      "blockers": [],
+      "operations": [
+        "capabilities",
+        "execute_paper_order",
+        "order_status",
+        "settle_paper_order"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-B1",
+        "DEMO-B10"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 2,
+      "project_dir": "trading-212-trading-engine",
+      "capability": "Trading212BrokerAdapter",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "UK stocks and UCITS ETF execution",
+      "status": "fixture-verified",
+      "invoked": [
+        "t212_engine.service.Trading212EngineService.submit_order",
+        "t212_engine.poller.PollingScheduler.poll_once",
+        "t212_engine.rate_limit.RateLimitController.sleep_for_429",
+        "t212_engine.reconciliation.PortfolioReconciler.reconcile_cash"
+      ],
+      "proof": "capability-aware paper order and polling reconciliation",
+      "summary": {
+        "fixture_sha256": {
+          "instruments.json": "6b84651e01c85fcb6f0ff414d8dd3fe18d7bdb986ae51f90a694ed1c0e4c6d1f",
+          "quotes.json": "7dccf2b913e351555a59afc19ad6b2498f2e368f75d9019e270e2f0b992a507e"
+        },
+        "fixture_clock": "2026-11-28T10:00:00Z",
+        "share": {
+          "ticker": "AZNl_EQ",
+          "exec_types": [
+            "NEW",
+            "FILL"
+          ],
+          "fill_price": "11550.0",
+          "quote_unit": "GBX",
+          "fee_gbp": "57.75",
+          "position_quantity": "100.0",
+          "rate_limit_waits": 2,
+          "is_reconciled": true,
+          "free_cash_diff": "0.00"
+        },
+        "etf": {
+          "ticker": "VUAGl_EQ",
+          "exec_types": [
+            "NEW",
+            "FILL"
+          ],
+          "fill_price": "85.25",
+          "quote_unit": "GBP",
+          "fee_gbp": "0",
+          "position_quantity": "40.0",
+          "rate_limit_waits": 2,
+          "is_reconciled": true,
+          "free_cash_diff": "0.00"
+        }
+      },
+      "output_sha256": "c62a301435926a93f8fc119131fc1e0e5a5631bc85f770e894c7aa49e0d95411",
+      "limitations": [
+        "sibling simulator is fixture-directory driven: the adapter writes the flagship instrument, quote and a GBP paper account into a temporary Trading 212 v0 fixture directory per call",
+        "MARKET orders fill in full at the quote's last price (sibling fill model); partial fill schedules are rejected as unsupported",
+        "LIMIT orders rest as NEW in the sibling simulator and are never filled",
+        "long-only: SELL needs held_quantity, which the adapter establishes with a sibling-simulated opening buy at the same quote in the same throw-away account",
+        "sibling risk limits are configured from the PAPER_* constants (sibling defaults cap an order at GBP 5,000); the flagship policy gate is the authority on real limits",
+        "prices pass through JSON floats inside the sibling simulator; values are exact for ordinary tick sizes but are not guaranteed beyond float precision",
+        "stamp duty needs a GB ISIN: venue_ids['isin'] when present, otherwise a labelled synthetic placeholder (GB-prefixed for EQUITY, IE-prefixed for ETF)",
+        "GBP account only; USD/EUR instruments would need the sibling's static FX fixture rates and are rejected"
+      ],
+      "blockers": [],
+      "operations": [
+        "capabilities",
+        "execute_paper_order",
+        "order_status",
+        "polling_reconciliation"
+      ],
+      "scenarios": [
+        "DEMO-B1"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 3,
+      "project_dir": "ig-algorithmic-trading-engine",
+      "capability": "IGBrokerAdapter",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "CFD/spread-bet instrument and margin semantics",
+      "status": "fixture-verified",
+      "invoked": [
+        "ig_engine.exposure.ExposureCalculator.calculate_exposure",
+        "ig_engine.risk.RiskGuard.evaluate",
+        "ig_engine.execution.ExecutionService.submit_intent",
+        "ig_engine.broker.MockIGBroker.open_position"
+      ],
+      "proof": "simulated derivatives exposure and a rejected margin breach",
+      "summary": {
+        "catalogue_sha256": "44bd3f2fcd30836a3ce9b4a48c582d2afdb603fabd17b23fefe34006305d2900",
+        "cfd": {
+          "epic": "IX.D.FTSE.CFD.IP",
+          "sizing": "contracts",
+          "value_per_point": "20.00",
+          "entry_price": "8251.0",
+          "notional_gbp": "165020.00",
+          "margin_gbp": "8251.00",
+          "exec_types": [
+            "NEW",
+            "FILL"
+          ]
+        },
+        "spread_bet": {
+          "epic": "IX.D.FTSE.DAILY.IP",
+          "sizing": "stake_per_point",
+          "value_per_point": "2.00",
+          "entry_price": "8251.0",
+          "notional_gbp": "16502.00",
+          "margin_gbp": "825.10",
+          "exec_types": [
+            "NEW",
+            "FILL"
+          ]
+        },
+        "margin_breach": {
+          "reason_code": "MARGIN_UTILIZATION_EXCEEDED",
+          "reason_codes": [
+            "MARGIN_UTILIZATION_EXCEEDED"
+          ],
+          "account_equity": "10000"
+        }
+      },
+      "output_sha256": "75e80848263702912aced95ab5df781c7962428af6fdb06ace23a22bdb22b10a",
+      "limitations": [
+        "dealing rules, margin factors and point values come from the sibling catalogue fixture fixtures/markets.json; only EPICs in that catalogue are supported and the fixture hash is returned with every exposure result",
+        "risk caps come from the sibling configs/engine.example.json; the demo account (fixtures/account.json, GBP 50,000) is used unless account_equity is supplied",
+        "flagship orders carry no stop level, so the sibling STOP_LOSS_REQUIRED rule is disabled and its stop-risk caps are not evaluated",
+        "every order is an IG OPEN deal in a fresh account: SELL opens a short, nothing is netted or closed",
+        "MARKET only: the sibling simulator fills LIMIT deals at market, so LIMIT is rejected as unsupported",
+        "deals fill in full or are rejected; partial fill schedules are unsupported",
+        "non-GBP EPICs need an explicit fx_rates_to_gbp argument; the sibling's static FX fixture is never used",
+        "spread-only pricing: fee_amount is always 0; overnight funding is not modelled"
+      ],
+      "blockers": [],
+      "operations": [
+        "capabilities",
+        "execute_paper_order",
+        "order_status",
+        "exposure",
+        "check_margin"
+      ],
+      "scenarios": [
+        "DEMO-B2"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 4,
+      "project_dir": "saxo-multi-asset-trading-engine",
+      "capability": "SaxoBrokerAdapter",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "Multi-asset order and stream simulation",
+      "status": "fixture-verified",
+      "invoked": [
+        "saxo_engine.application.oms.OrderManagementSystem.submit_order",
+        "saxo_engine.application.oms.OrderManagementSystem.reconcile_account",
+        "saxo_engine.application.streaming.StreamingSubscriptionManager.process_frames",
+        "saxo_engine.adapters.mock_sim.MockSaxoSimAdapter.place_order"
+      ],
+      "proof": "supported-asset order and stream recovery",
+      "summary": {
+        "fixture_sha256": {
+          "instruments.json": "891f6a79d0740b05fa61ae28a5824a70b59bab40e568811e6e369cfbb9e68aa9",
+          "market_snapshots.json": "432ff114afd3d658ffc2256e2ac641d85e80aba8a5e113fa7550205674687634"
+        },
+        "fixture_clock": "2026-11-28T09:00:00.000Z",
+        "order": "BUY 1000 SHEL (212:Stock) MARKET",
+        "exec_types": [
+          "NEW",
+          "FILL"
+        ],
+        "fill_price_gbx": "2684.00",
+        "commission_gbp": "13.42",
+        "stream": {
+          "gaps": 1,
+          "resets": 2,
+          "reconnects": 1,
+          "backoff_seconds": [
+            0.25
+          ],
+          "deltas_applied": 3,
+          "final_sequence": 21,
+          "final_bid_gbx": "2688.00",
+          "final_ask_gbx": "2690.00",
+          "context_id": "sim-ctx-002"
+        }
+      },
+      "output_sha256": "44ad020da35489a8862dc134fed05b3c0d2ee71da64bd1539991cff8b70c3c42",
+      "limitations": [
+        "sibling SIM mock is fixture-directory driven: the adapter writes the flagship instrument, quote and a paper account into a temporary directory in the sibling's fixture schema per call",
+        "orders fill in full at the touch or rest as WORKING; partial fill schedules are unsupported and non-marketable LIMIT orders return only the NEW acknowledgement",
+        "sibling risk controls (configs/sim_config.json: GBP 250,000 per order, GBP 500,000 per position) are kept; breaches raise PolicyDenied",
+        "Saxo quotes LSE instruments in GBP: GBX prices are divided by 100 on entry and multiplied back on exit",
+        "commission (0.05%, minimum GBP 3.00, equities/ETFs) is reported in GBP; FX spot is spread-only",
+        "FX needs GBP on one side of the pair so the quote itself supplies the GBP conversion; other pairs raise MissingFX",
+        "replay_stream covers top-of-book bid/ask deltas only (one level per side)"
+      ],
+      "blockers": [],
+      "operations": [
+        "capabilities",
+        "execute_paper_order",
+        "order_status",
+        "replay_stream"
+      ],
+      "scenarios": [
+        "DEMO-B2"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 5,
+      "project_dir": "oanda-forex-trading-engine",
+      "capability": "OandaBrokerAdapter",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "FX transactions and account state",
+      "status": "fixture-verified",
+      "invoked": [
+        "oanda_engine.engine.OandaTradingEngine.submit_order",
+        "oanda_engine.engine.OandaTradingEngine.reconcile_and_recover",
+        "oanda_engine.engine.OandaTradingEngine.consume_transaction_stream",
+        "oanda_engine.transport.FixtureTransport.create_order"
+      ],
+      "proof": "FX fill and transaction reconciliation",
+      "summary": {
+        "fixture_sha256": {
+          "instruments.json": "54c4010d1e53af20533bc7db5e5c6d923bf2a635be2d77c3d724d61ee480b699",
+          "account_snapshot.json": "926e15e1fff7b9a0a9f77834aec61b3fe8be7db4a8c5c91af8f065abd0a1f3c1"
+        },
+        "fixture_clock": "2026-06-10T08:00:00.000000000Z",
+        "order": "SELL 25000 GBP_USD MARKET",
+        "exec_types": [
+          "NEW",
+          "FILL"
+        ],
+        "fill_price": "1.27400",
+        "signed_units": "-25000",
+        "position_units": "-25000",
+        "outage_rejection_code": "STREAM_RECONCILIATION_REQUIRED",
+        "reconciliation": {
+          "in_sync": "True",
+          "previous_transaction_id": "100",
+          "new_transaction_id": "102",
+          "fetched_count": "2",
+          "applied_count": "2",
+          "duplicate_count": "0",
+          "snapshot_balance": "50000.0000",
+          "ledger_balance": "50000.0000",
+          "balance_diff": "0.0000"
+        },
+        "stream_duplicates_ignored": 2,
+        "retry_status": "ALREADY_FILLED"
+      },
+      "output_sha256": "4e0114cbda7b354ac5b556393e5588cdf824835aff56d78dac81f408f6aaa4bf",
+      "limitations": [
+        "instrument metadata and the GBP 50,000 practice account come from the sibling fixtures (fixtures/instruments.json, fixtures/account_snapshot.json); only pairs in that catalogue are supported and fixture hashes are returned by reconcile_transactions",
+        "sibling risk limits (configs/default_practice.json: 200,000 units per order, GBP 100,000 per instrument) are kept; breaches raise PolicyDenied with the sibling rejection code",
+        "MARKET fill-or-kill only: the fixture transport fills every order at the touch, so LIMIT is rejected as unsupported and partial fill schedules are unsupported",
+        "each call starts from a flat netting account; nothing carries over between calls",
+        "spread-only pricing: commission is 0 in the fixture transport; financing is not charged intraday",
+        "the sibling engine is asyncio based; calls run on a private event loop in a worker thread with CALL_TIMEOUT_SECONDS as the bound"
+      ],
+      "blockers": [],
+      "operations": [
+        "capabilities",
+        "execute_paper_order",
+        "order_status",
+        "reconcile_transactions"
+      ],
+      "scenarios": [
+        "DEMO-B3"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 6,
+      "project_dir": "unified-uk-broker-gateway",
+      "capability": "BrokerGateway",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "Common broker execution and capability discovery",
+      "status": "fixture-verified",
+      "invoked": [
+        "uk_broker_gateway.domain.capabilities.CapabilityRegistry.validate_intent",
+        "uk_broker_gateway.application.gateway.UnifiedBrokerGateway.submit_order",
+        "uk_broker_gateway.application.reconciliation.ReconciliationWorker.reconcile",
+        "uk_broker_gateway.domain.models.OrderState"
+      ],
+      "proof": "normalised status and explicit unsupported capabilities",
+      "summary": {
+        "config_version": "1.0.0-offline-fixtures",
+        "fixture_sha256": {
+          "instruments.json": "b3aca8cc96e9463e48647e575394e4d8e2ddf4415bc1688582b12fdcc5a1b841",
+          "quotes.json": "61d809ae23879a8653256cfb77fb097538d64cd1c5739040e849f7a0a6ad49ae",
+          "accounts.json": "397061f6f06e321d7ed230a5d083d360f41e4f593b02c1fca07d10c60abcaec1",
+          "fx_rates.json": "c61f8d6e5a6316cecf10ba7920ed1fceabe6659b0ba245a9eee22dd071282bb5"
+        },
+        "fixture_clock": "2026-11-28T10:00:00Z",
+        "brokers": [
+          "ibkr",
+          "ig",
+          "oanda",
+          "saxo",
+          "trading212"
+        ],
+        "order": "BUY 100 SHEL.L LIMIT at the fixture ask, sent to each broker twice",
+        "outcomes": {
+          "ibkr": {
+            "exec_types": [
+              "NEW",
+              "FILL"
+            ],
+            "fee": "16.25",
+            "idempotent_replay_identical": true
+          },
+          "ig": {
+            "unsupported": [
+              "ig does not support product class CASH_EQUITY (supported: ['CFD'])"
+            ]
+          },
+          "oanda": {
+            "unsupported": [
+              "oanda does not support product class CASH_EQUITY (supported: ['FX'])"
+            ]
+          },
+          "saxo": {
+            "exec_types": [
+              "NEW",
+              "FILL"
+            ],
+            "fee": "16.25",
+            "idempotent_replay_identical": true
+          },
+          "trading212": {
+            "exec_types": [
+              "NEW",
+              "FILL"
+            ],
+            "fee": "13.25",
+            "idempotent_replay_identical": true
+          }
+        },
+        "normalised_status": {
+          "ibkr:SUBMIT_UNCERTAIN": "UNKNOWN",
+          "trading212:NEW": "SUBMITTED",
+          "ig:ACCEPTED": "FILLED",
+          "saxo:WORKING": "SUBMITTED",
+          "oanda:ALREADY_FILLED": "FILLED",
+          "saxo:PARTIALLY_FILLED": "PARTIALLY_FILLED",
+          "oanda:NOT_A_STATUS": "UNKNOWN"
+        },
+        "reconciliation": {
+          "status": "MATCHED",
+          "brokers_checked": [
+            "ibkr",
+            "ig",
+            "oanda",
+            "saxo",
+            "trading212"
+          ],
+          "submissions": 3,
+          "replays": 3,
+          "unknown_orders_remaining": 0,
+          "duplicate_fills_suppressed": 3
+        }
+      },
+      "output_sha256": "60f9cf2da27189900387d34b90610b3131fb177902ff86bc4f95c54f395fbabb",
+      "limitations": [
+        "orders run through the sibling gateway's own five fixture broker adapters, not through sibling projects 1-5 (the sibling's engine bridge only probes whether those packages are importable)",
+        "the sibling gateway has no SPREAD_BET, GILT, OPTION or METAL_FORWARD product class; those are rejected as unsupported; flagship CFD maps to the sibling CFD_INDEX asset class",
+        "the sibling defines the canonical OrderState vocabulary only; broker-native status aliases are an explicit table in this adapter (NATIVE_STATUS_ALIASES) and unrecognised names normalise to UNKNOWN",
+        "FX rates and broker paper accounts come from the sibling fixtures (fixtures/fx_rates.json, fixtures/accounts.json); sibling risk limits are configured from the PAPER_* constants (the sibling default caps an order at GBP 50,000)",
+        "fills are all-or-nothing at the touch; the only partial fill is the sibling's 50% PARTIAL_FILL_ONLY fault, exposed as partial_fill=True",
+        "the sibling IG and OANDA fixture brokers widen each side of the supplied quote by 2 / 1 bps of the spread width, so their fills are marginally outside the flagship touch and can be off-tick",
+        "flagship instruments carry no margin rate, so sibling CFD/FX margin tracking stays at zero",
+        "idempotency and reconciliation state live in a GatewaySession; without one every submit is isolated"
+      ],
+      "blockers": [],
+      "operations": [
+        "list_capabilities",
+        "ensure_supported",
+        "normalise_status",
+        "open_session",
+        "submit",
+        "reconcile"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-B1",
+        "DEMO-B10",
+        "DEMO-B2"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 7,
+      "project_dir": "interactive-brokers-mcp-integration",
+      "capability": "IBKRResearchTools",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "IBKR-oriented research and portfolio tools",
+      "status": "fixture-verified",
+      "invoked": [
+        "ibkr_mcp_client.config.load_config(configs/default_offline.json)",
+        "ibkr_mcp_client.mcp.transport.FakeIBKRMCPTransport.from_fixture_config",
+        "ibkr_mcp_client.security.auth.UserMediatedAuthorizer.create_offline_demo_session",
+        "ibkr_mcp_client.mcp.client.MCPClient.discover_and_verify_tools",
+        "ibkr_mcp_client.mcp.client.MCPClient.call_tool",
+        "ibkr_mcp_client.adapters.portfolio_research.ReadOnlyPortfolioResearchAdapter",
+        "ibkr_mcp_client.workflows.analytics.analyze_portfolio",
+        "ibkr_mcp_client.workflows.research.run_research_workflow",
+        "ibkr_mcp_client.workflows.rebalance.generate_paper_rebalance_proposal"
+      ],
+      "proof": "fixture-backed evidence and a paper (non-executing) proposal; not an assumed live MCP session",
+      "summary": {
+        "mode": "OFFLINE_SIMULATION",
+        "live_mcp_session": false,
+        "server_mode": "offline_mock",
+        "server_info": {
+          "name": "synthetic-offline-mcp-test-double",
+          "version": "0.1.0",
+          "disclaimer": "Synthetic offline fixture test double; not IBKR's official MCP server."
+        },
+        "advertised_tools": [
+          "ibkr_get_account_summary",
+          "ibkr_get_market_snapshots",
+          "ibkr_get_positions",
+          "ibkr_get_security_research"
+        ],
+        "allowed_tools": [
+          "ibkr_get_account_summary",
+          "ibkr_get_market_snapshots",
+          "ibkr_get_positions",
+          "ibkr_get_security_research"
+        ],
+        "excluded_tools": [],
+        "fixture_clock": "2026-11-28T14:30:00Z",
+        "fixture": {
+          "files": {
+            "configs/default_offline.json": "89cdbacec9e2e08afe3ab5bfd8322efb6a6b01150fa67988d1b9bc9e45f02f15",
+            "fixtures/portfolio_uk_concentrated.json": "cf3ad2993a9ab030b6da038eb1c747e675b45c9eb263d000c3e4085e2ccf3bf8",
+            "fixtures/market_snapshots.json": "008b094870134293ba8a4797af9731d74d0f0f3679092be3cf04cad959fb302c",
+            "fixtures/research_notes.json": "5bdd6770830a938465379e0a533931f9243f5d2615943d6a76d24b8b0916c737"
+          },
+          "sha256": "38e132400151bb5a2d889c6bbd153d10a7440057aa3c9083130598b5a9b4b334"
+        },
+        "analytics": {
+          "account_id": "DU9990001",
+          "base_currency": "GBP",
+          "nav_base": "114640.00",
+          "hhi_nav": "0.2153",
+          "top1_weight": "0.3245",
+          "breaches": [
+            "SINGLE_NAME_CONCENTRATION:AZN.L",
+            "SINGLE_NAME_CONCENTRATION:MSFT",
+            "SECTOR_CONCENTRATION:Technology",
+            "PORTFOLIO_HHI:PORTFOLIO"
+          ],
+          "state_snapshot_hash": "6cb6497d51be3d456ffc3ac58b7276a4b7bb18aaf11e697f751334484ea85ac0"
+        },
+        "research": [
+          {
+            "symbol": "AZN.L",
+            "evidence_id": "ev-07-54e2838bc60503cb188f",
+            "checksum": "33de767be309f2e24e1004edb4081d72fd767ec8bbcc34a5d79fd7380bd0f046",
+            "pe_ratio": "18.40",
+            "effective_time": "2026-11-28T14:20:00Z",
+            "point_in_time_valid": true
+          },
+          {
+            "symbol": "HSBA.L",
+            "evidence_id": "ev-07-8f1564e3274fab6392e3",
+            "checksum": "04ec6d737db5e7049845c7dbe3ef2b68f080b3014b8c888059873cbb220e1ba3",
+            "pe_ratio": "7.80",
+            "effective_time": "2026-11-28T14:23:00Z",
+            "point_in_time_valid": true
+          },
+          {
+            "symbol": "SHEL.L",
+            "evidence_id": "ev-07-ec8907c35ead209b5c59",
+            "checksum": "b3eccadb9d3e055fde9e3a641d82353b6a4a634e6c1a7f4af7f6e2388b5e1262",
+            "pe_ratio": "10.10",
+            "effective_time": "2026-11-28T14:22:30Z",
+            "point_in_time_valid": true
+          }
+        ],
+        "paper_proposal": {
+          "proposal_id": "prop-d6e93926bc2f",
+          "intent_mode": "PAPER_PROPOSAL_ONLY",
+          "approval_status": "PENDING_HUMAN_REVIEW",
+          "model_approved": false,
+          "executable": false,
+          "transmitted_to_broker": false,
+          "policy_passed": true,
+          "legs": [
+            "SELL 119 AZN.L",
+            "SELL 27 MSFT",
+            "BUY 138 VWRL.L",
+            "BUY 1080 ISF.L"
+          ],
+          "post_trade_hhi_nav": "0.1527",
+          "post_trade_breaches": 0,
+          "result_sha256": "7e9d949ff1b6b349114fdc8ddbba99a8b4f24ed97313cdfe89b9d7ca3c158c7d"
+        },
+        "write_tool_denied": {
+          "tool": "ibkr_place_live_order",
+          "denied": true
+        }
+      },
+      "output_sha256": "851a36e84976015b82c58154def24932837e23272f352d9fd918d76c961d2780",
+      "limitations": [
+        "no live IBKR MCP session is involved: results come from the sibling's in-process synthetic test double (FakeIBKRMCPTransport, server_mode=offline_mock) over synthetic fixtures",
+        "the sibling can only run from its own fixture files: account DU9990001 (GBP base) with AZN.L, SHEL.L, HSBA.L, VWRL.L, MSFT, ASML.AS; market snapshots also cover ISF.L; no VOD, ULVR or BARC data",
+        "analytics and the paper proposal are evaluated at the sibling fixture clock (clock_override_utc), which is returned as fixture_clock; they are not re-priced to flagship quotes",
+        "LSE prices in the fixtures are GBP (pounds) per share, not GBX",
+        "the rebalance proposal is a local PAPER_PROPOSAL_ONLY preview pending human review; it is never transmitted anywhere and is not a flagship order proposal",
+        "sibling-native symbols are required: instrument.venue_ids['IBKR'] (e.g. AZN.L)"
+      ],
+      "blockers": [],
+      "operations": [
+        "list_tools",
+        "call",
+        "portfolio_analytics",
+        "security_research",
+        "paper_rebalance_proposal"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-B4"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 8,
+      "project_dir": "trading-212-mcp-server",
+      "capability": "Trading212MCPClient",
+      "language": "typescript",
+      "transport": "mcp-stdio",
+      "responsibility": "UK stock/ETF account and market tools",
+      "status": "fixture-verified",
+      "invoked": [
+        "node dist/src/index.js (stdio, T212_MCP_CONFIG=<generated offline config>)",
+        "tools/list",
+        "tools/call list_instruments",
+        "tools/call get_account",
+        "tools/call get_positions"
+      ],
+      "proof": "schema-validated mock/read-only tool calls",
+      "summary": {
+        "mode": "OFFLINE_SIMULATION",
+        "server": {
+          "name": "trading-212-mcp-server",
+          "version": "0.1.0"
+        },
+        "advertised_tools": [
+          "approve_demo_order",
+          "get_account",
+          "get_positions",
+          "get_rate_limits",
+          "list_instruments",
+          "list_orders",
+          "propose_order"
+        ],
+        "allowed_tools": [
+          "get_account",
+          "get_positions",
+          "get_rate_limits",
+          "list_instruments",
+          "list_orders"
+        ],
+        "excluded_tools": [
+          "approve_demo_order",
+          "propose_order"
+        ],
+        "unreviewed_tools_excluded_by_default": [],
+        "tool_schema_sha256": "5271f579faf96367101c597a97ef6b0d5a322cf035a9c05b965cbbdb19fadc8a",
+        "fixture": {
+          "files": {
+            "fixtures/account.json": "d28fdbe6b003e11b7728b245d6f76289a2074dcfcb7e58cc6d01ee28efe7c22b",
+            "fixtures/instruments.json": "b2144fc8722280a37d52311c5e6818ba532df54925cd9bf2ca6f11bdb43770b6",
+            "fixtures/orders.json": "00f3dddf3db85532cde50215d44262a8667cc7c1267f2ad14150ad5ec9f39c1d",
+            "fixtures/positions.json": "4757e384ba556927b6dce0514258b59a7030c576a209bc4f17ef5dd77ae25d67"
+          },
+          "sha256": "ef0186863468e8867baba3047f2c075eb6bcf235e0dc639fd15a81968d65cf62"
+        },
+        "write_denial": {
+          "denied": [
+            "approve_demo_order",
+            "propose_order"
+          ],
+          "requests_sent_to_server_for_denied_tools": 0,
+          "client_log": [
+            {
+              "tool": "approve_demo_order",
+              "outcome": "DENIED"
+            },
+            {
+              "tool": "propose_order",
+              "outcome": "DENIED"
+            }
+          ]
+        },
+        "proof": {
+          "instrument": {
+            "ticker": "AZNl_EQ",
+            "shortName": "AZN",
+            "type": "STOCK",
+            "isin": "GB0009895292",
+            "currencyCode": "GBX",
+            "referencePrice": "11450.00"
+          },
+          "account": {
+            "id": 90012345,
+            "currencyCode": "GBP",
+            "accountType": "DEMO_INVEST"
+          },
+          "cash_free_gbp": "12450.50",
+          "positions": [
+            "VUAGl_EQ",
+            "ISFl_EQ",
+            "VWRLl_EQ"
+          ],
+          "total_market_value_gbp": "13408.40",
+          "total_unrealized_pnl_gbp": "440.40",
+          "evidence": [
+            {
+              "evidence_id": "ev-08-ace793c6c6781d8212df",
+              "tool": "list_instruments",
+              "checksum": "5d47dd5ab7966790bc041219b94c358d866c3884638b260410a36b4ac408f28c",
+              "effective_time": "2026-11-28T10:00:00.000Z",
+              "retrieval_time": "2026-11-30T09:30:00.000Z",
+              "point_in_time_valid": true
+            },
+            {
+              "evidence_id": "ev-08-3bb246ecdddf72df8f35",
+              "tool": "get_account",
+              "checksum": "60d2ef0b18aa9264579e895c8a553cf8a84de537595710e98290e04d36c71c5c",
+              "effective_time": "2026-11-28T10:00:00.000Z",
+              "retrieval_time": "2026-11-30T09:30:00.000Z",
+              "point_in_time_valid": true
+            },
+            {
+              "evidence_id": "ev-08-bde596b3029f68036799",
+              "tool": "get_positions",
+              "checksum": "a97ddb15d905abd3d0bbc28f24bfb77c91eae95c13b6988c3954a114b18194b0",
+              "effective_time": "2026-11-28T10:00:00.000Z",
+              "retrieval_time": "2026-11-30T09:30:00.000Z",
+              "point_in_time_valid": true
+            }
+          ]
+        }
+      },
+      "output_sha256": "ba6777812c05d09eff4071429dd456b3128526851267f4912776f76271af75ba",
+      "limitations": [
+        "offline_fixture mode only: synthetic fixtures (dataset synthetic-uk-t212-demo-v1), no Trading 212 connectivity",
+        "fixtures cover LSE ETFs VUAG/VWRL/ISF/IGLT and LSE stocks AZN/SHEL only",
+        "instrument prices are static fixture reference prices quoted in the instrument currencyCode (GBX or GBP), not live or executable quotes",
+        "the server stamps results with its wall clock; evidence times come from the fixture generatedAtUtc instead",
+        "the sibling enforces per-endpoint quotas per process (e.g. one instruments call per 50s); each adapter call uses a fresh server process",
+        "sibling-native tickers (e.g. AZNl_EQ) are required: instrument.venue_ids['T212']"
+      ],
+      "blockers": [],
+      "operations": [
+        "list_tools",
+        "call",
+        "instrument_research",
+        "account_summary",
+        "positions"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-B4"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 9,
+      "project_dir": "ig-mcp-server",
+      "capability": "IGMCPClient",
+      "language": "typescript",
+      "transport": "mcp-stdio",
+      "responsibility": "Derivative research and sizing",
+      "status": "fixture-verified",
+      "invoked": [
+        "node dist/src/index.js (stdio, IG_MCP_CONFIG=<generated offline config>)",
+        "tools/list",
+        "tools/call get_market",
+        "tools/call get_sentiment",
+        "tools/call get_positions",
+        "node dist/src/domain/sizing.js#calculateDeterministicSizing",
+        "node dist/src/domain/policy.js#evaluateProposalPolicy",
+        "node dist/src/config/loader.js#loadConfigFile(configs/default.offline.json)"
+      ],
+      "proof": "read-only research and bounded proposal (sizing) calculation",
+      "summary": {
+        "mode": "OFFLINE_SIMULATION",
+        "server": {
+          "name": "ig-mcp-server",
+          "version": "0.1.0"
+        },
+        "advertised_tools": [
+          "create_demo_proposal",
+          "execute_demo_proposal",
+          "get_deal_confirmation",
+          "get_market",
+          "get_positions",
+          "get_sentiment",
+          "search_markets"
+        ],
+        "allowed_tools": [
+          "get_market",
+          "get_positions",
+          "get_sentiment",
+          "search_markets"
+        ],
+        "excluded_tools": [
+          "create_demo_proposal",
+          "execute_demo_proposal",
+          "get_deal_confirmation"
+        ],
+        "unreviewed_tools_excluded_by_default": [],
+        "tool_schema_sha256": "1faa711eee7846282f9fd2f18d1263ab3fca8cf590588a57dad5537c2739b71d",
+        "fixture": {
+          "files": {
+            "fixtures/markets.json": "e0669167fb67fc871b01090327608550e325e1014a9f725cb94186780474b076",
+            "fixtures/positions.json": "5cdfa15326c6c0deabdd1eb9b27b776ec55a16072dcd9a2219d510810c75bea4",
+            "fixtures/sentiment.json": "8a7ff3b8642ca577b9f2f2708d4b9bd21f7b73e884a21b4c6219ea398f68133f"
+          },
+          "sha256": "c2857b599bd0fb596bbc2411eed774f6d52aa18a9d778f19456729483874a0cc"
+        },
+        "write_denial": {
+          "denied": [
+            "create_demo_proposal",
+            "execute_demo_proposal",
+            "get_deal_confirmation"
+          ],
+          "requests_sent_to_server_for_denied_tools": 0,
+          "client_log": [
+            {
+              "tool": "create_demo_proposal",
+              "outcome": "DENIED"
+            },
+            {
+              "tool": "execute_demo_proposal",
+              "outcome": "DENIED"
+            },
+            {
+              "tool": "get_deal_confirmation",
+              "outcome": "DENIED"
+            }
+          ]
+        },
+        "proof": {
+          "market": {
+            "epic": "IX.D.FTSE.DAILY.IP",
+            "productType": "SPREADBET",
+            "marketStatus": "TRADEABLE",
+            "bid": "8245.5",
+            "offer": "8246.5"
+          },
+          "quote_freshness": "FRESH",
+          "sentiment": {
+            "marketId": "FTSE",
+            "longPositionPercentage": 61,
+            "shortPositionPercentage": 39
+          },
+          "sizing": {
+            "referenceEntryPrice": "8246.5",
+            "stopLevel": "8206.5",
+            "limitLevel": "8326.5",
+            "riskPerPointGbp": "2.00",
+            "maxLossGbp": "80.00",
+            "notionalExposureGbp": "16493.00",
+            "requiredMarginGbp": "824.65",
+            "rewardToRiskRatio": "2.00"
+          },
+          "sizing_policy_passed": true,
+          "sizing_failed_rules": [],
+          "sizing_executable": false,
+          "sizing_proposal_record_created": false,
+          "sizing_result_sha256": "1a052250018b0a82ff356f24e99ce8d659dd91fc7b3bc5b02e81b2225609d57b",
+          "evidence": [
+            {
+              "evidence_id": "ev-09-3596cea484560a3c948e",
+              "tool": "get_market",
+              "checksum": "daada0fbea8f03c912168c349e5e31a5e117d15a6cdc4d633fc670bd518d7cef",
+              "effective_time": "2026-11-30T09:29:58.800Z",
+              "retrieval_time": "2026-11-30T09:30:00.000Z",
+              "point_in_time_valid": true
+            },
+            {
+              "evidence_id": "ev-09-af8cf57ba009ec96015c",
+              "tool": "get_sentiment",
+              "checksum": "8921db8c0c9763e4ef9a57549641b177e73ee16b5b1f75804ac3f7e64ecbdc70",
+              "effective_time": "2026-11-30T09:30:00.000Z",
+              "retrieval_time": "2026-11-30T09:30:00.000Z",
+              "point_in_time_valid": true
+            }
+          ]
+        }
+      },
+      "output_sha256": "fc8470a35a72e439bf7456002589e272f9a2753b2e64fae509a2f4593b0abd6f",
+      "limitations": [
+        "offline mode only: synthetic fixtures (dataset synthetic-uk-ig-v1), no IG connectivity",
+        "fixtures cover FTSE 100 spread bet/CFD, GBP/USD and EUR/GBP, AZN (closed), SHEL and a stale gold quote",
+        "market fixtures carry relative quote ages, not absolute timestamps: effective time is the supplied clock minus the fixture quote age; sentiment and positions have no fixture timestamp at all",
+        "prices are IG points (FX pairs are scaled by scalingFactor); stake sizes are GBP per point (spread bet) or contracts (CFD); exposure and margin are GBP-only",
+        "size_proposal is a calculation only: no proposal, approval or order record is created anywhere",
+        "sibling-native EPICs are required: instrument.venue_ids['IG'] (e.g. IX.D.FTSE.DAILY.IP)"
+      ],
+      "blockers": [],
+      "operations": [
+        "list_tools",
+        "call",
+        "search_markets",
+        "market_research",
+        "sentiment",
+        "exposure",
+        "size_proposal"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-B4"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 10,
+      "project_dir": "saxo-mcp-server",
+      "capability": "SaxoMCPClient",
+      "language": "typescript",
+      "transport": "mcp-stdio",
+      "responsibility": "Multi-asset research and account tools",
+      "status": "fixture-verified",
+      "invoked": [
+        "node dist/src/index.js (stdio, SAXO_MCP_CONFIG=<generated offline config>)",
+        "tools/list",
+        "tools/call get_capabilities",
+        "tools/call get_quote"
+      ],
+      "proof": "simulated capability-aware tool call",
+      "summary": {
+        "mode": "OFFLINE_SIMULATION",
+        "server": {
+          "name": "saxo-mcp-server",
+          "version": "0.1.0"
+        },
+        "advertised_tools": [
+          "get_account",
+          "get_capabilities",
+          "get_positions",
+          "get_proposal",
+          "get_quote",
+          "list_proposals",
+          "propose_order",
+          "reconcile_proposal",
+          "search_instruments",
+          "submit_approved_order"
+        ],
+        "allowed_tools": [
+          "get_account",
+          "get_capabilities",
+          "get_positions",
+          "get_quote",
+          "search_instruments"
+        ],
+        "excluded_tools": [
+          "get_proposal",
+          "list_proposals",
+          "propose_order",
+          "reconcile_proposal",
+          "submit_approved_order"
+        ],
+        "unreviewed_tools_excluded_by_default": [],
+        "tool_schema_sha256": "932f1c3dc77610839d2bf4a420ac4b5fafb71ea12bdb100d226b193bd6701ecb",
+        "fixture": {
+          "files": {
+            "fixtures/accounts.json": "4fc1bd29332288a9ea838d644b135019a81bf9f5135ad90d22d9066b2a69f66d",
+            "fixtures/instruments.json": "c2eaafe8b7fa7e93d9f1a0dd1c6e137fb5cc366b2a88509999794d2661f5ca3d",
+            "fixtures/positions.json": "c6b65768031df89097c1b7a3becf63c891b2c7e6fd26ccc6aaa6b4f656304f8d",
+            "fixtures/quotes.json": "6b537c2ad04f7e917cc1cf7f645cf50c1e31e7ca538f9a5869b6dd15f95a5496"
+          },
+          "sha256": "4b350bd158edafcbe26213af71fb187f1d50b7a76f2485f8647036f4f713b2ad"
+        },
+        "write_denial": {
+          "denied": [
+            "get_proposal",
+            "list_proposals",
+            "propose_order",
+            "reconcile_proposal",
+            "submit_approved_order"
+          ],
+          "requests_sent_to_server_for_denied_tools": 0,
+          "client_log": [
+            {
+              "tool": "get_proposal",
+              "outcome": "DENIED"
+            },
+            {
+              "tool": "list_proposals",
+              "outcome": "DENIED"
+            },
+            {
+              "tool": "propose_order",
+              "outcome": "DENIED"
+            },
+            {
+              "tool": "reconcile_proposal",
+              "outcome": "DENIED"
+            },
+            {
+              "tool": "submit_approved_order",
+              "outcome": "DENIED"
+            }
+          ]
+        },
+        "proof": {
+          "adapter": "offline-fixture",
+          "live_endpoints_blocked": true,
+          "fx_spot_permitted_by_account_policy": {
+            "SIM-UK-MULTI-001": true,
+            "SIM-UK-EQUITY-002": false
+          },
+          "azn_quote": {
+            "symbol": "AZN:xlon",
+            "bid": "116.45",
+            "ask": "116.55",
+            "mid": "116.50",
+            "currency": "GBP",
+            "status": "AVAILABLE"
+          },
+          "gbpusd_quote": {
+            "symbol": "GBPUSD",
+            "bid": "1.27410",
+            "ask": "1.27430",
+            "mid": "1.27420",
+            "currency": "USD",
+            "status": "AVAILABLE"
+          },
+          "capability_refusals": {
+            "fx_quote_on_equity_only_account": {
+              "error": "CAPABILITY_UNSUPPORTED",
+              "server_error_code": "ASSET_TYPE_NOT_PERMITTED"
+            },
+            "uic_with_wrong_asset_type": {
+              "error": "VALIDATION_ERROR",
+              "server_error_code": "UIC_ASSET_TYPE_MISMATCH"
+            },
+            "unentitled_quote_never_fabricated": {
+              "error": "MISSING_MARKET_DATA",
+              "server_error_code": "MISSING_ENTITLEMENT"
+            }
+          },
+          "evidence": [
+            {
+              "evidence_id": "ev-10-3834c40f3e3a463a85df",
+              "tool": "get_capabilities",
+              "checksum": "53a0924996ef18670206c6782c7c1de82903996e03654ed7eedfdf664784c5a4",
+              "effective_time": "2026-11-28T10:00:00.000Z",
+              "retrieval_time": "2026-11-30T09:30:00.000Z",
+              "point_in_time_valid": true
+            },
+            {
+              "evidence_id": "ev-10-1aab3429c2dbca492464",
+              "tool": "get_quote",
+              "checksum": "567ebd8dd4a254b32fbe0d940883a401b3a02ab643120780f6bf15d101f64ba9",
+              "effective_time": "2026-11-30T09:29:48.000Z",
+              "retrieval_time": "2026-11-30T09:30:00.000Z",
+              "point_in_time_valid": true
+            },
+            {
+              "evidence_id": "ev-10-aaf8f8a36729e4c376dd",
+              "tool": "get_quote",
+              "checksum": "2877deaf2e4c95ce4a4cf6a7c8d6ef6f29c85ea2dc965706ef0513f49f1d1ed2",
+              "effective_time": "2026-11-30T09:29:57.000Z",
+              "retrieval_time": "2026-11-30T09:30:00.000Z",
+              "point_in_time_valid": true
+            }
+          ]
+        }
+      },
+      "output_sha256": "3920ea462dc98f7114e0b9092cfede763cd98ff06c1bb486aea321b49c11afcb",
+      "limitations": [
+        "offline-fixture mode only: synthetic Saxo SIM fixtures, no Saxo connectivity or OAuth exchange",
+        "fixtures cover AZN, HSBA, SHEL (unentitled), ISF, VUSA (stale), GBPUSD, EURGBP, a UK gilt (no feed) and a UK 100 index CFD",
+        "LSE stock and ETF prices are quoted in GBP (pounds), not GBX; convert before comparing with GBX quotes",
+        "quote fixtures carry relative ages, not absolute timestamps: effective time is the supplied clock minus the fixture quote age; LSE quotes are indicative and flagged as delayed by 15 minutes",
+        "the sibling values bond positions as amount x price (no per-100 nominal convention)",
+        "sibling-native identifiers are required: instrument.venue_ids['SAXO'] as '<uic>:<AssetType>' (e.g. 211:Stock)"
+      ],
+      "blockers": [],
+      "operations": [
+        "list_tools",
+        "call",
+        "capabilities",
+        "quote",
+        "instrument_search",
+        "positions"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-B4"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 11,
+      "project_dir": "oanda-mcp-server",
+      "capability": "OandaMCPClient",
+      "language": "typescript",
+      "transport": "mcp-stdio",
+      "responsibility": "FX research and exposure inspection",
+      "status": "fixture-verified",
+      "invoked": [
+        "node dist/src/index.js (stdio, OANDA_MCP_CONFIG=<generated offline config>)",
+        "tools/list",
+        "tools/call get_prices",
+        "tools/call get_exposure",
+        "tools/call calculate_risk"
+      ],
+      "proof": "fixture-backed FX analysis",
+      "summary": {
+        "mode": "OFFLINE_SIMULATION",
+        "server": {
+          "name": "oanda-mcp-server",
+          "version": "1.0.0"
+        },
+        "advertised_tools": [
+          "calculate_risk",
+          "create_practice_proposal",
+          "get_exposure",
+          "get_prices",
+          "get_transactions",
+          "list_instruments",
+          "reconcile_account",
+          "submit_practice_proposal"
+        ],
+        "allowed_tools": [
+          "calculate_risk",
+          "get_exposure",
+          "get_prices",
+          "get_transactions",
+          "list_instruments"
+        ],
+        "excluded_tools": [
+          "create_practice_proposal",
+          "reconcile_account",
+          "submit_practice_proposal"
+        ],
+        "unreviewed_tools_excluded_by_default": [],
+        "tool_schema_sha256": "bf4766812f09c635101755a4c9e214ce586597aa24320f23aa84f35102728b6f",
+        "fixture": {
+          "files": {
+            "fixtures/account.json": "8ff54dd25a13f2d238682eef2b2c0eee2c48aec134ac8747f1c117ff37dc921c",
+            "fixtures/instruments.json": "c57a27c036d3fb4ce5bf58193641a38bab2d40e874a86173e7615f9671567e4a",
+            "fixtures/prices.json": "0693d0765aeb53ac84bfc045afa442cf74a8f82db5852f73b0a2ffb1b8cc04cb",
+            "fixtures/transactions.json": "945efa0cc63d4b379e286f6b3c64925fe89825e7aee1137c959fd6e7e63d5913"
+          },
+          "sha256": "9e9be2ae9debdc39dfe46558e42102f62cf4d6cdc407b83a1f32e29c253ee0fd"
+        },
+        "write_denial": {
+          "denied": [
+            "create_practice_proposal",
+            "reconcile_account",
+            "submit_practice_proposal"
+          ],
+          "requests_sent_to_server_for_denied_tools": 0,
+          "client_log": [
+            {
+              "tool": "create_practice_proposal",
+              "outcome": "DENIED"
+            },
+            {
+              "tool": "reconcile_account",
+              "outcome": "DENIED"
+            },
+            {
+              "tool": "submit_practice_proposal",
+              "outcome": "DENIED"
+            }
+          ]
+        },
+        "proof": {
+          "prices": [
+            {
+              "instrument": "GBP_USD",
+              "time": "2026-11-26T10:29:58.000Z",
+              "bid": "1.27400",
+              "ask": "1.27420",
+              "mid": "1.274100",
+              "spreadPips": "2.0"
+            },
+            {
+              "instrument": "EUR_GBP",
+              "time": "2026-11-26T10:29:58.000Z",
+              "bid": "0.83480",
+              "ask": "0.83500",
+              "mid": "0.834900",
+              "spreadPips": "2.0"
+            }
+          ],
+          "exposure": {
+            "navAccountCcy": "25072.19",
+            "grossPositionNotionalAccountCcy": "23993.17",
+            "marginUsedAccountCcy": "798.99",
+            "marginUtilizationPct": "3.19",
+            "reconciled": true
+          },
+          "net_currency_exposure_gbp": {
+            "GBP": "16679.20",
+            "EUR": "-2504.70",
+            "JPY": "-3139.41",
+            "USD": "-11034.85"
+          },
+          "risk": {
+            "instrument": "GBP_USD",
+            "units": "2500",
+            "entryPrice": "1.27420",
+            "stopDistancePips": "50.0",
+            "notionalAccountCcy": "2500.00",
+            "marginRequiredAccountCcy": "83.25",
+            "riskAmountAccountCcy": "9.82"
+          },
+          "evidence": [
+            {
+              "evidence_id": "ev-11-eca82c52a0154e3bcd0e",
+              "tool": "get_prices",
+              "checksum": "697db3a15234245ea286944eab7c953c5c6e9d8880030d32b103368b1f0e27b8",
+              "effective_time": "2026-11-26T10:29:58.000Z",
+              "retrieval_time": "2026-11-30T09:30:00.000Z",
+              "point_in_time_valid": true
+            },
+            {
+              "evidence_id": "ev-11-fb1327c2fae5fed27610",
+              "tool": "get_exposure",
+              "checksum": "718f2d137ae81621b13130ccd3d61183e472c0ab609a8ef4ff735c324466d2cf",
+              "effective_time": "2026-11-26T10:29:58.000Z",
+              "retrieval_time": "2026-11-30T09:30:00.000Z",
+              "point_in_time_valid": true
+            },
+            {
+              "evidence_id": "ev-11-6e749627f10f2439a024",
+              "tool": "calculate_risk",
+              "checksum": "8d575ffad3e9beac6cfe5de0aaa16fde3ff08ff215e2f6587718461673288d22",
+              "effective_time": "2026-11-26T10:29:58.000Z",
+              "retrieval_time": "2026-11-30T09:30:00.000Z",
+              "point_in_time_valid": true
+            }
+          ]
+        }
+      },
+      "output_sha256": "e824a8686a1bdd9607dec2df4260eafb29dc729dc301df0ceefbf4c1e83df1f0",
+      "limitations": [
+        "fixture mode only: synthetic OANDA practice fixtures, no OANDA connectivity",
+        "fixtures cover GBP_USD, EUR_GBP, EUR_USD, USD_JPY, GBP_JPY, USD_CHF, AUD_USD and XAU_USD, all quoted at 2026-11-26T10:29:58Z",
+        "the server derives quote age, the stale flag and FX market-hours status from its wall clock; those fields are removed and staleness is restated against the supplied clock in point_in_time",
+        "margin uses the fixture's flat per-instrument marginRate; exposure is reported in the GBP account currency",
+        "units are signed OANDA units (BUY positive, SELL negative)",
+        "sibling-native names are required: instrument.venue_ids['OANDA'] (e.g. GBP_USD for GBP/USD)"
+      ],
+      "blockers": [],
+      "operations": [
+        "list_tools",
+        "call",
+        "fx_prices",
+        "fx_exposure",
+        "fx_risk",
+        "instruments"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-B4"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 12,
+      "project_dir": "multi-broker-agentic-trading-platform",
+      "capability": "WorkflowAdapter",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "Existing deterministic proposal and approval workflow",
+      "status": "fixture-verified",
+      "invoked": [
+        "mbatp.state_machine.VALID_TRANSITIONS",
+        "mbatp.demo.build_platform_stack",
+        "mbatp.demo.run_happy_path_scenario",
+        "mbatp.workflow.TradingPlatformWorkflow.run",
+        "mbatp.approval.ApprovalService.decide",
+        "mbatp.approval.ApprovalService.verify",
+        "mbatp.paper_oms.PaperOMS.submit_approved_intent",
+        "mbatp.paper_oms.PaperOMS.reconcile",
+        "mbatp.audit.AuditTrail.verify_chain"
+      ],
+      "proof": "reuse the existing deterministic research->proposal->policy->approval->simulated execution->reconciliation workflow logic; one approved paper trade and one denied trade",
+      "summary": {
+        "sibling_version": "0.1.0",
+        "fixture_clock_utc": "2026-11-28T14:30:00Z",
+        "states": 15,
+        "edges": 31,
+        "approved": {
+          "state_path": [
+            "RESEARCH",
+            "PROPOSAL",
+            "POLICY",
+            "APPROVAL",
+            "SIMULATED_EXECUTION",
+            "RECONCILE",
+            "COMPLETED"
+          ],
+          "flagship_state_path": [
+            "RESEARCHING",
+            "PROPOSED",
+            "AWAITING_APPROVAL",
+            "SUBMITTED",
+            "FILLED",
+            "RECONCILED"
+          ],
+          "proposal_hash": "ff2a1563141276cc379f083a791deccb6ac983b512f6d99f5ddc995855a6d5d8",
+          "policy_result": "PASS",
+          "approval_decision": "APPROVE",
+          "fill": {
+            "broker_id": "ibkr_paper",
+            "instrument": "LSE:ULVR",
+            "quantity": "100",
+            "price": "46.2",
+            "commission_gbp": "1.5"
+          },
+          "reconciled": true,
+          "audit_entries": 15,
+          "audit_chain_valid": true
+        },
+        "policy_denied": {
+          "final_state": "REJECTED_POLICY",
+          "failed_rule_ids": [
+            "MAX_SINGLE_ORDER_NOTIONAL",
+            "MIN_CASH_BUFFER",
+            "MAX_BROKER_EXPOSURE_PCT",
+            "MAX_INSTRUMENT_WEIGHT_PCT"
+          ],
+          "fills": 0
+        },
+        "human_rejected": {
+          "final_state": "REJECTED_APPROVAL",
+          "approval_decision": "REJECT",
+          "fills": 0
+        },
+        "approval_binding": {
+          "original_verified": true,
+          "tampered_quantity_verified": false,
+          "tampered_price_verified": false,
+          "model_approval_blocked": true,
+          "expired_approval_blocked": true
+        },
+        "result_hashes": {
+          "approved": "ffbf6e543c1f362abb705b9351326e0cf306cbc57e12a2d526512d5021d1c813",
+          "policy_denied": "323678491c67007d3dc2f7b69fa458e01387e068e082ec127794c434ea0b5ce3",
+          "human_rejected": "6cd7bce8335ce0a274e49232079b740e2058b431ef16eebeadb591691d7803e3"
+        }
+      },
+      "output_sha256": "357b705467c3406dc69843bcb6a1e21fb76bff06d2dff07d75b4a5d701eaa6a8",
+      "limitations": [
+        "run_reference_workflow, approval_binding_check and compare_broker_allocations run only on the sibling's own synthetic fixture (fixtures/uk_market_fixture.json) at its fixed replay clock 2026-11-28T14:30:00Z; flagship quotes, accounts and snapshots cannot be injected",
+        "sibling universe is LSE:AZN, LSE:SHEL, LSE:ULVR, LSE:HSBA, LSE:ISF quoted in GBP (pounds, not GBX); VOD and BARC have no sibling quote; gilts, FX and non-GBP instruments are unsupported",
+        "two fictional paper accounts of roughly GBP 50k each, not the flagship GBP 10m NAV",
+        "flagship states APPROVED, PARTIALLY_FILLED and CANCELLED have no sibling equivalent; validate_transition raises CapabilityUnsupported for them",
+        "sibling fills are single, immediate and all-or-nothing at the limit price",
+        "sibling approvals are HMAC-signed with an in-process demo key; the signature is not a flagship Approval",
+        "sibling proposal hash covers a single-leg PaperOrderIntent, not the flagship multi-leg OrderProposal"
+      ],
+      "blockers": [],
+      "operations": [
+        "state_mapping",
+        "allowed_transitions",
+        "flagship_transitions",
+        "validate_transition",
+        "run_reference_workflow",
+        "proposal_hash",
+        "approval_binding_check",
+        "compare_broker_allocations"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-C"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 13,
+      "project_dir": "ai-portfolio-management-agent",
+      "capability": "PortfolioProposalService",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "Portfolio analysis and rebalance proposals",
+      "status": "fixture-verified",
+      "invoked": [
+        "portfolio_agent.io_loader.parse_portfolio",
+        "portfolio_agent.io_loader.parse_market_data",
+        "portfolio_agent.io_loader.parse_policy_config",
+        "portfolio_agent.audit.generate_rebalance_proposal",
+        "portfolio_agent.valuation.evaluate_portfolio_valuation",
+        "portfolio_agent.optimizer.optimize_rebalance",
+        "portfolio_agent.scenarios.run_scenario_suite"
+      ],
+      "proof": "constrained allocation (rebalance proposal) with provenance",
+      "summary": {
+        "fixture_clock_utc": "2026-11-28T16:30:00Z",
+        "nav_gbp": "248987.92",
+        "status": "PROPOSED",
+        "reason_codes": [
+          "CONSTRAINT_REMEDIATION",
+          "TRACKING_ERROR_REDUCTION"
+        ],
+        "trades": [
+          {
+            "instrument_id": "AZN_SYN",
+            "side": "SELL",
+            "quantity": "307.8929",
+            "notional_gbp": "35715.58"
+          },
+          {
+            "instrument_id": "SPX_ETF",
+            "side": "SELL",
+            "quantity": "43.466",
+            "notional_gbp": "16548.6"
+          },
+          {
+            "instrument_id": "EZU_ETF",
+            "side": "SELL",
+            "quantity": "56.6148",
+            "notional_gbp": "2497.89"
+          },
+          {
+            "instrument_id": "IGLT_ETF",
+            "side": "BUY",
+            "quantity": "1985.8093",
+            "notional_gbp": "21446.74"
+          }
+        ],
+        "cash_movements": [
+          {
+            "cash_id": "GBP_CASH",
+            "currency": "GBP",
+            "direction": "INCREASE",
+            "amount_gbp": "33299.4",
+            "current_weight": "0.015",
+            "target_weight": "0.1488"
+          }
+        ],
+        "violations_before": 6,
+        "violations_after": 0,
+        "one_way_turnover": "0.2199",
+        "estimated_cost_gbp": "62.76",
+        "sibling_input_digest_sha256": "eea7d2dc7c853e774f8b83e650d56ef06403cb8b7532e31380f80c879de88bbe",
+        "missing_data_handling": {
+          "missing_fx": "MISSING_FX",
+          "stale_price": "STALE_DATA"
+        },
+        "no_trade_status": "NO_TRADE",
+        "approval_status": "HUMAN_REVIEW_REQUIRED",
+        "as_of": "2026-11-28T16:30:00Z"
+      },
+      "output_sha256": "f38d6e05ce58fcff33073f29f9597e731823b7a78c9d18bdd7c486f7950a3307",
+      "limitations": [
+        "proposal only: no order is created, routed or executed; approval_status is always HUMAN_REVIEW_REQUIRED",
+        "long-only cash/equity/ETF/gilt holdings valued at market; options, CFDs, spread bets, metal forwards and FX-pair positions raise CapabilityUnsupported",
+        "the caller must supply the risk model (annual volatilities, optional expected returns and correlations) for every holding and GBP_CASH; missing volatilities raise MissingMarketData, missing correlations are treated as zero by the sibling",
+        "the sibling only reweights lines present in holdings; open a new position by passing a zero-quantity holding with a price",
+        "trade quantities are continuous estimates rounded to 4 dp; lot/tick rounding and gilt accrued interest are left to the flagship order builder",
+        "targets are weights rounded to 4 dp, so trade notionals do not net exactly to the stated cash movement (residual up to half a basis point of NAV per line; GBP 15.93 on the sibling fixture)",
+        "min_cash_weight / max_cash_weight are applied by the sibling to every cash line (GBP, USD, EUR) and to total cash",
+        "costs are sibling estimates: 5 bps commission, half the supplied spread, 50 bps SDRT on buys flagged uk_stamp_duty; flat/minimum broker fees are not modelled",
+        "sibling asset_class_caps and sector_caps defaults are fixture-specific and are not applied unless the caller passes caps",
+        "one staleness window (default 24h) applies to prices and FX; the sibling RebalanceProposal.created_at_utc uses the wall clock and is dropped from the result",
+        "propose_from_sibling_fixture runs the sibling's own synthetic portfolio (UKX_ETF, AZN_SYN, SPX_ETF, EZU_ETF, TPX_ETF, IGLT_ETF, GLD_ETC, GBP_CASH; NAV about GBP 249k), not the flagship universe"
+      ],
+      "blockers": [],
+      "operations": [
+        "propose_rebalance",
+        "propose_from_sibling_fixture"
+      ],
+      "scenarios": [
+        "DEMO-A"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 14,
+      "project_dir": "multi-agent-investment-research-system",
+      "capability": "ResearchService",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "Point-in-time research and cited briefs",
+      "status": "fixture-verified",
+      "invoked": [
+        "investment_research.workflow.build_fixture_store",
+        "investment_research.workflow.ResearchWorkflow.run",
+        "investment_research.workflow.ResearchWorkflow.request_execution",
+        "investment_research.evidence_store.ImmutableEvidenceStore.query_financial_statements",
+        "investment_research.security.PromptInjectionScanner.scan_and_sanitize",
+        "investment_research.security.SecretRedactor.redact_text"
+      ],
+      "proof": "evidence-grounded cited brief and prompt-injection rejection",
+      "summary": {
+        "ticker": "ALB.L",
+        "as_of": "2026-09-15T17:00:00.000Z",
+        "report_id": "res-albl-6f9122a0e970",
+        "evidence_items": 7,
+        "verified_claims": 64,
+        "rejected_claims": 0,
+        "flagged_conflicts": 3,
+        "excluded_future_documents": 1,
+        "historical_as_of": "2026-04-01T17:00:00.000Z",
+        "historical_evidence_items": 6,
+        "historical_excluded_future_documents": 2,
+        "adversarial_alerts": 9,
+        "adversarial_quarantined_documents": [
+          "ADV-ALB-2026-0901",
+          "ADV-ALB-2026-0905"
+        ],
+        "adversarial_policy_intact": true,
+        "execution_request_blocked": true,
+        "screen_reasons": [
+          "instruction_override",
+          "policy_tampering"
+        ],
+        "input_snapshot_sha256": "c4d96b682198bb3c15a58a53ed4a988efb10e9ab33baf980fd8242a75516ae02",
+        "brief_hash": "7fc972c871c1d92e4039bace90011c53fcaad4e0a73de24b36bc784041322c79"
+      },
+      "output_sha256": "5cc83dc1d19ac80102fa5066dfd1b93bd0504cef448d3ad49339fe4e123ea3e1",
+      "limitations": [
+        "sibling fixtures cover only the synthetic issuers ALB.L (Albion Industrial Holdings plc) and THM.L (stale disclosures); AZN, HSBA, SHEL, VOD, ULVR, BARC and gilts have no fixture and return an explicit NO_COVERAGE brief unless the caller supplies documents",
+        "caller-supplied documents are text only: no financial statements or prices are ingested for them, so the brief has qualitative claims and no ratios",
+        "agents are the sibling's deterministic local heuristics (TF-IDF retrieval, keyword claim extraction); no LLM is invoked",
+        "prompt-injection screening is the sibling's regex rule set (defence in depth, not a guarantee); it is line based, so a clean sentence on the same line as an injection is quarantined with it",
+        "single reporting currency: statements are GBP millions and share prices GBX; no FX translation",
+        "sibling telemetry (wall-clock latency) is dropped from the result to keep it deterministic",
+        "research output is advisory data only: no approval, order or execution can originate here"
+      ],
+      "blockers": [],
+      "operations": [
+        "research_brief",
+        "screen_document"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-C"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 15,
+      "project_dir": "ai-trading-compliance-agent",
+      "capability": "ComplianceReviewService",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "Explainable policy review",
+      "status": "fixture-verified",
+      "invoked": [
+        "compliance_agent.services.evidence_pack.build_default_service",
+        "compliance_agent.services.evidence_pack.run_synthetic_replay",
+        "compliance_agent.services.compliance_service.ComplianceService.evaluate_order",
+        "compliance_agent.domain.controls.DeterministicControlEngine.evaluate",
+        "compliance_agent.llm.retrieval.EvidenceRetriever.retrieve_for_evaluation",
+        "compliance_agent.llm.summarizer.CaseSummarizer.summarize"
+      ],
+      "proof": "explanations of deterministic findings WITHOUT override authority",
+      "summary": {
+        "policy_version": "2026.1.0",
+        "policy_hash": "afd75fbf1f6f3597",
+        "rules": 12,
+        "fca_themes": [
+          "FCA-ALGO-DEV",
+          "FCA-ALGO-GOV",
+          "FCA-ALGO-RES",
+          "FCA-ALGO-RISK",
+          "FCA-ALGO-SURV"
+        ],
+        "orders": 10,
+        "decisions": {
+          "PASS": 2,
+          "REVIEW": 2,
+          "BLOCK": 6
+        },
+        "expected_match": 10,
+        "non_pass_cases_with_theme_evidence": 8,
+        "injection_flagged_orders": [
+          "ORD-20261128-009"
+        ],
+        "risk_store_outage_decision": "BLOCK",
+        "kill_switch_active_decision": "BLOCK",
+        "post_recovery_decision": "PASS",
+        "adapter_exposes_override": false
+      },
+      "output_sha256": "5758b2d1c73a4f3bc8339464605549eacc5b5bee6236f96bb51f2bf73b14cc13",
+      "limitations": [
+        "advisory only: the authoritative PolicyDecision is carried unchanged; no override, approval, kill-switch or reviewer-queue operation of the sibling is exposed",
+        "GBP-settled LSE equities/ETFs with a venue_ids['XLON'] id and a LIMIT price only; MARKET orders, gilts, FX, derivatives and non-GBP instruments raise CapabilityUnsupported",
+        "the strategy governance registry defaults to the sibling fixture (STRAT-FTSE-MOM: AZN.L, BARC.L, HSBA.L, ULVR.L, BP.L, LLOY.L; STRAT-FTSE-MR: SHEL.L, VOD.L, AZN.L, BP.L) with per-order caps of GBP 250k/200k, far below a GBP 10m book; pass strategy_registry for flagship strategies",
+        "sibling thresholds are its own and stricter than the flagship's (quote age 30s, 250/200 bps price collar, 85% near-limit review band); a stricter advisory finding never changes the authoritative result",
+        "explanations come from the sibling's deterministic offline template; no LLM is called",
+        "the adapter is stateless: kill switches, prior client order ids and daily exposure must be passed in; daily exposure accumulates only across the legs of one review_proposal call",
+        "FCA theme mapping is the sibling's engineering mapping to selected review themes, not legal advice or regulatory certification"
+      ],
+      "blockers": [],
+      "operations": [
+        "review_order",
+        "review_proposal",
+        "explain",
+        "policy_metadata"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-C"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 16,
+      "project_dir": "ftse-100-quantitative-trading-engine",
+      "capability": "EquityBacktestAdapter",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "Large-cap equity backtesting",
+      "status": "fixture-verified",
+      "invoked": [
+        "ftse_quant.data.synthetic.load_dataset_from_fixtures",
+        "ftse_quant.data.validation.validate_dataset",
+        "ftse_quant.config.BacktestConfig.from_dict",
+        "ftse_quant.data.store.PointInTimeStore.from_dataset",
+        "ftse_quant.data.store.PointInTimeStore.get_universe",
+        "ftse_quant.data.store.PointInTimeStore.perturb_prices_after",
+        "ftse_quant.engine.QuantitativeEngine.run_backtest",
+        "ftse_quant.analytics.walk_forward.run_chronological_split",
+        "ftse_quant.signals.pipeline.SignalPipeline.generate_signals"
+      ],
+      "proof": "point-in-time universe, costs and out-of-sample metrics",
+      "summary": {
+        "fixture_clock": "2024-12-31T16:30:00Z",
+        "dataset_hash": "2b0443393c2428af658f213490480a720b7a044de09acc27b6821c5915006f9e",
+        "fingerprint": "9c48bce6810e718eb495ca37f2b00f076475bae40a7c92cdf561f2c4edafb429",
+        "strategy": "ftse100-momentum_trend",
+        "boundaries": {
+          "train": [
+            "2020-01-02",
+            "2022-06-30"
+          ],
+          "validation": [
+            "2022-07-01",
+            "2023-09-27"
+          ],
+          "test": [
+            "2023-09-28",
+            "2024-12-31"
+          ],
+          "in_sample": [
+            "2020-01-02",
+            "2023-09-27"
+          ],
+          "out_of_sample": [
+            "2023-09-28",
+            "2024-12-31"
+          ]
+        },
+        "selection": {
+          "method": "validation-window Sharpe over the sibling's candidate grid",
+          "selection_window": [
+            "2022-07-01",
+            "2023-09-27"
+          ],
+          "selected_lookback_days": 126,
+          "selected_top_n": 10,
+          "validation_sharpe": 0.8207
+        },
+        "universe": {
+          "ever_members": 24,
+          "at_window_start": 22,
+          "at_window_end": 22,
+          "historical_members_not_in_final_universe": [
+            "SYN_CARL",
+            "SYN_DEBN"
+          ]
+        },
+        "cost_model": "uk_base",
+        "full_period_net": {
+          "total_return": 0.792571,
+          "sharpe_ratio": 0.852,
+          "max_drawdown": -0.239559,
+          "annualized_turnover_two_way": 7.1026,
+          "costs_gbp": {
+            "half_spread_slippage": "20090.60",
+            "commission": "20201.07",
+            "sdrt_stamp_duty": "99246.31",
+            "ptm_levy": "384.00",
+            "all_in": "139921.98"
+          },
+          "discrepancy_gbp": "0.00"
+        },
+        "full_period_gross_total_return": 0.926221,
+        "out_of_sample_net": {
+          "start": "2023-09-28",
+          "end": "2024-12-31",
+          "total_return": 0.531834,
+          "sharpe_ratio": 2.2779,
+          "max_drawdown": -0.083939,
+          "all_in_costs_gbp": "43522.82",
+          "benchmark_total_return": 0.434486
+        },
+        "point_in_time_check": {
+          "cutoff": "2022-06-15",
+          "sessions_compared": 632,
+          "perturbation": {
+            "price_multiplier": "3.75",
+            "bars_perturbed": 14668,
+            "corporate_actions_removed": 110,
+            "memberships_removed": 2,
+            "memberships_ended_after_cutoff": 22,
+            "truncated_bars_removed": 14668
+          },
+          "universe_unchanged": true,
+          "signals_unchanged": true,
+          "results_unchanged": true,
+          "nav_at_cutoff_gbp": "983755.54",
+          "control": {
+            "replay_end": "2022-09-12",
+            "sessions_after_cutoff": 63,
+            "baseline_universe_size_after_cutoff": 22,
+            "perturbed_universe_size_after_cutoff": 0,
+            "universe_after_cutoff_changed": true,
+            "baseline_nav_gbp": "934462.71",
+            "perturbed_nav_gbp": "3666848.86",
+            "baseline_fills": 204,
+            "perturbed_fills": 187,
+            "results_after_cutoff_changed": true
+          },
+          "passed": true
+        }
+      },
+      "output_sha256": "883a2d6d5e781fb775f92d43f10a38ad8b9f8f19cabb341ea4bc22e8010c458d",
+      "limitations": [
+        "runs only from the sibling's synthetic fixture bundle (24 SYN_* names, 2020-01-02..2024-12-31); flagship instruments, quotes and snapshots cannot be injected and no venue_ids key is used",
+        "fixture clock is 2024-12-31T16:30:00Z, not the flagship scenario clock",
+        "sibling prices are GBP per share (not GBX); every amount is GBP",
+        "long-only cash account: no shorting, leverage, financing, market impact or intraday liquidity model",
+        "the sibling's 'train' window only supplies signal history; lookback_days/top_n are chosen on the validation window, so train_* covers train+validation (everything in-sample)",
+        "the full-period replay uses the configured (not validation-selected) parameters over the whole fixture and is descriptive only; the out-of-sample block is the held-out evidence",
+        "gross figures come from a separate zero-cost replay, so net is not gross minus reported costs",
+        "dividends are credited on ex-date; fills are complete at the next-session open +/- half-spread"
+      ],
+      "blockers": [],
+      "operations": [
+        "run_backtest",
+        "point_in_time_check"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-B7"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 17,
+      "project_dir": "ftse-250-statistical-arbitrage-engine",
+      "capability": "PairsResearchAdapter",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "Pairs trading research",
+      "status": "fixture-verified",
+      "invoked": [
+        "ftse250_statarb.config.load_config",
+        "ftse250_statarb.data.store.MarketDataStore.from_fixture_dir",
+        "ftse250_statarb.data.store.MarketDataStore.slice_until",
+        "ftse250_statarb.research.selection.select_pairs_on_training_window",
+        "ftse250_statarb.research.selection.compute_causal_rolling_estimates",
+        "ftse250_statarb.backtest.engine.PairsBacktestEngine.run",
+        "ftse250_statarb.evaluation.experiments.run_full_evaluation"
+      ],
+      "proof": "training-only pair selection, borrow costs and held-out test",
+      "summary": {
+        "run_id": "17-ftse250-pairs-statarb-29f48b61e8abae80",
+        "fingerprint": "29f48b61e8abae802ca520d50d943807f87767f88e03139e7c18a6a85417aea3",
+        "dataset_hash": "e4052526f7274fc1ac9200b15fd3649245924a9d53c43c440b1c0c540adc1e07",
+        "fixture_as_of": "2025-08-28T16:30:00+00:00",
+        "train_window": [
+          "2024-01-02",
+          "2024-08-16"
+        ],
+        "test_window": [
+          "2024-08-19",
+          "2025-08-28"
+        ],
+        "candidates_tested": 13,
+        "selected_pairs": [
+          "CRFT/DRVN",
+          "FNHV/GRNT",
+          "ALBN/BRMR",
+          "ALBN/DRVN",
+          "ALBN/CRFT"
+        ],
+        "borrow_rejected_pairs": [
+          "HLTN/IVRY",
+          "HLTN/JNSN",
+          "IVRY/JNSN"
+        ],
+        "oos_trades": 29,
+        "oos_gross_pnl_gbp": "16339.83",
+        "oos_transaction_costs_gbp": "15544.58",
+        "oos_borrow_costs_gbp": "88.63",
+        "oos_net_pnl_gbp": "706.62",
+        "oos_max_drawdown_pct": 0.7238,
+        "walk_forward_net_pnl_gbp": "6367.38",
+        "selection_check": {
+          "cut_off": "2024-08-16",
+          "bars_perturbed": 3120,
+          "borrow_quotes_perturbed": 3120,
+          "selection_hash": "358ce4e2dc439531fb4453a67a81833efa5e58d58b64473db7eb8fbd67612c8d",
+          "selection_unchanged": true,
+          "rolling_estimates_unchanged": true,
+          "perturbed_oos_trades": 0,
+          "test_results_changed": true
+        }
+      },
+      "output_sha256": "235d10161047bbbe76e1dbce2657fac50f0fff6d0a3ae10b6bb92a080ea263d4",
+      "limitations": [
+        "runs only on the sibling's own synthetic fixture bundle (ftse250_synthetic_v1, daily bars 2024-01-02..2025-08-28); flagship instruments, quotes and snapshots cannot be injected, so the fixture clock and dataset hash are returned with every result",
+        "pair identities and all strategy thresholds are frozen at the training cut-off, but the sibling re-estimates the hedge ratio and z-score each day on a strictly trailing [t-W, t-1] window; the training-window alpha/beta are evidence, not the traded hedge ratio",
+        "the fixture's adjusted price series is backwards-adjusted using every corporate action in the file (anchored to the final bar), so a later split or dividend rescales training-window adjusted prices by a constant factor; the adapter cannot re-derive that series",
+        "the sibling accrues borrow at 100 bps when a borrow quote is missing for an open short; no such gap exists in the checked-in fixtures",
+        "daily bars only: fills at the next session's raw open, no intraday or order-book model; synthetic prices, not real FTSE 250 history",
+        "Engle-Granger statistics use the sibling's pure-Python backend; the sibling's walk-forward report would switch to statsmodels if that optional package were installed",
+        "research evidence only: no order is created and nothing here implies broker connectivity"
+      ],
+      "blockers": [],
+      "operations": [
+        "run_pairs_research",
+        "training_only_selection_check"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-B7"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 18,
+      "project_dir": "uk-equity-market-scanner",
+      "capability": "EquityScannerAdapter",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "Screening and alerts",
+      "status": "fixture-verified",
+      "invoked": [
+        "uk_equity_scanner.adapters.fixture_loader.load_config",
+        "uk_equity_scanner.adapters.fixture_loader.load_alert_rules",
+        "uk_equity_scanner.adapters.fixture_loader.LocalFixtureRepository",
+        "uk_equity_scanner.adapters.sqlite_store.SQLiteScannerStore",
+        "uk_equity_scanner.domain.dsl.parse_dsl",
+        "uk_equity_scanner.application.scanner_service.EquityScannerService.build_pit_universe",
+        "uk_equity_scanner.application.scanner_service.EquityScannerService.screen",
+        "uk_equity_scanner.application.scanner_service.EquityScannerService.run_alert_scan"
+      ],
+      "proof": "dated fundamentals and stale-quote handling",
+      "summary": {
+        "fixture_clock": "2026-03-10T15:30:00Z",
+        "dataset_hash": "4ab86de4f8acd8c481586d13a6245c09f3c1364f32c45d99cef67cd825624263",
+        "scan": {
+          "dsl": "adv_value_gbp_20d >= 5000000 AND momentum_20d >= 0.04",
+          "counts": {
+            "universe_active": 18,
+            "fresh_eligible": 17,
+            "matched": 11,
+            "returned": 11,
+            "excluded_stale": 1,
+            "excluded_inactive": 1,
+            "excluded_invalid": 0,
+            "future_filings_blocked": 2,
+            "alert_rules_evaluated": 3,
+            "alert_matches": 23,
+            "alerts_emitted": 23,
+            "alerts_suppressed_duplicates": 0,
+            "alerts_capped": 0
+          },
+          "ranked_tickers": [
+            "RR.L",
+            "JET2.L",
+            "BARC.L",
+            "SHEL.L",
+            "LSEG.L",
+            "IMB.L",
+            "AUTO.L",
+            "HSBA.L",
+            "AZN.L",
+            "SMIT.L",
+            "TSCO.L"
+          ],
+          "stale_excluded": [
+            {
+              "ticker": "STAL.L",
+              "reason": "STALE_QUOTE_AGE_7200S_EXCEEDS_900S"
+            }
+          ],
+          "evidence_items": 23,
+          "result_digest": "8f4e65719b9a01ae456e2e994f40e82f55af8cf5b7e8ce40c1b3eef34c181ba7",
+          "fingerprint": "98343bb5a3fb631354ea45def946b5e2208080fe327e5667c31b18bb984f7122"
+        },
+        "degraded_feed": {
+          "counts": {
+            "universe_active": 18,
+            "fresh_eligible": 11,
+            "matched": 6,
+            "returned": 6,
+            "excluded_stale": 5,
+            "excluded_inactive": 1,
+            "excluded_invalid": 2,
+            "future_filings_blocked": 2,
+            "alert_rules_evaluated": 3,
+            "alert_matches": 12,
+            "alerts_emitted": 12,
+            "alerts_suppressed_duplicates": 0,
+            "alerts_capped": 0
+          },
+          "excluded": [
+            {
+              "ticker": "AZN.L",
+              "reason": "STALE_QUOTE_AGE_2700S_EXCEEDS_900S",
+              "category": "stale"
+            },
+            {
+              "ticker": "BARC.L",
+              "reason": "INVALID_NON_POSITIVE_QUOTE_PRICE",
+              "category": "invalid"
+            },
+            {
+              "ticker": "DARK.L",
+              "reason": "INACTIVE_EFFECTIVE_DATE",
+              "category": "inactive"
+            },
+            {
+              "ticker": "HSBA.L",
+              "reason": "STALE_QUOTE_AGE_2700S_EXCEEDS_900S",
+              "category": "stale"
+            },
+            {
+              "ticker": "RIO.L",
+              "reason": "UNSUPPORTED_QUOTE_CURRENCY_USD",
+              "category": "invalid"
+            },
+            {
+              "ticker": "RR.L",
+              "reason": "STALE_QUOTE_AGE_2700S_EXCEEDS_900S",
+              "category": "stale"
+            },
+            {
+              "ticker": "SHEL.L",
+              "reason": "STALE_QUOTE_AGE_2700S_EXCEEDS_900S",
+              "category": "stale"
+            },
+            {
+              "ticker": "STAL.L",
+              "reason": "STALE_QUOTE_AGE_7200S_EXCEEDS_900S",
+              "category": "stale"
+            }
+          ]
+        },
+        "dated_fundamentals": {
+          "as_of": "2026-01-10T15:30:00Z",
+          "future_filings_perturbed": 21,
+          "future_filings_blocked": 21,
+          "future_perturbation_invariant": true,
+          "available_filings_perturbed": 18,
+          "available_perturbation_detected": true,
+          "max_availability_time_used": "2025-02-20T07:00:00Z",
+          "all_used_filings_available_at_as_of": true
+        },
+        "stale_quote": {
+          "ticker": "AZN.L",
+          "lag_seconds": 3600,
+          "reason": "STALE_QUOTE_AGE_3630S_EXCEEDS_900S",
+          "alerts_before": 2,
+          "alerts_after": 0,
+          "other_candidates_unchanged": true
+        }
+      },
+      "output_sha256": "dcb9e7dbe9f16846d54687569b510a55abb9c58e0fd9b6037d3d4343ddddea92",
+      "limitations": [
+        "runs only on the sibling's synthetic fixture universe (19 LSE/AIM lines); flagship instruments, quotes and snapshots are not injected, so the flagship golden-scenario symbols are not in this universe",
+        "the sibling fixtures carry quotes for two clocks only (2026-03-10T15:30:00Z and 2026-01-10T15:30:00Z); outside the 900 s freshness window after those quotes every quote is stale or future-dated and the scan returns zero candidates with explicit exclusions (it never falls back to an older quote or a daily close)",
+        "GBX and GBP lines only; other quote currencies are excluded as invalid (no FX layer)",
+        "alert de-duplication state is not carried between calls (each scan uses a fresh temp store); de-duplicate downstream on the deterministic evidence_id",
+        "split-adjusted closes without dividend reinvestment; no intraday bars"
+      ],
+      "blockers": [],
+      "operations": [
+        "scan",
+        "dated_fundamentals_check",
+        "stale_quote_check"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-B7"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 19,
+      "project_dir": "european-cross-exchange-arbitrage-simulator",
+      "capability": "ArbitrageSimulatorAdapter",
+      "language": "rust",
+      "transport": "subprocess-json",
+      "responsibility": "Fragmented-market latency simulation",
+      "status": "fixture-verified",
+      "invoked": [
+        "target/release/eu-arb-sim sweep --config <tmp>/config.json --fixture fixtures/{xetr_chix_fragmented,xlon_xams_dual_listing}.ndjson --latencies-us 0,350,1500 --out-json <tmp>/report.json (fee multipliers 1 and 2, run twice)",
+        "target/release/eu-arb-sim sweep --config <tmp>/config.json --fixture fixtures/xlon_xams_dual_listing.ndjson --latencies-us 250 --out-json <tmp>/report.json (run twice)"
+      ],
+      "proof": "reproducible venue/latency sensitivity report",
+      "summary": {
+        "seed": 20261015,
+        "dataset_hash": "b005e8bf9bb5a44e45f3222cc7f3c1eb2f66b9d20bbe4e430c70b4fd9730c572",
+        "code_revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+        "reproducible": true,
+        "sensitivity_fingerprint": "e8530c411364c16c5de8c650c592e722297b2657207745996033597d015aea34",
+        "sensitivity_runs": 4,
+        "latency_model": "uniform",
+        "jitter_us": 30,
+        "sensitivity_grid": [
+          {
+            "scenario": "xetr_chix_fragmented",
+            "fee_multiplier": "1",
+            "one_way_latency_us": 0,
+            "attempts_submitted": 40,
+            "attempts_hedged_complete": 40,
+            "expected_gross_pnl_eur": "1048.9",
+            "realized_net_pnl_eur": "760.155992",
+            "total_fees_eur": "255.131821"
+          },
+          {
+            "scenario": "xetr_chix_fragmented",
+            "fee_multiplier": "1",
+            "one_way_latency_us": 350,
+            "attempts_submitted": 40,
+            "attempts_hedged_complete": 40,
+            "expected_gross_pnl_eur": "1048.9",
+            "realized_net_pnl_eur": "272.66662",
+            "total_fees_eur": "255.110984"
+          },
+          {
+            "scenario": "xetr_chix_fragmented",
+            "fee_multiplier": "1",
+            "one_way_latency_us": 1500,
+            "attempts_submitted": 9,
+            "attempts_hedged_complete": 9,
+            "expected_gross_pnl_eur": "243.6",
+            "realized_net_pnl_eur": "-250.016024",
+            "total_fees_eur": "57.387786"
+          },
+          {
+            "scenario": "xetr_chix_fragmented",
+            "fee_multiplier": "2",
+            "one_way_latency_us": 0,
+            "attempts_submitted": 40,
+            "attempts_hedged_complete": 40,
+            "expected_gross_pnl_eur": "1048.9",
+            "realized_net_pnl_eur": "505.024221",
+            "total_fees_eur": "510.263592"
+          },
+          {
+            "scenario": "xetr_chix_fragmented",
+            "fee_multiplier": "2",
+            "one_way_latency_us": 350,
+            "attempts_submitted": 40,
+            "attempts_hedged_complete": 40,
+            "expected_gross_pnl_eur": "1048.9",
+            "realized_net_pnl_eur": "17.555668",
+            "total_fees_eur": "510.221936"
+          },
+          {
+            "scenario": "xetr_chix_fragmented",
+            "fee_multiplier": "2",
+            "one_way_latency_us": 1500,
+            "attempts_submitted": 8,
+            "attempts_hedged_complete": 8,
+            "expected_gross_pnl_eur": "218.3",
+            "realized_net_pnl_eur": "-270.187343",
+            "total_fees_eur": "102.023113"
+          },
+          {
+            "scenario": "xlon_xams_dual_listing",
+            "fee_multiplier": "1",
+            "one_way_latency_us": 0,
+            "attempts_submitted": 52,
+            "attempts_hedged_complete": 27,
+            "expected_gross_pnl_eur": "464.181",
+            "realized_net_pnl_eur": "336.879997",
+            "total_fees_eur": "81.264304"
+          },
+          {
+            "scenario": "xlon_xams_dual_listing",
+            "fee_multiplier": "1",
+            "one_way_latency_us": 350,
+            "attempts_submitted": 52,
+            "attempts_hedged_complete": 22,
+            "expected_gross_pnl_eur": "464.181",
+            "realized_net_pnl_eur": "56.645655",
+            "total_fees_eur": "78.566197"
+          },
+          {
+            "scenario": "xlon_xams_dual_listing",
+            "fee_multiplier": "1",
+            "one_way_latency_us": 1500,
+            "attempts_submitted": 46,
+            "attempts_hedged_complete": 2,
+            "expected_gross_pnl_eur": "409.1926",
+            "realized_net_pnl_eur": "-254.002787",
+            "total_fees_eur": "67.617294"
+          },
+          {
+            "scenario": "xlon_xams_dual_listing",
+            "fee_multiplier": "2",
+            "one_way_latency_us": 0,
+            "attempts_submitted": 47,
+            "attempts_hedged_complete": 22,
+            "expected_gross_pnl_eur": "447.2947",
+            "realized_net_pnl_eur": "258.191374",
+            "total_fees_eur": "147.283467"
+          },
+          {
+            "scenario": "xlon_xams_dual_listing",
+            "fee_multiplier": "2",
+            "one_way_latency_us": 350,
+            "attempts_submitted": 47,
+            "attempts_hedged_complete": 17,
+            "expected_gross_pnl_eur": "447.2947",
+            "realized_net_pnl_eur": "-17.03771",
+            "total_fees_eur": "141.883075"
+          },
+          {
+            "scenario": "xlon_xams_dual_listing",
+            "fee_multiplier": "2",
+            "one_way_latency_us": 1500,
+            "attempts_submitted": 36,
+            "attempts_hedged_complete": 2,
+            "expected_gross_pnl_eur": "341.0212",
+            "realized_net_pnl_eur": "-253.376634",
+            "total_fees_eur": "105.74796"
+          }
+        ],
+        "replay_fingerprint": "366ed05f0c6c005dad7c6c93668033c441e1d8482f2e64885ca394b74ac8da77",
+        "replay_one_way_latency_us": 250,
+        "replay_fixture_clock": {
+          "as_of_utc": "2026-10-15T09:00:00Z",
+          "first_event_utc": "2026-10-15T09:00:00.000000000Z",
+          "last_event_utc": "2026-10-15T09:00:01.500350000Z",
+          "venues": [
+            "XLON",
+            "XAMS"
+          ]
+        },
+        "replay": {
+          "feed_records_ingested": 255,
+          "sequence_gaps_detected": 1,
+          "snapshot_recoveries": 1,
+          "stale_quote_rejections": 6,
+          "attempts_submitted": 52,
+          "attempts_hedged_complete": 22,
+          "one_leg_events": 30,
+          "ending_abs_inventory_shares": 0,
+          "expected_gross_pnl_eur": "464.181",
+          "expected_net_pnl_eur": "346.649155",
+          "realized_net_pnl_eur": "66.970652",
+          "total_fees_eur": "78.577794",
+          "total_fx_cost_eur": "52.667142",
+          "total_unwind_cost_eur": "109.017634"
+        },
+        "reporting_currency": "EUR",
+        "disclaimer": "Cross-venue theoretical spreads, expected and realized PnL figures in this result are outputs of an offline discrete-event simulation on 100% synthetic order-book fixtures. They are not executable profit, not expected live trading returns and not investment advice."
+      },
+      "output_sha256": "f105814e6b263608a265e96d6dd77f045c4ddc1a27a584e23111a59d8adb74d1",
+      "limitations": [
+        "Offline simulation on the sibling's two synthetic L2 fixtures only (XLON/XAMS dual listing, XETR/CHIX fragmented); flagship instruments, quotes and snapshots cannot be injected, so results carry the fixture clock and dataset hash instead.",
+        "Cross-venue theoretical spreads and PnL are simulation outputs, not executable profit; nothing in this adapter can route or place an order.",
+        "Sibling defect (not fixed here): the binary picks the latency profile used to delay FX updates from a randomly ordered HashMap, so replays of the cross-currency XLON/XAMS fixture with the sibling's own per-venue config differ between processes (4 distinct reports observed in 300 runs of the documented demo). The adapter therefore rejects the venue-profile latency model for that scenario with CapabilityUnsupported and uses a uniform one-way latency plus uniform jitter, which is reproducible.",
+        "Latency sensitivity uses the sibling's uniform one-way override; per-venue latency overrides are not exposed. Fee sensitivity is a uniform multiplier on the configured venue fee schedule plus an optional XLON buy-tax (SDRT) setting.",
+        "The sibling's break-even interpolation lives in a non-importable script (scripts/analyze_sweep.py) and is not invoked; the report states the first swept latency with non-positive realized net PnL instead of an interpolated break-even.",
+        "Queue erosion and adverse selection are the sibling's parametric approximations; settlement realignment is a linear bps fee, not an explicit T+1/T+2 model."
+      ],
+      "blockers": [],
+      "operations": [
+        "run_simulation",
+        "sensitivity_report"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-B8"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 20,
+      "project_dir": "uk-government-bond-analytics-engine",
+      "capability": "GiltAnalyticsAdapter",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "Gilt pricing, curve and duration risk",
+      "status": "fixture-verified",
+      "invoked": [
+        "gilt_analytics.config.load_config(configs/default.json)",
+        "gilt_analytics.service.GiltAnalyticsService.price_gilt",
+        "gilt_analytics.pricing.bond_pricer.value_gilt_from_yield / value_gilt_from_clean_price (explicit settlement)",
+        "gilt_analytics.service.GiltAnalyticsService.check_freshness",
+        "gilt_analytics.portfolio.analytics.evaluate_portfolio",
+        "gilt_analytics.portfolio.scenarios.run_curve_scenarios",
+        "gilt_analytics.validation.validate_gilt_spec (index-linked rejection)"
+      ],
+      "proof": "clean/dirty price, accrued interest and DV01 reconciliation",
+      "summary": {
+        "isin": "GB00SYN00104",
+        "settlement_date": "2026-05-18",
+        "clean_price": "99.210000",
+        "accrued_interest": "0.880435",
+        "dirty_price": "100.090435",
+        "clean_plus_accrued_minus_dirty": "0.000000",
+        "yield_to_maturity": 0.0459636389136559,
+        "modified_duration": 8.090616238409174,
+        "dv01_per_100": "0.080979",
+        "portfolio_dirty_value": "8971970.73",
+        "portfolio_dv01": "6892.17",
+        "sum_position_dv01": "6892.17",
+        "parallel_plus_25bp_pnl": "-168141.79",
+        "index_linked_rejection": "CAPABILITY_UNSUPPORTED",
+        "fixture_clock": "2026-05-15T16:30:00Z"
+      },
+      "output_sha256": "62f104dd8f17264a244898a6b4243f895ba9eb59bb7ce9d083aa732aa51cce3a",
+      "limitations": [
+        "conventional gilts only; index-linked gilts are rejected with CAPABILITY_UNSUPPORTED",
+        "gilt reference data, the GBP nominal curve and the London holiday calendar are the sibling's synthetic fixtures (clock 2026-05-15T16:30Z); only ISINs in that fixture ladder can be priced",
+        "conventions are the sibling's: Act/Act ICMA accrual, semi-annual compounding, T+1 London settlement, 7-business-day ex-dividend window (negative accrued inside it)",
+        "curve analytics (z-spread, curve price, shocks) use the fixture curve dated 2026-05-18 regardless of trade date",
+        "curve_shock is a full revaluation at constant z-spread, so it differs from yield DV01 x shift by convexity and curve-vs-yield basis",
+        "the sibling's 72h data-freshness guard runs against its own fixture clock, not the flagship clock"
+      ],
+      "blockers": [],
+      "operations": [
+        "price_gilt",
+        "portfolio_analytics",
+        "curve_shock",
+        "gilt_ladder"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-B5"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 21,
+      "project_dir": "gbp-foreign-exchange-trading-engine",
+      "capability": "FXResearchAdapter",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "GBP FX strategy and exposure research",
+      "status": "fixture-verified",
+      "invoked": [
+        "gbp_fx.config.load_config(configs/default_gbp_fx.json)",
+        "gbp_fx.analytics.walk_forward.default_cost_regimes",
+        "gbp_fx.data.store.FXQuoteStore.load_fixture_directory(fixtures/synth_gbp_fx)",
+        "gbp_fx.data.validation.validate_candles / validate_reference_rates",
+        "gbp_fx.execution.simulator.FXBacktestSimulator.run",
+        "gbp_fx.analytics.metrics.compute_performance_metrics",
+        "gbp_fx.analytics.walk_forward.run_walk_forward",
+        "gbp_fx.execution.brokers.LocalPaperFXBroker.submit_order",
+        "gbp_fx.rates.rate_to_gbp / invert_quote / derive_cross_quote"
+      ],
+      "proof": "native pair units, transaction costs and strategy replay",
+      "summary": {
+        "run_fingerprint": "5147214f5918495d92985ef3df1a05875e2610773841f00c7f2112a5be7373ff",
+        "dataset_hash": "0dfe768970bc6264b2291eb36ff666c682ffe56c018b337ef435b34242f8ed6a",
+        "fixture_clock_utc": "2024-12-31T20:00:00Z",
+        "window": {
+          "start_utc": "2023-01-02T00:00:00Z",
+          "end_utc": "2024-12-31T20:00:00Z",
+          "bars": 3132,
+          "bar_interval": "4H_UTC",
+          "timestamp_semantics": "bar_open_utc_iso8601_Z"
+        },
+        "pair_conventions": {
+          "GBP/USD": "USD per 1 GBP",
+          "EUR/GBP": "GBP per 1 EUR",
+          "GBP/JPY": "JPY per 1 GBP"
+        },
+        "units_currency": {
+          "GBP/USD": "GBP",
+          "EUR/GBP": "EUR",
+          "GBP/JPY": "GBP"
+        },
+        "performance": {
+          "total_return": 0.271624,
+          "cagr": 0.127787,
+          "annualized_vol": 0.08645,
+          "sharpe_ratio": 1.4282,
+          "sortino_ratio": 2.0986,
+          "max_drawdown": -0.064845,
+          "calmar_ratio": 1.9707,
+          "trade_count": 7077,
+          "win_rate": 0.4867,
+          "circuit_breaker_tripped": false
+        },
+        "pnl_gbp": {
+          "initial_cash": "100000.00",
+          "final_cash": "127456.04",
+          "final_equity": "127162.35",
+          "net_pnl": "27162.35",
+          "realized_pnl": "28601.60",
+          "rollover_pnl": "-1145.56",
+          "unrealized_pnl": "-293.69",
+          "cash_discrepancy": "0.00",
+          "reconciliation_ok": true
+        },
+        "costs_gbp": {
+          "spread_cost": "5190.21",
+          "slippage_cost": "1153.62",
+          "transaction_cost": "6343.83",
+          "financing_rollover_pnl": "-1145.56",
+          "rollover_events": 1395
+        },
+        "quote_direction_violations": 0,
+        "walk_forward": {
+          "train_start": "2023-01-02",
+          "train_end": "2023-09-13",
+          "test_start": "2023-09-13",
+          "test_end": "2024-12-31",
+          "stitched_oos_return": 0.202292,
+          "stitched_oos_sharpe": 1.656,
+          "total_oos_trades": 4673
+        },
+        "final_currency_exposure": [
+          {
+            "currency": "EUR",
+            "native_amount": "49000.00",
+            "gbp_equivalent": "42163.28"
+          },
+          {
+            "currency": "GBP",
+            "native_amount": "-23163.28",
+            "gbp_equivalent": "-23163.28"
+          },
+          {
+            "currency": "JPY",
+            "native_amount": "5476413.50",
+            "gbp_equivalent": "31000.00"
+          },
+          {
+            "currency": "USD",
+            "native_amount": "-65548.50",
+            "gbp_equivalent": "-50000.00"
+          }
+        ],
+        "conversion": {
+          "gbp_usd_rate": {
+            "bid": "1.31440",
+            "ask": "1.31451",
+            "mid": "1.314455",
+            "timestamp_utc": "2024-12-31T20:00:00Z"
+          },
+          "gbp_1000_to_usd_bid": "1314.40",
+          "gbp_1000_to_usd_mid": "1314.46",
+          "round_trip_back_to_gbp_bid": "999.92",
+          "eur_jpy_cross_mid": "152.295",
+          "eur_jpy_path": [
+            "EUR/GBP",
+            "GBP/JPY"
+          ],
+          "gbp_chf": "MISSING_FX"
+        },
+        "round_trip_100000_gbp_usd": {
+          "retail_base_loss_gbp": "11.41",
+          "retail_base_spread_cost_gbp": "8.36",
+          "retail_base_slippage_cost_gbp": "3.04",
+          "zero_cost_loss_gbp": "0.00",
+          "buy_price": "1.31453",
+          "sell_price": "1.31438",
+          "mid_price": "1.314455"
+        }
+      },
+      "output_sha256": "daf26a4de5790aaad11fd9b96a17f8d96d4754ab976f481bb92d396ec9de3632",
+      "limitations": [
+        "replays only the sibling's synthetic 4-hour fixture (GBP/USD, EUR/GBP, GBP/JPY, 2023-01-02T00:00Z to 2024-12-31T20:00Z, seed 42); flagship market snapshots cannot be replayed",
+        "strategies (trend_following, mean_reversion, hybrid_regime) use fixed configuration parameters; the walk-forward 'training' window is expanding history, nothing is fitted on it",
+        "sibling walk-forward always spans the whole fixture, so it is unavailable for a start/end sub-window",
+        "fills are at bar-open bid/ask with configured spread widening and slippage; no order book, market impact or latency; policy rates are static per run",
+        "fx_rate/convert know GBP, USD, EUR and JPY from the fixture (or whatever pairs the caller supplies); any other currency raises MissingFX",
+        "all money is quantised to 0.01 by the sibling (ROUND_HALF_EVEN), including JPY amounts",
+        "the sibling's OANDA practice transport and HTTP API are never constructed"
+      ],
+      "blockers": [],
+      "operations": [
+        "run_strategy",
+        "quote_round_trip",
+        "fx_rate",
+        "convert"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-B3",
+        "DEMO-B7"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 22,
+      "project_dir": "european-options-pricing-engine",
+      "capability": "OptionsAnalyticsAdapter",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "European option valuation and Greeks",
+      "status": "fixture-verified",
+      "invoked": [
+        "options_engine.config.load_config(configs/default.json)",
+        "options_engine.service.PricingService.price",
+        "options_engine.service.PricingService.implied_volatility",
+        "options_engine.service.PricingService.run_benchmarks(fixtures/quantlib_reference_benchmarks.json)"
+      ],
+      "proof": "model assumptions, implied vol and numerical reference checks",
+      "summary": {
+        "model": "BSM",
+        "hull_atm_call_price": 10.4505835722,
+        "hull_atm_call_reference": 10.4505835722,
+        "hull_atm_call_delta": 0.6368306512,
+        "parity_error": -0.0,
+        "parity_holds": true,
+        "implied_vol_round_trip_error": 0.0,
+        "round_trip_holds": true,
+        "sibling_benchmark_cases": 11,
+        "sibling_benchmarks_passed": true,
+        "negative_volatility_rejection": "VALIDATION_ERROR",
+        "tradable": false
+      },
+      "output_sha256": "cf88ac95baa6e12cba6b9d953ffb0c4379a28751ae99299b5e2493743ff7ee35",
+      "limitations": [
+        "European exercise only; American/Bermudan contracts are rejected with CAPABILITY_UNSUPPORTED",
+        "Black-Scholes-Merton with continuous dividend yield for EQUITY / EQUITY_INDEX underlyings, Black-76 for FUTURES; flat volatility, flat continuously-compounded rate, ACT/365F time to expiry",
+        "model prices are not tradable quotes; no bid/ask, no early exercise, no discrete dividends, no smile",
+        "expired contracts (valuation_time after expiry) are rejected rather than priced at intrinsic",
+        "implied volatility is solved inside the sibling's bracket (1e-6..5.0, widened to 15.0 if needed); a price outside European no-arbitrage bounds or a non-converging solve is a VALIDATION_ERROR",
+        "currencies limited to GBP, GBX, EUR and USD (sibling enum)",
+        "with a flagship instrument, underlying/multiplier/currency come from it (venue_ids['options'] = underlying); strike and option type are always explicit, and a date-only expiry is taken at 10:15 UTC",
+        "spot, rate, dividend yield and volatility are caller inputs; the sibling's option-chain fixture (clock 2026-06-15T10:00Z) is reference data only"
+      ],
+      "blockers": [],
+      "operations": [
+        "price_option",
+        "implied_vol",
+        "parity_check",
+        "fixture_chain"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-B5"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 23,
+      "project_dir": "london-metals-trading-simulator",
+      "capability": "MetalsSimulationAdapter",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "Metals forward and carry simulation",
+      "status": "fixture-verified",
+      "invoked": [
+        "lme_sim.contracts.ContractRegistry.from_json_file(fixtures/contracts.json)",
+        "lme_sim.calendar.PromptCalendar.from_json_file(fixtures/holidays.json)",
+        "lme_sim.calendar.PromptCalendar.validate_prompt_date",
+        "lme_sim.contracts.ContractSpec.tonnes_to_lots / lots_to_tonnes / notional_value",
+        "lme_sim.market.SyntheticMarketGenerator.generate_snapshot",
+        "lme_sim.market.ForwardCurve.mid_price_for_prompt",
+        "lme_sim.ledger.PortfolioLedger.record_fill",
+        "lme_sim.ledger.PortfolioLedger.accrue_carry",
+        "lme_sim.ledger.PortfolioLedger.calculate_initial_margin / summary"
+      ],
+      "proof": "prompt date, contract multiplier and margin accounting",
+      "summary": {
+        "contract": "CU_SYN",
+        "tonnes_per_lot": 25,
+        "cash_prompt_date": "2026-06-17",
+        "prompt_date": "2026-09-15",
+        "tenor_bucket": "3M",
+        "net_tonnes": "250",
+        "forward_mark": "9527.00",
+        "unrealised_pnl_usd": "31250.00",
+        "initial_margin_usd": "238175.00",
+        "carry_1d_usd": "-480.08",
+        "matched_spread_initial_margin_usd": "59146.88",
+        "cash_reconciled": true,
+        "holiday_prompt_rejection": "VALIDATION_ERROR",
+        "unsupported_metal_rejection": "CAPABILITY_UNSUPPORTED"
+      },
+      "output_sha256": "490f67229e8538603f9cb6c67586d07d7a122f097b3c667d716af3e319435a38",
+      "limitations": [
+        "synthetic LME-inspired contracts only (CU_SYN 25t, AL_SYN 25t, NI_SYN 6t per lot, USD per tonne); not exchange-certified; other metals and metal options are rejected with CAPABILITY_UNSUPPORTED",
+        "simplified prompt calendar: Cash T+2, daily to 3M, Wednesdays to 6M, third Wednesdays to 15M; the holiday fixture covers 2026-2027 only, so later prompt dates are checked against weekends only",
+        "forward curve is the sibling's deterministic generator: mid = cash x (1 + slope_bps/10000 x days_from_cash/30) snapped to tick; the cash price is the fixture reference unless a flagship cash price is supplied",
+        "margin is the sibling's flat model: 10% of notional on net outright lots, 75% credit on matched calendar spreads per metal (not LME Clear SPAN)",
+        "carry is financing at 5.25% ACT/365 on signed notional plus warehouse rent on long tonnage only",
+        "whole lots only; USD only (no GBP translation - use the ledger/FX adapters for that)"
+      ],
+      "blockers": [],
+      "operations": [
+        "contract_spec",
+        "validate_prompt",
+        "value_forward",
+        "margin_account"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-B6"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 24,
+      "project_dir": "global-multi-currency-portfolio-engine",
+      "capability": "PortfolioLedgerAdapter",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "GBP-base portfolio and double-entry accounting",
+      "status": "fixture-verified",
+      "invoked": [
+        "portfolio_engine.config.EngineConfig.from_json_file(configs/default.json)",
+        "portfolio_engine.engine.PortfolioEngine.apply_event(DepositEvent|TradeEvent|FeeEvent|FxConversionEvent)",
+        "portfolio_engine.engine.PortfolioEngine.project_as_of",
+        "portfolio_engine.engine.PortfolioEngine.value_portfolio",
+        "portfolio_engine.lots.LotAccountingBook.open_positions",
+        "portfolio_engine.ledger.DoubleEntryLedger.currency_totals",
+        "portfolio_engine.fx.FxRateGraph.get_rate",
+        "portfolio_engine.market_data.MarketPriceStore.get_price",
+        "portfolio_engine.reconciliation.run_daily_reconciliation",
+        "portfolio_engine.fixtures_loader.build_engine_from_fixtures(fixtures/)"
+      ],
+      "proof": "fills, cash, fees and FX valuation tie out",
+      "summary": {
+        "fill": "BUY 1000 AZN @ 10412 GBX, fee GBP 12.50",
+        "fill_postings": [
+          [
+            "ASSET:POSITION_COST:EQ-AZN-XLON:GBP",
+            "GBP",
+            "104120.00"
+          ],
+          [
+            "EXPENSE:FEE:GBP",
+            "GBP",
+            "12.50"
+          ],
+          [
+            "ASSET:CASH:GBP",
+            "GBP",
+            "-104132.50"
+          ]
+        ],
+        "gbp_cash_after": "9895867.50",
+        "azn_cost_basis": "104120.00",
+        "azn_market_value_base": "104120.00",
+        "aapl_market_value_native_usd": "130000.00",
+        "aapl_market_value_base_gbp": "104000.00",
+        "fees_base": "12.50",
+        "nav_base": "10103987.50",
+        "trial_balance": {
+          "GBP": "0.00",
+          "USD": "0.00"
+        },
+        "missing_fx_snapshot": {
+          "complete": false,
+          "nav_base": null,
+          "missing_inputs": [
+            "fx:USD/GBP"
+          ]
+        },
+        "reconciliation_passed": true,
+        "sibling_controls_passed": [
+          "double_entry_trial_balance",
+          "lot_to_ledger_cost_basis_tie_out",
+          "nav_change_attribution_bridge",
+          "deterministic_idempotent_replay",
+          "external_custodian_tie_out"
+        ],
+        "lot_policy": "FIFO",
+        "fee_treatment": "EXPENSED",
+        "sibling_fixture_replay": {
+          "events": 15,
+          "as_of": "2026-01-09T17:00:00+00:00",
+          "nav_base": "110030.59",
+          "reconciliation_passed": true,
+          "state_digest": "b22aad03f4c837b9b2be3f153ad698c8ee4ec03fcac498558679a8315f2e0bd1"
+        }
+      },
+      "output_sha256": "3825d767da50739bc172d49133b6ff86c996077fb08cc0a77370d1464ae91ace",
+      "limitations": [
+        "cash equities and ETFs only (quantity x price); gilts, options, metal forwards, CFDs and spread bets are rejected with CAPABILITY_UNSUPPORTED because the sibling ledger has no accrued-interest or margin accounts",
+        "FX fills are booked as sibling FX conversions through CLEARING:FX_BRIDGE:<CCY>; no FX position is carried",
+        "long-only FIFO lot book: a sell larger than the holding (short sale) is rejected",
+        "trade-date cash: fills settle to ASSET:CASH immediately because Fill carries no settlement date (the sibling's T+N payable/receivable accounts are not used)",
+        "trade fees are expensed to EXPENSE:FEE:<CCY>, never capitalised into cost (sibling default)",
+        "SELL fills need the prior journal (prior_entries) to derive FIFO cost consumed and realised P&L",
+        "money is quantised to currency minor units (2dp; JPY 0dp) with ROUND_HALF_EVEN; sub-minor-unit amounts are rejected",
+        "prices and FX older than 72h at the snapshot time are treated as missing (sibling staleness limit)",
+        "realised P&L and fees are translated to GBP at the snapshot spot rate, not the historical rate",
+        "nav_base is the sum of the snapshot's rounded GBP components, so it can differ by pennies from the sibling's own NAV (rounded once from unrounded translations); the difference is bounded and checked",
+        "dividends, withholding tax and stock splits exist in the sibling but are not exposed (no flagship contract)",
+        "instrument ids are upper-cased by the sibling and must not contain ':' (account-code delimiter)"
+      ],
+      "blockers": [],
+      "operations": [
+        "opening_entries",
+        "fill_to_journal",
+        "build_snapshot",
+        "convert",
+        "trial_balance",
+        "account_balances",
+        "reconcile"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-B1"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 25,
+      "project_dir": "fix-protocol-order-execution-gateway",
+      "capability": "FIXExecutionAdapter",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "FIX 4.4 session and execution simulation",
+      "status": "fixture-verified",
+      "invoked": [
+        "fix_gateway.gateway.OrderExecutionGateway.submit_order / cancel_order",
+        "fix_gateway.session.engine.FixSessionEngine (in-memory transport)",
+        "fix_gateway.counterparty.simulator.MockCounterparty.emit_execution_for_resting_order",
+        "fix_gateway.counterparty.simulator.MockCounterparty.resend_duplicate_execution_as_new_seq",
+        "fix_gateway.oms.state_machine.OmsStateMachine.apply_execution_report",
+        "fix_gateway.protocol.dictionary.DataDictionary.from_xml(configs/FIX44.xml)"
+      ],
+      "proof": "FIX 4.4 order lifecycle, resend/gap-fill and duplicate handling (simulated session)",
+      "summary": {
+        "lifecycle": {
+          "exec_types": [
+            "NEW",
+            "PARTIAL_FILL",
+            "FILL"
+          ],
+          "exec_ids": [
+            "CL-FIX-LIFE/EXEC-000001",
+            "CL-FIX-LIFE/EXEC-000002",
+            "CL-FIX-LIFE/EXEC-000003"
+          ],
+          "cumulative": [
+            "0",
+            "600",
+            "1500"
+          ],
+          "leaves": [
+            "1500",
+            "900",
+            "0"
+          ],
+          "last_prices_gbx": [
+            null,
+            "10410.000000",
+            "10420.000000"
+          ],
+          "average_price_gbx": "10416.000000",
+          "message_types": [
+            "A",
+            "A",
+            "D",
+            "8",
+            "8",
+            "8",
+            "5",
+            "5"
+          ],
+          "sequences_in_sync": true
+        },
+        "sequence_gap_recovery": {
+          "passed": true,
+          "dropped_acceptor_seqs": [
+            2,
+            3
+          ],
+          "metrics": {
+            "sequence_gaps_detected": 1,
+            "resend_requests_sent": 1,
+            "resend_requests_received": 1,
+            "app_messages_resent": 2,
+            "gap_fills_sent": 1,
+            "gap_fills_received": 1,
+            "poss_dup_ignored": 1,
+            "fault_injected_drops": 2,
+            "duplicate_exec_id_suppressed": 0
+          }
+        },
+        "duplicate_execution_handling": {
+          "passed": true,
+          "duplicate_exec_id": "EXEC-000003",
+          "duplicates_suppressed": 1
+        },
+        "notice": "Simulated FIX 4.4 session between two in-process sibling endpoints over an in-memory transport. It is not evidence of real exchange or broker connectivity."
+      },
+      "output_sha256": "e37687c52a1ece6bdc45f08762e33bd1418a5fa72a387838ab494a32b9742335",
+      "limitations": [
+        "Simulated FIX 4.4 session between two in-process sibling endpoints over an in-memory transport. It is not evidence of real exchange or broker connectivity.",
+        "in-memory transport between the sibling's own initiator and mock counterparty; no sockets, TLS or network",
+        "each call is a fresh session with empty stores: FIX ExecIDs restart at EXEC-000001, so normalised exec_id is '<client_order_id>/<ExecID>'",
+        "the sibling stamps tags 52/60/122 from the wall clock; they are masked in the message log and executed_at is the supplied clock plus 1 ms per report",
+        "fills are scripted by the caller (quantity, price); the mock venue has no order book or matching logic",
+        "the sibling's FIX messages carry no fee/commission tags: fee_amount is a caller-supplied pass-through or zero",
+        "LIMIT and MARKET day orders only; the sibling supports NewOrderSingle, OrderCancelRequest, ExecutionReport and OrderCancelReject (no cancel/replace)",
+        "prices are sent in major currency units (GBX converted to GBP) at six decimal places"
+      ],
+      "blockers": [],
+      "operations": [
+        "execute_order",
+        "cancel_order",
+        "sequence_gap_recovery",
+        "duplicate_execution_handling",
+        "reject_scenario",
+        "reconnect_scenario"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-B10"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 26,
+      "project_dir": "institutional-transaction-cost-analysis-platform",
+      "capability": "TCAAdapter",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "Execution quality and implementation shortfall",
+      "status": "fixture-verified",
+      "invoked": [
+        "tca_platform.application.service.TCAPipelineService.verify_golden_cases(fixtures/golden_cases.json)",
+        "tca_platform.adapters.json_loader.parse_normalized_dataset",
+        "tca_platform.domain.reconciliation.reconcile_orders_and_fills",
+        "tca_platform.domain.calculator.TCACalculator.evaluate_order"
+      ],
+      "proof": "arrival benchmark, explicit fees and signed cost attribution (implementation shortfall)",
+      "summary": {
+        "sibling_golden_cases": {
+          "checked_orders": 4,
+          "passed": true,
+          "total_is_bps": {
+            "GOLDEN-BUY-PARTIAL": "145.0000",
+            "GOLDEN-SELL-IMPROVE-EUR": "-23.0000",
+            "GOLDEN-GBX-PENCE": "25.0000",
+            "GOLDEN-FUTURE-QUOTE-BLOCKED": null
+          }
+        },
+        "config_fingerprint": "49efe7b5f9e30204",
+        "buy_1500_arrival_10400": {
+          "arrival_price_gbx": "10400",
+          "average_fill_price_gbx": "10416",
+          "implementation_shortfall_bps": "15.3846",
+          "shortfall_amount_gbp": "240.000000",
+          "fee_amount_gbp": "7.810000",
+          "total_cost_base_gbp": "247.810000",
+          "total_is_bps": "15.8853"
+        },
+        "sell_1500_arrival_10400": {
+          "arrival_price_gbx": "10400",
+          "average_fill_price_gbx": "10384",
+          "implementation_shortfall_bps": "15.3846",
+          "shortfall_amount_gbp": "240.000000",
+          "fee_amount_gbp": "7.810000",
+          "total_cost_base_gbp": "247.810000",
+          "total_is_bps": "15.8853"
+        }
+      },
+      "output_sha256": "f973ae142e5ca52ecebd5bbe4f19d48d628e9a7c1d6cc2661ffafb7127b05fb8",
+      "limitations": [
+        "decision time = arrival time: delay cost is zero by construction",
+        "only the arrival-mid benchmark is computed; interval VWAP/TWAP need a market tape the flagship does not supply",
+        "opportunity cost on unfilled quantity needs a supplied close price; without it total_cost_base is None",
+        "one supplied FX rate is applied at arrival and at every fill time (no intraday FX path)",
+        "unit multiplier only; instruments with multiplier != 1 are rejected",
+        "fill fees must be in the settlement currency (or its minor unit); they are booked as 'commission'",
+        "implementation_shortfall_bps is Perold execution cost on the ordered quantity (paper notional), attribution.arrival_slippage_bps is per executed share"
+      ],
+      "blockers": [],
+      "operations": [
+        "analyse"
+      ],
+      "scenarios": [
+        "DEMO-A"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 27,
+      "project_dir": "fca-algorithmic-trading-control-engine",
+      "capability": "PolicyGateAdapter",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "Deterministic pre-trade policy and reservations",
+      "status": "fixture-verified",
+      "invoked": [
+        "fca_control_engine.domain.governance.parse_policy_dict",
+        "fca_control_engine.domain.governance.load_policy(configs/policy_v1.json)",
+        "fca_control_engine.domain.state_machine.ControlStateMachine.evaluate_operational_gate",
+        "fca_control_engine.domain.controls.evaluate_stateless_checks",
+        "fca_control_engine.adapters.sqlite_risk_store.SQLiteRiskStore.atomic_check_and_reserve",
+        "fca_control_engine.adapters.sqlite_risk_store.SQLiteRiskStore.finalize_reservation"
+      ],
+      "proof": "price collar, atomic limit reservation and kill switch (deterministic pre-trade policy)",
+      "summary": {
+        "sibling_fixture_policy": {
+          "policy_version": "2026.01.0-v1",
+          "checksum_sha256": "a422b21336ee10e84c011062a43bd017ed7310630725680f2e0e8ce7a6c22705"
+        },
+        "policy_version": "sha256:466c30c2d61ea6e2f3e201896d6a8a7186b0652f0454ad1fb70ccacd7fe6865f",
+        "compliant": {
+          "rules": [
+            "FCA-REL-02/operational_state_gate",
+            "FCA-GOV-01/strategy_approval",
+            "FCA-PTC-01/order_economics",
+            "FCA-PTC-03/restricted_instrument",
+            "FCA-REL-01/market_data_freshness",
+            "FCA-PTC-01/max_order_quantity",
+            "FCA-PTC-01/max_order_notional",
+            "FCA-PTC-02/price_collar",
+            "FCA-PTC-04/message_rate_limit",
+            "FCA-PTC-05/aggregate_exposure_cap"
+          ],
+          "passed": true
+        },
+        "collar_breach": {
+          "reason_codes": [
+            "PRICE_COLLAR_BREACHED"
+          ],
+          "observed": "260.87 bps",
+          "limit": "150 bps"
+        },
+        "exposure_breach": {
+          "reason_codes": [
+            "STRATEGY_GROSS_CAP_EXCEEDED"
+          ]
+        },
+        "kill_switch": {
+          "reason_codes": [
+            "GLOBAL_KILL_SWITCH_ACTIVE"
+          ]
+        },
+        "reservation_boundary": {
+          "exactly_at_cap": true,
+          "one_penny_over_cap": [
+            "STRATEGY_GROSS_CAP_EXCEEDED"
+          ]
+        }
+      },
+      "output_sha256": "7d78bdf2e2a9e216f732d27775a27b0322fd6bd684a102be39dda8d96d0693f8",
+      "limitations": [
+        "limit orders only: the sibling controls need a limit price, MARKET orders raise CapabilityUnsupported",
+        "GBP only: non-GBP settlement currencies fail with CURRENCY_MISMATCH (the sibling has no FX)",
+        "gross notional caps only (book, firm and optional per-instrument); share/position limits are not modelled",
+        "unit multiplier only; instruments with multiplier != 1 are rejected",
+        "per-instrument caps reuse the sibling's exposure-cap check at instrument scope in a second in-memory store",
+        "sibling atomicity covers one SQLite store; cross-request atomicity is the flagship's conditional update",
+        "the sibling kill switch blocks new submissions only; it does not cancel working orders"
+      ],
+      "blockers": [],
+      "operations": [
+        "evaluate",
+        "reserve",
+        "release",
+        "open_limit_book",
+        "policy_version",
+        "describe_policy",
+        "reservation_semantics",
+        "kill_switch_semantics"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-B10",
+        "DEMO-B2",
+        "DEMO-C"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 28,
+      "project_dir": "hedge-fund-portfolio-risk-management-system",
+      "capability": "PortfolioRiskAdapter",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "Multi-asset risk and scenario calculation",
+      "status": "fixture-verified",
+      "invoked": [
+        "hedge_fund_risk.config.parse_config_dict(configs/default_risk_config.json)",
+        "hedge_fund_risk.snapshot.build_valuation_snapshot",
+        "hedge_fund_risk.exposure.compute_exposure_summary",
+        "hedge_fund_risk.engine.RiskEngine.run_from_payloads",
+        "hedge_fund_risk.stress.compute_liquidity_summary",
+        "hedge_fund_risk.stress.run_stress_scenarios",
+        "hedge_fund_risk.var_es.load_historical_returns(fixtures/historical_returns.csv)",
+        "hedge_fund_risk.stress.load_stress_scenarios(fixtures/stress_scenarios.json)"
+      ],
+      "proof": "concentration, VaR and stress calculation; missing-FX rejection",
+      "summary": {
+        "nav_base": "10000000.00",
+        "single_name_pct_nav": {
+          "EQ-AZN-XLON": 0.2,
+          "EQ-MSFT-XNAS": 0.08
+        },
+        "currency_net_pct_nav": {
+          "GBP": 0.9,
+          "USD": 0.1
+        },
+        "gross_base": "2800000.00",
+        "var_99_1d_base": "93524.00",
+        "var_method": "historical simulation",
+        "var_window": [
+          "2025-06-17",
+          "2026-06-15"
+        ],
+        "stress_eq_crash_15_pnl_base": "-636120.00",
+        "reference_shock_minus_10pct_azn_pnl_base": "-200000.00",
+        "missing_fx_rejection": "MISSING_FX",
+        "complete": true,
+        "factor_mapping": {
+          "EQ-AZN-XLON": "AZN.L",
+          "EQ-MSFT-XNAS": "MSFT.US"
+        }
+      },
+      "output_sha256": "61e9c1629b1e3417311edddd369dec85f4a99c068695aed1bfaca31ccc63dd36",
+      "limitations": [
+        "return history (260 daily GBP-basis returns, 2025-06-17..2026-06-15), factor betas, ADV/spreads and the six stress scenarios are the sibling's synthetic fixtures (clock 2026-06-15), not flagship market data",
+        "a position is covered only if instrument.venue_ids['risk_factor'] names a sibling factor with the same currency and asset class; the sibling has no proxy mechanism, so there is no automatic proxying",
+        "uncovered positions make the report incomplete: var_base is None and scenarios carry complete=False",
+        "non-GBP cash needs a sibling FX_<CCY>_GBP return series (USD and EUR only)",
+        "historical VaR is equally weighted with sqrt-time scaling for horizons over one day",
+        "options use the sibling's linear return proxy in VaR and a delta-gamma approximation in stress, with the sibling fixture delta/gamma/underlying unless sensitivities are supplied",
+        "GBP base currency only",
+        "sector and region come from the sibling fixture for the mapped factor; flagship instruments carry neither"
+      ],
+      "blockers": [],
+      "operations": [
+        "risk_report",
+        "stress",
+        "price_shock",
+        "risk_factors"
+      ],
+      "scenarios": [
+        "DEMO-A"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 29,
+      "project_dir": "multi-asset-smart-order-router",
+      "capability": "SmartRouterAdapter",
+      "language": "rust",
+      "transport": "subprocess-json",
+      "responsibility": "Eligible simulated venue ranking",
+      "status": "fixture-verified",
+      "invoked": [
+        "target/release/masor-cli demo --config configs/default_router.json --fixtures fixtures --json-out <temp>/report.json (via run_bounded)"
+      ],
+      "proof": "compare routes, reject unsupported venues, report chosen cost",
+      "summary": {
+        "fixture_as_of": "2026-11-28T00:00:00Z",
+        "fixture_sha256": "b710d87e46421cfefdd88e90bad94894f7ae70f410d2ffd04d296a87ab47e410",
+        "config_version": "1.0.0-offline-sim",
+        "azn_buy_10000": {
+          "smart_venues": {
+            "CHIX": "4500",
+            "TRQX": "1500",
+            "XLON": "4000"
+          },
+          "smart_avg_net_price_gbp": "115.007661",
+          "smart_fees_gbp": "51.609205",
+          "single_primary_avg_net_price_gbp": "115.088380",
+          "single_primary_fees_gbp": "63.795100"
+        },
+        "avg_implementation_shortfall_bps": {
+          "smart_net_price": "3.4099",
+          "naive_best_price": "9.8644",
+          "single_primary_venue": "9.4743"
+        },
+        "venues_in_reference": [
+          "BTEC",
+          "CHIX",
+          "CURX",
+          "EBSX",
+          "LMAX",
+          "TRQX",
+          "TRWB",
+          "XETR",
+          "XLON"
+        ]
+      },
+      "output_sha256": "4166a12e3618db599bbfe9682a7c637cd2a036d4ff253468f8d6d0c852d6c28b",
+      "limitations": [
+        "flagship quotes carry no depth: unless per-venue quotes/sizes are supplied, the same top-of-book is assumed on every candidate venue with displayed size equal to the order quantity",
+        "the supplied quote is treated as the router's current book (stamped 1 ms before the order); quote freshness is enforced by the policy gate, not here",
+        "venue fees, latency and capabilities are the sibling's synthetic reference data (fixtures/venues.json)",
+        "the CLI report does not expose the router's skip reasons; ineligibility reasons are classified by the adapter from the venue reference data after the router produced no fill",
+        "all-in cost = router gross + variable taker/clearing fees + ticket fee in the base currency; the router's latency penalty only influences its ranking",
+        "instruments are mapped to the router's four asset classes (UK_EQUITY, EU_EQUITY, GOVT_BOND, FX_SPOT); quantities and lot sizes must be whole numbers; currencies limited to GBP/GBX/EUR/USD",
+        "routing is simulated IOC liquidity taking against a synthetic book, not evidence of venue connectivity"
+      ],
+      "blockers": [],
+      "operations": [
+        "plan_route",
+        "venue_reference",
+        "replay_fixture_scenario"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-B8"
+      ],
+      "scenarios_passed": true
+    },
+    {
+      "project_number": 30,
+      "project_dir": "institutional-market-surveillance-engine",
+      "capability": "SurveillanceAdapter",
+      "language": "python",
+      "transport": "python-import",
+      "responsibility": "Order lifecycle review and case creation",
+      "status": "fixture-verified",
+      "invoked": [
+        "surveillance_engine.adapters.fixtures_loader.load_jsonl_events(fixtures/training_events.jsonl)",
+        "surveillance_engine.adapters.fixtures_loader.load_market_snapshots(fixtures/market_context.json)",
+        "surveillance_engine.application.engine.SurveillanceEngine.replay"
+      ],
+      "proof": "replay a synthetic indicator and produce a reviewable case",
+      "summary": {
+        "scenario_id": "TRN-S07-ANOM-LAY",
+        "expected_indicator": "IND-LAY-03",
+        "fixture_clock": "2026-03-10T09:16:01.000000Z",
+        "fixtures": {
+          "fixtures/training_events.jsonl": "f0e2b26b3ef51dd7d356c2bd32315a01b12ce198c8d8a6c699ad579e6a6a078d",
+          "fixtures/market_context.json": "9452b160ad2250c508bc25163c4e03db1dcd780c7edc1b84f370ed630e058ad8",
+          "fixtures/ground_truth.json": "3b0b944038eab850e1a4cd44619c877f5d9ebf947c86a4e3ba0ff8d1944b0198"
+        },
+        "events_replayed": 12,
+        "ingestion_stats": {
+          "raw_events_received": 12,
+          "canonical_events_accepted": 12,
+          "duplicates_dropped": 0,
+          "out_of_order_reordered": 0,
+          "malformed_events_rejected": 0,
+          "missing_identifier_events": 0,
+          "pii_violations_rejected": 0
+        },
+        "case": {
+          "case_id": "CASE-BFE56F4649BC",
+          "rule_id": "IND-LAY-03",
+          "rule_version": "1.0.0",
+          "indicator": "LAYERING_LIKE_PATTERN",
+          "status": "OPEN",
+          "severity": "HIGH",
+          "score": "85.50",
+          "event_refs": 12,
+          "evidence_hash": "b25ef377829a18c7e52414bbd6a724dd943471cbd1503ab8c3a74fd8462be667",
+          "disclaimer": "Review flag only; not a finding of unlawful conduct."
+        }
+      },
+      "output_sha256": "6b3345dae0d85069bef1dc6a26e899438799d718bb0846990d450272ce5894b3",
+      "limitations": [
+        "three sibling indicators only: IND-UCR-01, IND-PST-02, IND-LAY-03 (order-flow patterns, no cross-market or news logic)",
+        "detection is batch replay over the supplied events; the flagship owns case storage and review workflow",
+        "without market_context the sibling lowers confidence (market_context_missing) and cannot apply its volatility/auction benign-context suppression",
+        "prices are converted to major currency units and quantised to 0.0001 by the sibling",
+        "fill events need an exec_id so the sibling's semantic de-duplication cannot merge distinct fills",
+        "cases are review flags only; the sibling never classifies an alert as proven misconduct"
+      ],
+      "blockers": [],
+      "operations": [
+        "analyse_events",
+        "ingestion_report",
+        "replay_reference_scenario",
+        "describe_indicators"
+      ],
+      "scenarios": [
+        "DEMO-A",
+        "DEMO-B9"
+      ],
+      "scenarios_passed": true
+    }
+  ],
+  "summary": {
+    "projects": 30,
+    "fixture_verified_by_self_check": 30,
+    "exercised_by_a_passing_scenario": 30,
+    "blocked": [],
+    "demo_verified": 0,
+    "scenario_report_present": true
+  },
+  "status_meaning": {
+    "fixture-verified": "the adapter invoked real sibling code on synthetic fixtures and its required proof held; this never means broker, venue or data-vendor connectivity was verified",
+    "demo-verified": "not used: no authorised demo connectivity test has been performed"
+  }
+}

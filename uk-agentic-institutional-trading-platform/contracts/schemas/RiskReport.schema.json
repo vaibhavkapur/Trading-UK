@@ -1,0 +1,103 @@
+{
+  "$id": "https://trading-uk.example/contracts/1.0.0/RiskReport.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "complete": {
+      "title": "Complete",
+      "type": "boolean"
+    },
+    "concentration": {
+      "additionalProperties": true,
+      "title": "Concentration",
+      "type": "object"
+    },
+    "confidence": {
+      "title": "Confidence",
+      "type": "number"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "exposures": {
+      "additionalProperties": true,
+      "title": "Exposures",
+      "type": "object"
+    },
+    "horizon_days": {
+      "title": "Horizon Days",
+      "type": "integer"
+    },
+    "missing_inputs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Inputs",
+      "type": "array"
+    },
+    "model": {
+      "title": "Model",
+      "type": "string"
+    },
+    "model_version": {
+      "title": "Model Version",
+      "type": "string"
+    },
+    "portfolio_snapshot_id": {
+      "title": "Portfolio Snapshot Id",
+      "type": "string"
+    },
+    "report_id": {
+      "title": "Report Id",
+      "type": "string"
+    },
+    "scenarios": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Scenarios",
+      "type": "array"
+    },
+    "var_base": {
+      "anyOf": [
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Var Base"
+    }
+  },
+  "required": [
+    "report_id",
+    "portfolio_snapshot_id",
+    "model",
+    "model_version",
+    "horizon_days",
+    "confidence",
+    "exposures",
+    "var_base",
+    "scenarios",
+    "concentration",
+    "assumptions",
+    "missing_inputs",
+    "complete",
+    "created_at"
+  ],
+  "title": "RiskReport",
+  "type": "object",
+  "x-schema-version": "1.0.0"
+}

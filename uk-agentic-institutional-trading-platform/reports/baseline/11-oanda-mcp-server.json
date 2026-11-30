@@ -1,0 +1,91 @@
+{
+  "project_number": 11,
+  "project_dir": "oanda-mcp-server",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "typescript",
+  "package": "oanda-mcp-server",
+  "entry_points": [
+    "dist/src/index.js (built stdio MCP entry point used by the adapter: `node dist/src/index.js`)",
+    "npm start = tsx src/index.ts",
+    "package.json \"main\": dist/src/index.js; the module only starts the server when it is the process entry point"
+  ],
+  "licence": "none declared (package.json is \"private\": true with no license field; no LICENSE file in the project or repository root)",
+  "test_command": "npm test",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 1.53,
+    "notes": "vitest run: 4 test files, 21 tests passed; vitest-reported duration 575 ms, 1.53 s wall. Node v20.20.2 (/opt/homebrew/bin/node), darwin/arm64, existing node_modules/ and dist/ (no npm install or build was run). Output captured to a scratch directory."
+  },
+  "demo_command": "npm run demo",
+  "demo_result": {
+    "exit_code": 0,
+    "duration_seconds": 0.56,
+    "notes": "stdout captured to a scratch directory; the demo writes no files (in-memory audit). Fixture mode, account 101-004-0000000-001 (GBP), config 1.0.0: balance GBP 25,000.00, unrealised P&L GBP 72.19, NAV GBP 25,072.19, gross position notional GBP 23,993.17, margin used GBP 798.99 (3.19%), reconciled true; GBP 7,500 order rejected by the GBP 5,000 single-order cap (RISK_LIMIT_EXCEEDED); proposal BUY 2500 GBP_USD @ 1.27420, notional GBP 2,500.00, margin GBP 83.25, stop risk GBP 9.82 (50.0 pips); model approval forbidden; ambiguous timeout reconciled as already filled (tx 1006) with a single submit call; transaction-stream gap [1008, 1009] recovered by snapshot refresh; 10 audit events. Matches the README apart from random ids."
+  },
+  "interface": "mcp-stdio",
+  "public_api_used": [
+    "MCP initialize + tools/list over stdio (protocol 2024-11-05)",
+    "tools/call get_prices {instruments[], useCache: false}",
+    "tools/call get_exposure {includePositionBreakdown: true}",
+    "tools/call calculate_risk {instrument, side, units, entryPrice?, stopLossPrice?}",
+    "tools/call list_instruments {type?, currencyFilter?}",
+    "tools/call get_transactions {sinceTransactionID?, limit?}",
+    "env OANDA_MCP_CONFIG=<generated copy of configs/practice.example.json with mode=fixture, environment=practice, absolute fixtureDir>"
+  ],
+  "mcp_tools": {
+    "advertised": [
+      "calculate_risk",
+      "create_practice_proposal",
+      "get_exposure",
+      "get_prices",
+      "get_transactions",
+      "list_instruments",
+      "reconcile_account",
+      "submit_practice_proposal"
+    ],
+    "read_only_allowlist": [
+      "calculate_risk",
+      "get_exposure",
+      "get_prices",
+      "get_transactions",
+      "list_instruments"
+    ],
+    "excluded": {
+      "create_practice_proposal": "stores an expiring practice order proposal",
+      "submit_practice_proposal": "submits a practice order for an approved proposal",
+      "reconcile_account": "forces a full ledger/position reconciliation that rewrites server reconciliation state (excluded on the when-in-doubt rule)"
+    }
+  },
+  "fixtures": [
+    "configs/practice.example.json",
+    "fixtures/account.json",
+    "fixtures/instruments.json",
+    "fixtures/prices.json",
+    "fixtures/transactions.json"
+  ],
+  "numerical_assumptions": [
+    "fixture quotes are timestamped 2026-11-26T10:29:58.000Z (prices asOf and account snapshot asOf 2026-11-26T10:30:00.000Z); transactions 2026-11-24..2026-11-26",
+    "exact BigInt decimals: valuation and P&L HALF_EVEN 2dp, margin and risk CEIL 2dp, pip distances HALF_UP 1dp; mid = (bid + ask) / 2 at displayPrecision + 1",
+    "pip size = 10^pipLocation (-4 for most pairs, -2 for JPY pairs and XAU_USD); spread in pips = (ask - bid) / pip size",
+    "BUY enters at the ask and SELL at the bid; long positions are marked at the bid and shorts at the ask",
+    "margin = notional in GBP x the instrument's flat marginRate (0.0333 for the majors, 0.0500 for USD_CHF, AUD_USD, XAU_USD)",
+    "conversion to GBP: identity, direct, inverse or USD triangulation using mid rates (e.g. USD->GBP 0.78486775 = 1 / GBP_USD mid 1.27410)",
+    "quote staleness (quoteMaxAgeMs 30,000) and FX market hours (closed Fri 22:00 UTC - Sun 22:00 UTC) are evaluated against the server wall clock"
+  ],
+  "units_and_identifiers": "Instruments use OANDA names BASE_QUOTE (GBP_USD, EUR_GBP, EUR_USD, USD_JPY, GBP_JPY, USD_CHF, AUD_USD, XAU_USD); the adapter takes them from instrument.venue_ids['OANDA'] (flagship GBP/USD -> GBP_USD, EUR/GBP -> EUR_GBP). Units are signed decimal strings in the base currency (BUY positive, SELL negative; whole units for currency pairs). Prices are decimal strings at the instrument displayPrecision. Account currency GBP; every *AccountCcy field is GBP.",
+  "conflicts_and_gaps": [
+    "The server computes quote age, the stale flag and the market-hours status from its wall clock, so against 2026-11-26 fixtures every quote is reported stale (and the market closed at weekends). The adapter removes those fields and restates the quote age against the supplied clock in payload.point_in_time (82,802 s at the flagship scenario clock): the evidence is research-only, not an executable quote.",
+    "Fixture quotes (2026-11-26T10:29:58Z) precede the flagship golden scenario clock (2026-11-27T09:30:00Z), so the evidence is point-in-time valid but about 23 hours old.",
+    "calculate_risk requires signed units (SELL with positive units -> INVALID_UNIT_SIGN, mapped to ValidationFailure) and rejects fractional units for currency pairs.",
+    "reconcile_account carries no write marker but rewrites the server's reconciliation state; it is not needed for research and is excluded.",
+    "get_transactions updates the server's in-memory last-seen transaction id (gap detection); it is allowlisted as a read because the state lives only in the per-call server process.",
+    "The built entry point's default config path resolves under dist/ (dist/configs/practice.example.json does not exist), so OANDA_MCP_CONFIG is required when running from the build.",
+    "Margin uses a flat per-instrument rate (documented sibling simplification); no financing or tiered margin.",
+    "Flagship universe coverage: GBP/USD and EUR/GBP are both present, plus five further pairs and gold."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

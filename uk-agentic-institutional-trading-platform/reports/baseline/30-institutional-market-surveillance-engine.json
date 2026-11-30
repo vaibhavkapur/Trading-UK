@@ -1,0 +1,62 @@
+{
+  "project_number": 30,
+  "project_dir": "institutional-market-surveillance-engine",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "surveillance_engine",
+  "entry_points": [
+    "surveillance-engine = surveillance_engine.cli:main (subcommands: demo | evaluate | generate-fixtures | replay)"
+  ],
+  "licence": "none declared (no LICENSE file, no licence field in pyproject.toml; fixtures/market_context.json states '100% synthetic market reference snapshots')",
+  "test_command": "./scripts/run_tests.sh",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 0.24,
+    "notes": "python3 -m unittest discover: 'Ran 19 tests in 0.139s, OK' (wall clock 0.24 s). Run with python3 = flagship .venv (CPython 3.9.6) first on PATH; the script sets PYTHONPATH=<project>/src itself. git status of Trading-UK stayed empty after the run."
+  },
+  "demo_command": "./scripts/run_demo.sh --output-dir <temp dir>",
+  "demo_result": {
+    "exit_code": 0,
+    "duration_seconds": 0.12,
+    "notes": "Documented command is ./scripts/run_demo.sh, whose default output directory <project>/artifacts/demo holds TRACKED files; --output-dir was therefore pointed at a temp directory. Demo replay: 138 raw events, 136 accepted, 2 duplicates dropped, 41 reordered; 3 alerts (IND-LAY-03, IND-PST-02, IND-UCR-01), 9 duplicate findings suppressed, 4 benign high-cancel suppressions; reviewer queue with 3 HIGH cases; held-out evaluation over 9 scenarios precision 1.0000 / recall 1.0000 / FPR 0.0000; failure drill 10 raw -> 4 accepted, 4 malformed rejected (1 PII), 2 duplicates dropped."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "surveillance_engine.application.engine.SurveillanceEngine(config).replay(raw_events, market_snapshots, dataset_name, correlation_id) -> ReplayResult  (no repository, no audit sink)",
+    "surveillance_engine.adapters.fixtures_loader.load_json_file / load_jsonl_events / load_market_snapshots",
+    "surveillance_engine.domain.models.MarketSnapshot, IndicatorType, CaseStatus, INDICATOR_DISCLAIMER, to_decimal"
+  ],
+  "fixtures": [
+    "configs/surveillance_config_v1.json",
+    "fixtures/training_events.jsonl",
+    "fixtures/heldout_events.jsonl",
+    "fixtures/market_context.json",
+    "fixtures/ground_truth.json",
+    "fixtures/failure_recovery_events.jsonl (sibling demo only)"
+  ],
+  "numerical_assumptions": [
+    "Prices quantised to 0.0001, quantities to 0.0001, notional to 0.01, scores to 0.01 (ROUND_HALF_EVEN); prices must be major currency units (GBX events are rejected by the sibling)",
+    "Deterministic ordering by (event_ts_utc, venue_seq, event_id); de-duplication by event_id and by a semantic key (venue, order, type, venue_seq, timestamp, side, quantity, price, execution_id)",
+    "IND-PST-02 self-trading: opposite-side fills within 2500 ms with an explicit link or equal price and a shared identity field; score 52 + 15 (explicit link) + 7 per matched field + 10 (notional >= 10,000) or 5 (>= 5,000), capped at 96; minimum notional 1,000.00 GBP",
+    "IND-UCR-01 cancellation ratio: 60 s window, >= 8 orders, cancel ratio >= 0.85; IND-LAY-03 layering: 45 s window, >= 4 layered orders over >= 3 price levels with an opposite-side fill",
+    "Severity bands LOW 35 / MEDIUM 60 / HIGH 80; confidence penalties 0.25 (missing identifiers) and 0.15 (missing or stale market context, 5 s)",
+    "Alert id = SHA-256 prefix of (config version, dedupe key, window start, order ids); case id = 'CASE-' + that hash; case created_ts = window end (no wall clock)",
+    "Fixture clock: training scenarios on 2026-03-10 (TRN-S07-ANOM-LAY starts 2026-03-10T09:16:01Z)"
+  ],
+  "units_and_identifiers": "Instruments are upper-cased strings (training fixture: AZN.L, BARC.L, BP.L, HSBA.L, SHEL.L, ULVR.L; held-out: AAL.L, BATS.L, DGE.L, GSK.L, LLOY.L, NG.L, PRU.L, RIO.L, VOD.L), venue XLON-SIM, currency GBP major units. Entities are account_id / trader_id / beneficial_owner_id / desk_id / algo_id. The adapter passes the flagship instrument_id as the instrument string and converts GBX prices to GBP, so it needs no instrument.venue_ids key.",
+  "conflicts_and_gaps": [
+    "Flagship events must carry an explicit quote_unit; GBX is converted to GBP before ingestion because the sibling rejects minor units.",
+    "The sibling's semantic de-duplication could merge two distinct fills with identical economics and timestamp; the adapter requires exec_id on fill events.",
+    "MarketSnapshot needs volatility_bps, which the flagship Quote does not carry; market context is an optional separate input and, when absent, the sibling lowers confidence (market_context_missing) and cannot apply its benign-context suppression.",
+    "Sibling case statuses are OPEN / IN_REVIEW / CLOSED with dispositions; the flagship owns review workflow, so the adapter only returns OPEN cases and does not use the sibling repository or record_disposition.",
+    "The sibling disclaimer is longer than the flagship model's; the model default is kept on SurveillanceCase.disclaimer and the sibling text is carried in summary.sibling_disclaimer.",
+    "evidence_hash is the flagship canonical hash of the evidence bundle (sibling evidence timeline, market context timeline and the sibling's own evidence digest).",
+    "Three order-flow indicators only; no cross-venue, cross-product or news-based logic.",
+    "The sibling demo's default output directory contains tracked files (artifacts/demo); it must always be run with --output-dir."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

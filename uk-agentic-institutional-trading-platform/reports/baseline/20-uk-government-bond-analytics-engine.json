@@ -1,0 +1,69 @@
+{
+  "project_number": 20,
+  "project_dir": "uk-government-bond-analytics-engine",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "gilt_analytics",
+  "entry_points": [
+    "gilt-analytics = gilt_analytics.cli:main"
+  ],
+  "licence": "MIT (pyproject.toml); fixtures CC0-1.0 synthetic",
+  "test_command": "./scripts/run_tests.sh",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 2.16,
+    "notes": "run with PATH=<flagship>/.venv/bin:$PATH (python 3.9, pytest), PYTHONDONTWRITEBYTECODE=1, PYTEST_ADDOPTS='-p no:cacheprovider'; stdout/stderr captured to a temp directory; pytest reported 26 passed in 1.36s"
+  },
+  "demo_command": "./scripts/run_demo.sh",
+  "demo_result": {
+    "exit_code": 0,
+    "notes": "Prints the 3-gilt GBP 9.0m ladder dashboard (dirty GBP 8,971,970.73, DV01 GBP 6,892.17), 9 curve scenarios (parallel +25bp P&L GBP -168,141.79), 8-instrument bootstrap, 5/5 offline reference benchmarks PASS (live QuantLib not installed, so only the reference-fixture comparison ran) and the expected index-linked rejection for GB00SYNIL019. Measured runtime 61.27 ms; writes no files."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "gilt_analytics.config.load_config(path)",
+    "gilt_analytics.service.GiltAnalyticsService(config).price_gilt(isin, trade_date, clean_price, ytm, correlation_id)",
+    "gilt_analytics.service.GiltAnalyticsService.check_freshness()",
+    "gilt_analytics.service.GiltAnalyticsService.list_gilts(include_unsupported=True)",
+    "gilt_analytics.portfolio.analytics.evaluate_portfolio(portfolio_id, trade_date, positions, gilts_by_isin, curve, calendar, config)",
+    "gilt_analytics.portfolio.scenarios.run_curve_scenarios(summary, gilts_by_isin, base_curve, calendar, config, scenarios=[ScenarioSpec(parallel_bps=...)])",
+    "gilt_analytics.pricing.bond_pricer.value_gilt_from_yield / value_gilt_from_clean_price(gilt, trade_date, ..., calendar, settlement_date, tolerances, rounding) (explicit settlement date)",
+    "gilt_analytics.validation.validate_gilt_spec(gilt, controls)",
+    "gilt_analytics.curve.yield_curve.GBPYieldCurve.price_gilt / solve_z_spread_bps",
+    "gilt_analytics.models.PortfolioPosition / GiltSpec (dataclasses.replace for a supplied clean price)"
+  ],
+  "fixtures": [
+    "configs/default.json",
+    "fixtures/dmo_gilts_synthetic.json",
+    "fixtures/boe_nominal_curve_synthetic.json",
+    "fixtures/portfolio_positions.json",
+    "fixtures/uk_bank_holidays.json",
+    "fixtures/quantlib_reference_benchmarks.json"
+  ],
+  "numerical_assumptions": [
+    "Act/Act ICMA accrual on unadjusted coupon dates, semi-annual compounding",
+    "T+1 London settlement on the fixture holiday calendar (2024-2030)",
+    "7-business-day ex-dividend window; accrued interest is negative inside it",
+    "prices per 100 nominal rounded to 6dp, money to 2dp, ROUND_HALF_UP",
+    "DV01 per 100 = modified duration x dirty price x 1e-4 (analytic; finite-difference cross-check tolerance 5e-4 relative)",
+    "curve shocks: full revaluation off the shifted BoE-style zero curve (cubic spline on zeros) at constant z-spread",
+    "final-period yield uses semi-annual compounding (QuantLib parity), not the DMO simple-interest rule",
+    "reference fixture tolerance: 1e-5 on price, 1e-7 on yield"
+  ],
+  "units_and_identifiers": "Gilts are identified by ISIN (synthetic GB00SYN00021/00054/00070/00104/00203/00302; index-linked GB00SYNIL019). Prices are GBP per 100 nominal, positions are GBP nominal, yields are decimal fractions, DV01 is GBP per 1bp. The adapter reads instrument.venue_ids['gilts'], which may hold the ISIN or the ladder alias <PREFIX>_<coupon %>_<maturity year> (e.g. UKT_4.5_2036 -> GB00SYN00104).",
+  "conflicts_and_gaps": [
+    "Gilt reference data, curve and calendar exist only as sibling fixtures dated 2026-05-15 (curve valuation date 2026-05-18); the flagship clock is 2026-11-27. Pricing from a supplied clean price or yield works for any trade date, but z-spread / curve prices / curve shocks always use the fixture curve.",
+    "The sibling's 72h freshness guard is evaluated against its own fixture timestamp, so it never fires for the flagship clock.",
+    "Only ISINs present in the fixture can be priced; there is no API to register a new gilt.",
+    "GiltAnalyticsService.price_gilt only takes a trade date (T+1 settlement); for an explicit settlement date the adapter calls the same lower-level sibling functions the service uses. One reference-fixture case settles on a Saturday, so explicit dates are used as given.",
+    "Flagship gilt instruments carry an alias (UKT_4.125_2028) rather than an ISIN; the adapter resolves it against the fixture ladder by coupon and maturity year.",
+    "GiltAnalyticsService stamps audit envelopes with uuid4/now; the adapter ignores the envelope so results stay deterministic.",
+    "QuantLib is not installed, so the sibling's live QuantLib cross-check is skipped; only its stored reference fixture is compared.",
+    "Portfolio limit breaches (DV01 25k, 25bp loss 650k, 60% single-gilt weight) are sibling demo limits, reported but not enforced by the adapter."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

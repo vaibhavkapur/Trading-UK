@@ -1,0 +1,18 @@
+{
+  "name": "quote-missing-unit",
+  "contract": "Quote",
+  "layer": "schema",
+  "reason": "quote_unit is required; units are never inferred from the symbol",
+  "document": {
+    "instrument_id": "EQ.AZN.XLON",
+    "bid": "10410",
+    "ask": "10414",
+    "last": "10412",
+    "source_time": "2026-11-27T09:30:00Z",
+    "received_time": "2026-11-27T09:30:00Z",
+    "as_of": "2026-11-27T09:30:00Z",
+    "quality": "OK",
+    "source_id": "contract-example",
+    "executable": true
+  }
+}

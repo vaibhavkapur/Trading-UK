@@ -1,0 +1,63 @@
+{
+  "project_number": 4,
+  "project_dir": "saxo-multi-asset-trading-engine",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "saxo_engine",
+  "entry_points": [
+    "saxo-engine = saxo_engine.cli:main"
+  ],
+  "licence": "none declared",
+  "test_command": "./scripts/run_tests.sh",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 0.23,
+    "runner": "unittest",
+    "environment": "system /usr/bin/python3 (Python 3.9.6); pytest not installed there, so the scripts used their unittest path"
+  },
+  "demo_command": "./scripts/run_demo.sh --output-dir <scratch>/saxo-demo",
+  "demo_result": {
+    "exit_code": 0,
+    "duration_seconds": 0.14,
+    "notes": "The README command writes to artifacts/demo, which is tracked in git, so the demo was run with --output-dir pointing at a scratch directory. Stock/FxSpot/Etf orders, stream reset + reconnect (resets=1, reconnects=1), reconciliation CLEAN for both active accounts, guardrail rejections, ambiguous timeout resolved."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "saxo_engine.engine.SaxoTradingEngine(config=, clock=)",
+    "saxo_engine.config.EngineConfig.from_file",
+    "saxo_engine.application.reference_data.ReferenceDataService.discover_client_and_accounts / discover_instruments",
+    "saxo_engine.application.streaming.StreamingSubscriptionManager.connect / subscribe / process_frames / get_book / trace",
+    "saxo_engine.application.oms.OrderManagementSystem.submit_order / list_fills / reconcile_account",
+    "saxo_engine.domain.models.InstrumentKey / OrderIntent / OrderStatus / AssetType",
+    "saxo_engine.domain.money.ManualClock"
+  ],
+  "fixtures": [
+    "fixtures/instruments.json",
+    "fixtures/market_snapshots.json",
+    "fixtures/accounts.json and fixtures/stream_replay.json (schema reference for the generated temp fixture directory)",
+    "configs/sim_config.json"
+  ],
+  "numerical_assumptions": [
+    "LSE instruments priced in GBP (not GBX); money quantised to 0.01",
+    "commission 0.05% of GBP notional, minimum GBP 3.00, equities/ETFs; FX spot commission 0",
+    "FX spot margin 5% of GBP notional",
+    "fills at best ask (buy) / best bid (sell); limits fill only when marketable",
+    "risk controls: GBP 250,000 per order, GBP 500,000 per position",
+    "stream deltas must be strictly sequential; a gap triggers snapshot resync; reconnect backoff 0.25 s doubling to 5 s"
+  ],
+  "units_and_identifiers": "Instruments keyed by (Uic, AssetType), canonical id '<Uic>:<AssetType>'; Stock/Etf in GBP per share, FxSpot as quote currency per base unit with amounts in base units; order side Buy/Sell; statuses WORKING/FILLED/...",
+  "conflicts_and_gaps": [
+    "Sibling quotes LSE shares in GBP while the flagship quotes GBX: the adapter converts prices and tick sizes both ways.",
+    "The SIM mock loads all state from a fixtures directory: the adapter writes a temporary fixture set per call.",
+    "No partial fills (FILLED or WORKING only), so the golden-path partial-fill schedule is unsupported on this broker.",
+    "No stamp duty in the sibling Saxo model, whereas the unified gateway's Saxo fixture broker charges 0.08% + SDRT - the two siblings disagree on Saxo fees.",
+    "Commission is always GBP; fine for GBP-settled instruments only.",
+    "FX needs a GBP conversion rate for the quote currency; the adapter derives it from the pair itself and rejects pairs without GBP.",
+    "Order books are multi-level; replay_stream models a one-level book by deleting earlier price levels in every delta."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

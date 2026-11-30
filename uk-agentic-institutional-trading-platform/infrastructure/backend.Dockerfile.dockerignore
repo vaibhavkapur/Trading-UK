@@ -1,0 +1,12 @@
+# Applies to the Trading-UK build context when building backend.Dockerfile.
+.git
+**/node_modules
+**/target
+**/dist
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.venv*
+**/artifacts
+**/reports
+uk-agentic-institutional-trading-platform

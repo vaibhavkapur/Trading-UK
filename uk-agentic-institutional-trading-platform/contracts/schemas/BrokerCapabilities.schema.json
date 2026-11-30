@@ -1,0 +1,122 @@
+{
+  "$defs": {
+    "AssetClass": {
+      "enum": [
+        "EQUITY",
+        "ETF",
+        "GILT",
+        "FX",
+        "OPTION",
+        "METAL_FORWARD",
+        "CFD",
+        "SPREAD_BET",
+        "CASH"
+      ],
+      "title": "AssetClass",
+      "type": "string"
+    },
+    "IntegrationStatus": {
+      "enum": [
+        "planned",
+        "fixture-verified",
+        "demo-verified",
+        "blocked",
+        "unsupported"
+      ],
+      "title": "IntegrationStatus",
+      "type": "string"
+    },
+    "Mode": {
+      "enum": [
+        "OFFLINE_SIMULATION"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "OrderType": {
+      "enum": [
+        "MARKET",
+        "LIMIT"
+      ],
+      "title": "OrderType",
+      "type": "string"
+    }
+  },
+  "$id": "https://trading-uk.example/contracts/1.0.0/BrokerCapabilities.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "account_alias": {
+      "title": "Account Alias",
+      "type": "string"
+    },
+    "asset_classes": {
+      "items": {
+        "$ref": "#/$defs/AssetClass"
+      },
+      "title": "Asset Classes",
+      "type": "array"
+    },
+    "broker_id": {
+      "title": "Broker Id",
+      "type": "string"
+    },
+    "constraints": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Constraints",
+      "type": "object"
+    },
+    "mode": {
+      "$ref": "#/$defs/Mode",
+      "default": "OFFLINE_SIMULATION"
+    },
+    "order_types": {
+      "items": {
+        "$ref": "#/$defs/OrderType"
+      },
+      "title": "Order Types",
+      "type": "array"
+    },
+    "supports_partial_fills": {
+      "default": true,
+      "title": "Supports Partial Fills",
+      "type": "boolean"
+    },
+    "supports_streaming": {
+      "default": false,
+      "title": "Supports Streaming",
+      "type": "boolean"
+    },
+    "unsupported": {
+      "description": "explicitly unsupported capabilities",
+      "items": {
+        "type": "string"
+      },
+      "title": "Unsupported",
+      "type": "array"
+    },
+    "venues": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Venues",
+      "type": "array"
+    },
+    "verification_status": {
+      "$ref": "#/$defs/IntegrationStatus",
+      "default": "fixture-verified"
+    }
+  },
+  "required": [
+    "broker_id",
+    "account_alias",
+    "asset_classes",
+    "venues",
+    "order_types"
+  ],
+  "title": "BrokerCapabilities",
+  "type": "object",
+  "x-schema-version": "1.0.0"
+}

@@ -1,0 +1,1 @@
+{"status":409,"json":{"error":{"code":"APPROVAL_INVALID","message":"the approved terms do not match the proposal on record","details":{"reason_code":"PROPOSAL_HASH_MISMATCH","actual_hash":"7233a0ca83f0ca20cbfda85deb890f7301c8cc128ca845f530f01f7edb0b26bf"}}}}

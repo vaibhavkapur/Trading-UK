@@ -1,0 +1,15 @@
+{
+  "contract": "Approval",
+  "document": {
+    "approval_id": "apr-1",
+    "proposal_id": "prop-example-1",
+    "proposal_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "approver_id": "demo.approver",
+    "approver_role": "approver",
+    "decision": "APPROVE",
+    "nonce": "nonce-1",
+    "decided_at": "2026-11-27T09:30:00Z",
+    "expires_at": "2026-11-27T10:00:00Z",
+    "note": null
+  }
+}

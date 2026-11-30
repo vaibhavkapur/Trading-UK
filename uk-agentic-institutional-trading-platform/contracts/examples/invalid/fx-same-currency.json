@@ -1,0 +1,16 @@
+{
+  "name": "fx-same-currency",
+  "contract": "FXRate",
+  "layer": "semantic",
+  "reason": "base and quote must differ",
+  "document": {
+    "base": "GBP",
+    "quote": "GBP",
+    "bid": "1.2648",
+    "ask": "1.2652",
+    "mid": "1.2650",
+    "timestamp": "2026-11-27T09:30:00Z",
+    "source_id": "contract-example",
+    "triangulation_path": []
+  }
+}

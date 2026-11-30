@@ -1,0 +1,14 @@
+.venv
+var
+**/node_modules
+frontend/dist
+frontend/test-results
+frontend/playwright-report
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.hypothesis
+.trading-uk-root
+reports/junit-*.xml

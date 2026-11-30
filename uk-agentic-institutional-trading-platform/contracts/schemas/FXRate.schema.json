@@ -1,0 +1,73 @@
+{
+  "$id": "https://trading-uk.example/contracts/1.0.0/FXRate.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "ask": {
+      "anyOf": [
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ask"
+    },
+    "base": {
+      "title": "Base",
+      "type": "string"
+    },
+    "bid": {
+      "anyOf": [
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Bid"
+    },
+    "mid": {
+      "description": "units of quote currency per one unit of base currency",
+      "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+      "title": "Mid",
+      "type": "string"
+    },
+    "quote": {
+      "title": "Quote",
+      "type": "string"
+    },
+    "source_id": {
+      "title": "Source Id",
+      "type": "string"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "triangulation_path": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Triangulation Path",
+      "type": "array"
+    }
+  },
+  "required": [
+    "base",
+    "quote",
+    "mid",
+    "timestamp",
+    "source_id"
+  ],
+  "title": "FXRate",
+  "type": "object",
+  "x-schema-version": "1.0.0"
+}

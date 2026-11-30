@@ -1,0 +1,1 @@
+{"chain":{"valid":true,"records":26,"head_hash":"a00f5512a48887b017af240767fa40761aa985e1e5d17dda26defd0273420539"},"checkpoint":{"sequence":26,"head_hash":"a00f5512a48887b017af240767fa40761aa985e1e5d17dda26defd0273420539"},"limits":"tamper-evident, not tamper-proof: detecting truncation or a recomputed chain needs this checkpoint to be held outside the database"}

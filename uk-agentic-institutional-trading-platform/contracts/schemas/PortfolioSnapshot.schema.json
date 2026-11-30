@@ -1,0 +1,309 @@
+{
+  "$defs": {
+    "AssetClass": {
+      "enum": [
+        "EQUITY",
+        "ETF",
+        "GILT",
+        "FX",
+        "OPTION",
+        "METAL_FORWARD",
+        "CFD",
+        "SPREAD_BET",
+        "CASH"
+      ],
+      "title": "AssetClass",
+      "type": "string"
+    },
+    "CashBalance": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Amount",
+          "type": "string"
+        },
+        "amount_base": {
+          "anyOf": [
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount Base"
+        },
+        "currency": {
+          "title": "Currency",
+          "type": "string"
+        },
+        "reserved": {
+          "default": "0",
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Reserved",
+          "type": "string"
+        }
+      },
+      "required": [
+        "currency",
+        "amount"
+      ],
+      "title": "CashBalance",
+      "type": "object"
+    },
+    "DataQuality": {
+      "enum": [
+        "OK",
+        "STALE",
+        "INDICATIVE",
+        "MISSING"
+      ],
+      "title": "DataQuality",
+      "type": "string"
+    },
+    "Position": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_class": {
+          "$ref": "#/$defs/AssetClass"
+        },
+        "average_cost": {
+          "description": "per unit, in settlement currency",
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Average Cost",
+          "type": "string"
+        },
+        "cost_basis": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Cost Basis",
+          "type": "string"
+        },
+        "exposure_base": {
+          "anyOf": [
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "notional exposure (derivatives differ from market value)",
+          "title": "Exposure Base"
+        },
+        "instrument_id": {
+          "title": "Instrument Id",
+          "type": "string"
+        },
+        "market_price": {
+          "anyOf": [
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Market Price"
+        },
+        "market_value_base": {
+          "anyOf": [
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Market Value Base"
+        },
+        "market_value_native": {
+          "anyOf": [
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Market Value Native"
+        },
+        "quantity": {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Quantity",
+          "type": "string"
+        },
+        "quote_unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote Unit"
+        },
+        "settlement_currency": {
+          "title": "Settlement Currency",
+          "type": "string"
+        },
+        "unrealised_pnl_base": {
+          "anyOf": [
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unrealised Pnl Base"
+        },
+        "valuation_status": {
+          "$ref": "#/$defs/DataQuality",
+          "default": "OK"
+        }
+      },
+      "required": [
+        "instrument_id",
+        "asset_class",
+        "quantity",
+        "average_cost",
+        "cost_basis",
+        "settlement_currency"
+      ],
+      "title": "Position",
+      "type": "object"
+    }
+  },
+  "$id": "https://trading-uk.example/contracts/1.0.0/PortfolioSnapshot.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "account_id": {
+      "title": "Account Id",
+      "type": "string"
+    },
+    "as_of": {
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+    },
+    "base_currency": {
+      "title": "Base Currency",
+      "type": "string"
+    },
+    "cash": {
+      "items": {
+        "$ref": "#/$defs/CashBalance"
+      },
+      "title": "Cash",
+      "type": "array"
+    },
+    "complete": {
+      "title": "Complete",
+      "type": "boolean"
+    },
+    "fees_base": {
+      "default": "0",
+      "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+      "title": "Fees Base",
+      "type": "string"
+    },
+    "fx_refs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Fx Refs",
+      "type": "array"
+    },
+    "journal_entries": {
+      "default": 0,
+      "title": "Journal Entries",
+      "type": "integer"
+    },
+    "market_snapshot_id": {
+      "title": "Market Snapshot Id",
+      "type": "string"
+    },
+    "missing_inputs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Inputs",
+      "type": "array"
+    },
+    "nav_base": {
+      "anyOf": [
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Nav Base"
+    },
+    "pending_exposure_base": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+      "title": "Pending Exposure Base",
+      "type": "string"
+    },
+    "portfolio_id": {
+      "title": "Portfolio Id",
+      "type": "string"
+    },
+    "positions": {
+      "items": {
+        "$ref": "#/$defs/Position"
+      },
+      "title": "Positions",
+      "type": "array"
+    },
+    "realised_pnl_base": {
+      "default": "0",
+      "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+      "title": "Realised Pnl Base",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "valuation_policy": {
+      "title": "Valuation Policy",
+      "type": "string"
+    }
+  },
+  "required": [
+    "snapshot_id",
+    "portfolio_id",
+    "account_id",
+    "as_of",
+    "base_currency",
+    "positions",
+    "cash",
+    "pending_exposure_base",
+    "nav_base",
+    "valuation_policy",
+    "market_snapshot_id",
+    "complete"
+  ],
+  "title": "PortfolioSnapshot",
+  "type": "object",
+  "x-schema-version": "1.0.0"
+}

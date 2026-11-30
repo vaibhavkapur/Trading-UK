@@ -1,0 +1,31 @@
+{
+  "contract": "PolicyDecision",
+  "document": {
+    "decision_id": "pd-1",
+    "proposal_id": "prop-example-1",
+    "proposal_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "result": "PASS",
+    "findings": [
+      {
+        "rule_id": "price_collar",
+        "passed": true,
+        "reason_code": "OK",
+        "message": "within collar",
+        "observed": "0.02",
+        "limit": "5"
+      }
+    ],
+    "reason_codes": [],
+    "policy_version": "pol-0123456789abcdef",
+    "input_versions": {
+      "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "reservation_ids": [],
+    "decided_at": "2026-11-27T09:30:00Z",
+    "expires_at": "2026-11-27T10:00:00Z",
+    "reviewer_requirements": [
+      "independent-approver"
+    ],
+    "stage": "proposal"
+  }
+}

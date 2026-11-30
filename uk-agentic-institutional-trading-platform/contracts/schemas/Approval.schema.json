@@ -1,0 +1,92 @@
+{
+  "$defs": {
+    "ApprovalDecision": {
+      "enum": [
+        "APPROVE",
+        "REJECT"
+      ],
+      "title": "ApprovalDecision",
+      "type": "string"
+    },
+    "Role": {
+      "enum": [
+        "researcher",
+        "trader",
+        "approver",
+        "risk_admin",
+        "reviewer",
+        "agent",
+        "execution_service"
+      ],
+      "title": "Role",
+      "type": "string"
+    }
+  },
+  "$id": "https://trading-uk.example/contracts/1.0.0/Approval.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "approval_id": {
+      "title": "Approval Id",
+      "type": "string"
+    },
+    "approver_id": {
+      "title": "Approver Id",
+      "type": "string"
+    },
+    "approver_role": {
+      "$ref": "#/$defs/Role"
+    },
+    "decided_at": {
+      "format": "date-time",
+      "title": "Decided At",
+      "type": "string"
+    },
+    "decision": {
+      "$ref": "#/$defs/ApprovalDecision"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "nonce": {
+      "title": "Nonce",
+      "type": "string"
+    },
+    "note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Note"
+    },
+    "proposal_hash": {
+      "title": "Proposal Hash",
+      "type": "string"
+    },
+    "proposal_id": {
+      "title": "Proposal Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "approval_id",
+    "proposal_id",
+    "proposal_hash",
+    "approver_id",
+    "approver_role",
+    "decision",
+    "nonce",
+    "decided_at",
+    "expires_at"
+  ],
+  "title": "Approval",
+  "type": "object",
+  "x-schema-version": "1.0.0"
+}

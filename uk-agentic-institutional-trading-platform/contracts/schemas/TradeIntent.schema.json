@@ -1,0 +1,82 @@
+{
+  "$defs": {
+    "AssetClass": {
+      "enum": [
+        "EQUITY",
+        "ETF",
+        "GILT",
+        "FX",
+        "OPTION",
+        "METAL_FORWARD",
+        "CFD",
+        "SPREAD_BET",
+        "CASH"
+      ],
+      "title": "AssetClass",
+      "type": "string"
+    }
+  },
+  "$id": "https://trading-uk.example/contracts/1.0.0/TradeIntent.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "account_id": {
+      "title": "Account Id",
+      "type": "string"
+    },
+    "allowed_asset_classes": {
+      "items": {
+        "$ref": "#/$defs/AssetClass"
+      },
+      "title": "Allowed Asset Classes",
+      "type": "array"
+    },
+    "constraints": {
+      "additionalProperties": true,
+      "title": "Constraints",
+      "type": "object"
+    },
+    "correlation_id": {
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "horizon": {
+      "default": "1D",
+      "title": "Horizon",
+      "type": "string"
+    },
+    "intent_id": {
+      "title": "Intent Id",
+      "type": "string"
+    },
+    "objective": {
+      "title": "Objective",
+      "type": "string"
+    },
+    "portfolio_id": {
+      "title": "Portfolio Id",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "user_id": {
+      "title": "User Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "intent_id",
+    "user_id",
+    "account_id",
+    "portfolio_id",
+    "objective",
+    "allowed_asset_classes",
+    "snapshot_id",
+    "correlation_id"
+  ],
+  "title": "TradeIntent",
+  "type": "object",
+  "x-schema-version": "1.0.0"
+}

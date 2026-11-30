@@ -1,0 +1,13 @@
+# Default (and only) runtime profile: offline paper trading on synthetic data.
+# There is no live profile. Any other `mode` value fails closed at startup.
+mode: OFFLINE_SIMULATION
+scenario_id: golden-2026-11-30
+# Monday 30 Nov 2026, after every sibling fixture clock, so no research evidence is look-ahead.
+scenario_clock: "2026-11-30T09:30:00Z"
+seed: 31
+base_currency: GBP
+quote_max_age_seconds: 300
+approval_ttl_seconds: 900
+proposal_ttl_seconds: 1800
+subprocess_timeout_seconds: 60
+subprocess_max_output_bytes: 8388608

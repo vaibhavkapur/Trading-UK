@@ -1,0 +1,1 @@
+{"status":403,"json":{"error":{"code":"FORBIDDEN","message":"role 'trader' lacks permission 'proposal:approve'","details":{"user_id":"demo.trader","permission":"proposal:approve"}}}}

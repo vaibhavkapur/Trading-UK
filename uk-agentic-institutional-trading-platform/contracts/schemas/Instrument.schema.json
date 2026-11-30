@@ -1,0 +1,150 @@
+{
+  "$defs": {
+    "AssetClass": {
+      "enum": [
+        "EQUITY",
+        "ETF",
+        "GILT",
+        "FX",
+        "OPTION",
+        "METAL_FORWARD",
+        "CFD",
+        "SPREAD_BET",
+        "CASH"
+      ],
+      "title": "AssetClass",
+      "type": "string"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "dataset_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dataset Hash"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "synthetic": {
+          "default": true,
+          "title": "Synthetic",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source_id"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "$id": "https://trading-uk.example/contracts/1.0.0/Instrument.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "asset_class": {
+      "$ref": "#/$defs/AssetClass"
+    },
+    "calendar": {
+      "default": "XLON-SYNTHETIC-2026",
+      "title": "Calendar",
+      "type": "string"
+    },
+    "expiry": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expiry"
+    },
+    "instrument_id": {
+      "title": "Instrument Id",
+      "type": "string"
+    },
+    "lot_size": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+      "title": "Lot Size",
+      "type": "string"
+    },
+    "multiplier": {
+      "default": "1",
+      "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+      "title": "Multiplier",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "quote_unit": {
+      "description": "unit prices are quoted in, e.g. GBX, GBP, USD, or a pair like GBP/USD",
+      "title": "Quote Unit",
+      "type": "string"
+    },
+    "settlement_currency": {
+      "title": "Settlement Currency",
+      "type": "string"
+    },
+    "symbol": {
+      "title": "Symbol",
+      "type": "string"
+    },
+    "tick_size": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+      "title": "Tick Size",
+      "type": "string"
+    },
+    "venue_ids": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "venue or broker id -> product id",
+      "title": "Venue Ids",
+      "type": "object"
+    }
+  },
+  "required": [
+    "instrument_id",
+    "symbol",
+    "name",
+    "asset_class",
+    "quote_unit",
+    "settlement_currency",
+    "tick_size",
+    "lot_size",
+    "provenance"
+  ],
+  "title": "Instrument",
+  "type": "object",
+  "x-schema-version": "1.0.0"
+}

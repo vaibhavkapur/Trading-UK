@@ -1,0 +1,23 @@
+{
+  "contract": "ExecutionReport",
+  "document": {
+    "exec_id": "exec-1",
+    "order_id": "ord-1",
+    "client_order_id": "cl-1",
+    "broker_id": "ibkr",
+    "venue_id": "XLON",
+    "sequence": 2,
+    "exec_type": "PARTIAL_FILL",
+    "last_quantity": "600",
+    "last_price": "10412",
+    "cumulative_quantity": "600",
+    "leaves_quantity": "900",
+    "quote_unit": "GBX",
+    "fee_amount": "5.00",
+    "fee_currency": "GBP",
+    "settlement_currency": "GBP",
+    "executed_at": "2026-11-27T09:30:00Z",
+    "reject_reason": null,
+    "source": "contract-example"
+  }
+}

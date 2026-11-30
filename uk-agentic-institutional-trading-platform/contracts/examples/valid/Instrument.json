@@ -1,0 +1,25 @@
+{
+  "contract": "Instrument",
+  "document": {
+    "instrument_id": "EQ.AZN.XLON",
+    "symbol": "AZN",
+    "name": "AstraZeneca PLC (synthetic)",
+    "asset_class": "EQUITY",
+    "venue_ids": {
+      "XLON": "AZN.L"
+    },
+    "quote_unit": "GBX",
+    "settlement_currency": "GBP",
+    "tick_size": "2",
+    "lot_size": "1",
+    "multiplier": "1",
+    "expiry": null,
+    "calendar": "XLON-SYNTHETIC-2026",
+    "provenance": {
+      "source_id": "contract-example",
+      "synthetic": true,
+      "dataset_hash": null,
+      "note": null
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "$defs": {
+    "CaseStatus": {
+      "enum": [
+        "OPEN",
+        "UNDER_REVIEW",
+        "CLOSED_NO_ACTION",
+        "ESCALATED"
+      ],
+      "title": "CaseStatus",
+      "type": "string"
+    }
+  },
+  "$id": "https://trading-uk.example/contracts/1.0.0/SurveillanceCase.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "disclaimer": {
+      "default": "Review flag only; not a finding of unlawful conduct.",
+      "title": "Disclaimer",
+      "type": "string"
+    },
+    "disposition": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Disposition"
+    },
+    "event_refs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Event Refs",
+      "type": "array"
+    },
+    "evidence_hash": {
+      "title": "Evidence Hash",
+      "type": "string"
+    },
+    "indicator": {
+      "title": "Indicator",
+      "type": "string"
+    },
+    "review_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Review Note"
+    },
+    "reviewer_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reviewer Id"
+    },
+    "rule_id": {
+      "title": "Rule Id",
+      "type": "string"
+    },
+    "rule_version": {
+      "title": "Rule Version",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/CaseStatus",
+      "default": "OPEN"
+    },
+    "summary": {
+      "additionalProperties": true,
+      "title": "Summary",
+      "type": "object"
+    }
+  },
+  "required": [
+    "case_id",
+    "rule_id",
+    "rule_version",
+    "indicator",
+    "event_refs",
+    "evidence_hash",
+    "created_at"
+  ],
+  "title": "SurveillanceCase",
+  "type": "object",
+  "x-schema-version": "1.0.0"
+}

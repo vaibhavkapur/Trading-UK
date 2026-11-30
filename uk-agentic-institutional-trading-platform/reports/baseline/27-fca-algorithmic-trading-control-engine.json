@@ -1,0 +1,65 @@
+{
+  "project_number": 27,
+  "project_dir": "fca-algorithmic-trading-control-engine",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "fca_control_engine",
+  "entry_points": [
+    "fca-control-engine = fca_control_engine.cli:main (subcommands: demo | verify-evidence | serve)"
+  ],
+  "licence": "none declared (no LICENSE file, no licence field in pyproject.toml)",
+  "test_command": "./scripts/run_tests.sh",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 0.3,
+    "notes": "python3 -m unittest discover: 'Ran 17 tests in 0.102s, OK' (wall clock 0.30 s). Run with python3 = flagship .venv (CPython 3.9.6) first on PATH; the script sets PYTHONPATH=<project>/src itself. Includes the 32-order/16-thread concurrency cap test and a CLI demo smoke test that writes to a temp directory."
+  },
+  "demo_command": "./scripts/run_demo.sh --output-dir <temp dir>",
+  "demo_result": {
+    "exit_code": 0,
+    "duration_seconds": 0.15,
+    "notes": "Documented command is ./scripts/run_demo.sh (default output <project>/artifacts/demo, git-ignored); --output-dir was pointed at a temp directory. Replay of 10 synthetic orders: 3 APPROVED, 6 REJECTED (ORDER_SIZE_LIMIT_EXCEEDED+ORDER_NOTIONAL_LIMIT_EXCEEDED, PRICE_COLLAR_BREACHED, INSTRUMENT_RESTRICTED, STRATEGY_NOT_APPROVED, 2x STRATEGY_MESSAGE_RATE_EXCEEDED), 1 BLOCKED_FAIL_CLOSED (STALE_MARKET_DATA). 9-step kill-switch / dual-control restart drill: all steps PASS. Evidence pack exported and verified (19 audit events, 10 alerts, 14 spans, exposure 31025.00 GBP)."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "fca_control_engine.domain.governance.parse_policy_dict(raw) -> PolicyVersion (validation + canonical checksum_sha256); load_policy(configs/policy_v1.json) (self-check only)",
+    "fca_control_engine.domain.controls.evaluate_stateless_checks(intent, strategy_record, quote, policy, now_utc) / compute_order_notional(intent, policy)",
+    "fca_control_engine.domain.state_machine.ControlStateMachine.restore_state / evaluate_operational_gate / trigger_global_halt / trigger_strategy_halt / enter_degraded_fail_closed / validate_and_apply_restart",
+    "fca_control_engine.adapters.sqlite_risk_store.SQLiteRiskStore(':memory:').atomic_check_and_reserve / record_message_attempt / finalize_reservation / get_exposure_summary",
+    "fca_control_engine.domain.models.OrderIntent, MarketQuote, StrategyRecord, HaltRecord, RestartAuthorisation, EngineMode, ReservationStatus"
+  ],
+  "fixtures": [
+    "configs/policy_v1.json",
+    "configs/policy_v2.json (not used)",
+    "configs/strategies.json (not used)",
+    "fixtures/market_quotes.json (mirrored by the self-check)",
+    "fixtures/synthetic_orders.json (sibling demo only)",
+    "fixtures/incident_drill.json (sibling demo only)"
+  ],
+  "numerical_assumptions": [
+    "notional_gbp = quantize(quantity * limit_price, 0.01, policy rounding mode, default ROUND_HALF_EVEN); prices are GBP major units",
+    "price collar: quantize(|limit - mid| / mid * 10000, 0.01) > collar_bps fails (inclusive boundary)",
+    "quote freshness: age = now - quote timestamp; age > max_quote_age_seconds fails (STALE_MARKET_DATA); a quote more than 2 s in the future fails",
+    "exposure caps in integer pence: used + notional > cap fails (strict '>'), counting RESERVED, COMMITTED and AMBIGUOUS_PENDING_RECONCILIATION reservations; strategy cap checked before the global cap",
+    "message rate: sliding window [now - rate_limit_window_seconds, now]; fails when the prior count >= max_messages_per_window (strategy first, then global)",
+    "policy checksum = SHA-256 of canonical JSON of the policy document",
+    "Fixture reference clock: fixtures/market_quotes.json reference_clock_utc 2026-03-10T09:30:00Z (AZN.L mid 115.00 GBP)"
+  ],
+  "units_and_identifiers": "Instruments are opaque strings (fixtures use RIC-style AZN.L, HSBA.L, SHEL.L, ULVR.L, BARC.L, LLOY.L and the restricted EMBARGO.L); all money is GBP major units; strategies are ids such as UK-EQ-MM-01. The adapter passes the flagship instrument_id as the instrument string (allowed/restricted lists are therefore flagship instrument_ids) and converts GBX prices to GBP, so it needs no instrument.venue_ids key.",
+  "conflicts_and_gaps": [
+    "Limits are keyed by STRATEGY (plus one global cap); the flagship's book/portfolio is mapped to one sibling strategy and the firm total to the global cap.",
+    "No per-instrument limits and no position (share) limits in the sibling. The adapter offers an optional per-instrument gross notional cap by running the sibling's own exposure-cap check a second time with the instrument as the 'strategy' scope; share/position limits are rejected as unknown keys rather than ignored.",
+    "Limit orders only (OrderIntent requires limit_price > 0) and GBP only (no FX); the adapter raises CapabilityUnsupported for MARKET orders and the sibling emits CURRENCY_MISMATCH for non-GBP legs.",
+    "The sibling requires governance metadata the flagship must supply: a dual-control change_approval block (requested_by != approved_by, ticket_ref, test_evidence_ref) and an APPROVED strategy registration; without them evaluation fails closed.",
+    "The engine short-circuits (gate -> stateless checks -> atomic reservation). The adapter runs every stage it can and adds explicit failing NOT_EVALUATED findings for stages the sibling skipped.",
+    "ControlEngine.submit_intent also dispatches to an execution simulator and uses uuid4 ids, so the adapter calls the domain controls and the risk store directly; reservation ids are derived deterministically by the adapter.",
+    "The risk store has no bulk-load API: existing flagship totals are loaded through atomic_check_and_reserve under a copy of the policy with lifted caps (seed rows time-stamped a year earlier so they do not count as messages).",
+    "Atomicity is per SQLite store; the flagship must provide its own conditional update for cross-request atomicity.",
+    "The kill switch blocks new submissions only; it does not cancel working orders."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

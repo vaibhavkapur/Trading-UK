@@ -1,0 +1,88 @@
+{
+  "$defs": {
+    "IntegrationStatus": {
+      "enum": [
+        "planned",
+        "fixture-verified",
+        "demo-verified",
+        "blocked",
+        "unsupported"
+      ],
+      "title": "IntegrationStatus",
+      "type": "string"
+    },
+    "Mode": {
+      "enum": [
+        "OFFLINE_SIMULATION"
+      ],
+      "title": "Mode",
+      "type": "string"
+    }
+  },
+  "$id": "https://trading-uk.example/contracts/1.0.0/CapabilityDescriptor.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "capability": {
+      "title": "Capability",
+      "type": "string"
+    },
+    "language": {
+      "title": "Language",
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "operations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Operations",
+      "type": "array"
+    },
+    "project_dir": {
+      "title": "Project Dir",
+      "type": "string"
+    },
+    "project_number": {
+      "title": "Project Number",
+      "type": "integer"
+    },
+    "responsibility": {
+      "title": "Responsibility",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/IntegrationStatus"
+    },
+    "supported_modes": {
+      "items": {
+        "$ref": "#/$defs/Mode"
+      },
+      "title": "Supported Modes",
+      "type": "array"
+    },
+    "transport": {
+      "title": "Transport",
+      "type": "string"
+    }
+  },
+  "required": [
+    "project_number",
+    "project_dir",
+    "capability",
+    "responsibility",
+    "language",
+    "transport",
+    "status",
+    "operations"
+  ],
+  "title": "CapabilityDescriptor",
+  "type": "object",
+  "x-schema-version": "1.0.0"
+}

@@ -1,0 +1,28 @@
+{
+  "contract": "JournalEntry",
+  "document": {
+    "entry_id": "je-1",
+    "posting_id": "fill:fill-1",
+    "effective_time": "2026-11-27T09:30:00Z",
+    "description": "BUY 600 EQ.AZN.XLON",
+    "postings": [
+      {
+        "account": "ASSET:SECURITY:EQ.AZN.XLON",
+        "currency": "GBP",
+        "amount": "62472.00"
+      },
+      {
+        "account": "EXPENSE:FEE:GBP",
+        "currency": "GBP",
+        "amount": "5.00"
+      },
+      {
+        "account": "ASSET:CASH:GBP",
+        "currency": "GBP",
+        "amount": "-62477.00"
+      }
+    ],
+    "fill_ref": "fill-1",
+    "valuation": {}
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "contract": "Order",
+  "document": {
+    "order_id": "ord-1",
+    "client_order_id": "cl-1",
+    "proposal_id": "prop-example-1",
+    "leg_id": "leg-1",
+    "parent_order_id": null,
+    "account_id": "ACC-DEMO-GBP-001",
+    "portfolio_id": "PF-DEMO-001",
+    "broker_id": "ibkr",
+    "venue_id": "XLON",
+    "instrument_id": "EQ.AZN.XLON",
+    "side": "BUY",
+    "quantity": "1500",
+    "order_type": "LIMIT",
+    "limit_price": "10414",
+    "quote_unit": "GBX",
+    "settlement_currency": "GBP",
+    "status": "SUBMITTED",
+    "filled_quantity": "0",
+    "version": 2,
+    "reconciled": false,
+    "created_at": "2026-11-27T09:30:00Z",
+    "correlation_id": "corr-example-1"
+  }
+}

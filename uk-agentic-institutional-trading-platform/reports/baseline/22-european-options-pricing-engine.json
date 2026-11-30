@@ -1,0 +1,62 @@
+{
+  "project_number": 22,
+  "project_dir": "european-options-pricing-engine",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "options_engine",
+  "entry_points": [
+    "options-engine = options_engine.cli:main"
+  ],
+  "licence": "MIT (pyproject.toml); fixtures CC0-1.0 synthetic",
+  "test_command": "./scripts/run_tests.sh",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 1.73,
+    "notes": "run with PATH=<flagship>/.venv/bin:$PATH (python 3.9, pytest), PYTHONDONTWRITEBYTECODE=1, PYTEST_ADDOPTS='-p no:cacheprovider'; stdout/stderr captured to a temp directory; pytest reported 29 passed in 1.31s"
+  },
+  "demo_command": "./scripts/run_demo.sh",
+  "demo_result": {
+    "exit_code": 0,
+    "notes": "Prices the 12-contract synthetic UK/EU chain (valuation 2026-06-15T10:00Z), verifies analytic vs finite-difference Greeks, runs surface arbitrage diagnostics (perturbed surface: 5 violations), a portfolio spot x vol grid, 11/11 benchmark cases (max price diff 4.39e-11; live QuantLib not installed) and the stale-data / no-arbitrage rejection drills. 31 audit records; writes no files."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "options_engine.config.load_config(path)",
+    "options_engine.service.PricingService(config).price(PricingRequest(contract, market, valuation_time, correlation_id))",
+    "options_engine.service.PricingService.implied_volatility(contract, market, market_price, valuation_time, correlation_id)",
+    "options_engine.service.PricingService.run_benchmarks()",
+    "options_engine.models.ContractSpec / MarketDataSnapshot / MarketDataProvenance"
+  ],
+  "fixtures": [
+    "configs/default.json",
+    "fixtures/quantlib_reference_benchmarks.json",
+    "fixtures/uk_eu_option_chain.json"
+  ],
+  "numerical_assumptions": [
+    "European exercise only",
+    "Black-Scholes-Merton with continuous dividend yield for EQUITY/EQUITY_INDEX; Black-76 for FUTURES",
+    "flat lognormal volatility, flat continuously-compounded rate, ACT/365F time to expiry from UTC timestamps",
+    "IEEE-754 doubles; unit price rounded to 6dp, contract value (price x multiplier) to 2dp, ROUND_HALF_EVEN",
+    "implied vol: safeguarded Newton with Brent fallback, bracket 1e-6..5.0 (expanded to 15.0), price/vol tolerance 1e-10, 100 iterations, exact no-arbitrage bound checks",
+    "put-call parity tolerance 1e-8; reference benchmark tolerance 1e-6 price, 1e-5 Greeks",
+    "vega per 1.00 vol, theta per year, rho per 1.00 rate (per-1%/per-day/per-bp variants also returned)"
+  ],
+  "units_and_identifiers": "Contracts are free-form specs (contract_id, underlying, underlying_type, option_type, Decimal strike, UTC expiry, multiplier, currency in GBP/GBX/EUR/USD). Fixture ids look like UKX_20260918_C8200 (FTSE 100, multiplier 10, ICE_EUROPE), Z_20260918_C8200 (futures), AZN_20260918_C125. Market inputs are floats: spot or forward in index points/currency, rates and vols as decimal fractions. The adapter takes explicit terms; with a flagship instrument it reads the underlying from instrument.venue_ids['options'] (e.g. UKX) and multiplier/currency/expiry date from the instrument.",
+  "conflicts_and_gaps": [
+    "The flagship Instrument contract has no strike or option-type field, so option terms must be passed explicitly (or carried by the caller alongside the instrument).",
+    "Instrument.expiry is a date; the adapter takes it at 10:15 UTC (the sibling fixture's FTSE 100 expiry time) unless an explicit expiry timestamp is passed.",
+    "The fixture chain's market_price values are synthetic marks, not the model price at the fixture volatility (UKX_20260918_C8200: mark 288.6285, model 286.9791, implied vol 16.90%).",
+    "The sibling prices an expired contract at intrinsic with a warning; the adapter rejects valuation_time after expiry with VALIDATION_ERROR as the flagship requires.",
+    "Market inputs are floats in the sibling; the adapter accepts Decimal/float and returns floats (analytics payload), never Decimal money.",
+    "The sibling enforces a 24h stale-data check between provenance.as_of and valuation_time; the adapter stamps supplied inputs at valuation_time, so freshness is the caller's responsibility.",
+    "load_config honours OPTIONS_ENGINE_MODE / OPTIONS_ENGINE_MAX_DATA_AGE_SECONDS environment overrides (not used by the flagship).",
+    "PricingService stamps audit records with uuid4/now; the adapter passes a deterministic correlation id and does not return the audit record.",
+    "QuantLib is not installed: the benchmark suite compares against stored reference values only.",
+    "Volatility surface, portfolio aggregation and scenario grid exist in the sibling but are not exposed by this adapter."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

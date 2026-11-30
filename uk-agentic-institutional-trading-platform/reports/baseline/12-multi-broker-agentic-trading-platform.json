@@ -1,0 +1,68 @@
+{
+  "project_number": 12,
+  "project_dir": "multi-broker-agentic-trading-platform",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "mbatp",
+  "entry_points": [
+    "mbatp = mbatp.cli:main"
+  ],
+  "licence": "MIT (declared in pyproject.toml; no LICENSE file in the project or repository root)",
+  "test_command": "python3 scripts/run_tests.py",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 0.12,
+    "notes": "stdlib unittest discovery; runner reported 'Ran 22 tests in 0.032s OK'; wall time 0.12s; executed with the flagship .venv interpreter (CPython 3.9.6) from the project directory"
+  },
+  "demo_command": "python3 scripts/run_demo.py --output-dir <temp dir>",
+  "demo_result": {
+    "exit_code": 0,
+    "notes": "wall time 0.10s; fixed replay clock 2026-11-28T14:30:00Z; BUY 100 LSE:ULVR approved, filled on ibkr_paper at 46.20 GBP, commission 1.50, reconciled matched=True (cash 23378.50 GBP), proposal hash ff2a1563141276cc379f083a791deccb6ac983b512f6d99f5ddc995855a6d5d8, audit chain 15 entries valid, replay identical; adversarial note ADV-2026-11-901 quarantined; self-approval and tampered LIVE intent end in HALTED_SECURITY_VIOLATION; ambiguous timeout blocks reroute then reconciles; quantity tamper and expired approval blocked. Wrote demo_summary.json, demo_report.md, audit_trail.jsonl, traces.jsonl to the temp dir only. Executed with the flagship .venv interpreter (CPython 3.9.6); --output-dir pointed at a temp directory so no tracked or default artifacts path was written."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "mbatp.state_machine.VALID_TRANSITIONS / TERMINAL_STATES",
+    "mbatp.models.WorkflowState, PaperOrderIntent, OrderSide, OrderType, PrincipalRole, TradingMode",
+    "mbatp.models.compute_proposal_hash(intent)",
+    "mbatp.demo.build_platform_stack(config_path=, registry_path=, fixture_path=)",
+    "mbatp.demo.run_happy_path_scenario(config_path, registry_path, fixture_path)",
+    "mbatp.demo.EXPLICIT_ACCOUNTS, FIXED_DEMO_CLOCK_ISO",
+    "mbatp.workflow.TradingPlatformWorkflow.run(correlation_id=, intent_id=, instrument=, side=, quantity=, explicit_accounts=, approval_fn=)",
+    "mbatp.workflow.WorkflowRunResult.to_dict()",
+    "mbatp.approval.ApprovalService.decide(...) / verify(intent, record)",
+    "mbatp.paper_oms.PaperOMS.submit_approved_intent(...) / reconcile(oms_order_id)",
+    "mbatp.research_agent.ResearchPlanningAgent.collect_research_and_compare_brokers(...)",
+    "mbatp.audit.AuditTrail.entries / verify_chain()",
+    "mbatp.clock.Clock.advance(seconds)"
+  ],
+  "fixtures": [
+    "fixtures/uk_market_fixture.json",
+    "configs/platform_config.json",
+    "configs/broker_registry.json"
+  ],
+  "numerical_assumptions": [
+    "Decimal with ROUND_HALF_EVEN; money 2 dp, price 4 dp, percentages 2 dp",
+    "limit price = ask for BUY, bid for SELL; fills are single, immediate and all-or-nothing at the limit price",
+    "cost = flat commission (ig 3.00, ibkr 1.50 GBP) + notional x estimated spread bps (ig 6, ibkr 4)",
+    "risk limits: single order 25,000 GBP, instrument weight 35%, broker exposure 65%, gross 150,000 GBP, cash buffer 5,000 GBP",
+    "quote max age 300s, research max age 86,400s, approval TTL 300s",
+    "proposal hash = SHA-256 of canonical JSON of the bound intent fields; approval = HMAC-SHA256 over the exact order terms with an in-process demo key"
+  ],
+  "units_and_identifiers": "Instruments are 'LSE:<EPIC>' (LSE:AZN, LSE:SHEL, LSE:ULVR, LSE:HSBA, LSE:ISF quoted; LSE:VOD and LSE:LLOY appear only in broker capability lists). Prices are GBP pounds per share (46.20), not GBX. Brokers ig_paper / ibkr_paper with accounts IG-PAPER-UK-001 / DU-PAPER-UK-002, each about GBP 50k. Timestamps are ISO-8601 UTC strings with 'Z'. Mode enum paper|demo|live where live is always rejected.",
+  "conflicts_and_gaps": [
+    "The workflow cannot take flagship quotes, accounts or snapshots: it only runs from its own fixture at its fixed clock, so run_reference_workflow is a reference run, not an execution path for flagship orders",
+    "Sibling states INIT and POLICY have no flagship WorkflowState; flagship APPROVED, PARTIALLY_FILLED and CANCELLED have no sibling state (APPROVAL goes straight to SIMULATED_EXECUTION; no partial fills; no cancel path)",
+    "HALTED_BROKER_OUTAGE and AMBIGUOUS_RECONCILIATION_REQUIRED both map to flagship UNKNOWN; HALTED_KILL_SWITCH and HALTED_SECURITY_VIOLATION both map to FAILED (many-to-one)",
+    "The projected flagship graph contains RESEARCHING -> UNKNOWN (sibling RESEARCH -> HALTED_BROKER_OUTAGE) although no order exists at that point",
+    "Prices are GBP pounds, flagship LSE equities are GBX: any mapping must divide by 100",
+    "Proposal hash covers one single-leg PaperOrderIntent (quantity serialised with Decimal.normalize(), e.g. '1E+2'); it is not interchangeable with OrderProposal.proposal_hash()",
+    "Approval records are HMAC-signed with a demo secret and carry sibling roles (human_approver, risk_officer); they are not flagship Approval contracts (no nonce)",
+    "No gilts, FX, non-GBP instruments, BARC or VOD quotes; two fictional GBP 50k accounts instead of a GBP 10m book",
+    "Policy/risk limits are the sibling's own and unrelated to the flagship policy gate (project 27)"
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

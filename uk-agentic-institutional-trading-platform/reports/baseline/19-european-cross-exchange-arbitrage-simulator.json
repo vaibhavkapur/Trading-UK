@@ -1,0 +1,60 @@
+{
+  "project_number": 19,
+  "project_dir": "european-cross-exchange-arbitrage-simulator",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "rust",
+  "package": "eu-cross-exchange-arb-sim (lib eu_arb_sim, zero external crates; Python stdlib analytics script)",
+  "entry_points": [
+    "eu-arb-sim = src/main.rs (subcommands: demo | sweep | bench | gen-fixtures)",
+    "scripts/analyze_sweep.py (stdlib Python CLI over the sweep JSON; not an importable package)"
+  ],
+  "licence": "MIT (Cargo.toml `license` field; no LICENSE file in the project directory); fixtures declared 'CC0-1.0 / MIT (100% synthetic)' in fixtures/metadata.json",
+  "test_command": "./scripts/test.sh",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 0.36,
+    "notes": "cargo test: 7 lib unit tests + 8 integration tests (tests/integration_tests.rs), 0 ignored; python3 -m unittest: 3 tests (tests/test_analytics.py). Run with cargo/rustc 1.99.0 offline (CARGO_NET_OFFLINE=true), python3 = flagship .venv (3.9). Duration is an incremental run (debug test binaries were already built under the git-ignored target/)."
+  },
+  "demo_command": "OUT_DIR=<temp dir> ./scripts/demo.sh",
+  "demo_result": {
+    "exit_code": 0,
+    "duration_seconds": 0.66,
+    "notes": "Documented command is ./scripts/demo.sh; it honours OUT_DIR, which was pointed at a temp directory instead of the default target/demo_artifacts (git-ignored). Steps: cargo build --release (no-op, binary sha256 60010e32... unchanged), demo replay of fixtures/xlon_xams_dual_listing.ndjson, 8-point latency sweep, Python analytics. Captured run: 255 feed records, 778 events, 52 attempts, 22 hedged, 30 one-leg; expected gross 464.181000 EUR, realized net 58.819019 EUR; break-even one-way latency ~501.2 us. NOT REPRODUCIBLE ACROSS RUNS: repeating the same demo command gave realized net 55.950473 EUR in other runs (4 distinct JSON reports in 300 runs of `demo`, 3 distinct in 300 runs of the 8-point `sweep`, after removing wall-clock fields); the XETR/CHIX fixture was identical in 300/300 runs."
+  },
+  "interface": "subprocess-json",
+  "public_api_used": [
+    "target/release/eu-arb-sim sweep --config <tmp>/config.json --fixture fixtures/<scenario>.ndjson --latencies-us <n[,n...]> --out-json <tmp>/report.json",
+    "target/release/eu-arb-sim demo --config <tmp>/config.json --fixture fixtures/xetr_chix_fragmented.ndjson --out-json <tmp>/report.json",
+    "configs/default_sim.json (read-only; a derived copy with seed / venue_fees / jitter_us inputs replaced is written to a temp dir because the CLI has no flags for them)"
+  ],
+  "fixtures": [
+    "configs/default_sim.json",
+    "fixtures/metadata.json",
+    "fixtures/xlon_xams_dual_listing.ndjson",
+    "fixtures/xetr_chix_fragmented.ndjson"
+  ],
+  "numerical_assumptions": [
+    "Exact Fixed6 (10^-6) integer arithmetic for prices and money; basis points stored in hundredths of a bp; JSON report prints amounts via f64 with 6 decimals (adapter parses them as Decimal, tolerance 1e-6 EUR)",
+    "Reporting currency EUR; XLON quoted in GBX (pence), XAMS/XETR/CHIX in EUR; GBP/EUR mid (EUR per 1 GBP) and FX half-spread come from fx records inside the fixture",
+    "Seeded xorshift64* PRNG (config seed 20261015) drives latency jitter; event order (sim_ts_ns, priority, insert_seq)",
+    "Latency: per-venue md/order/ack one-way latency + uniform jitter half-range + matching-engine time; `sweep` overrides md/order/ack with one uniform value per point",
+    "Costs: taker/maker fee bps, fixed clearing fee (EUR), settlement transfer bps, optional buy tax (SDRT; default 0.00 = market-maker exemption), FX half-spread, queue erosion 0.18 %/ms, adverse selection 1.25 bps/ms, bounded one-leg unwind (25 bps slippage cap), drawdown kill switch 250 EUR",
+    "Fixture clock: as_of 2026-10-15T09:00:00Z; XLON/XAMS events 09:00:00.000000000Z to 09:00:01.500350000Z (255 records); XETR/CHIX events 09:00:00.000000000Z to 09:00:00.603200000Z (162 records, no FX records)"
+  ],
+  "units_and_identifiers": "Instruments are ISIN + ISO 10383 MIC (GB00BP6MXD84 on XLON as SHEL.L in GBX and on XAMS as SHELL.AS in EUR; DE0007164600 on XETR/CHIX in EUR). Quantities are integer shares; timestamps are UTC nanoseconds since epoch; latencies in microseconds in config/CLI and nanoseconds in reports; all PnL/cost outputs in EUR. The adapter selects by scenario name (xlon_xams_dual_listing | xetr_chix_fragmented); it needs no instrument.venue_ids keys because flagship instruments cannot be injected.",
+  "conflicts_and_gaps": [
+    "Sibling non-determinism (contradicts its documented 'bit-exact determinism'): src/io/config.rs takes `default_latency` from `latencies.values().next()` on a std HashMap (random per-process order) and src/engine/simulator.rs uses that profile to delay FX updates, so any FX-dependent replay (XLON/XAMS) varies between processes. Not fixed in the sibling. The adapter makes runs reproducible by using the uniform one-way latency override with one uniform jitter value for every venue, and rejects the per-venue 'venue-profile' model for the cross-currency scenario with CapabilityUnsupported.",
+    "README 'measured output' (realized net 58.82 EUR) is only one of the outcomes the documented demo produces.",
+    "Seed and fee schedule can only be changed through a config file, and JSON is only written to a file (--out-json); stdout is a human-readable table. The adapter writes a derived config and reads the report from a temp directory.",
+    "Results are in EUR, not the flagship base currency GBP; the adapter reports EUR and does not convert.",
+    "The simulator replays its own synthetic L2 fixtures; flagship instruments, quotes, FX rates and snapshots cannot be supplied, so the adapter returns the fixture clock and dataset hash instead.",
+    "Break-even latency interpolation lives in scripts/analyze_sweep.py, which is neither importable nor runnable through run_bounded (python is not an allowlisted executable); the adapter reports the first swept latency with non-positive realized net PnL instead.",
+    "No per-venue latency override on the CLI; `sweep` leaves jitter and matching-engine time at config values.",
+    "Realized net PnL is not monotonic in latency or fees (drawdown kill switch and risk gates change the attempt set), so only weak orderings are asserted in the contract tests."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

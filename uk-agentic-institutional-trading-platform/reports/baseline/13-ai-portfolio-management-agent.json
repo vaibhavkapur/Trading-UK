@@ -1,0 +1,67 @@
+{
+  "project_number": 13,
+  "project_dir": "ai-portfolio-management-agent",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "portfolio_agent",
+  "entry_points": [
+    "portfolio-agent = portfolio_agent.cli:main"
+  ],
+  "licence": "MIT (declared in pyproject.toml; no LICENSE file in the project or repository root)",
+  "test_command": "python3 scripts/run_tests.py",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 11.78,
+    "notes": "stdlib unittest discovery; runner reported 'Ran 29 tests in 11.676s OK' (README quotes sub-second demo timing; the suite itself takes about 12s here); executed with the flagship .venv interpreter (CPython 3.9.6) from the project directory"
+  },
+  "demo_command": "python3 scripts/run_demo.py --output-dir <temp dir>",
+  "demo_result": {
+    "exit_code": 0,
+    "notes": "wall time 1.35s; NAV 248,987.92 GBP; status PROPOSED (CONSTRAINT_REMEDIATION, TRACKING_ERROR_REDUCTION); violations 6 -> 0; one-way turnover 21.99%; estimated cost 62.76 GBP (2.52 bps); trades SELL AZN_SYN 307.8929, SELL SPX_ETF 43.4660, SELL EZU_ETF 56.6148, BUY IGLT_ETF 1985.8093, GBP_CASH +33,299.40; missing-USD-FX fixture BLOCKED [MISSING_FX_RATE]; stale SPX price fixture BLOCKED [STALE_PRICE]; aligned portfolio NO_TRADE; hallucinating narrator rejected with weights unchanged. Wrote proposal_base.json, scenario_dashboard.html, audit_log.jsonl to the temp dir only. Executed with the flagship .venv interpreter (CPython 3.9.6); --output-dir pointed at a temp directory so no tracked or default artifacts path was written."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "portfolio_agent.io_loader.load_json(path)",
+    "portfolio_agent.io_loader.parse_policy_config(raw) / parse_portfolio(raw) / parse_market_data(raw) / parse_scenarios(raw)",
+    "portfolio_agent.valuation.evaluate_portfolio_valuation(portfolio, market_data, policy)",
+    "portfolio_agent.audit.generate_rebalance_proposal(portfolio, market_data, policy, correlation_id=)",
+    "portfolio_agent.optimizer.optimize_rebalance (via generate_rebalance_proposal)",
+    "portfolio_agent.scenarios.run_scenario_suite(proposal, market_data, policy, scenarios)",
+    "portfolio_agent.models.to_serializable(obj)"
+  ],
+  "fixtures": [
+    "fixtures/portfolio_base.json",
+    "fixtures/portfolio_no_trade.json",
+    "fixtures/market_data_base.json",
+    "fixtures/market_data_missing_fx.json",
+    "fixtures/market_data_stale_price.json",
+    "fixtures/scenarios.json",
+    "configs/default_policy.json"
+  ],
+  "numerical_assumptions": [
+    "Decimal ROUND_HALF_EVEN: money 2 dp, weights 4 dp (largest-remainder repair so weights sum to exactly 1), quantities 4 dp",
+    "risk statistics are floats: annual covariance from supplied volatilities and correlations (missing correlation = 0), parametric 95% one-year VaR with z = 1.6448536",
+    "optimiser: deterministic proximal-gradient with Dykstra projection (pure Python), objective = risk aversion 2.0, tracking-error weight 8.0, expected-return weight 0.4, asymmetric trade costs",
+    "costs: 5 bps commission + half the quoted spread + 50 bps SDRT on buys flagged uk_stamp_duty_applicable; cash trades cost nothing",
+    "no-trade drift band 1.5%, minimum trade 0.5% weight / 250 GBP, staleness 24h for prices and FX",
+    "scenario P&L = weight x NAV x ((1 + asset shock) x (1 + FX shock) - 1), rounded per line"
+  ],
+  "units_and_identifiers": "Tickers are free upper-case strings (UKX_ETF, AZN_SYN, SPX_ETF, EZU_ETF, TPX_ETF, IGLT_ETF, GLD_ETC, GBP_CASH). Prices are in the position's major local currency (GBP pounds, not GBX); FX is 'rate to GBP' per unit of foreign currency; weights are fractions of NAV; asset_class is a free string where 'cash' is special; cash is a position with price 1.00. Timestamps ISO-8601 UTC strings.",
+  "conflicts_and_gaps": [
+    "Fixture universe is a synthetic GBP 249k multi-asset ETF book, not the flagship LSE names; flagship holdings are translated into sibling inputs instead (ticker = instrument_id upper-cased)",
+    "A risk model (volatility per line, optional expected returns/correlations) is mandatory and the flagship contracts do not carry one: the caller must pass it explicitly",
+    "RebalanceProposal.created_at_utc uses the wall clock and correlation_id defaults to uuid4: the adapter passes a deterministic correlation id and drops created_at_utc",
+    "Only lines already present can be reweighted; a new position needs a zero-quantity holding with a price",
+    "min/max cash weight is enforced per cash line and on total cash, so several currency cash lines are each bounded",
+    "Trade quantities are fractional (4 dp) with no lot/tick logic; trade notionals derive from 4 dp weights and do not net exactly to the cash movement (15.93 GBP residual on the base fixture)",
+    "Benchmark weights are mandatory in the sibling; when the caller gives no target weights the adapter uses the sibling-valued current allocation as benchmark (two valuation passes)",
+    "Default asset_class_caps and sector_caps are fixture-specific and are not applied to flagship input unless supplied",
+    "No derivatives, shorts or FX-pair positions; gilts are valued clean (no accrued interest); a single staleness window covers prices and FX",
+    "Narrative text embeds sibling tickers (upper-cased instrument ids) and pound-formatted numbers; it is advisory prose only"
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

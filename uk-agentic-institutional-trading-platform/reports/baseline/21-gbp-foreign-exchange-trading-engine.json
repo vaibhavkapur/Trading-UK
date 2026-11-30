@@ -1,0 +1,77 @@
+{
+  "project_number": 21,
+  "project_dir": "gbp-foreign-exchange-trading-engine",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "gbp_fx",
+  "entry_points": ["gbp-fx = gbp_fx.cli:main"],
+  "licence": "MIT (declared in pyproject.toml; no LICENSE file in the project); fixtures are SYNTHETIC-CC0-1.0",
+  "test_command": "./scripts/run_tests.sh",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 15.27,
+    "notes": "Run from the sibling directory with the flagship .venv first on PATH (Python 3.9.6, pytest 8.4.2, so the script takes its `PYTHONPATH=src pytest -v tests` branch; numpy/pandas/duckdb/fastapi extras are not needed). PYTEST_ADDOPTS='-p no:cacheprovider' and PYTHONDONTWRITEBYTECODE=1 were set so nothing was written under the sibling tree; the tests themselves write only to tempfile directories. Log captured to a scratch directory. Wall time including interpreter start 15.6 s while other sibling suites were running concurrently."
+  },
+  "demo_command": "PYTHONPATH=src python3 -m gbp_fx demo --config <scratch>/demo_config.json",
+  "demo_result": {
+    "exit_code": 0,
+    "duration_seconds": 49.0,
+    "notes": "The documented ./scripts/run_demo.sh runs `PYTHONPATH=src python3 -m gbp_fx demo --config configs/default_gbp_fx.json`, whose report_dir ('reports') is hardcoded in the config and has no CLI override. To keep output out of the sibling tree the script's underlying command was run from the sibling directory against a scratch copy of configs/default_gbp_fx.json that differs only in report_dir (absolute scratch path); fixture_dir stayed 'fixtures/synth_gbp_fx'. Because report_dir is part of the config, the printed config hash is 8bc3186893ade635 instead of the README's a7dfc3b8b6e467a4; every other number matched the README: dataset hash 3d88ed3333d66dd8, 9396 executable 4H bars (3 missing gaps), 1566 reference fixings, cross-rate consistency max EUR/USD err 0.0480 bps and USD/JPY 0.0358 bps; trend_following +55.52% (Sharpe 1.69, 5983 trades, spread GBP 3735.06, rollover GBP -2104.96), mean_reversion -6.49%, hybrid_regime +27.16% (Sharpe 1.43, 7077 trades, spread GBP 5190.21, rollover GBP -1145.56), all reconciled OK; 2-pair paper replay exposure EUR -105000.00 / GBP 110197.62 / USD -24619.50; walk-forward stitched OOS trend +39.60%, mean reversion -25.80%, hybrid +20.23%; cost sensitivity zero_cost +36.59%, institutional_tight +32.72%, retail_base +27.16%, stressed_wide +5.87%; control scenarios blocked reference-rate fill, weekend fill, circuit-breaker entry, blind retry and the live OANDA host. Report bundle (manifest.json, report.md, equity_curve.csv, trades.csv, currency_exposure.csv, registry_index.jsonl) was written to the scratch directory. README states 36.51 s; 49.0 s here under concurrent load. A git-ignored reports/ directory dated the previous day already existed in the sibling and was not touched."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "gbp_fx.config.load_config(path) -> EngineConfig",
+    "gbp_fx.config.EngineConfig.config_hash() -> str",
+    "gbp_fx.analytics.walk_forward.default_cost_regimes(base_costs) -> Sequence[CostAssumptions]",
+    "gbp_fx.data.store.FXQuoteStore(db_path=':memory:').load_fixture_directory(fixture_dir) / .metadata / .close()",
+    "gbp_fx.data.store.FXQuoteStore.get_executable_candles(pair, start_utc, end_utc, as_of_utc, include_missing) -> List[FXCandle]",
+    "gbp_fx.data.store.FXQuoteStore.get_reference_rates(pair) / .list_timestamps(pairs, start_utc, end_utc)",
+    "gbp_fx.data.validation.validate_candles(candles) / validate_reference_rates(rates) -> ValidationReport",
+    "gbp_fx.execution.simulator.FXBacktestSimulator(config).run(store, strategy, pairs, start_utc, end_utc, correlation_id) -> SimulationResult",
+    "gbp_fx.analytics.metrics.compute_performance_metrics(result, bars_per_year) -> PerformanceMetrics (.to_dict())",
+    "gbp_fx.analytics.walk_forward.run_walk_forward(config, store, strategy, num_folds) -> WalkForwardSummary (.to_dict())",
+    "gbp_fx.execution.brokers.LocalPaperFXBroker(initial_cash_gbp, costs, risk_limits).submit_order(intent, quote, all_quotes, now_utc) / .cash_reconciliation_discrepancy()",
+    "gbp_fx.rates.rate_to_gbp(currency, quotes, use_side) -> Decimal",
+    "gbp_fx.rates.invert_quote(quote) -> FXQuote",
+    "gbp_fx.rates.derive_cross_quote(leg1, leg2) -> FXQuote",
+    "gbp_fx.models.FXQuote / OrderIntent / OrderSide / QuoteType / get_pair_spec / quantize_money / quantize_rate / format_utc / parse_utc",
+    "gbp_fx.signals.pipeline.SUPPORTED_STRATEGIES"
+  ],
+  "fixtures": [
+    "configs/default_gbp_fx.json",
+    "fixtures/synth_gbp_fx/executable_candles.csv",
+    "fixtures/synth_gbp_fx/reference_rates.csv",
+    "fixtures/synth_gbp_fx/cross_quotes.csv",
+    "fixtures/synth_gbp_fx/metadata.json"
+  ],
+  "numerical_assumptions": [
+    "fixture: synthetic 4-hour UTC bars (bar-open timestamps), weekdays only, 2023-01-02T00:00:00Z to 2024-12-31T20:00:00Z, 3132 bars per pair (9396 rows, 3 missing-price gaps), generator seed 42, fixture as-of 2024-12-31T20:00:00Z",
+    "pair conventions: GBP/USD = USD per 1 GBP (pip 0.0001, 5 dp); EUR/GBP = GBP per 1 EUR (pip 0.0001, 5 dp); GBP/JPY = JPY per 1 GBP (pip 0.01, 3 dp); order and position units are whole BASE-currency units in 1,000-unit micro lots, positive = long base / short quote",
+    "account and P&L currency GBP, initial cash 100000.00; quote-currency P&L is converted to GBP at the mid (USD and JPY divided by GBP/USD and GBP/JPY mid; EUR/GBP P&L is already GBP)",
+    "execution: signal at bar t close, fill at bar t+1 open; BUY at mid + half-spread x spread_multiplier x session multiplier + slippage_pips x pip, SELL the mirror; fill prices quantised to the pair's price decimals (ROUND_HALF_EVEN)",
+    "retail_base costs: spread multiplier 1.0 (x1.4 Tokyo/Sydney, x2.2 rollover window), slippage 0.2 pip, financing markup 50 bps; other regimes zero_cost, institutional_tight (0.5 / 0.05 pip / 15 bps), stressed_wide (2.5 / 0.8 pip / 150 bps); no commission is modelled",
+    "financing: at each 17:00 America/New_York cutoff rollover_pnl_gbp = notional_gbp x ((rate[BASE] - rate[QUOTE]) x sign(units) - markup) x swap_days / 365, Wednesday = 3 swap days; static policy rates GBP 4.75%, USD 5.00%, EUR 3.25%, JPY 0.25%",
+    "all GBP money is Decimal quantised to 0.01 with ROUND_HALF_EVEN; the sibling asserts final_cash = initial + sum(realized) + sum(rollover) to exactly 0.00",
+    "performance ratios are floats (to_dict rounds returns/vol/drawdown to 6 dp and Sharpe/Sortino/Calmar/win rate to 4 dp); annualisation uses 1560 four-hour bars per year",
+    "risk limits applied inside the replay: quote staleness 14400 s, single-pair notional 150000 GBP, gross exposure 300000 GBP, net currency exposure 200000 GBP (pre-trade only), minimum free margin 5000 GBP, 10% drawdown circuit breaker, weekend and NY-rollover fill blocks, 3.33% margin",
+    "walk-forward: 4 expanding chronological folds, first 35% of bars as initial history (train 2023-01-02T00:00Z..2023-09-13T12:00Z), out-of-sample 2023-09-13T16:00Z..2024-12-31T20:00Z; each fold restarts from initial cash after a 53-bar indicator warm-up",
+    "cross-rate tolerances documented by the sibling: reciprocal round trip 1e-6 relative, triangular cross 5 bps relative"
+  ],
+  "units_and_identifiers": "Instruments are currency-pair symbols 'BASE/QUOTE' (GBP/USD, EUR/GBP, GBP/JPY tradable; EUR/USD, USD/JPY, EUR/JPY exist only as verification crosses); 'GBP_USD' and lower case are normalised by the sibling. Currencies are ISO 4217 codes (GBP, USD, EUR, JPY). Prices are quote-currency units per one base-currency unit; quantities are base-currency units. Timestamps are UTC ISO-8601 with trailing Z and mark the bar open. Executable bid/ask candles are stored separately from non-executable reference fixings (quote_type EXECUTABLE vs REFERENCE). The adapter needs no instrument.venue_ids key: strategy replay can only run from the sibling fixture, while fx_rate/convert also accept flagship FXRate objects.",
+  "conflicts_and_gaps": [
+    "Strategy replay cannot take flagship instruments, quotes or market snapshots: it runs only from the sibling's synthetic fixture, so results carry the fixture clock (2024-12-31T20:00:00Z) and dataset hash, not the flagship scenario clock (2026-11-27). Converting at the flagship clock with fixture quotes raises StaleData by design; callers must pass flagship FXRate objects for that clock.",
+    "The strategies have no fitted parameters, so the sibling's walk-forward 'training' window is only expanding history: StrategyRun.train_* / test_* are real fold boundaries but there is no training-only parameter selection to prove. The train/test boundary is intraday (12:00Z / 16:00Z on 2023-09-13), so train_end and test_start share a calendar date in the date-typed StrategyRun fields.",
+    "Sibling walk-forward always spans the whole fixture (no start/end arguments), so a sub-window replay has no train/test split.",
+    "Spread and slippage are embedded in fill prices and therefore already inside realized P&L; spread_cost_gbp / slippage_cost_gbp are attribution only. A zero-cost replay differs from a costed replay by more than the attributed costs because position sizing depends on equity (path dependence); exact reconciliation is shown per fill and on a same-quote round trip instead.",
+    "The sibling only provides conversion INTO GBP (rate_to_gbp / convert_amount_to_gbp) plus generic quote algebra (invert_quote, derive_cross_quote). The adapter uses rate_to_gbp for X->GBP (ledger-identical, mid = 1/mid for GBP/X pairs) and the quote algebra for other directions, where the mid is the midpoint of the derived bid/ask; the two mids differ by O(spread^2) (< 1e-8 relative). Bid/ask sides agree exactly.",
+    "Sibling money has a single 0.01 quantum (ROUND_HALF_EVEN) for every currency, so JPY amounts keep two decimals; the flagship round_money helper is ROUND_HALF_UP.",
+    "The sibling's 200000 GBP net-currency exposure limit is a pre-trade check only: in the default hybrid_regime replay the marked per-currency exposure peaks at 200080.50 GBP.",
+    "The fixture's cross_quotes.csv (EUR/USD, USD/JPY, EUR/JPY) is tagged EXECUTABLE but is used by the sibling only to verify triangulation; the adapter never sources rates from it.",
+    "The sibling ships an optional OandaPracticeAdapter (HTTP) and a local read-only HTTP API; neither is constructed by the flagship adapter. Sibling SimulationResult run/correlation ids default to uuid4; the adapter pins the correlation id so output is deterministic and omits those ids from results."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

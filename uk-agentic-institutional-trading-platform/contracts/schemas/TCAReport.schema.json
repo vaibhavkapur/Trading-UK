@@ -1,0 +1,167 @@
+{
+  "$defs": {
+    "Side": {
+      "enum": [
+        "BUY",
+        "SELL"
+      ],
+      "title": "Side",
+      "type": "string"
+    }
+  },
+  "$id": "https://trading-uk.example/contracts/1.0.0/TCAReport.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "arrival_price": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+      "title": "Arrival Price",
+      "type": "string"
+    },
+    "arrival_time": {
+      "format": "date-time",
+      "title": "Arrival Time",
+      "type": "string"
+    },
+    "attribution": {
+      "additionalProperties": true,
+      "title": "Attribution",
+      "type": "object"
+    },
+    "average_fill_price": {
+      "anyOf": [
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Average Fill Price"
+    },
+    "child_order_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Child Order Ids",
+      "type": "array"
+    },
+    "fee_amount": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+      "title": "Fee Amount",
+      "type": "string"
+    },
+    "fee_currency": {
+      "title": "Fee Currency",
+      "type": "string"
+    },
+    "filled_quantity": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+      "title": "Filled Quantity",
+      "type": "string"
+    },
+    "fx_rate_to_base": {
+      "anyOf": [
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Fx Rate To Base"
+    },
+    "implementation_shortfall_bps": {
+      "anyOf": [
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Implementation Shortfall Bps"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "ordered_quantity": {
+      "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+      "title": "Ordered Quantity",
+      "type": "string"
+    },
+    "parent_order_id": {
+      "title": "Parent Order Id",
+      "type": "string"
+    },
+    "quote_unit": {
+      "title": "Quote Unit",
+      "type": "string"
+    },
+    "report_id": {
+      "title": "Report Id",
+      "type": "string"
+    },
+    "shortfall_amount": {
+      "anyOf": [
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "settlement currency; positive = cost",
+      "title": "Shortfall Amount"
+    },
+    "side": {
+      "$ref": "#/$defs/Side"
+    },
+    "sign_convention": {
+      "default": "positive = cost to the portfolio (buy above arrival, sell below arrival)",
+      "title": "Sign Convention",
+      "type": "string"
+    },
+    "total_cost_base": {
+      "anyOf": [
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Total Cost Base"
+    }
+  },
+  "required": [
+    "report_id",
+    "parent_order_id",
+    "child_order_ids",
+    "side",
+    "arrival_price",
+    "arrival_time",
+    "quote_unit",
+    "filled_quantity",
+    "ordered_quantity",
+    "average_fill_price",
+    "implementation_shortfall_bps",
+    "shortfall_amount",
+    "fee_amount",
+    "fee_currency",
+    "total_cost_base",
+    "fx_rate_to_base"
+  ],
+  "title": "TCAReport",
+  "type": "object",
+  "x-schema-version": "1.0.0"
+}

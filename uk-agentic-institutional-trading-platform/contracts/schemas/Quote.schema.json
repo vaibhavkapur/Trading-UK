@@ -1,0 +1,105 @@
+{
+  "$defs": {
+    "DataQuality": {
+      "enum": [
+        "OK",
+        "STALE",
+        "INDICATIVE",
+        "MISSING"
+      ],
+      "title": "DataQuality",
+      "type": "string"
+    }
+  },
+  "$id": "https://trading-uk.example/contracts/1.0.0/Quote.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "as_of": {
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+    },
+    "ask": {
+      "anyOf": [
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ask"
+    },
+    "bid": {
+      "anyOf": [
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Bid"
+    },
+    "executable": {
+      "default": false,
+      "title": "Executable",
+      "type": "boolean"
+    },
+    "instrument_id": {
+      "title": "Instrument Id",
+      "type": "string"
+    },
+    "last": {
+      "anyOf": [
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last"
+    },
+    "quality": {
+      "$ref": "#/$defs/DataQuality",
+      "default": "OK"
+    },
+    "quote_unit": {
+      "title": "Quote Unit",
+      "type": "string"
+    },
+    "received_time": {
+      "format": "date-time",
+      "title": "Received Time",
+      "type": "string"
+    },
+    "source_id": {
+      "title": "Source Id",
+      "type": "string"
+    },
+    "source_time": {
+      "format": "date-time",
+      "title": "Source Time",
+      "type": "string"
+    }
+  },
+  "required": [
+    "instrument_id",
+    "quote_unit",
+    "source_time",
+    "received_time",
+    "as_of",
+    "source_id"
+  ],
+  "title": "Quote",
+  "type": "object",
+  "x-schema-version": "1.0.0"
+}

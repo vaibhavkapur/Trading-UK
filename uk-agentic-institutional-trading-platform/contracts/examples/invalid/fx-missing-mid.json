@@ -1,0 +1,15 @@
+{
+  "name": "fx-missing-mid",
+  "contract": "FXRate",
+  "layer": "schema",
+  "reason": "a missing rate is an error, never an implied 0 or 1",
+  "document": {
+    "base": "GBP",
+    "quote": "USD",
+    "bid": "1.2648",
+    "ask": "1.2652",
+    "timestamp": "2026-11-27T09:30:00Z",
+    "source_id": "contract-example",
+    "triangulation_path": []
+  }
+}

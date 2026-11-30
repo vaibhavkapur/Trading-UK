@@ -1,0 +1,15 @@
+{
+  "scenario_id": "surveillance-self-match",
+  "description": "Synthetic order lifecycle in which one fictional account buys and sells the same quantity against itself within milliseconds. It exists to exercise the surveillance review workflow; it describes no real trading and is not an allegation about anyone.",
+  "account_id": "ACC-DEMO-GBP-001",
+  "instrument_id": "EQ.AZN.XLON",
+  "venue_id": "XLON",
+  "quote_unit": "GBX",
+  "base_time": "2026-11-30T09:15:00.000Z",
+  "events": [
+    {"n": 1, "event_type": "ORDER_PLACED", "order_id": "syn-ord-buy", "side": "BUY", "quantity": "500", "price": "10400", "offset_ms": 0},
+    {"n": 2, "event_type": "ORDER_PLACED", "order_id": "syn-ord-sell", "side": "SELL", "quantity": "500", "price": "10400", "offset_ms": 100},
+    {"n": 3, "event_type": "ORDER_FILLED", "order_id": "syn-ord-buy", "side": "BUY", "quantity": "500", "price": "10400", "offset_ms": 180, "exec_id": "SYN-X-1", "counterparty_order_id": "syn-ord-sell"},
+    {"n": 4, "event_type": "ORDER_FILLED", "order_id": "syn-ord-sell", "side": "SELL", "quantity": "500", "price": "10400", "offset_ms": 185, "exec_id": "SYN-X-1", "counterparty_order_id": "syn-ord-buy"}
+  ]
+}

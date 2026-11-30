@@ -1,6 +1,6 @@
 # Trading UK implementation plan
 
-30 independent implementation plans in one flat repository with a folder for each project. All projects default to offline synthetic fixtures or authorised demo/SIM access. No live trading is enabled.
+30 independent implementation plans and one flagship integration plan in one flat repository with a folder for each project. All projects default to offline synthetic fixtures or authorised demo/SIM access. No live trading is enabled.
 
 ## Project index
 
@@ -36,6 +36,7 @@
 | 28 | Hedge Fund Portfolio Risk Management System | [plan.md](hedge-fund-portfolio-risk-management-system/plan.md) |
 | 29 | Multi-Asset Smart Order Router | [plan.md](multi-asset-smart-order-router/plan.md) |
 | 30 | Institutional Market Surveillance Engine | [plan.md](institutional-market-surveillance-engine/plan.md) |
+| 31 | UK Agentic & Institutional Trading Platform (flagship integration of projects 1–30) | [plan.md](uk-agentic-institutional-trading-platform/plan.md) |
 
 ## Recommended implementation order
 
@@ -43,5 +44,6 @@
 2. MCP integrations (7–11), then platform (12) and agents (13–15).
 3. Market research and pricing (16–24), with currency accounting (24) reusable earlier.
 4. Institutional systems (25–30), beginning with FIX (25) and controls (27).
+5. Flagship integration (31), after the thirty standalone projects: shared contracts and the safety-critical vertical slice first, agents and terminal second, extended markets last.
 
-Each plan is independently runnable with synthetic mocks. Account eligibility, data licensing, and any regulatory applicability must be checked before external integration.
+Each of the 30 standalone plans is independently runnable with synthetic mocks; the flagship calls the standalone projects through adapters and does not modify them. Account eligibility, data licensing, and any regulatory applicability must be checked before external integration.

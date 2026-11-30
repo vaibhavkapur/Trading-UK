@@ -1,0 +1,73 @@
+# Local container topology for the OFFLINE simulation.
+#
+#   browser -> gateway (127.0.0.1:8080) -> backend -> postgres
+#
+# `offline` is an internal-only network: containers on it can reach each other
+# but have no route to the internet. Only `gateway` also joins `edge`, and it
+# publishes one loopback port. The backend therefore has no egress at all;
+# `make egress-check` and tests/security prove the in-process guard as well.
+#
+# Build context: the Trading-UK checkout (the backend image needs the 30
+# sibling projects). Set TRADING_UK_ROOT if this directory is not inside it.
+name: uk-agentic-trading-platform
+
+services:
+  postgres:
+    image: postgres:16.6-alpine
+    environment:
+      POSTGRES_USER: ukt
+      POSTGRES_PASSWORD: ukt-local-only      # local simulation database; holds synthetic data only
+      POSTGRES_DB: ukt
+    networks: [offline]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ukt -d ukt"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: ${TRADING_UK_ROOT:-..}
+      dockerfile: ${FLAGSHIP_DIR:-uk-agentic-institutional-trading-platform}/infrastructure/backend.Dockerfile
+      additional_contexts:
+        flagship: .
+    environment:
+      UKT_MODE: OFFLINE_SIMULATION
+      UKT_DATABASE_URL: postgresql+psycopg://ukt:ukt-local-only@postgres:5432/ukt
+      TRADING_UK_ROOT: /opt/trading-uk
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [offline]                      # no `edge`: the execution container has no egress
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8031/v1/health', timeout=3).status == 200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  gateway:
+    build:
+      context: .
+      dockerfile: infrastructure/gateway.Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [offline, edge]
+    ports: ["127.0.0.1:${UI_PORT:-8080}:8080"]
+    read_only: true
+    tmpfs: [/tmp, /var/cache/nginx, /var/run]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+networks:
+  offline:
+    internal: true
+  edge: {}
+
+volumes:
+  pgdata: {}

@@ -1,0 +1,101 @@
+{
+  "$id": "https://trading-uk.example/contracts/1.0.0/AuditEvent.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "title": "Action",
+      "type": "string"
+    },
+    "actor": {
+      "title": "Actor",
+      "type": "string"
+    },
+    "actor_role": {
+      "title": "Actor Role",
+      "type": "string"
+    },
+    "causation_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Causation Id"
+    },
+    "correlation_id": {
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "event_id": {
+      "title": "Event Id",
+      "type": "string"
+    },
+    "integrity_hash": {
+      "title": "Integrity Hash",
+      "type": "string"
+    },
+    "object_id": {
+      "title": "Object Id",
+      "type": "string"
+    },
+    "object_type": {
+      "title": "Object Type",
+      "type": "string"
+    },
+    "object_version": {
+      "title": "Object Version",
+      "type": "integer"
+    },
+    "outcome": {
+      "title": "Outcome",
+      "type": "string"
+    },
+    "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+    },
+    "payload_hash": {
+      "title": "Payload Hash",
+      "type": "string"
+    },
+    "prev_hash": {
+      "title": "Prev Hash",
+      "type": "string"
+    },
+    "sequence": {
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    }
+  },
+  "required": [
+    "sequence",
+    "event_id",
+    "correlation_id",
+    "causation_id",
+    "actor",
+    "actor_role",
+    "action",
+    "object_type",
+    "object_id",
+    "object_version",
+    "outcome",
+    "timestamp",
+    "payload_hash",
+    "payload",
+    "prev_hash",
+    "integrity_hash"
+  ],
+  "title": "AuditEvent",
+  "type": "object",
+  "x-schema-version": "1.0.0"
+}

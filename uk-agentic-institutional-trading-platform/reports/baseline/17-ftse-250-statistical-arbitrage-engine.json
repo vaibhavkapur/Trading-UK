@@ -1,0 +1,71 @@
+{
+  "project_number": 17,
+  "project_dir": "ftse-250-statistical-arbitrage-engine",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "ftse250_statarb",
+  "entry_points": ["ftse250-statarb = ftse250_statarb.cli:main"],
+  "licence": "MIT (declared in pyproject.toml; no LICENSE file in the project); fixtures are MIT-SYNTHETIC-ONLY",
+  "test_command": "python3 scripts/run_tests.py",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 1.5,
+    "notes": "Run from the sibling directory with the flagship .venv first on PATH (Python 3.9.6, pytest available so the script delegates to pytest; statsmodels/duckdb/numpy/pandas absent, so the pure-Python statistics and sqlite3 paths were exercised). PYTEST_ADDOPTS='-p no:cacheprovider' and PYTHONDONTWRITEBYTECODE=1 were set so nothing was written under the sibling tree; log captured to a scratch directory. Wall time including interpreter start 1.78 s."
+  },
+  "demo_command": "python3 scripts/run_demo.py",
+  "demo_result": {
+    "exit_code": 0,
+    "duration_seconds": 0.27,
+    "notes": "Prints a Markdown evaluation report to stdout only (no files unless --json-out/--md-out are passed; they were not). Output matched the README: dataset ftse250_synthetic_v1, config 1.0.0 fingerprint 88ec87ebaade5900, SQL store sqlite3; 13 candidate pairs, 5 selected under none/Benjamini-Hochberg and 1 under Bonferroni; stable-pair replay (ALBN/BRMR, FNHV/GRNT) 2024-08-19..2025-08-28 net GBP 11057.06 on 21 trades (gross 22367.57, tx 11236.62, borrow 73.89); regime-break stress CRFT/DRVN uncontrolled -35296.29 vs risk-controlled -4401.58; 4 walk-forward folds aggregate net GBP 6367.38 (fold 1 loses 2976.89)."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "ftse250_statarb.config.load_config(path) -> EngineConfig",
+    "ftse250_statarb.config.EngineConfig.fingerprint() -> str",
+    "ftse250_statarb.data.store.MarketDataStore.from_fixture_dir(fixture_dir, prefer_duckdb=False)",
+    "ftse250_statarb.data.store.MarketDataStore.trading_dates / .symbols / .provenance / .sql_backend / .close()",
+    "ftse250_statarb.data.store.MarketDataStore.point_in_time_members_sql(as_of) -> List[str]",
+    "ftse250_statarb.data.store.MarketDataStore.slice_until(cutoff_date) -> MarketDataStore",
+    "ftse250_statarb.research.selection.select_pairs_on_training_window(store, config, train_start, train_end, prefer_statsmodels=False) -> List[PairCandidate]",
+    "ftse250_statarb.research.selection.compute_causal_rolling_estimates(store, leg_a, leg_b, window_days, eval_start, eval_end, numerical_tolerance) -> Dict[date, RollingEstimate]",
+    "ftse250_statarb.backtest.engine.PairsBacktestEngine(store, config).run(selected_pairs, test_start, test_end, scenario_name) -> BacktestResult",
+    "ftse250_statarb.evaluation.experiments.run_full_evaluation(store, config) -> FullEvaluationReport"
+  ],
+  "fixtures": [
+    "configs/default.json",
+    "configs/stress_regime_break.json",
+    "fixtures/ftse250_synthetic_v1/market_bars.csv",
+    "fixtures/ftse250_synthetic_v1/borrow_quotes.csv",
+    "fixtures/ftse250_synthetic_v1/memberships.csv",
+    "fixtures/ftse250_synthetic_v1/corporate_actions.csv",
+    "fixtures/ftse250_synthetic_v1/instruments.csv",
+    "fixtures/ftse250_synthetic_v1/provenance.json"
+  ],
+  "numerical_assumptions": [
+    "fixture calendar: 420 London sessions 2024-01-02..2025-08-28, 12 synthetic equities, fixture as-of 2025-08-28T16:30:00+00:00, generator seed 20250250",
+    "default split: first 160 sessions train (2024-01-02..2024-08-16), remaining 260 sessions held out (2024-08-19..2025-08-28); walk-forward 160 train / 60 test / 60 step",
+    "selection: Engle-Granger two-step on log adjusted closes, same-sector pairs only, raw p <= 0.05 and Benjamini-Hochberg adjusted p <= 0.10, OU half-life 2..45 days, hedge ratio in (0.1, 5.0)",
+    "signals: trailing 60-session OLS hedge ratio and z-score estimated on [t-60, t-1]; entry |z| >= 2.0, exit |z| <= 0.4, stop |z| >= 3.5; signal at close t fills at raw open t+1",
+    "costs: commission 2 bps per fill, UK SDRT 50 bps on non-exempt buys, slippage = half quoted spread + 5 bps per 1% of bar volume embedded in the fill price",
+    "borrow: locate required, borrow fee cap 250 bps, daily accrual |short shares| x raw close x fee_bps/10000/365 rounded half-even to 0.01 GBP",
+    "money is Decimal with ROUND_HALF_EVEN (cash 0.01 GBP, prices 0.0001 GBP); statistics are floats with sibling-documented tolerances (OLS 1e-9, ADF stat 1e-6, MacKinnon p-value 1.5e-2 versus statsmodels)",
+    "no-trade baseline is cash at 0% interest (GBP 0.00)"
+  ],
+  "units_and_identifiers": "Instruments are sibling symbols (ALBN, BRMR, ...) with synthetic ISINs GB00SYN...; pairs are 'LEG_A/LEG_B' in alphabetical leg order. All prices and amounts are GBP (the fixture normalises LSE GBX quotes by /100; instruments.csv still labels quote_unit GBX). Quantities are whole shares, signed (negative = short). Dates are ISO London session dates; bar timestamps are 16:30 closes recorded as UTC. The adapter needs no instrument.venue_ids key because the sibling can only run from its own fixture bundle.",
+  "conflicts_and_gaps": [
+    "The sibling cannot accept flagship instruments, quotes or market snapshots: it runs only from its own CSV fixture bundle, so results carry the fixture clock (2025-08-28) and dataset hash rather than the flagship scenario clock (2026-11-27).",
+    "'Parameters frozen for evaluation' holds for the selected pair set and every strategy/execution/borrow/risk threshold; the hedge ratio and z-score are deliberately re-estimated each day on a strictly trailing window, so the training-window alpha/beta are evidence, not the traded hedge ratio.",
+    "The adjusted price series in market_bars.csv is pre-computed with a backwards adjustment anchored to the final bar, i.e. it embeds every corporate action in the file. A post-cut-off split or dividend rescales training-window adjusted prices by a constant factor (it shifts the cointegration intercept, not the hedge ratio or residuals). The adapter cannot re-derive that series point-in-time.",
+    "Slippage is embedded in fill prices and reduces gross PnL; transaction_costs_gbp is commission plus stamp duty only. Per-fill prices are not exposed on CompletedTrade.",
+    "The engine accrues borrow at a hard-coded 100 bps when a borrow quote is missing for an open short (no such gap in the checked-in fixtures).",
+    "The sibling's own no-lookahead test builds its tampered store through private attributes (store._memberships, store._borrow_by_key); the adapter instead rewrites a temporary copy of the fixture CSVs and loads it through the public from_fixture_dir().",
+    "run_walk_forward()/run_full_evaluation() call selection with prefer_statsmodels=True, so their numbers would change (within the documented tolerance) if statsmodels were installed; the adapter's own selection forces the pure-Python backend.",
+    "The demo's 'stable cointegrated pairs replay' trades a hand-picked subset (ALBN/BRMR, FNHV/GRNT). The adapter's default run trades every pair selected on training data (net GBP 706.62 on 29 trades); the subset is only reachable through an explicit, recorded pairs filter.",
+    "Results are GBP P&L on a notional GBP 1,000,000 research book; nothing maps onto flagship orders, accounts or positions."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

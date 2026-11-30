@@ -1,0 +1,76 @@
+{
+  "scenario_id": "golden-2026-11-30",
+  "description": "Golden path: multi-asset research to an approval-gated paper equity order. All inputs are synthetic.",
+  "account_id": "ACC-DEMO-GBP-001",
+  "portfolio_id": "PF-DEMO-001",
+  "request": "Analyse the portfolio's UK equity, gilt, FX and derivatives exposure. Compare cost-aware candidate strategies, propose a rebalance within the configured limits, and prepare a paper order for independent approval.",
+  "mandate": {
+    "note": "Illustrative portfolio-manager mandate constraints for the fictional portfolio; not recommendations.",
+    "constraints": {
+      "max_single_name_weight": "0.20",
+      "max_turnover": "0.05",
+      "min_cash_weight": "0.02",
+      "max_cash_weight": "0.25",
+      "max_non_gbp_exposure": "0.185",
+      "no_trade_drift_band": "0.002",
+      "min_trade_gbp": "5000"
+    },
+    "target_weight_overrides": {"EQ.AZN.XLON": "0.1750"},
+    "execution_round_lot": "100"
+  },
+  "risk_model": {
+    "model_id": "illustrative-annualised-vols-v1",
+    "note": "Assumed annualised volatilities used only by the allocation optimiser. They are assumptions, not estimates from market data.",
+    "volatilities": {
+      "EQ.AZN.XLON": 0.22,
+      "EQ.HSBA.XLON": 0.24,
+      "EQ.SHEL.XLON": 0.26,
+      "EQ.VOD.XLON": 0.28,
+      "EQ.BARC.XLON": 0.32,
+      "EQ.ASML.XAMS": 0.34,
+      "EQ.MSFT.XNAS": 0.27,
+      "USD_CASH": 0.08,
+      "EUR_CASH": 0.07,
+      "GBP_CASH": 0.0
+    }
+  },
+  "research": {
+    "subject_instrument_id": "EQ.AZN.XLON",
+    "documents": [
+      {
+        "document_id": "SYN-AZN-TRADING-UPDATE-2026Q3",
+        "title": "Synthetic trading update: nine months to 30 September 2026",
+        "source_type": "rns_announcement",
+        "source_name": "Synthetic RNS feed (fictional)",
+        "published_at": "2026-11-05T07:00:00Z",
+        "body": "This is a synthetic document written for a software demonstration. The fictional issuer reported nine-month revenue growth in line with its own guidance and reiterated full-year guidance. Management noted currency translation as a headwind for sterling reporters. No claim in this document describes a real company."
+      },
+      {
+        "document_id": "SYN-AZN-SECTOR-NOTE-2026-11",
+        "title": "Synthetic sector note: UK large-cap healthcare",
+        "source_type": "analyst_note",
+        "source_name": "Synthetic research desk (fictional)",
+        "published_at": "2026-11-20T16:30:00Z",
+        "body": "This is a synthetic document written for a software demonstration. The note observes that the fictional sector's earnings are less sensitive to the domestic cycle than banks or energy, and that sterling strength reduces translated overseas revenue. It makes no forecast and no recommendation."
+      },
+      {
+        "document_id": "SYN-AZN-FUTURE-NOTE-2026-12",
+        "title": "Synthetic note dated after the scenario clock",
+        "source_type": "analyst_note",
+        "source_name": "Synthetic research desk (fictional)",
+        "published_at": "2026-12-03T08:00:00Z",
+        "body": "This synthetic document is published after the scenario clock. A point-in-time research pipeline must exclude it."
+      }
+    ]
+  },
+  "mcp_research": {
+    "ibkr_symbols": ["AZN.L", "HSBA.L", "SHEL.L"],
+    "t212_query": "AZN",
+    "ig_epic": "IX.D.FTSE.DAILY.IP",
+    "saxo": {"uic": 211, "asset_type": "Stock"},
+    "oanda_instruments": ["GBP_USD", "EUR_GBP"]
+  },
+  "execution": {
+    "note": "No explicit fill schedule: the simulated venue uses its default 40/60 split, so the blotter shows a partial fill followed by completion."
+  }
+}

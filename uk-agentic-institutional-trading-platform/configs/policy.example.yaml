@@ -1,0 +1,76 @@
+# ILLUSTRATIVE policy for the offline simulation.
+#
+# Every number here is a configurable example for a fictional GBP 10m paper
+# portfolio. None of them is an official FCA threshold, a regulatory limit or
+# an investment recommendation. The identities below are the fictional demo
+# users from configs/dev-identities.yaml.
+policy_name: illustrative-paper-policy
+description: Example pre-trade and portfolio limits for the synthetic demo portfolio.
+
+# Evaluated by the sibling control engine (project 27) through PolicyGateAdapter.
+# The sibling refuses a policy without an approved strategy registration and a
+# dual-control change approval, so both are part of the versioned document.
+pretrade_controls:
+  policy_name: illustrative-paper-policy
+  effective_utc: "2026-11-02T08:00:00Z"
+  base_currency: GBP
+  max_order_quantity: "100000"            # shares/units per order leg
+  max_order_notional_gbp: "500000"        # single order leg
+  price_collar_pct: "5"                   # limit price vs reference mid
+  max_gross_notional_gbp: "2000000"       # book cap: reserved + executed order notional per account
+  global_max_gross_notional_gbp: "5000000"  # same measure across all accounts
+  max_quote_age_seconds: 300
+  max_messages_per_window: 50
+  global_max_messages_per_window: 200
+  rate_limit_window_seconds: 60
+  allowed_instruments:
+    - EQ.AZN.XLON
+    - EQ.HSBA.XLON
+    - EQ.SHEL.XLON
+    - EQ.VOD.XLON
+    - EQ.ULVR.XLON
+    - EQ.BARC.XLON
+    - ETF.ISF.XLON
+    - ETF.IGLT.XLON
+    - EQ.EMBARGO.XLON                     # allowed universe, but on the restricted list below
+  restricted_instruments:
+    - EQ.EMBARGO.XLON                     # synthetic restricted-list example
+  strategy:
+    strategy_id: PF-DEMO-001-DISCRETIONARY
+    strategy_version: "1.0.0"
+    name: Demo discretionary rebalance book
+    owner: demo.trader
+    status: APPROVED
+    approved_by: demo.riskadmin
+    approved_utc: "2026-11-02T07:30:00Z"
+    change_id: CHG-DEMO-0001
+    test_evidence_ref: reports/verification-report.json
+  change_approval:
+    change_id: CHG-DEMO-0001
+    requested_by: demo.trader
+    approved_by: demo.riskadmin
+    approved_utc: "2026-11-02T07:45:00Z"
+    ticket_ref: DEMO-TICKET-0001
+    test_evidence_ref: reports/verification-report.json
+    summary: Initial illustrative limits for the offline paper portfolio.
+
+# Evaluated by the flagship against the ledger (project 24) and risk engine (project 28).
+portfolio_limits:
+  max_single_name_weight_pct: "20"        # post-trade market value / NAV
+  min_cash_buffer_gbp: "250000"           # GBP cash that must remain after the order and its fees
+  min_risk_model_coverage_pct: "90"       # post-trade share of gross exposure covered by the risk model
+  require_complete_valuation: true        # missing price or FX blocks every dependent order
+
+execution:
+  allowed_asset_classes: [EQUITY, ETF]
+  allowed_order_types: [LIMIT]
+  allowed_settlement_currencies: [GBP]
+  cost_buffer_pct: "25"                   # routing-envelope headroom over the estimated cost
+
+kill_switch:
+  blocks: new submissions and pre-submission rechecks
+  outstanding_orders: left working in the simulator; cancel explicitly (see docs/runbook.md)
+
+approval:
+  requires_independent_approver: true
+  approver_roles: [approver]

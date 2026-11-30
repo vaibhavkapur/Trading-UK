@@ -1,0 +1,62 @@
+{
+  "project_number": 5,
+  "project_dir": "oanda-forex-trading-engine",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "oanda_engine",
+  "entry_points": [
+    "oanda-fx-engine = oanda_engine.cli:main"
+  ],
+  "licence": "none declared",
+  "test_command": "./scripts/run_tests.sh",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 0.2,
+    "runner": "unittest",
+    "environment": "system /usr/bin/python3 (Python 3.9.6); pytest not installed there, so the scripts used their unittest path"
+  },
+  "demo_command": "python3 scripts/run_demo.py",
+  "demo_result": {
+    "exit_code": 0,
+    "duration_seconds": 0.08,
+    "notes": "Offline fixture demo printed to stdout only (no --out): duplicate transaction ignored, order blocked during outage, lastTransactionID catch-up 102->105 in sync, ALREADY_FILLED retry dedup, final balance GBP 50,111.7862."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "oanda_engine.engine.OandaTradingEngine(config, transport=)",
+    "OandaTradingEngine.bootstrap / ingest_quote / submit_order / simulate_disconnect / reconcile_and_recover / consume_transaction_stream",
+    "oanda_engine.transport.FixtureTransport.publish_quote / create_order / set_pricing_stream_chunks / set_transaction_stream_chunks",
+    "oanda_engine.portfolio.PortfolioLedger.get_fill_by_client_order_id / open_trades",
+    "oanda_engine.instruments.signed_units_to_side",
+    "oanda_engine.models.OrderIntent / TransactionEvent.from_v20",
+    "oanda_engine.config.EngineConfig.load"
+  ],
+  "fixtures": [
+    "fixtures/instruments.json",
+    "fixtures/account_snapshot.json",
+    "fixtures/pricing_stream.ndjson",
+    "configs/default_practice.json"
+  ],
+  "numerical_assumptions": [
+    "signed units of base currency: > 0 buy, < 0 sell; whole units (tradeUnitsPrecision 0)",
+    "fills at ask (buy) / bid (sell), FOK, commission 0",
+    "home currency GBP; money quantised to 4 dp",
+    "margin rate 3.33%; max margin utilisation 50%",
+    "risk limits: 200,000 units per order, GBP 100,000 per instrument, GBP 250,000 gross",
+    "transactions deduplicated by transaction id"
+  ],
+  "units_and_identifiers": "Instruments named BASE_QUOTE (GBP_USD, EUR_GBP, EUR_USD, USD_JPY, GBP_JPY) with pipLocation/displayPrecision; prices are quote currency per base unit; v20 transactions with numeric ids and lastTransactionID cursor.",
+  "conflicts_and_gaps": [
+    "Instrument metadata and the account snapshot only exist as sibling fixtures; only the 5 fixture pairs are tradable.",
+    "The engine API is async; the adapter runs it on a private event loop in a worker thread with a timeout.",
+    "The fixture transport fills every order at the touch regardless of type, so LIMIT is not offered; no partial fills.",
+    "Commission/financing are home-currency (GBP) amounts while flagship fees are in the settlement currency; both are 0 here.",
+    "The fixture transport primes its own fixture quotes for other pairs at construction; the adapter clears the stream chunks and publishes only the flagship quote for the traded pair.",
+    "Flagship has no declared convention for FX quote_unit ('USD' vs 'GBP/USD'); the adapter accepts either and checks it against the OANDA name."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

@@ -1,0 +1,124 @@
+{
+  "$id": "https://trading-uk.example/contracts/1.0.0/ExecutionReport.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "broker_id": {
+      "title": "Broker Id",
+      "type": "string"
+    },
+    "client_order_id": {
+      "title": "Client Order Id",
+      "type": "string"
+    },
+    "cumulative_quantity": {
+      "default": "0",
+      "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+      "title": "Cumulative Quantity",
+      "type": "string"
+    },
+    "exec_id": {
+      "title": "Exec Id",
+      "type": "string"
+    },
+    "exec_type": {
+      "description": "NEW | PARTIAL_FILL | FILL | CANCELLED | REJECTED",
+      "title": "Exec Type",
+      "type": "string"
+    },
+    "executed_at": {
+      "format": "date-time",
+      "title": "Executed At",
+      "type": "string"
+    },
+    "fee_amount": {
+      "default": "0",
+      "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+      "title": "Fee Amount",
+      "type": "string"
+    },
+    "fee_currency": {
+      "title": "Fee Currency",
+      "type": "string"
+    },
+    "last_price": {
+      "anyOf": [
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last Price"
+    },
+    "last_quantity": {
+      "default": "0",
+      "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+      "title": "Last Quantity",
+      "type": "string"
+    },
+    "leaves_quantity": {
+      "default": "0",
+      "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+      "title": "Leaves Quantity",
+      "type": "string"
+    },
+    "order_id": {
+      "title": "Order Id",
+      "type": "string"
+    },
+    "quote_unit": {
+      "title": "Quote Unit",
+      "type": "string"
+    },
+    "reject_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reject Reason"
+    },
+    "sequence": {
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "settlement_currency": {
+      "title": "Settlement Currency",
+      "type": "string"
+    },
+    "source": {
+      "description": "adapter/sibling that produced the raw report",
+      "title": "Source",
+      "type": "string"
+    },
+    "venue_id": {
+      "title": "Venue Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "exec_id",
+    "order_id",
+    "client_order_id",
+    "broker_id",
+    "venue_id",
+    "sequence",
+    "exec_type",
+    "quote_unit",
+    "fee_currency",
+    "settlement_currency",
+    "executed_at",
+    "source"
+  ],
+  "title": "ExecutionReport",
+  "type": "object",
+  "x-schema-version": "1.0.0"
+}

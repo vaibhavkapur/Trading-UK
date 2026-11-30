@@ -1,0 +1,65 @@
+{
+  "project_number": 26,
+  "project_dir": "institutional-transaction-cost-analysis-platform",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "tca_platform",
+  "entry_points": [
+    "tca-platform = tca_platform.cli:main (subcommands: demo | analyze | golden-check | generate-fixtures)"
+  ],
+  "licence": "none declared (no LICENSE file, no licence field in pyproject.toml)",
+  "test_command": "./scripts/run_tests.sh",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 0.28,
+    "notes": "python3 -m unittest discover: 'Ran 17 tests in 0.154s, OK' (wall clock 0.28 s). Run with python3 = flagship .venv (CPython 3.9.6) first on PATH; the script sets PYTHONPATH=<project>/src itself. Tests write to system temp directories only."
+  },
+  "demo_command": "./scripts/run_demo.sh --output-dir <temp dir>",
+  "demo_result": {
+    "exit_code": 0,
+    "duration_seconds": 0.23,
+    "notes": "Documented command is ./scripts/run_demo.sh (default output <project>/artifacts/demo, git-ignored); it forwards arguments, so --output-dir was pointed at a temp directory. 16 parent orders / 104 child fills, all VALID; schedule comparison A (aggressive IS) vs B (passive VWAP) with lower total IS for SCHEDULE_B_PASSIVE_VWAP; 'Golden-Case Verification: PASS (4 hand-calculated cases)'; failure/recovery drill 4 orders degraded/insufficient -> 4 valid after remediation. Exports: tca_report.json/.md, parent_tca.csv, child_fills_tca.csv, aggregations.csv, dashboard.html, golden_verification.json, failure_recovery_drill.json, tca_store.sqlite3."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "tca_platform.domain.config.TCAConfig.from_json_file(configs/default_config.json) / .fingerprint()",
+    "tca_platform.adapters.json_loader.parse_normalized_dataset(payload, config) / compute_input_fingerprint(payload)",
+    "tca_platform.domain.reconciliation.reconcile_orders_and_fills(parents, fills, config)",
+    "tca_platform.domain.market_data.MarketTapeIndex(quotes, trades, config)",
+    "tca_platform.domain.fx.FxConverter(rates, config)",
+    "tca_platform.domain.calculator.TCACalculator(tape, fx, config).evaluate_order(reconciled_order) -> ParentTCAResult",
+    "tca_platform.application.service.TCAPipelineService(config).verify_golden_cases(fixtures/golden_cases.json)  (self-check only)"
+  ],
+  "fixtures": [
+    "configs/default_config.json",
+    "fixtures/golden_cases.json",
+    "fixtures/schedule_comparison_dataset.json (sibling demo only)",
+    "fixtures/sample_fix_exec_reports.jsonl (not used)"
+  ],
+  "numerical_assumptions": [
+    "Perold implementation shortfall: delay = s*Qf*(P_arr - P_dec), execution = s*Qf*(VWAP_exec - P_arr), explicit fees (always a cost), opportunity = s*Qu*(P_close - P_dec); s = +1 buy / -1 sell, so positive = cost",
+    "bps are relative to the paper notional target_qty * decision price; arrival_slippage_bps is per executed share (VWAP_exec vs arrival mid)",
+    "Arrival/decision benchmark = mid of the latest quote at or before the timestamp (no look-ahead), rejected when older than max_quote_age_seconds = 60",
+    "Rounding ROUND_HALF_EVEN; bps to 4 decimals, money and prices to 6 decimals",
+    "GBX/GBp prices are divided by 100 into GBP by the sibling normaliser; fees are major-currency unless fee_currency names a minor unit",
+    "FX: as-of rate at or before the timestamp, max age 3600 s, direct/inverse/one-hop triangulation; reporting currency GBP",
+    "Close price = close-auction trade VWAP, with a DEGRADED fallback to the last same-day quote at or after completion",
+    "Fixture clocks: golden cases 2026-03-18T09:00:00Z.., demo dataset arrivals from 2026-03-18T08:12:00Z"
+  ],
+  "units_and_identifiers": "Instruments are free-text symbols upper-cased by the sibling (fixtures: VOD.L and AZN.L in GBX, HSBA.L and MIDCAP.L in GBP, SAP.DE in EUR, AAPL.OQ in USD; venues XLON, CHIX, BATE, TRQX_DARK, XETR, XNAS, IEX_DARK). Currency is ISO-4217 or the minor units GBX/GBp. Timestamps ISO-8601 with offset or FIX UTCTimestamp. The adapter passes the flagship instrument_id as the symbol and the order's quote_unit as the currency, so it needs no instrument.venue_ids key.",
+  "conflicts_and_gaps": [
+    "The flagship supplies one arrival quote, not a market tape: interval VWAP/TWAP benchmarks are not computed (sibling status DEGRADED with NO_TRADES_FOR_INSTRUMENT / INSUFFICIENT_TWAP_QUOTES in attribution.reason_codes) and child-fill effective spread/mark-outs are not exposed.",
+    "Decision time is set equal to arrival time, so delay cost is always zero.",
+    "Opportunity cost needs a caller-supplied close price. When the arrival quote happens to be the last quote at or after completion the sibling falls back to it as a DEGRADED close; the adapter never reports that fallback as an opportunity cost (total_cost_base stays None).",
+    "TCAReport.implementation_shortfall_bps is the Perold execution cost on the ORDERED quantity; for a partially filled order it is smaller than the per-executed-share slippage, which is reported in attribution.",
+    "Flagship fills carry a single fee amount; it is booked in the sibling's 'commission' bucket (the bucket its own FIX normaliser uses).",
+    "A single supplied FX rate is stamped at arrival and at every fill time; there is no intraday FX path.",
+    "TCAPipelineService.run_from_payload stamps wall-clock run ids, so the adapter calls the pure domain stages directly.",
+    "No instrument multiplier in the sibling (notional = qty * price)."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

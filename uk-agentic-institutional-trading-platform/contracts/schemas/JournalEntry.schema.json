@@ -1,0 +1,89 @@
+{
+  "$defs": {
+    "Posting": {
+      "additionalProperties": false,
+      "properties": {
+        "account": {
+          "title": "Account",
+          "type": "string"
+        },
+        "amount": {
+          "description": "signed: debit positive, credit negative",
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "title": "Amount",
+          "type": "string"
+        },
+        "currency": {
+          "title": "Currency",
+          "type": "string"
+        }
+      },
+      "required": [
+        "account",
+        "currency",
+        "amount"
+      ],
+      "title": "Posting",
+      "type": "object"
+    }
+  },
+  "$id": "https://trading-uk.example/contracts/1.0.0/JournalEntry.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "description": {
+      "title": "Description",
+      "type": "string"
+    },
+    "effective_time": {
+      "format": "date-time",
+      "title": "Effective Time",
+      "type": "string"
+    },
+    "entry_id": {
+      "title": "Entry Id",
+      "type": "string"
+    },
+    "fill_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fill Ref"
+    },
+    "posting_id": {
+      "description": "unique idempotency key, e.g. fill:<fill_id>",
+      "title": "Posting Id",
+      "type": "string"
+    },
+    "postings": {
+      "items": {
+        "$ref": "#/$defs/Posting"
+      },
+      "title": "Postings",
+      "type": "array"
+    },
+    "valuation": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Valuation",
+      "type": "object"
+    }
+  },
+  "required": [
+    "entry_id",
+    "posting_id",
+    "effective_time",
+    "description",
+    "postings"
+  ],
+  "title": "JournalEntry",
+  "type": "object",
+  "x-schema-version": "1.0.0"
+}

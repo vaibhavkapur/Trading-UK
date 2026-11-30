@@ -1,0 +1,197 @@
+name: UK Agentic & Institutional Trading Platform
+
+# The flagship integrates all 30 sibling projects, so a change to any sibling
+# source, fixture or manifest re-runs the integration gates. Docs-only changes
+# in siblings do not.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "uk-agentic-institutional-trading-platform/**"
+      - "*/src/**"
+      - "*/fixtures/**"
+      - "*/configs/**"
+      - "*/pyproject.toml"
+      - "*/package.json"
+      - "*/package-lock.json"
+      - "*/Cargo.toml"
+      - "*/Cargo.lock"
+      - ".github/workflows/uk-agentic-institutional-trading-platform.yml"
+  pull_request:
+    paths:
+      - "uk-agentic-institutional-trading-platform/**"
+      - "*/src/**"
+      - "*/fixtures/**"
+      - "*/configs/**"
+      - "*/pyproject.toml"
+      - "*/package.json"
+      - "*/package-lock.json"
+      - "*/Cargo.toml"
+      - "*/Cargo.lock"
+      - ".github/workflows/uk-agentic-institutional-trading-platform.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flagship-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLAGSHIP: uk-agentic-institutional-trading-platform
+  # Offline by construction: no broker, market-data or model credentials are configured anywhere.
+  UKT_MODE: OFFLINE_SIMULATION
+  # The dependency lock is resolved for Python 3.9, the interpreter the project was verified on.
+  PYTHON_VERSION: "3.9"
+
+jobs:
+  lint-and-unit:
+    name: Lint, types, schemas and unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: ${{ env.FLAGSHIP }}/backend/requirements.lock
+      - name: Install flagship and Python siblings
+        working-directory: ${{ env.FLAGSHIP }}
+        run: make setup-python setup-siblings
+      - name: Fixture, schema and contract-example drift
+        working-directory: ${{ env.FLAGSHIP }}
+        run: |
+          .venv/bin/python scripts/generate_fixtures.py --check
+          .venv/bin/python scripts/export_schemas.py --check
+          .venv/bin/python scripts/generate_contract_examples.py --check
+      - name: Lint and type check
+        working-directory: ${{ env.FLAGSHIP }}
+        run: make lint
+      - name: Unit tests
+        working-directory: ${{ env.FLAGSHIP }}
+        run: .venv/bin/python -m pytest tests/unit
+      - name: Release bundle gate (no live configuration, credentials or machine paths)
+        working-directory: ${{ env.FLAGSHIP }}
+        run: .venv/bin/python scripts/check_release_bundle.py
+
+  integration:
+    name: Sibling integrations, PostgreSQL, scenarios and replay
+    runs-on: ubuntu-latest
+    needs: lint-and-unit
+    services:
+      postgres:
+        image: postgres:16.6-alpine
+        env:
+          POSTGRES_USER: ukt
+          POSTGRES_PASSWORD: ukt-test-only
+          POSTGRES_DB: ukt
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ukt -d ukt" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      UKT_TEST_POSTGRES_URL: postgresql+psycopg://ukt:ukt-test-only@127.0.0.1:5432/ukt
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the sibling baseline records the last commit that touched the 30 project directories
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: ${{ env.FLAGSHIP }}/backend/requirements.lock
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            european-cross-exchange-arbitrage-simulator
+            multi-asset-smart-order-router
+      - name: Install dependencies and build sibling artefacts
+        working-directory: ${{ env.FLAGSHIP }}
+        run: make setup-python setup-siblings setup-rust setup-node
+      - name: Sibling baseline (their own documented tests still pass)
+        working-directory: ${{ env.FLAGSHIP }}
+        run: .venv/bin/python scripts/collect_baseline.py --check
+      - name: Contract, integration, scenario, security and replay tests
+        working-directory: ${{ env.FLAGSHIP }}
+        run: .venv/bin/python -m pytest tests/contract tests/integration tests/scenarios tests/security tests/replay
+      - name: Golden path, specialised scenarios and agent evaluation
+        working-directory: ${{ env.FLAGSHIP }}
+        run: |
+          ./scripts/run_demo.sh
+          make scenarios
+          make eval
+          make report
+      - name: Sibling trees are untouched
+        run: test -z "$(git status --porcelain -- . ':!uk-agentic-institutional-trading-platform')"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-reports
+          path: ${{ env.FLAGSHIP }}/reports/*.json
+
+  frontend:
+    name: Terminal lint, types, tests and build
+    runs-on: ubuntu-latest
+    needs: lint-and-unit
+    defaults:
+      run:
+        working-directory: uk-agentic-institutional-trading-platform/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: ${{ env.FLAGSHIP }}/frontend/package-lock.json
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Lint, type check, test, build
+        run: |
+          npm run lint
+          npm run typecheck
+          npm test
+          npm run build
+
+  supply-chain:
+    name: Secret scan and dependency audit
+    runs-on: ubuntu-latest
+    needs: lint-and-unit
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Report-only: the README lists known unresolved advisories (the lock targets Python 3.9 and the
+      # fixed releases need a newer interpreter). Findings are written to the job summary, not hidden.
+      - name: pip-audit (report-only, known advisories)
+        working-directory: ${{ env.FLAGSHIP }}
+        run: |
+          python -m pip install --quiet pip-audit
+          {
+            echo "### pip-audit (backend/requirements.lock)"
+            echo '```text'
+            pip-audit --requirement backend/requirements.lock 2>&1 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: npm audit (report-only, known advisories)
+        working-directory: ${{ env.FLAGSHIP }}/frontend
+        run: |
+          {
+            echo "### npm audit (terminal, production dependencies)"
+            echo '```text'
+            npm audit --omit=dev 2>&1 || true
+            echo '```'
+            echo "### npm audit (terminal, including development tooling)"
+            echo '```text'
+            npm audit 2>&1 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

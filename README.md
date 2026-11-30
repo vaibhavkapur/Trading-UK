@@ -1,6 +1,6 @@
 # Trading UK
 
-Thirty projects explore how orders, quotes, positions, risk controls, and analytics move through UK and European trading systems. The demos run offline on synthetic LSE, UK Gilt, GBP FX, LME, and European venue fixtures and model workflows across Interactive Brokers, Trading 212, IG, Saxo, and OANDA (24 projects in Python, 4 in TypeScript on Node.js, and 2 in Rust). No live trading is enabled. Each project can be run from its own directory.
+Thirty projects explore how orders, quotes, positions, risk controls, and analytics move through UK and European trading systems. The demos run offline on synthetic LSE, UK Gilt, GBP FX, LME, and European venue fixtures and model workflows across Interactive Brokers, Trading 212, IG, Saxo, and OANDA (24 projects in Python, 4 in TypeScript on Node.js, and 2 in Rust). No live trading is enabled. Each project can be run from its own directory. A thirty-first project, the [UK Agentic & Institutional Trading Platform](uk-agentic-institutional-trading-platform/), integrates all thirty into one offline, approval-gated paper-trading workflow with a web terminal.
 
 ## Getting started
 
@@ -16,6 +16,18 @@ cd Trading-UK/uk-government-bond-analytics-engine
 The demo values a synthetic £9,000,000 three-gilt ladder (`UKT 4.125% 22/07/2028`, `UKT 4.500% 07/09/2036`, and `UKT 4.750% 22/10/2056`) at £8,971,970.73 dirty value with £6,892.17 portfolio DV01, prices ±25 bp parallel shifts (+£174,528.77 and −£168,141.79), verifies five reference benchmarks, and explicitly rejects an index-linked gilt. Inspect the [portfolio fixture](uk-government-bond-analytics-engine/fixtures/portfolio_positions.json) and [reference benchmarks](uk-government-bond-analytics-engine/fixtures/quantlib_reference_benchmarks.json).
 
 ## Projects
+
+### Flagship integration
+
+- [UK Agentic & Institutional Trading Platform](uk-agentic-institutional-trading-platform/) — Offline paper-trading workflow that calls the thirty projects below through adapters (Python imports, bounded Rust subprocesses, read-only MCP stdio clients): bounded agent research, portfolio construction, a deterministic policy gate, hash-bound independent human approval, simulated routing and execution, GBP-base accounting, TCA, surveillance, and a hash-chained audit trail, with a 14-module web terminal.
+
+```bash
+cd Trading-UK/uk-agentic-institutional-trading-platform
+./scripts/run_demo.sh
+./scripts/run_tests.sh
+```
+
+Unlike the standalone projects, the flagship installs locked dependencies on first run (Python 3.9+, Node 20, and a Rust toolchain). Its integrations are fixture-verified only: real sibling code on synthetic fixtures, never broker or venue connectivity. The [integration inventory](uk-agentic-institutional-trading-platform/docs/integration_inventory.md) and [verification report](uk-agentic-institutional-trading-platform/reports/verification-report.json) record what was and was not verified.
 
 ### Brokerage and execution
 
@@ -59,4 +71,4 @@ The demo values a synthetic £9,000,000 three-gilt ladder (`UKT 4.125% 22/07/202
 - [Multi-Asset Smart Order Router](multi-asset-smart-order-router/) — Zero-dependency Rust institutional smart order router comparing venue liquidity, fees, and latency with baseline evaluation analytics.
 - [Institutional Market Surveillance Engine](institutional-market-surveillance-engine/) — Deterministic order-lifecycle replay and rolling-window indicator engine generating tamper-evident case packages for human compliance review.
 
-Each project directory includes its own README, architecture notes, and runbook. The [original implementation plan](PLAN.md) records the project index and recommended build order.
+Each project directory includes its own README, architecture notes, and runbook. The [implementation plan](PLAN.md) records the project index and recommended build order.

@@ -1,0 +1,93 @@
+{
+  "project_number": 10,
+  "project_dir": "saxo-mcp-server",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "typescript",
+  "package": "saxo-mcp-server",
+  "entry_points": [
+    "dist/src/index.js (built stdio MCP entry point used by the adapter: `node dist/src/index.js`)",
+    "npm start = tsx src/index.ts",
+    "package.json \"main\": dist/src/index.js; `--config <path>` or SAXO_MCP_CONFIG selects the config"
+  ],
+  "licence": "none declared (package.json is \"private\": true with no license field; no LICENSE file in the project or repository root)",
+  "test_command": "npm test",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 1.52,
+    "notes": "vitest run: 5 test files, 32 tests passed; vitest-reported duration 642 ms, 1.52 s wall. Node v20.20.2 (/opt/homebrew/bin/node), darwin/arm64, existing node_modules/ and dist/ (no npm install or build was run). Output captured to a scratch directory."
+  },
+  "demo_command": "npm run demo",
+  "demo_result": {
+    "exit_code": 0,
+    "duration_seconds": 0.58,
+    "notes": "stdout captured to a scratch directory; the demo writes no files (audit goes to memory/stderr). Offline SIM fixtures over an in-memory MCP transport: 5 LSE stock/ETF and 2 FX spot instruments found; SIM-UK-MULTI-001 holds 4 positions (3 valued, 1 unvalued: gilt with no SIM feed), SIM-UK-EQUITY-002 holds 2; UKT425_32 quote UNAVAILABLE/NO_SIM_FEED; UIC 211 with FxSpot rejected (UIC_ASSET_TYPE_MISMATCH); live host blocked (LIVE_ENDPOINT_BLOCKED); proposal Buy 25 AZN:xlon @ 116.50 GBP (est. GBP 2,912.50); unapproved submit blocked; approved SIM order SIM-ORD-1001; ambiguous-timeout reconciliation recovered SIM-ORD-1002 without a duplicate; 15 audited operations. Matches the README apart from random ids and timings. The documented `npm run manifest` (regenerates the tracked docs/tool-manifest.json) was deliberately not run."
+  },
+  "interface": "mcp-stdio",
+  "public_api_used": [
+    "MCP initialize + tools/list over stdio (protocol 2024-11-05)",
+    "tools/call get_capabilities {}",
+    "tools/call get_quote {uic, assetType, accountKey?}",
+    "tools/call search_instruments {query?, assetTypes?, exchangeId?, limit?, accountKey?}",
+    "tools/call get_positions {accountKey?, assetType?}",
+    "tools/call get_account {accountKey?}",
+    "env SAXO_MCP_CONFIG=<generated copy of configs/default.offline.json with mode=offline-fixture, environment=SIM, absolute fixturesDir>"
+  ],
+  "mcp_tools": {
+    "advertised": [
+      "get_account",
+      "get_capabilities",
+      "get_positions",
+      "get_proposal",
+      "get_quote",
+      "list_proposals",
+      "propose_order",
+      "reconcile_proposal",
+      "search_instruments",
+      "submit_approved_order"
+    ],
+    "read_only_allowlist": [
+      "get_account",
+      "get_capabilities",
+      "get_positions",
+      "get_quote",
+      "search_instruments"
+    ],
+    "excluded": {
+      "propose_order": "stores an expiring SIM order proposal",
+      "submit_approved_order": "submits a SIM demo order for an approved proposal",
+      "reconcile_proposal": "changes proposal state after querying the SIM order ledger",
+      "get_proposal": "proposal-workflow tool; the adapter can never create a proposal to inspect",
+      "list_proposals": "proposal-workflow tool; also refreshes proposal expiry states"
+    }
+  },
+  "fixtures": [
+    "configs/default.offline.json",
+    "fixtures/accounts.json",
+    "fixtures/instruments.json",
+    "fixtures/positions.json",
+    "fixtures/quotes.json"
+  ],
+  "numerical_assumptions": [
+    "fixture version 1.0.0: instruments generatedAtUtc and accounts/positions asOfUtc 2026-11-28T10:00:00Z; quotes carry a relative quoteAgeOffsetSeconds (AZN 12 s, HSBA 18 s, ISF 8 s, VUSA 900 s = stale, GBPUSD 3 s, EURGBP 4 s, UK100 5 s)",
+    "exact BigInt decimals, HALF_EVEN, GBP reporting currency at 2dp; spread = ask - bid; mid from the fixture",
+    "quote staleness limit maxQuoteAgeSeconds 120 (proposal policy); LSE quotes are Indicative and flagged delayedByMinutes 15, FX quotes Tradable with no delay",
+    "position market value = amount x mark (mid) converted to GBP with fxRatesToGbp (USD 0.785000, EUR 0.842000); unpriced positions keep null market values",
+    "per-account capability policy from the config: SIM-UK-MULTI-001 allows Stock, Etf, FxSpot, Bond, CfdOnIndex; SIM-UK-EQUITY-002 allows Stock, Etf, Bond only"
+  ],
+  "units_and_identifiers": "Instruments are identified by the pair (uic, assetType), e.g. AZN:xlon = (211, Stock), HSBA:xlon = (1489, Stock), SHEL:xlon = (3021, Stock), ISF:xlon = (15810, Etf), VUSA:xlon = (19442, Etf), GBPUSD = (31, FxSpot), EURGBP = (21, FxSpot), UKT425_32 = (44102, Bond), UK100.I = (4911, CfdOnIndex); the adapter expects instrument.venue_ids['SAXO'] as '<uic>:<AssetType>'. LSE stock and ETF prices are GBP (pounds), not GBX (AZN 116.45/116.55). FX is quoted in the quote currency with 5dp. Accounts are SIM account keys (SIM-UK-MULTI-001, SIM-UK-EQUITY-002) in GBP.",
+  "conflicts_and_gaps": [
+    "Fixtures (2026-11-28T10:00:00Z) are dated after the flagship golden scenario clock (2026-11-27T09:30:00Z): capability, instrument and position evidence retrieved at the flagship clock is marked point_in_time.valid_for_supplied_clock=false with a LOOK-AHEAD limitation. Quote evidence uses the supplied clock minus the fixture's relative quote age.",
+    "LSE prices are GBP, the flagship quotes LSE equities in GBX: convert before comparing.",
+    "Flagship universe coverage: AZN, HSBA, SHEL (quote unentitled -> MissingMarketData), ETFs ISF and VUSA, GBP/USD, EUR/GBP, a UK gilt (no SIM feed) and a UK 100 index CFD. VOD, ULVR and BARC are absent.",
+    "The sibling values the gilt position as amount x price (5000 x 98.40 = GBP 492,000.00) with no per-100 nominal convention; do not reuse that figure as a gilt market value.",
+    "An unknown accountKey is reported by the server as ACCOUNT_NOT_PERMITTED (not in the capability policy), which the adapter maps to CapabilityUnsupported.",
+    "The built entry point's default config path resolves under dist/ (dist/configs/default.offline.json does not exist), so SAXO_MCP_CONFIG or --config is required when running from the build.",
+    "get_capabilities reports a synthetic 'AUTHENTICATED' offline auth state with wall-clock expiry; no token exists. The wall-clock fields are removed from evidence.",
+    "get_proposal and list_proposals are read-style tools but belong to the proposal workflow the adapter can never start; they are excluded rather than allowlisted via reviewed_pure_tools."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

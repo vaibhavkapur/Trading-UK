@@ -1,0 +1,62 @@
+{
+  "project_number": 25,
+  "project_dir": "fix-protocol-order-execution-gateway",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "fix_gateway",
+  "entry_points": [
+    "fix-gateway-demo = fix_gateway.cli:main"
+  ],
+  "licence": "none declared (no LICENSE file, no licence field in pyproject.toml; fixtures/market_reference.json carries a 'synthetic data' statement only)",
+  "test_command": "./scripts/run_tests.sh",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 2.6,
+    "notes": "python3 -m unittest discover: 'Ran 20 tests in 2.398s, OK' (wall clock 2.6 s). Run with python3 = flagship .venv (CPython 3.9.6) first on PATH; the script sets PYTHONPATH=<project>/src itself. The suite opens loopback TCP sockets on 127.0.0.1 (ephemeral ports) and writes only to temp directories; git status of Trading-UK stayed empty."
+  },
+  "demo_command": "python3 -m fix_gateway.cli demo --runtime-dir <temp dir>",
+  "demo_result": {
+    "exit_code": 0,
+    "duration_seconds": 0.85,
+    "notes": "Documented command is `python3 scripts/run_demo.py` (= fix_gateway.cli.main(['demo'])), which writes SQLite stores and a protocol trace to <project>/runtime/demo (git-ignored). The same entry point was run with --runtime-dir pointed at a temp directory. All 7 steps completed over loopback TCP: logon; AZN.L partial fill 400 @ 112.58 then cancel; HSBA.L two-tranche fill 2000 avg 7.2375 with duplicate ExecID suppressed (1) and OrderCancelReject (1); BP.L venue reject and PRICE_COLLAR_BREACH pre-trade block; BARC.L sequence gap recovered (gapsDetected=1, resendReqSent=1, appMsgResent=2); initiator crash and offline 1500 VOD.L fill recovered after restart from the persisted store; clean logout."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "fix_gateway.gateway.OrderExecutionGateway(host, port, sender_comp_id, target_comp_id, dictionary, store, control_config, market_ref, heartbeat_interval_sec, metrics).submit_order(NewOrderRequest, now_utc) / .cancel_order(OrderCancelInput) / .applied_events()  (connect() is never called)",
+    "fix_gateway.counterparty.simulator.MockCounterparty(...).emit_execution_for_resting_order(cl_ord_id, fill_qty, fill_px) / .drop_next_outbound_messages(n) / .resend_duplicate_execution_as_new_seq(exec_id)  (start() is never called)",
+    "fix_gateway.session.engine.FixSessionEngine.set_send_handler / set_disconnect_handler / on_wire_message / initiate_logon / send_logout / send_heartbeat / on_transport_disconnected / next_in_seq / next_out_seq",
+    "fix_gateway.oms.models.ControlConfig.from_dict, MarketReferenceSnapshot, InstrumentReference, NewOrderRequest, OrderCancelInput",
+    "fix_gateway.storage.sqlite_store.SqliteGatewayStore(':memory:').get_order_by_any_cl_ord_id / list_executions",
+    "fix_gateway.protocol.dictionary.DataDictionary.from_xml(configs/FIX44.xml), fix_gateway.protocol.message.FixMessage.decode, fix_gateway.observability.metrics.GatewayMetrics"
+  ],
+  "fixtures": [
+    "configs/gateway_local.json",
+    "configs/FIX44.xml",
+    "fixtures/demo_orders.json (sibling demo only)",
+    "fixtures/market_reference.json (sibling demo only)"
+  ],
+  "numerical_assumptions": [
+    "FIX 4.4, tag=value framing with BodyLength(9) and modulo-256 CheckSum(10); XML data-dictionary validation of every message",
+    "Prices quantised to 6 decimals (ROUND_HALF_EVEN), notional to 2 decimals (ROUND_HALF_UP), quantities to 6 decimals; average price recomputed incrementally by both venue and OMS",
+    "SendingTime(52), OrigSendingTime(122) and TransactTime(60) are wall-clock (format_utc_timestamp()) and SendingTime is validated against the wall clock (tolerance 120 s); there is no injectable clock",
+    "ExecID 'EXEC-%06d' and OrderID 'VENUE-ORD-%06d' are per-counterparty monotonic counters restarting at 1 for a fresh store",
+    "Gateway pre-trade gate (configs/gateway_local.json): max_order_qty 100000, max notional 5,000,000.00, price deviation 500 bps versus the reference price, market-data age 300 s",
+    "Fixture reference clock: fixtures/market_reference.json as_of_utc 2026-11-28T12:00:00.000Z (the sibling demo overrides it with the wall clock)"
+  ],
+  "units_and_identifiers": "Symbols are RIC-style strings (AZN.L, HSBA.L, VOD.L, BARC.L, BP.L in the sibling fixtures; the adapter builds its own allow-list from the flagship instrument). Prices are MAJOR currency units (GBP, explicitly not GBX), currency in tag 15, Side 1/2, OrdType 1/2, quantities decimal. CompIDs UK_BUY_OMS -> SIM_LSE_VENUE. The adapter needs instrument.venue_ids[order.venue_id] (e.g. venue_ids['XLON'] = 'AZN.L') as the FIX Symbol(55) and converts GBX <-> GBP itself.",
+  "conflicts_and_gaps": [
+    "No injectable clock: wall-clock tags 52/60/122 and CheckSum(10) cannot be reproduced, so the adapter masks them in the returned message log and derives ExecutionReport.executed_at from the supplied scenario clock (+1 ms per report).",
+    "OrderExecutionGateway and MockCounterparty are hard-wired to TCP transports; the adapter constructs them without connect()/start() and replaces the session send/disconnect handlers with an in-memory queue (public set_send_handler/set_disconnect_handler). No socket is opened.",
+    "ExecIDs restart at EXEC-000001 for each fresh session, so they are not globally unique; the adapter exposes exec_id as '<client_order_id>/<ExecID>' and keeps the raw ExecID in fix_details.",
+    "No fee/commission tags on ExecutionReports: ExecutionReport.fee_amount is a caller-supplied pass-through (or zero).",
+    "The mock venue has no order book: fills are rule-based per symbol or scripted with emit_execution_for_resting_order; the adapter scripts them from caller-supplied (quantity, price) pairs.",
+    "Only NewOrderSingle, OrderCancelRequest, ExecutionReport and OrderCancelReject are implemented (no cancel/replace, no IOC/FOK semantics at the venue).",
+    "The gateway's own pre-trade gate needs a reference price and symbol allow-list; the adapter builds both from the flagship order (reference defaults to the limit price, which makes the deviation check vacuous unless reference_price is supplied). The authoritative gate is project 27.",
+    "Sibling demo and tests use loopback TCP; the flagship adapter does not."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

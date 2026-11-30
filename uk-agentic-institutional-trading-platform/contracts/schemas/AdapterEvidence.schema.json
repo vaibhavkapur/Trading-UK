@@ -1,0 +1,90 @@
+{
+  "$defs": {
+    "IntegrationStatus": {
+      "enum": [
+        "planned",
+        "fixture-verified",
+        "demo-verified",
+        "blocked",
+        "unsupported"
+      ],
+      "title": "IntegrationStatus",
+      "type": "string"
+    }
+  },
+  "$id": "https://trading-uk.example/contracts/1.0.0/AdapterEvidence.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Proof that an adapter invoked real sibling code and what it returned.",
+  "properties": {
+    "blockers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Blockers",
+      "type": "array"
+    },
+    "capability": {
+      "title": "Capability",
+      "type": "string"
+    },
+    "invoked": {
+      "description": "sibling modules/functions or fixed commands actually invoked",
+      "items": {
+        "type": "string"
+      },
+      "title": "Invoked",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "output_sha256": {
+      "title": "Output Sha256",
+      "type": "string"
+    },
+    "project_dir": {
+      "title": "Project Dir",
+      "type": "string"
+    },
+    "project_number": {
+      "title": "Project Number",
+      "type": "integer"
+    },
+    "proof": {
+      "description": "the plan's required proof this evidence demonstrates",
+      "title": "Proof",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/IntegrationStatus"
+    },
+    "summary": {
+      "additionalProperties": true,
+      "title": "Summary",
+      "type": "object"
+    },
+    "transport": {
+      "title": "Transport",
+      "type": "string"
+    }
+  },
+  "required": [
+    "project_number",
+    "project_dir",
+    "capability",
+    "status",
+    "transport",
+    "invoked",
+    "proof",
+    "summary",
+    "output_sha256"
+  ],
+  "title": "AdapterEvidence",
+  "type": "object",
+  "x-schema-version": "1.0.0"
+}

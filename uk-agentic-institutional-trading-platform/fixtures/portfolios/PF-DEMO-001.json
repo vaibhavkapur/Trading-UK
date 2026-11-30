@@ -1,0 +1,102 @@
+{
+  "portfolio_id": "PF-DEMO-001",
+  "account_id": "ACC-DEMO-GBP-001",
+  "base_currency": "GBP",
+  "description": "Fictional GBP-base paper portfolio seeded at about GBP 10m of synthetic funds. Values are simulation inputs, not an account balance or observed performance.",
+  "seed_effective_time": "2026-11-30T08:00:00Z",
+  "market_snapshot_id": "MS-golden-2026-11-30",
+  "target_nav_gbp": "10000000.00",
+  "cash": [
+    {
+      "currency": "GBP",
+      "amount": "1796854.29"
+    },
+    {
+      "currency": "USD",
+      "amount": "650000.00"
+    },
+    {
+      "currency": "EUR",
+      "amount": "420000.00"
+    }
+  ],
+  "positions": [
+    {
+      "instrument_id": "EQ.AZN.XLON",
+      "quantity": "14000",
+      "cost_basis": "1400000.00",
+      "settlement_currency": "GBP"
+    },
+    {
+      "instrument_id": "EQ.HSBA.XLON",
+      "quantity": "170000",
+      "cost_basis": "1428000.00",
+      "settlement_currency": "GBP"
+    },
+    {
+      "instrument_id": "EQ.SHEL.XLON",
+      "quantity": "55000",
+      "cost_basis": "1430000.00",
+      "settlement_currency": "GBP"
+    },
+    {
+      "instrument_id": "EQ.VOD.XLON",
+      "quantity": "1200000",
+      "cost_basis": "900000.00",
+      "settlement_currency": "GBP"
+    },
+    {
+      "instrument_id": "EQ.BARC.XLON",
+      "quantity": "350000",
+      "cost_basis": "1015000.00",
+      "settlement_currency": "GBP"
+    },
+    {
+      "instrument_id": "EQ.ASML.XAMS",
+      "quantity": "900",
+      "cost_basis": "540000.00",
+      "settlement_currency": "EUR"
+    },
+    {
+      "instrument_id": "EQ.MSFT.XNAS",
+      "quantity": "1500",
+      "cost_basis": "600000.00",
+      "settlement_currency": "USD"
+    }
+  ],
+  "gilt_ladder_overlay": [
+    {
+      "instrument_id": "GILT.UKT-4.125-2028",
+      "nominal": "300000",
+      "purpose": "gilt ladder under evaluation"
+    },
+    {
+      "instrument_id": "GILT.UKT-4.5-2036",
+      "nominal": "300000",
+      "purpose": "gilt ladder under evaluation"
+    },
+    {
+      "instrument_id": "GILT.UKT-4.75-2056",
+      "nominal": "300000",
+      "purpose": "gilt ladder under evaluation"
+    }
+  ],
+  "derivative_overlay": [
+    {
+      "instrument_id": "OPT.UKX-DEC26-P8000",
+      "quantity": "20",
+      "purpose": "index downside hedge (illustrative)"
+    },
+    {
+      "instrument_id": "MTL.CU-3M",
+      "quantity": "4",
+      "purpose": "copper forward exposure (illustrative), lots of 25t"
+    }
+  ],
+  "overlay_note": "Overlay exposures are analysed by the gilt, options and metals engines. They are not posted to the ledger and are excluded from ledger NAV and allocation percentages.",
+  "provenance": {
+    "source_id": "ukt-synthetic-generator-v1",
+    "synthetic": true,
+    "note": "Invented simulation inputs; not market data, not investment advice."
+  }
+}

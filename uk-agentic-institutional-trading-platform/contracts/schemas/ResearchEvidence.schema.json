@@ -1,0 +1,71 @@
+{
+  "$id": "https://trading-uk.example/contracts/1.0.0/ResearchEvidence.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "availability_time": {
+      "format": "date-time",
+      "title": "Availability Time",
+      "type": "string"
+    },
+    "checksum": {
+      "title": "Checksum",
+      "type": "string"
+    },
+    "claims": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Claims",
+      "type": "array"
+    },
+    "effective_time": {
+      "format": "date-time",
+      "title": "Effective Time",
+      "type": "string"
+    },
+    "evidence_id": {
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "kind": {
+      "default": "observed",
+      "description": "observed | assumption | interpretation",
+      "title": "Kind",
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+    },
+    "retrieval_time": {
+      "format": "date-time",
+      "title": "Retrieval Time",
+      "type": "string"
+    },
+    "source_ref": {
+      "title": "Source Ref",
+      "type": "string"
+    }
+  },
+  "required": [
+    "evidence_id",
+    "source_ref",
+    "effective_time",
+    "availability_time",
+    "retrieval_time",
+    "checksum",
+    "claims"
+  ],
+  "title": "ResearchEvidence",
+  "type": "object",
+  "x-schema-version": "1.0.0"
+}

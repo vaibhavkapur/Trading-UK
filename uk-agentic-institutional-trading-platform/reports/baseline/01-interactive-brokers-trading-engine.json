@@ -1,0 +1,63 @@
+{
+  "project_number": 1,
+  "project_dir": "interactive-brokers-trading-engine",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "ib_engine",
+  "entry_points": [
+    "ib-engine = ib_engine.cli:main"
+  ],
+  "licence": "none declared",
+  "test_command": "bash scripts/run_tests.sh",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 0.11,
+    "runner": "unittest",
+    "environment": "system /usr/bin/python3 (Python 3.9.6); pytest not installed there, so the scripts used their unittest path"
+  },
+  "demo_command": "python3 scripts/run_demo.py",
+  "demo_result": {
+    "exit_code": 0,
+    "duration_seconds": 0.07,
+    "notes": "Offline UK equities demo: 4 pre-trade gates blocked, 300 SHEL limit order with disconnect/reconnect, 120 filled @ 2649.50 GBX, 180 cancelled; cash GBP 96,801.70; reconciliation MATCHED (0 discrepancies). Journal is in-memory; nothing written to the sibling tree."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "ib_engine.engine.TradingEngine(config, clock=, contracts=, quotes=, auto_fill=)",
+    "ib_engine.engine.TradingEngine.connect / ingest_quote / submit_order / reconcile_portfolio / shutdown",
+    "ib_engine.simulator.LocalExchangeSimulator.simulate_fill / broker_cash_snapshot",
+    "ib_engine.oms.OrderManagementSystem.register_pending_order / on_order_status / on_execution",
+    "ib_engine.portfolio.PaperPortfolio.get_cash / get_position",
+    "ib_engine.config.EngineConfig / RiskConfig / MarketDataConfig / FeeConfig / SessionConfig",
+    "ib_engine.models.ContractSpec / ContractQuery / RawQuote / OrderIntent / ExecutionReport",
+    "ib_engine.clock.FakeClock",
+    "ib_engine.journal.ExecutionJournal"
+  ],
+  "fixtures": [
+    "fixtures/uk_contracts.json",
+    "fixtures/uk_quotes.json",
+    "configs/offline_sim.json (sibling demo only)"
+  ],
+  "numerical_assumptions": [
+    "GBX->GBP: settlement price = quote price x 0.01, quantised to 6 dp half-up",
+    "cash amounts quantised to 0.01 half-up",
+    "commission 5 bps of gross, minimum GBP 3.00 per execution",
+    "UK SDRT 0.5% of gross on buys of stamp-duty-applicable contracts",
+    "fills at ask (buy) / bid (sell); limit fills only when marketable"
+  ],
+  "units_and_identifiers": "Instruments are IBKR contracts keyed by integer conId (STK on LSE via SMART); quote currency GBX with price_multiplier 0.01, settlement currency GBP; quantities are shares; orders LMT/MKT, TIF DAY.",
+  "conflicts_and_gaps": [
+    "Sibling default risk limits (GBP 25,000 per order, GBP 50,000 per position, GBP 100,000 cash) cannot hold the flagship golden-path order; the adapter configures larger paper limits and cash.",
+    "Sibling blocks short selling and a fresh engine holds no inventory, so the adapter enables allow_short_selling to simulate SELL orders.",
+    "The simulator has no public price-discovery call for partial fills: the adapter runs a probe engine with auto_fill=True and replays the probe price through simulate_fill.",
+    "Minimum commission is per execution, so total fees depend on the fill schedule.",
+    "ContractSpec needs trading permissions and a stamp-duty flag that the flagship Instrument does not carry; the adapter grants UK_STK permissions and applies SDRT to EQUITY only.",
+    "Sibling quote staleness limit is 5 s by default; the adapter sets it from the flagship quote_max_age_seconds.",
+    "BARC is not in the sibling contract fixture; contracts are built from the flagship instrument, so any conId is accepted."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

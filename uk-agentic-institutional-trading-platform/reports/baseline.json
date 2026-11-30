@@ -1,0 +1,2441 @@
+{
+  "generated_at": "2026-11-30T07:23:24Z",
+  "trading_uk_revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "working_tree_clean": true,
+  "rerun_performed": true,
+  "reruns": {
+    "1": {
+      "command": "bash scripts/run_tests.sh",
+      "exit_code": 0,
+      "duration_seconds": 0.19,
+      "output_tail": [
+        "Ran 22 tests in 0.029s",
+        "",
+        "OK"
+      ]
+    },
+    "2": {
+      "command": "bash scripts/run_tests.sh",
+      "exit_code": 0,
+      "duration_seconds": 1.71,
+      "output_tail": [
+        "tests/test_reconciliation_and_audit.py::ReconciliationAndAuditTests::test_initial_and_post_trade_cash_reconciliation_exact PASSED [100%]",
+        "",
+        "============================== 29 passed in 1.01s =============================="
+      ]
+    },
+    "3": {
+      "command": "bash scripts/run_tests.sh",
+      "exit_code": 0,
+      "duration_seconds": 0.26,
+      "output_tail": [
+        "Ran 26 tests in 0.117s",
+        "",
+        "OK"
+      ]
+    },
+    "4": {
+      "command": "bash scripts/run_tests.sh",
+      "exit_code": 0,
+      "duration_seconds": 1.37,
+      "output_tail": [
+        "tests/test_phase4_integration_and_reporting.py::TestPhase4IntegrationAndReporting::test_second_sim_supported_asset_class_etf_executes_and_reconciles PASSED [100%]",
+        "",
+        "============================== 21 passed in 0.76s =============================="
+      ]
+    },
+    "5": {
+      "command": "bash scripts/run_tests.sh",
+      "exit_code": 0,
+      "duration_seconds": 1.15,
+      "output_tail": [
+        "tests/test_phase4_pnl_financing_and_replay.py::TestPhase4PnLFinancingAndReplay::test_end_to_end_portfolio_demo_and_disconnect_recovery_replay PASSED [100%]",
+        "",
+        "============================== 16 passed in 0.69s =============================="
+      ]
+    },
+    "6": {
+      "command": "bash scripts/run_tests.sh",
+      "exit_code": 0,
+      "duration_seconds": 0.12,
+      "output_tail": [
+        "Ran 20 tests in 0.024s",
+        "",
+        "OK"
+      ]
+    },
+    "7": {
+      "command": ".venv/bin/python scripts/run_tests.py",
+      "exit_code": 0,
+      "duration_seconds": 0.1,
+      "output_tail": [
+        "Ran 26 tests in 0.021s",
+        "",
+        "OK"
+      ]
+    },
+    "8": {
+      "command": "npm test --silent",
+      "exit_code": 0,
+      "duration_seconds": 1.07,
+      "output_tail": [
+        "      Tests  23 passed (23)",
+        "   Start at  12:52:12",
+        "   Duration  561ms (transform 200ms, setup 0ms, collect 553ms, tests 107ms, environment 0ms, prepare 298ms)"
+      ]
+    },
+    "9": {
+      "command": "npm test --silent",
+      "exit_code": 0,
+      "duration_seconds": 0.79,
+      "output_tail": [
+        "      Tests  26 passed (26)",
+        "   Start at  12:52:13",
+        "   Duration  420ms (transform 196ms, setup 0ms, collect 549ms, tests 97ms, environment 1ms, prepare 340ms)"
+      ]
+    },
+    "10": {
+      "command": "npm test --silent",
+      "exit_code": 0,
+      "duration_seconds": 0.81,
+      "output_tail": [
+        "      Tests  32 passed (32)",
+        "   Start at  12:52:14",
+        "   Duration  440ms (transform 198ms, setup 0ms, collect 789ms, tests 92ms, environment 1ms, prepare 300ms)"
+      ]
+    },
+    "11": {
+      "command": "npm test --silent",
+      "exit_code": 0,
+      "duration_seconds": 0.8,
+      "output_tail": [
+        "      Tests  21 passed (21)",
+        "   Start at  12:52:14",
+        "   Duration  412ms (transform 184ms, setup 0ms, collect 737ms, tests 96ms, environment 0ms, prepare 231ms)"
+      ]
+    },
+    "12": {
+      "command": ".venv/bin/python scripts/run_tests.py",
+      "exit_code": 0,
+      "duration_seconds": 0.12,
+      "output_tail": [
+        "Ran 22 tests in 0.035s",
+        "",
+        "OK"
+      ]
+    },
+    "13": {
+      "command": ".venv/bin/python scripts/run_tests.py",
+      "exit_code": 0,
+      "duration_seconds": 13.52,
+      "output_tail": [
+        "Ran 29 tests in 13.437s",
+        "",
+        "OK"
+      ]
+    },
+    "14": {
+      "command": ".venv/bin/python scripts/run_tests.py",
+      "exit_code": 0,
+      "duration_seconds": 0.47,
+      "output_tail": [
+        "Ran 19 tests in 0.389s",
+        "",
+        "OK"
+      ]
+    },
+    "15": {
+      "command": ".venv/bin/python scripts/run_tests.py",
+      "exit_code": 0,
+      "duration_seconds": 0.63,
+      "output_tail": [
+        "tests/test_phase4_replay_api_and_evidence_pack.py::TestPhase4ReplayEvidencePackAndApi::test_ten_order_synthetic_replay_and_evidence_pack_export PASSED [100%]",
+        "",
+        "============================== 14 passed in 0.38s =============================="
+      ]
+    },
+    "16": {
+      "command": "bash scripts/run_tests.sh",
+      "exit_code": 0,
+      "duration_seconds": 18.53,
+      "output_tail": [
+        "tests/test_walk_forward_and_integration.py::TestWalkForwardAndIntegration::test_walk_forward_produces_non_overlapping_oos_folds PASSED [100%]",
+        "",
+        "============================= 19 passed in 18.22s =============================="
+      ]
+    },
+    "17": {
+      "command": ".venv/bin/python scripts/run_tests.py",
+      "exit_code": 0,
+      "duration_seconds": 1.7,
+      "output_tail": [
+        "tests/test_no_lookahead_and_research.py::TestNoLookaheadAndResearch::test_no_future_observations_in_pair_selection_and_zscore PASSED [100%]",
+        "",
+        "============================== 18 passed in 1.46s =============================="
+      ]
+    },
+    "18": {
+      "command": "bash scripts/run_tests.sh",
+      "exit_code": 0,
+      "duration_seconds": 0.95,
+      "output_tail": [
+        "tests/test_pit_and_metrics.py::TestPITAndNullSafeMetrics::test_unpublished_future_filings_blocked_and_restatements_pit_resolved PASSED [100%]",
+        "",
+        "============================== 19 passed in 0.75s =============================="
+      ]
+    },
+    "19": {
+      "command": "bash scripts/test.sh",
+      "exit_code": 0,
+      "duration_seconds": 0.4,
+      "output_tail": [
+        "Ran 3 tests in 0.001s",
+        "",
+        "OK"
+      ]
+    },
+    "20": {
+      "command": "bash scripts/run_tests.sh",
+      "exit_code": 0,
+      "duration_seconds": 0.71,
+      "output_tail": [
+        "tests/test_portfolio_benchmarks_and_api.py::TestPortfolioBenchmarksAndAPI::test_three_gilt_portfolio_and_plus_minus_25bp_scenarios PASSED [100%]",
+        "",
+        "============================== 26 passed in 0.51s =============================="
+      ]
+    },
+    "21": {
+      "command": "bash scripts/run_tests.sh",
+      "exit_code": 0,
+      "duration_seconds": 20.68,
+      "output_tail": [
+        "tests/test_phase4_walk_forward_brokers_and_integration.py::TestPhase4WalkForwardBrokersAndIntegration::test_walk_forward_chronological_folds_and_cost_sensitivity PASSED [100%]",
+        "",
+        "============================= 19 passed in 20.45s =============================="
+      ]
+    },
+    "22": {
+      "command": "bash scripts/run_tests.sh",
+      "exit_code": 0,
+      "duration_seconds": 1.59,
+      "output_tail": [
+        "tests/test_vol_surface_arbitrage.py::TestVolatilitySurfaceAndArbitrage::test_total_variance_interpolation_and_extrapolation_flags PASSED [100%]",
+        "",
+        "============================== 29 passed in 1.14s =============================="
+      ]
+    },
+    "23": {
+      "command": "bash scripts/run_tests.sh",
+      "exit_code": 0,
+      "duration_seconds": 1.22,
+      "output_tail": [
+        "tests/test_market_and_ledger.py::TestMarketAndLedger::test_ledger_bookkeeping_carry_margin_and_reconciliation PASSED [100%]",
+        "",
+        "============================== 16 passed in 0.73s =============================="
+      ]
+    },
+    "24": {
+      "command": "bash scripts/run_tests.sh",
+      "exit_code": 0,
+      "duration_seconds": 4.32,
+      "output_tail": [
+        "tests/test_reconciliation_and_integration_phase4.py::TestPhase4IntegrationAndReconciliation::test_sqlite_persistence_round_trip_reproduces_identical_state PASSED [100%]",
+        "",
+        "============================== 18 passed in 3.77s =============================="
+      ]
+    },
+    "25": {
+      "command": "bash scripts/run_tests.sh",
+      "exit_code": 0,
+      "duration_seconds": 2.3,
+      "output_tail": [
+        "Ran 20 tests in 2.156s",
+        "",
+        "OK"
+      ]
+    },
+    "26": {
+      "command": "bash scripts/run_tests.sh",
+      "exit_code": 0,
+      "duration_seconds": 0.2,
+      "output_tail": [
+        "Ran 17 tests in 0.133s",
+        "",
+        "OK"
+      ]
+    },
+    "27": {
+      "command": "bash scripts/run_tests.sh",
+      "exit_code": 0,
+      "duration_seconds": 0.16,
+      "output_tail": [
+        "Ran 17 tests in 0.082s",
+        "",
+        "OK"
+      ]
+    },
+    "28": {
+      "command": "bash scripts/run_tests.sh",
+      "exit_code": 0,
+      "duration_seconds": 0.63,
+      "output_tail": [
+        "tests/test_var_es.py::TestVarAndExpectedShortfall::test_portfolio_var_es_euler_reconciliation_and_nonlinear_warning PASSED [100%]",
+        "",
+        "============================== 22 passed in 0.41s =============================="
+      ]
+    },
+    "29": {
+      "command": "bash scripts/test.sh",
+      "exit_code": 0,
+      "duration_seconds": 0.55,
+      "output_tail": [
+        "Ran 3 tests in 0.000s",
+        "",
+        "OK"
+      ]
+    },
+    "30": {
+      "command": "bash scripts/run_tests.sh",
+      "exit_code": 0,
+      "duration_seconds": 0.2,
+      "output_tail": [
+        "Ran 19 tests in 0.127s",
+        "",
+        "OK"
+      ]
+    }
+  },
+  "summary": {
+    "projects": 30,
+    "sibling_tests_passed_recorded": 636,
+    "sibling_tests_failed_recorded": 0,
+    "all_recorded_test_commands_exit_zero": true,
+    "all_recorded_demo_commands_exit_zero": true,
+    "by_language": {
+      "python": 24,
+      "rust": 2,
+      "typescript": 4
+    },
+    "by_interface": {
+      "mcp-stdio": 4,
+      "python-import": 24,
+      "subprocess-json": 2
+    },
+    "licence_not_declared": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      15,
+      24,
+      25,
+      26,
+      27,
+      30
+    ],
+    "recorded_revisions": [
+      "1c599aabe0693f62d6b437237d564d23ff7a9499"
+    ]
+  },
+  "problems": [],
+  "projects": [
+    {
+      "project_number": 1,
+      "project_dir": "interactive-brokers-trading-engine",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "ib_engine",
+      "entry_points": [
+        "ib-engine = ib_engine.cli:main"
+      ],
+      "licence": "none declared",
+      "test_command": "bash scripts/run_tests.sh",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 22,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 0.11,
+        "runner": "unittest",
+        "environment": "system /usr/bin/python3 (Python 3.9.6); pytest not installed there, so the scripts used their unittest path"
+      },
+      "demo_command": "python3 scripts/run_demo.py",
+      "demo_result": {
+        "exit_code": 0,
+        "duration_seconds": 0.07,
+        "notes": "Offline UK equities demo: 4 pre-trade gates blocked, 300 SHEL limit order with disconnect/reconnect, 120 filled @ 2649.50 GBX, 180 cancelled; cash GBP 96,801.70; reconciliation MATCHED (0 discrepancies). Journal is in-memory; nothing written to the sibling tree."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "ib_engine.engine.TradingEngine(config, clock=, contracts=, quotes=, auto_fill=)",
+        "ib_engine.engine.TradingEngine.connect / ingest_quote / submit_order / reconcile_portfolio / shutdown",
+        "ib_engine.simulator.LocalExchangeSimulator.simulate_fill / broker_cash_snapshot",
+        "ib_engine.oms.OrderManagementSystem.register_pending_order / on_order_status / on_execution",
+        "ib_engine.portfolio.PaperPortfolio.get_cash / get_position",
+        "ib_engine.config.EngineConfig / RiskConfig / MarketDataConfig / FeeConfig / SessionConfig",
+        "ib_engine.models.ContractSpec / ContractQuery / RawQuote / OrderIntent / ExecutionReport",
+        "ib_engine.clock.FakeClock",
+        "ib_engine.journal.ExecutionJournal"
+      ],
+      "fixtures": [
+        "fixtures/uk_contracts.json",
+        "fixtures/uk_quotes.json",
+        "configs/offline_sim.json (sibling demo only)"
+      ],
+      "numerical_assumptions": [
+        "GBX->GBP: settlement price = quote price x 0.01, quantised to 6 dp half-up",
+        "cash amounts quantised to 0.01 half-up",
+        "commission 5 bps of gross, minimum GBP 3.00 per execution",
+        "UK SDRT 0.5% of gross on buys of stamp-duty-applicable contracts",
+        "fills at ask (buy) / bid (sell); limit fills only when marketable"
+      ],
+      "units_and_identifiers": "Instruments are IBKR contracts keyed by integer conId (STK on LSE via SMART); quote currency GBX with price_multiplier 0.01, settlement currency GBP; quantities are shares; orders LMT/MKT, TIF DAY.",
+      "conflicts_and_gaps": [
+        "Sibling default risk limits (GBP 25,000 per order, GBP 50,000 per position, GBP 100,000 cash) cannot hold the flagship golden-path order; the adapter configures larger paper limits and cash.",
+        "Sibling blocks short selling and a fresh engine holds no inventory, so the adapter enables allow_short_selling to simulate SELL orders.",
+        "The simulator has no public price-discovery call for partial fills: the adapter runs a probe engine with auto_fill=True and replays the probe price through simulate_fill.",
+        "Minimum commission is per execution, so total fees depend on the fill schedule.",
+        "ContractSpec needs trading permissions and a stamp-duty flag that the flagship Instrument does not carry; the adapter grants UK_STK permissions and applies SDRT to EQUITY only.",
+        "Sibling quote staleness limit is 5 s by default; the adapter sets it from the flagship quote_max_age_seconds.",
+        "BARC is not in the sibling contract fixture; contracts are built from the flagship instrument, so any conId is accepted."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 2,
+      "project_dir": "trading-212-trading-engine",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "t212_engine",
+      "entry_points": [
+        "t212-engine = t212_engine.cli:main"
+      ],
+      "licence": "none declared",
+      "test_command": "./scripts/run_tests.sh",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 29,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 0.16,
+        "runner": "unittest",
+        "environment": "system /usr/bin/python3 (Python 3.9.6); pytest not installed there, so the scripts used their unittest path"
+      },
+      "demo_command": "python3 scripts/run_demo.py",
+      "demo_result": {
+        "exit_code": 0,
+        "duration_seconds": 0.07,
+        "notes": "Offline demo: fractional GBX market buy filled, GBP ETF limit rested then cancelled, HTTP 429 recovery (2 rate-limit waits), ambiguous timeout reconciled without duplicate POST, final cash reconciliation is_reconciled=true. Writes artifacts/demo_audit_trail.jsonl, which is git-ignored (artifacts/)."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "t212_engine.service.Trading212EngineService(config, clock=, sleeper=, now_utc=, env=)",
+        "Trading212EngineService.submit_order / poll_once / reconcile_cash / close",
+        "t212_engine.demo_broker.OfflineDemoBrokerTransport.inject_fault",
+        "t212_engine.quotes.FixtureQuoteProvider.update_quote",
+        "t212_engine.client.Trading212Client.get_historical_orders",
+        "t212_engine.rate_limit.RateLimitController (total_waits, get_state) / DEFAULT_ENDPOINT_QUOTAS",
+        "t212_engine.capabilities.DEFAULT_CAPABILITIES",
+        "t212_engine.config.EngineConfig / RiskLimits",
+        "t212_engine.domain.BrokerOrder.from_api / HistoricalOrder"
+      ],
+      "fixtures": [
+        "fixtures/instruments.json",
+        "fixtures/quotes.json",
+        "fixtures/*.json (schema reference for the generated temp fixture directory)",
+        "configs/default.json (sibling demo only)"
+      ],
+      "numerical_assumptions": [
+        "GBX->GBP via fx rate 0.01; cash quantised to 0.01",
+        "market orders fill in full at the quote 'last' price",
+        "0.5% stamp duty on buys of STOCK instruments with a GB ISIN; none on ETFs; 0.15% FX fee on non-GBP instruments",
+        "limit orders reserve quantity x limit price as blocked cash and never fill",
+        "cash reconciliation tolerance GBP 0.02",
+        "order payloads and fills pass through JSON floats inside the simulator"
+      ],
+      "units_and_identifiers": "Instruments keyed by Trading 212 ticker (e.g. AZNl_EQ) with type STOCK/ETF, ISIN and currencyCode GBX or GBP; signed quantity (negative = sell); account currency GBP; taxes reported as negative GBP amounts per order.",
+      "conflicts_and_gaps": [
+        "The offline broker loads all state from a fixtures directory: the adapter must write a temporary Trading 212 v0 fixture set per call.",
+        "No partial fills and no limit fills in the simulator, so the golden-path partial-fill schedule is unsupported on this broker.",
+        "Long-only: SELL needs an existing holding; the adapter takes held_quantity and opens it with a sibling-simulated buy.",
+        "Sibling default risk limits (GBP 5,000 per order, GBP 5,327.78 cash) cannot hold the flagship order; the adapter configures paper limits and GBP 10m funding.",
+        "Stamp duty depends on the ISIN, which the flagship Instrument has no field for (adapter reads venue_ids['isin']).",
+        "Fills use float arithmetic internally; Decimal values are recovered via str(float).",
+        "The service re-stamps fixture quotes with 'now' in offline mode; the adapter restores the real quote timestamp so the sibling staleness guard is effective."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 3,
+      "project_dir": "ig-algorithmic-trading-engine",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "ig_engine",
+      "entry_points": [
+        "ig-trading-engine = ig_engine.cli:main"
+      ],
+      "licence": "none declared",
+      "test_command": "./scripts/run_tests.sh",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 26,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 0.24,
+        "runner": "unittest",
+        "environment": "system /usr/bin/python3 (Python 3.9.6); pytest not installed there, so the scripts used their unittest path"
+      },
+      "demo_command": "./scripts/run_demo.sh --output-dir <scratch>/ig-demo",
+      "demo_result": {
+        "exit_code": 0,
+        "duration_seconds": 0.14,
+        "notes": "Ran with --output-dir pointing at a scratch directory instead of the default (git-ignored) artifacts/. 5 scenarios: GBP/USD SMA replay open/close, pre-trade rejections, broker-rejected confirmation, FTSE stream outage + reconnect + partial/full close, ambiguous timeout reconciliation; final_open_positions=0."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "ig_engine.config.load_config",
+        "ig_engine.catalogue.InstrumentCatalogue.from_fixture / get / list_all",
+        "ig_engine.exposure.ExposureCalculator.calculate_exposure",
+        "ig_engine.risk.RiskGuard.evaluate",
+        "ig_engine.execution.ExecutionService.submit_intent",
+        "ig_engine.broker.MockIGBroker / load_account_fixture / get_account",
+        "ig_engine.streaming.MockLightstreamerClient.connect / subscribe_* / publish_price_tick",
+        "ig_engine.auth.MockAuthBackend / SessionTokenManager.login",
+        "ig_engine.store.ExecutionStore.record_confirmation / get_confirmation",
+        "ig_engine.replay.ManualClock",
+        "ig_engine.types.OrderIntent / PriceTick / DealConfirmation / Instrument.entry_price"
+      ],
+      "fixtures": [
+        "fixtures/markets.json",
+        "fixtures/account.json",
+        "configs/engine.example.json"
+      ],
+      "numerical_assumptions": [
+        "notional (quote ccy) = size x value_of_one_pip x price; account notional = notional x FX rate; all quantised to 0.01 half-up",
+        "margin = account notional x margin_factor / 100 (PERCENTAGE) - 5% for FTSE EPICs",
+        "entry at offer (buy) / bid (sell)",
+        "risk caps: single order GBP 250,000, margin utilisation 50% of equity, margin <= available funds",
+        "spread-only: no commission or funding"
+      ],
+      "units_and_identifiers": "Instruments keyed by IG EPIC; prices in IG points scaled by scaling_factor (1 for indices, 10000 for FX); size is contracts for CFD (value_of_one_pip per contract per point, GBP 10 for FTSE cash CFD) and stake per point for spread bets (GBP 1 per point); account currency GBP.",
+      "conflicts_and_gaps": [
+        "Dealing rules, margin factors and point values are not in the flagship Instrument; they come from the sibling catalogue fixture, so only its 7 EPICs work.",
+        "Sibling requires a stop loss by default and the flagship Order has none; the adapter disables require_stop_loss, so stop-risk caps are not evaluated.",
+        "MockIGBroker fills LIMIT deals at market, so only MARKET is offered.",
+        "No partial opening fills; no stateless way to close/net deals.",
+        "With the default GBP 50,000 demo account a pure margin breach always coincides with the GBP 250,000 notional cap, so margin tests pass account_equity.",
+        "Sibling FX rates are static config values; the adapter refuses non-GBP EPICs unless the caller supplies a rate.",
+        "Deal references are uuid4-based inside the sibling; they are not exposed in adapter output."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 4,
+      "project_dir": "saxo-multi-asset-trading-engine",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "saxo_engine",
+      "entry_points": [
+        "saxo-engine = saxo_engine.cli:main"
+      ],
+      "licence": "none declared",
+      "test_command": "./scripts/run_tests.sh",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 21,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 0.23,
+        "runner": "unittest",
+        "environment": "system /usr/bin/python3 (Python 3.9.6); pytest not installed there, so the scripts used their unittest path"
+      },
+      "demo_command": "./scripts/run_demo.sh --output-dir <scratch>/saxo-demo",
+      "demo_result": {
+        "exit_code": 0,
+        "duration_seconds": 0.14,
+        "notes": "The README command writes to artifacts/demo, which is tracked in git, so the demo was run with --output-dir pointing at a scratch directory. Stock/FxSpot/Etf orders, stream reset + reconnect (resets=1, reconnects=1), reconciliation CLEAN for both active accounts, guardrail rejections, ambiguous timeout resolved."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "saxo_engine.engine.SaxoTradingEngine(config=, clock=)",
+        "saxo_engine.config.EngineConfig.from_file",
+        "saxo_engine.application.reference_data.ReferenceDataService.discover_client_and_accounts / discover_instruments",
+        "saxo_engine.application.streaming.StreamingSubscriptionManager.connect / subscribe / process_frames / get_book / trace",
+        "saxo_engine.application.oms.OrderManagementSystem.submit_order / list_fills / reconcile_account",
+        "saxo_engine.domain.models.InstrumentKey / OrderIntent / OrderStatus / AssetType",
+        "saxo_engine.domain.money.ManualClock"
+      ],
+      "fixtures": [
+        "fixtures/instruments.json",
+        "fixtures/market_snapshots.json",
+        "fixtures/accounts.json and fixtures/stream_replay.json (schema reference for the generated temp fixture directory)",
+        "configs/sim_config.json"
+      ],
+      "numerical_assumptions": [
+        "LSE instruments priced in GBP (not GBX); money quantised to 0.01",
+        "commission 0.05% of GBP notional, minimum GBP 3.00, equities/ETFs; FX spot commission 0",
+        "FX spot margin 5% of GBP notional",
+        "fills at best ask (buy) / best bid (sell); limits fill only when marketable",
+        "risk controls: GBP 250,000 per order, GBP 500,000 per position",
+        "stream deltas must be strictly sequential; a gap triggers snapshot resync; reconnect backoff 0.25 s doubling to 5 s"
+      ],
+      "units_and_identifiers": "Instruments keyed by (Uic, AssetType), canonical id '<Uic>:<AssetType>'; Stock/Etf in GBP per share, FxSpot as quote currency per base unit with amounts in base units; order side Buy/Sell; statuses WORKING/FILLED/...",
+      "conflicts_and_gaps": [
+        "Sibling quotes LSE shares in GBP while the flagship quotes GBX: the adapter converts prices and tick sizes both ways.",
+        "The SIM mock loads all state from a fixtures directory: the adapter writes a temporary fixture set per call.",
+        "No partial fills (FILLED or WORKING only), so the golden-path partial-fill schedule is unsupported on this broker.",
+        "No stamp duty in the sibling Saxo model, whereas the unified gateway's Saxo fixture broker charges 0.08% + SDRT - the two siblings disagree on Saxo fees.",
+        "Commission is always GBP; fine for GBP-settled instruments only.",
+        "FX needs a GBP conversion rate for the quote currency; the adapter derives it from the pair itself and rejects pairs without GBP.",
+        "Order books are multi-level; replay_stream models a one-level book by deleting earlier price levels in every delta."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 5,
+      "project_dir": "oanda-forex-trading-engine",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "oanda_engine",
+      "entry_points": [
+        "oanda-fx-engine = oanda_engine.cli:main"
+      ],
+      "licence": "none declared",
+      "test_command": "./scripts/run_tests.sh",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 0.2,
+        "runner": "unittest",
+        "environment": "system /usr/bin/python3 (Python 3.9.6); pytest not installed there, so the scripts used their unittest path"
+      },
+      "demo_command": "python3 scripts/run_demo.py",
+      "demo_result": {
+        "exit_code": 0,
+        "duration_seconds": 0.08,
+        "notes": "Offline fixture demo printed to stdout only (no --out): duplicate transaction ignored, order blocked during outage, lastTransactionID catch-up 102->105 in sync, ALREADY_FILLED retry dedup, final balance GBP 50,111.7862."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "oanda_engine.engine.OandaTradingEngine(config, transport=)",
+        "OandaTradingEngine.bootstrap / ingest_quote / submit_order / simulate_disconnect / reconcile_and_recover / consume_transaction_stream",
+        "oanda_engine.transport.FixtureTransport.publish_quote / create_order / set_pricing_stream_chunks / set_transaction_stream_chunks",
+        "oanda_engine.portfolio.PortfolioLedger.get_fill_by_client_order_id / open_trades",
+        "oanda_engine.instruments.signed_units_to_side",
+        "oanda_engine.models.OrderIntent / TransactionEvent.from_v20",
+        "oanda_engine.config.EngineConfig.load"
+      ],
+      "fixtures": [
+        "fixtures/instruments.json",
+        "fixtures/account_snapshot.json",
+        "fixtures/pricing_stream.ndjson",
+        "configs/default_practice.json"
+      ],
+      "numerical_assumptions": [
+        "signed units of base currency: > 0 buy, < 0 sell; whole units (tradeUnitsPrecision 0)",
+        "fills at ask (buy) / bid (sell), FOK, commission 0",
+        "home currency GBP; money quantised to 4 dp",
+        "margin rate 3.33%; max margin utilisation 50%",
+        "risk limits: 200,000 units per order, GBP 100,000 per instrument, GBP 250,000 gross",
+        "transactions deduplicated by transaction id"
+      ],
+      "units_and_identifiers": "Instruments named BASE_QUOTE (GBP_USD, EUR_GBP, EUR_USD, USD_JPY, GBP_JPY) with pipLocation/displayPrecision; prices are quote currency per base unit; v20 transactions with numeric ids and lastTransactionID cursor.",
+      "conflicts_and_gaps": [
+        "Instrument metadata and the account snapshot only exist as sibling fixtures; only the 5 fixture pairs are tradable.",
+        "The engine API is async; the adapter runs it on a private event loop in a worker thread with a timeout.",
+        "The fixture transport fills every order at the touch regardless of type, so LIMIT is not offered; no partial fills.",
+        "Commission/financing are home-currency (GBP) amounts while flagship fees are in the settlement currency; both are 0 here.",
+        "The fixture transport primes its own fixture quotes for other pairs at construction; the adapter clears the stream chunks and publishes only the flagship quote for the traded pair.",
+        "Flagship has no declared convention for FX quote_unit ('USD' vs 'GBP/USD'); the adapter accepts either and checks it against the OANDA name."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 6,
+      "project_dir": "unified-uk-broker-gateway",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "uk_broker_gateway",
+      "entry_points": [
+        "uk-broker-gateway = uk_broker_gateway.cli:main"
+      ],
+      "licence": "none declared",
+      "test_command": "bash scripts/run_tests.sh",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 20,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 0.13,
+        "runner": "unittest",
+        "environment": "system /usr/bin/python3 (Python 3.9.6); pytest not installed there, so the scripts used their unittest path"
+      },
+      "demo_command": "python3 scripts/run_demo.py",
+      "demo_result": {
+        "exit_code": 0,
+        "duration_seconds": 0.05,
+        "notes": "Offline multi-broker demo (in-memory SQLite): identical SHEL.L intent filled on ibkr/trading212/saxo and BLOCKED (CAPABILITY_NOT_SUPPORTED) on ig/oanda; product differentiation, fault/recovery and aggregated portfolio sections printed."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "uk_broker_gateway.application.gateway.UnifiedBrokerGateway(config=, fixtures=, clock=)",
+        "UnifiedBrokerGateway.submit_order / reconcile / inject_fault / clear_faults / list_orders / close",
+        "uk_broker_gateway.domain.capabilities.CapabilityRegistry.list_all / get / validate_intent",
+        "uk_broker_gateway.domain.models.OrderState / OrderIntent / Instrument / BrokerInstrumentRef / BrokerId",
+        "uk_broker_gateway.config.load_config / RiskLimitsConfig",
+        "uk_broker_gateway.fixtures_loader.load_fixtures",
+        "uk_broker_gateway.clock.ManualClock",
+        "uk_broker_gateway.ports.broker.FaultType"
+      ],
+      "fixtures": [
+        "fixtures/instruments.json",
+        "fixtures/quotes.json",
+        "fixtures/accounts.json",
+        "fixtures/fx_rates.json",
+        "configs/offline_gateway.json"
+      ],
+      "numerical_assumptions": [
+        "notional = quantity x settlement price x contract multiplier (GBX converted to GBP)",
+        "IBKR fixture: 0.05% commission min GBP 3.00 + 0.5% SDRT on UK equity buys",
+        "Trading 212 fixture: 0 commission + 0.5% SDRT",
+        "Saxo fixture: 0.08% commission min GBP 3.00 + SDRT",
+        "IG / OANDA fixtures: spread-only, quote widened by 2 / 1 bps of the spread width per side",
+        "price collar 500 bps from mid; average fill price quantised to 6 dp"
+      ],
+      "units_and_identifiers": "Canonical symbols (e.g. SHEL.L) with per-broker native refs (conId, ticker, epic, Uic:AssetType, instrument); product classes CASH_EQUITY / CFD / FX; currencies GBP, GBX, USD, EUR, CHF, JPY; canonical OrderState machine.",
+      "conflicts_and_gaps": [
+        "The gateway executes on its own fixture broker doubles, not on sibling projects 1-5 (engine_bridges only probes importability and expects 'trading212_engine' while project 2 is 't212_engine').",
+        "No native-status translation table exists in the sibling: it only defines the canonical OrderState; broker-native aliases live in the flagship adapter.",
+        "No SPREAD_BET, GILT, OPTION or METAL_FORWARD product class; flagship CFD is mapped to CFD_INDEX.",
+        "Fee models differ from the broker siblings (Saxo: 0.08% + SDRT here vs 0.05% and no SDRT in project 4; Trading 212 identical; IBKR identical for a single fill).",
+        "IG/OANDA fixture brokers widen the supplied spread, producing off-tick fill prices.",
+        "Sibling default risk limit (GBP 50,000 per order, 5 s quote age) cannot hold the flagship order; the adapter configures paper limits.",
+        "Order ids and reconciliation run ids are uuid4-based; they are not exposed in adapter output.",
+        "Partial fills exist only as a 50% fault injection.",
+        "Flagship instruments have no margin rate, so sibling CFD/FX margin tracking is zero."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 7,
+      "project_dir": "interactive-brokers-mcp-integration",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "ibkr_mcp_client",
+      "entry_points": [
+        "ibkr-mcp-workflow = ibkr_mcp_client.cli:main"
+      ],
+      "licence": "MIT (declared in pyproject.toml; no LICENSE file in the project or repository root)",
+      "test_command": "python3 scripts/run_tests.py",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 26,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 0.11,
+        "notes": "Run from the sibling directory with the flagship .venv interpreter (Python 3.9). stdlib unittest runner: 'Ran 26 tests in 0.019s / OK'; 0.11 s wall including interpreter start. Output captured to a scratch directory; only git-ignored __pycache__ was touched."
+      },
+      "demo_command": "python3 scripts/run_demo.py",
+      "demo_result": {
+        "exit_code": 0,
+        "duration_seconds": 0.08,
+        "notes": "Prints to stdout only (the tracked artifacts/demo_output.txt is not rewritten). Mode offline_mock, config 2026.11.1, evaluation clock 2026-11-28T14:30:00Z. 4 allowlisted read-only tools verified; NAV 114,640.00 GBP, HHI 0.2153, 4 concentration breaches; research 6 accepted / 0 quarantined; paper proposal PENDING_HUMAN_REVIEW, policy passed, legs SELL 119 AZN.L, SELL 27 MSFT, BUY 138 VWRL.L, BUY 1080 ISF.L, post-trade HHI 0.1527 with 0 breaches; failure drills (expired auth, live order tool denied, 2 injected research items quarantined, LIVE_EXECUTION intent blocked) all behaved as documented; 15 audit events. Matches the README apart from the random correlation id. The documented evaluation suite `python3 scripts/run_eval.py` also exits 0 with 6/6 cases passed (0.10 s)."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "ibkr_mcp_client.config.load_config(path) -> AppConfig  [configs/default_offline.json only]",
+        "ibkr_mcp_client.audit.AuditRecorder(config_version, correlation_id)  [fixed correlation id for determinism]",
+        "ibkr_mcp_client.security.auth.UserMediatedAuthorizer(auth_config, clock).create_offline_demo_session(principal, now_utc) -> AuthSession",
+        "ibkr_mcp_client.mcp.transport.FakeIBKRMCPTransport.from_fixture_config(fixtures)  [in-process synthetic test double; OfficialIBKRMCPTransport is never constructed]",
+        "ibkr_mcp_client.mcp.client.MCPClient(config, transport, authorizer, audit, clock).initialize / .discover_and_verify_tools / .call_tool",
+        "ibkr_mcp_client.adapters.portfolio_research.ReadOnlyPortfolioResearchAdapter.fetch_account_summary / fetch_positions / fetch_market_snapshots",
+        "ibkr_mcp_client.workflows.analytics.analyze_portfolio(account, positions, positions_citation, positions_as_of_utc, market, policy, evaluated_at_utc) -> PortfolioAnalyticsReport",
+        "ibkr_mcp_client.workflows.research.run_research_workflow(adapter, symbols, session) -> ResearchReport",
+        "ibkr_mcp_client.workflows.rebalance.generate_paper_rebalance_proposal(report, market, config, audit, extra_citations) -> PaperRebalanceProposal  [intent mode is never overridden]",
+        "ibkr_mcp_client.models.parse_utc_timestamp, OrderIntentMode"
+      ],
+      "fixtures": [
+        "configs/default_offline.json",
+        "fixtures/portfolio_uk_concentrated.json",
+        "fixtures/market_snapshots.json",
+        "fixtures/research_notes.json",
+        "fixtures/malicious_tool_outputs.json  [contract test of the quarantine path only]"
+      ],
+      "numerical_assumptions": [
+        "all money, quantities, FX and weights are decimal.Decimal with ROUND_HALF_EVEN: money 0.01, weights 0.0001; floats are rejected by the sibling",
+        "sibling fixture clock clock_override_utc = 2026-11-28T14:30:00Z; portfolio as of 14:28:30Z, market bundle 14:29:15Z (per-symbol 14:29:05Z-14:29:15Z), research feed 14:25:00Z (notes 14:20:00Z-14:24:00Z)",
+        "freshness policy max_data_age_seconds = 300 measured against the fixture clock, which is why analytics and the proposal are evaluated at the fixture clock and not the flagship clock",
+        "FX to GBP base from the fixture: USD 0.800000, EUR 0.850000",
+        "risk policy: max single name 20%, max sector 35%, min cash 3%, max HHI 0.2000, max single order 25,000 GBP, max turnover 35%",
+        "HHI (NAV) is the sum of squared exact holding weights (market value / NAV, cash excluded), quantised to 4dp",
+        "rebalance trims use whole shares rounded up (ceil) for sells and down (floor) for buys"
+      ],
+      "units_and_identifiers": "Symbols are IBKR-style with exchange suffix (AZN.L, HSBA.L, SHEL.L, VWRL.L, ISF.L, MSFT, ASML.AS) plus a synthetic conid; the adapter takes them from instrument.venue_ids['IBKR']. Account id DU9990001 (paper simulation), base currency GBP. LSE prices in the fixtures are GBP (pounds) per share, not GBX (AZN.L 120.00, HSBA.L 7.00, ISF.L 8.20). Quantities are whole shares. Timestamps are UTC ISO-8601 with trailing Z.",
+      "conflicts_and_gaps": [
+        "There is no live IBKR MCP session: every result comes from the sibling's in-process synthetic test double (serverInfo.name 'synthetic-offline-mcp-test-double'). The adapter states this in limitations and in every result (live_mcp_session=false, server_mode=offline_mock).",
+        "The sibling can only run from its own fixture files; flagship instruments, quotes and snapshots are not injected. Results carry the sibling fixture clock and fixture hashes.",
+        "Sibling fixtures (2026-11-28T14:20Z-14:30Z) are dated after the flagship golden scenario clock (2026-11-27T09:30Z). Research evidence retrieved at the flagship clock is therefore marked point_in_time.valid_for_supplied_clock=false with an explicit LOOK-AHEAD limitation.",
+        "Fixture coverage of the flagship universe: AZN, HSBA, SHEL and the ETFs VWRL/ISF (ISF has a market snapshot but no research note). VOD, ULVR and BARC have no data; ULVR.L appears only in the allowed-rebalance list. Non-UK holdings MSFT (USD) and ASML.AS (EUR) are part of the fixture account.",
+        "LSE prices are quoted in GBP, not GBX; they must be converted before any comparison with flagship GBX quotes.",
+        "The paper rebalance proposal is the sibling's own PAPER_PROPOSAL_ONLY object (legs, policy checks, citations). It is returned as a non-executing dictionary and is not a flagship OrderProposal; mapping it into the flagship proposal/approval workflow is left to the workflow layer.",
+        "The fake transport advertises only the four read-only tools, so 'excluded' is empty; write-tool denial is proven with representative write tool names against the sibling allowlist (denied before the transport is reached).",
+        "An unknown account id is rejected by the adapter (ValidationFailure) before calling the sibling, because the sibling test double reports it as a schema violation rather than a not-found error."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 8,
+      "project_dir": "trading-212-mcp-server",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "typescript",
+      "package": "trading-212-mcp-server",
+      "entry_points": [
+        "dist/src/index.js (built stdio MCP entry point used by the adapter: `node dist/src/index.js`)",
+        "npm start = tsx src/index.ts",
+        "package.json \"main\": dist/src/index.js; operator CLI `npm run approve` (scripts/approve-proposal.ts) is not used"
+      ],
+      "licence": "none declared (package.json is \"private\": true with no license field; no LICENSE file in the project or repository root)",
+      "test_command": "npm test",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 23,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 1.32,
+        "notes": "vitest run: 4 test files, 23 tests passed; vitest-reported duration 352 ms, 1.32 s wall. Node v20.20.2 (/opt/homebrew/bin/node), darwin/arm64, existing node_modules/ and dist/ (no npm install or build was run). Output captured to a scratch directory."
+      },
+      "demo_command": "npm run demo",
+      "demo_result": {
+        "exit_code": 0,
+        "duration_seconds": 0.41,
+        "notes": "stdout captured to a scratch directory; the demo disables its audit file and uses an in-memory proposal store, so nothing was written under the sibling tree. In-memory MCP client/server over synthetic fixtures: 7 tools registered; 3 open positions, total market value GBP 13,408.40, unrealised P&L GBP 440.40; proposal for a demo ETF order (estimated notional GBP 417.50); refusals without/with forged approval token; out-of-band approved demo order executed (order 7002001); replay refused; ISA account refusal and ambiguous-timeout reconciliation without a duplicate order; 13 audit records (SUCCESS=8, DENIED=4, ERROR=1). Matches the README apart from random ids and timings."
+      },
+      "interface": "mcp-stdio",
+      "public_api_used": [
+        "MCP initialize + tools/list over stdio (protocol 2024-11-05)",
+        "tools/call list_instruments {query?, type?, currencyCode?, cursor?, limit?}",
+        "tools/call get_account {}",
+        "tools/call get_positions {ticker?, cursor?, limit?}",
+        "tools/call list_orders {scope?, ticker?, cursor?, limit?}",
+        "tools/call get_rate_limits {}",
+        "env T212_MCP_CONFIG=<generated copy of configs/default.config.json with mode=offline_fixture, allowExternalDemo=false, absolute fixturesDir, no audit file>, T212_MCP_MODE=offline_fixture, T212_PROPOSAL_STORE_PATH=<temp dir>"
+      ],
+      "mcp_tools": {
+        "advertised": [
+          "approve_demo_order",
+          "get_account",
+          "get_positions",
+          "get_rate_limits",
+          "list_instruments",
+          "list_orders",
+          "propose_order"
+        ],
+        "read_only_allowlist": [
+          "get_account",
+          "get_positions",
+          "get_rate_limits",
+          "list_instruments",
+          "list_orders"
+        ],
+        "excluded": {
+          "propose_order": "creates and stores a demo order proposal",
+          "approve_demo_order": "submits a demo order when given an approval token"
+        }
+      },
+      "fixtures": [
+        "configs/default.config.json",
+        "fixtures/account.json",
+        "fixtures/instruments.json",
+        "fixtures/orders.json",
+        "fixtures/positions.json"
+      ],
+      "numerical_assumptions": [
+        "fixture dataset synthetic-uk-t212-demo-v1, generatedAtUtc 2026-11-28T10:00:00Z in every fixture file",
+        "exact BigInt scaled decimals: money 2dp, prices 4dp, quantities 8dp; GBX is converted to GBP by /100 with HALF_EVEN rounding",
+        "position market value = quantity x currentPrice (GBX/100 where applicable); totals are sums of per-position GBP values",
+        "per-endpoint quotas are enforced per server process (instruments 1 request / 50 s, account_info 1 / 30 s, account_cash 1 / 2 s, positions and active orders 1 / 5 s, order history 6 / 60 s)",
+        "snapshotTimestampUtc, timestampUtc and rate-limit reset times are taken from the server wall clock, not from the fixtures"
+      ],
+      "units_and_identifiers": "Tickers are Trading 212 instrument codes (AZNl_EQ, SHELl_EQ, ISFl_EQ, VUAGl_EQ, VWRLl_EQ, IGLTl_EQ) with shortName and ISIN; the adapter takes them from instrument.venue_ids['T212']. Each instrument carries currencyCode GBX (pence: AZN, SHEL, ISF, IGLT) or GBP (VUAG, VWRL); referencePrice and position prices are in that unit, every *Gbp field is GBP. Quantities are decimal strings with 8dp (fractional shares). Account currency GBP, account type DEMO_INVEST.",
+      "conflicts_and_gaps": [
+        "Fixtures are generated at 2026-11-28T10:00:00Z, after the flagship golden scenario clock (2026-11-27T09:30:00Z): evidence retrieved at the flagship clock is marked point_in_time.valid_for_supplied_clock=false with a LOOK-AHEAD limitation.",
+        "Tool results never expose the fixture generation time (the server stamps its wall clock), so the adapter reads generatedAtUtc from the fixture files for evidence effective/availability times.",
+        "Results contain wall-clock timestamps, random correlation ids and rate-limit counters; the adapter removes them from evidence payloads to stay deterministic and lists them in volatile_fields_removed.",
+        "Flagship universe coverage: AZN, SHEL and LSE ETFs (ISF, VUAG, VWRL, IGLT) only; HSBA, VOD, ULVR and BARC are absent (MissingMarketData). Instrument prices are static reference prices, not bid/ask quotes.",
+        "The per-process quota means a second list_instruments call in one server session returns RATE_LIMITED; the adapter uses one fresh process per call (multi-call sessions must not repeat an endpoint within its window).",
+        "propose_order and approve_demo_order are excluded from the adapter; order workflow belongs to the flagship execution service, not to MCP tools.",
+        "The default config would append an audit JSONL under the sibling's artifacts/ directory; the adapter's generated config disables the audit file so nothing is written into the sibling.",
+        "get_account reports executionEligible=true for the DEMO_INVEST fixture account; that refers to the sibling's own demo workflow and has no meaning for the flagship."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 9,
+      "project_dir": "ig-mcp-server",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "typescript",
+      "package": "ig-mcp-server",
+      "entry_points": [
+        "dist/src/index.js (built stdio MCP entry point used by the adapter: `node dist/src/index.js`)",
+        "npm start = tsx src/index.ts",
+        "package.json \"main\": dist/index.js (does not exist in the build output)"
+      ],
+      "licence": "none declared (package.json is \"private\": true with no license field; no LICENSE file in the project or repository root)",
+      "test_command": "npm test",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 26,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 1.22,
+        "notes": "vitest run: 5 test files, 26 tests passed; vitest-reported duration 488 ms, 1.22 s wall. Node v20.20.2 (/opt/homebrew/bin/node), darwin/arm64, existing node_modules/ and dist/ (no npm install or build was run). Output captured to a scratch directory."
+      },
+      "demo_command": "npm run demo",
+      "demo_result": {
+        "exit_code": 0,
+        "duration_seconds": 0.57,
+        "notes": "stdout captured to a scratch directory. NOTE: the demo script has no option to redirect its audit log and appended 14 events to the sibling's git-ignored artifacts/audit.jsonl (.gitignore: artifacts/*.jsonl); `git status --short` stayed empty. Offline fixtures, fixed clock 2026-11-28T10:30:00Z: 7 tools; search FTSE -> 2 markets (bid 8245.5 / offer 8246.5, FRESH); 2 open positions, gross exposure GBP 35,518.65, margin GBP 1,458.17 (5.80%); blocked proposals for closed market, stale quote and too-tight stop; valid proposal sizing riskPerPt GBP 2.00, maxLoss GBP 80.00, notional GBP 16,493.00, margin GBP 824.65, R:R 2.00; model self-approval blocked; broker rejection drill; out-of-band approved demo fill DIAAAA-DEMO-0101 at 8246.5; 14 audit events. Matches the README apart from random ids and timings."
+      },
+      "interface": "mcp-stdio",
+      "public_api_used": [
+        "MCP initialize + tools/list over stdio (protocol 2024-11-05)",
+        "tools/call search_markets {searchTerm?, limit?}",
+        "tools/call get_market {epic}",
+        "tools/call get_positions {}",
+        "tools/call get_sentiment {marketId}",
+        "env IG_MCP_CONFIG=<generated copy of configs/default.offline.json with mode=offline, absolute fixturesDir, auditLogPath in a temp dir>",
+        "bounded `node --input-type=module --eval <fixed program>` in the sibling directory (JSON on stdin/stdout) importing the pure functions dist/src/domain/sizing.js#calculateDeterministicSizing, dist/src/domain/policy.js#evaluateProposalPolicy and dist/src/config/loader.js#loadConfigFile(configs/default.offline.json)",
+        "advertised input schema of create_demo_proposal is used to validate sizing requests; the tool itself is never called"
+      ],
+      "mcp_tools": {
+        "advertised": [
+          "create_demo_proposal",
+          "execute_demo_proposal",
+          "get_deal_confirmation",
+          "get_market",
+          "get_positions",
+          "get_sentiment",
+          "search_markets"
+        ],
+        "read_only_allowlist": [
+          "get_market",
+          "get_positions",
+          "get_sentiment",
+          "search_markets"
+        ],
+        "excluded": {
+          "create_demo_proposal": "stores a proposal awaiting approval and writes an audit event (reviewed: not a pure sizing tool)",
+          "execute_demo_proposal": "submits a demo deal for an approved proposal",
+          "get_deal_confirmation": "reconciles a deal reference and commits the pending position when ACCEPTED"
+        }
+      },
+      "fixtures": [
+        "configs/default.offline.json",
+        "fixtures/markets.json",
+        "fixtures/positions.json",
+        "fixtures/sentiment.json"
+      ],
+      "numerical_assumptions": [
+        "exact BigInt decimal arithmetic, HALF_EVEN rounding of monetary outputs to 2dp",
+        "reference entry price: offer for BUY, bid for SELL; stop/limit levels = entry -/+ distance in points",
+        "risk per point (GBP) = size x valueOfOnePip; max loss = stop distance x risk per point",
+        "notional exposure (GBP) = size x contractSize x entry; required margin = notional x marginFactor; reward:risk = limit distance / stop distance",
+        "policy bounds from configs/default.offline.json: maxPositionSize 25, maxRiskPerTradeGbp 500.00, maxSinglePositionExposureGbp 50,000.00, maxTotalExposureGbp 120,000.00, maxMarginUtilizationPct 60.00, stop required; plus per-market min/max size, size step and stop distance rules",
+        "quote freshness: maxQuoteAgeMs 15,000, staleWarningMs 8,000; fixture quotes carry a relative quoteAgeMs (FTSE bet 1200 ms, FTSE CFD 1500 ms, gold 95,000 ms = stale)",
+        "open positions are marked at bid (BUY) or offer (SELL); gross exposure = sum of size x contractSize x mark"
+      ],
+      "units_and_identifiers": "Markets are IG EPICs (IX.D.FTSE.DAILY.IP spread bet, IX.D.FTSE.CFD.IP CFD, CS.D.GBPUSD.TODAY.IP, CS.D.EURGBP.CFD.IP, KA.D.AZN.DAILY.IP, KA.D.SHEL.DAILY.IP, CS.D.USCGC.TODAY.IP) with a marketId for sentiment (FTSE, GBPUSD, EURGBP, AZN-UK, GOLD); the adapter takes the EPIC from instrument.venue_ids['IG']. Prices are IG points (FX pairs scaled by scalingFactor 10000, e.g. GBP/USD 12684.2). Size is GBP per point for spread bets (valueOfOnePip 1) or contracts for CFDs (FTSE CFD valueOfOnePip 10, contractSize 10). All monetary outputs are GBP strings.",
+      "conflicts_and_gaps": [
+        "The server has no pure sizing tool: create_demo_proposal sizes the trade but also stores a proposal record and an audit event, so it is excluded. The adapter's size_proposal instead feeds read-only get_market/get_positions results into the sibling's own pure sizing and policy modules in a bounded node subprocess; nothing is stored anywhere and no arithmetic is re-implemented in Python.",
+        "The built entry point resolves its project root to dist/ (path.resolve(__dirname, '..') from dist/src), so the default config and fixtures are not found from the build; IG_MCP_CONFIG with an absolute fixturesDir is required. package.json \"main\" names dist/index.js, which the build does not produce (the file is dist/src/index.js).",
+        "Market fixtures carry relative quote ages instead of absolute timestamps and the server uses its wall clock; evidence effective time is the supplied clock minus the fixture quote age, and sentiment/positions evidence uses the supplied clock. Wall-clock fields are removed from evidence payloads.",
+        "Flagship universe coverage: FTSE 100 spread bet and CFD (the IG FTSE 100 product), GBP/USD and EUR/GBP, AZN (market CLOSED in the fixture) and SHEL (no sentiment). HSBA, VOD, ULVR and BARC are absent.",
+        "Exposure and margin arithmetic assumes GBP-denominated contracts only (documented sibling limitation).",
+        "The default config appends an audit JSONL under the sibling's artifacts/; the adapter redirects it into a per-session temp directory.",
+        "size_proposal returns policy_passed=false with failed_rules for out-of-bounds requests rather than raising, so the caller sees every bound that was breached; a missing two-way quote raises MissingMarketData."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 10,
+      "project_dir": "saxo-mcp-server",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "typescript",
+      "package": "saxo-mcp-server",
+      "entry_points": [
+        "dist/src/index.js (built stdio MCP entry point used by the adapter: `node dist/src/index.js`)",
+        "npm start = tsx src/index.ts",
+        "package.json \"main\": dist/src/index.js; `--config <path>` or SAXO_MCP_CONFIG selects the config"
+      ],
+      "licence": "none declared (package.json is \"private\": true with no license field; no LICENSE file in the project or repository root)",
+      "test_command": "npm test",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 32,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 1.52,
+        "notes": "vitest run: 5 test files, 32 tests passed; vitest-reported duration 642 ms, 1.52 s wall. Node v20.20.2 (/opt/homebrew/bin/node), darwin/arm64, existing node_modules/ and dist/ (no npm install or build was run). Output captured to a scratch directory."
+      },
+      "demo_command": "npm run demo",
+      "demo_result": {
+        "exit_code": 0,
+        "duration_seconds": 0.58,
+        "notes": "stdout captured to a scratch directory; the demo writes no files (audit goes to memory/stderr). Offline SIM fixtures over an in-memory MCP transport: 5 LSE stock/ETF and 2 FX spot instruments found; SIM-UK-MULTI-001 holds 4 positions (3 valued, 1 unvalued: gilt with no SIM feed), SIM-UK-EQUITY-002 holds 2; UKT425_32 quote UNAVAILABLE/NO_SIM_FEED; UIC 211 with FxSpot rejected (UIC_ASSET_TYPE_MISMATCH); live host blocked (LIVE_ENDPOINT_BLOCKED); proposal Buy 25 AZN:xlon @ 116.50 GBP (est. GBP 2,912.50); unapproved submit blocked; approved SIM order SIM-ORD-1001; ambiguous-timeout reconciliation recovered SIM-ORD-1002 without a duplicate; 15 audited operations. Matches the README apart from random ids and timings. The documented `npm run manifest` (regenerates the tracked docs/tool-manifest.json) was deliberately not run."
+      },
+      "interface": "mcp-stdio",
+      "public_api_used": [
+        "MCP initialize + tools/list over stdio (protocol 2024-11-05)",
+        "tools/call get_capabilities {}",
+        "tools/call get_quote {uic, assetType, accountKey?}",
+        "tools/call search_instruments {query?, assetTypes?, exchangeId?, limit?, accountKey?}",
+        "tools/call get_positions {accountKey?, assetType?}",
+        "tools/call get_account {accountKey?}",
+        "env SAXO_MCP_CONFIG=<generated copy of configs/default.offline.json with mode=offline-fixture, environment=SIM, absolute fixturesDir>"
+      ],
+      "mcp_tools": {
+        "advertised": [
+          "get_account",
+          "get_capabilities",
+          "get_positions",
+          "get_proposal",
+          "get_quote",
+          "list_proposals",
+          "propose_order",
+          "reconcile_proposal",
+          "search_instruments",
+          "submit_approved_order"
+        ],
+        "read_only_allowlist": [
+          "get_account",
+          "get_capabilities",
+          "get_positions",
+          "get_quote",
+          "search_instruments"
+        ],
+        "excluded": {
+          "propose_order": "stores an expiring SIM order proposal",
+          "submit_approved_order": "submits a SIM demo order for an approved proposal",
+          "reconcile_proposal": "changes proposal state after querying the SIM order ledger",
+          "get_proposal": "proposal-workflow tool; the adapter can never create a proposal to inspect",
+          "list_proposals": "proposal-workflow tool; also refreshes proposal expiry states"
+        }
+      },
+      "fixtures": [
+        "configs/default.offline.json",
+        "fixtures/accounts.json",
+        "fixtures/instruments.json",
+        "fixtures/positions.json",
+        "fixtures/quotes.json"
+      ],
+      "numerical_assumptions": [
+        "fixture version 1.0.0: instruments generatedAtUtc and accounts/positions asOfUtc 2026-11-28T10:00:00Z; quotes carry a relative quoteAgeOffsetSeconds (AZN 12 s, HSBA 18 s, ISF 8 s, VUSA 900 s = stale, GBPUSD 3 s, EURGBP 4 s, UK100 5 s)",
+        "exact BigInt decimals, HALF_EVEN, GBP reporting currency at 2dp; spread = ask - bid; mid from the fixture",
+        "quote staleness limit maxQuoteAgeSeconds 120 (proposal policy); LSE quotes are Indicative and flagged delayedByMinutes 15, FX quotes Tradable with no delay",
+        "position market value = amount x mark (mid) converted to GBP with fxRatesToGbp (USD 0.785000, EUR 0.842000); unpriced positions keep null market values",
+        "per-account capability policy from the config: SIM-UK-MULTI-001 allows Stock, Etf, FxSpot, Bond, CfdOnIndex; SIM-UK-EQUITY-002 allows Stock, Etf, Bond only"
+      ],
+      "units_and_identifiers": "Instruments are identified by the pair (uic, assetType), e.g. AZN:xlon = (211, Stock), HSBA:xlon = (1489, Stock), SHEL:xlon = (3021, Stock), ISF:xlon = (15810, Etf), VUSA:xlon = (19442, Etf), GBPUSD = (31, FxSpot), EURGBP = (21, FxSpot), UKT425_32 = (44102, Bond), UK100.I = (4911, CfdOnIndex); the adapter expects instrument.venue_ids['SAXO'] as '<uic>:<AssetType>'. LSE stock and ETF prices are GBP (pounds), not GBX (AZN 116.45/116.55). FX is quoted in the quote currency with 5dp. Accounts are SIM account keys (SIM-UK-MULTI-001, SIM-UK-EQUITY-002) in GBP.",
+      "conflicts_and_gaps": [
+        "Fixtures (2026-11-28T10:00:00Z) are dated after the flagship golden scenario clock (2026-11-27T09:30:00Z): capability, instrument and position evidence retrieved at the flagship clock is marked point_in_time.valid_for_supplied_clock=false with a LOOK-AHEAD limitation. Quote evidence uses the supplied clock minus the fixture's relative quote age.",
+        "LSE prices are GBP, the flagship quotes LSE equities in GBX: convert before comparing.",
+        "Flagship universe coverage: AZN, HSBA, SHEL (quote unentitled -> MissingMarketData), ETFs ISF and VUSA, GBP/USD, EUR/GBP, a UK gilt (no SIM feed) and a UK 100 index CFD. VOD, ULVR and BARC are absent.",
+        "The sibling values the gilt position as amount x price (5000 x 98.40 = GBP 492,000.00) with no per-100 nominal convention; do not reuse that figure as a gilt market value.",
+        "An unknown accountKey is reported by the server as ACCOUNT_NOT_PERMITTED (not in the capability policy), which the adapter maps to CapabilityUnsupported.",
+        "The built entry point's default config path resolves under dist/ (dist/configs/default.offline.json does not exist), so SAXO_MCP_CONFIG or --config is required when running from the build.",
+        "get_capabilities reports a synthetic 'AUTHENTICATED' offline auth state with wall-clock expiry; no token exists. The wall-clock fields are removed from evidence.",
+        "get_proposal and list_proposals are read-style tools but belong to the proposal workflow the adapter can never start; they are excluded rather than allowlisted via reviewed_pure_tools."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 11,
+      "project_dir": "oanda-mcp-server",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "typescript",
+      "package": "oanda-mcp-server",
+      "entry_points": [
+        "dist/src/index.js (built stdio MCP entry point used by the adapter: `node dist/src/index.js`)",
+        "npm start = tsx src/index.ts",
+        "package.json \"main\": dist/src/index.js; the module only starts the server when it is the process entry point"
+      ],
+      "licence": "none declared (package.json is \"private\": true with no license field; no LICENSE file in the project or repository root)",
+      "test_command": "npm test",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 21,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 1.53,
+        "notes": "vitest run: 4 test files, 21 tests passed; vitest-reported duration 575 ms, 1.53 s wall. Node v20.20.2 (/opt/homebrew/bin/node), darwin/arm64, existing node_modules/ and dist/ (no npm install or build was run). Output captured to a scratch directory."
+      },
+      "demo_command": "npm run demo",
+      "demo_result": {
+        "exit_code": 0,
+        "duration_seconds": 0.56,
+        "notes": "stdout captured to a scratch directory; the demo writes no files (in-memory audit). Fixture mode, account 101-004-0000000-001 (GBP), config 1.0.0: balance GBP 25,000.00, unrealised P&L GBP 72.19, NAV GBP 25,072.19, gross position notional GBP 23,993.17, margin used GBP 798.99 (3.19%), reconciled true; GBP 7,500 order rejected by the GBP 5,000 single-order cap (RISK_LIMIT_EXCEEDED); proposal BUY 2500 GBP_USD @ 1.27420, notional GBP 2,500.00, margin GBP 83.25, stop risk GBP 9.82 (50.0 pips); model approval forbidden; ambiguous timeout reconciled as already filled (tx 1006) with a single submit call; transaction-stream gap [1008, 1009] recovered by snapshot refresh; 10 audit events. Matches the README apart from random ids."
+      },
+      "interface": "mcp-stdio",
+      "public_api_used": [
+        "MCP initialize + tools/list over stdio (protocol 2024-11-05)",
+        "tools/call get_prices {instruments[], useCache: false}",
+        "tools/call get_exposure {includePositionBreakdown: true}",
+        "tools/call calculate_risk {instrument, side, units, entryPrice?, stopLossPrice?}",
+        "tools/call list_instruments {type?, currencyFilter?}",
+        "tools/call get_transactions {sinceTransactionID?, limit?}",
+        "env OANDA_MCP_CONFIG=<generated copy of configs/practice.example.json with mode=fixture, environment=practice, absolute fixtureDir>"
+      ],
+      "mcp_tools": {
+        "advertised": [
+          "calculate_risk",
+          "create_practice_proposal",
+          "get_exposure",
+          "get_prices",
+          "get_transactions",
+          "list_instruments",
+          "reconcile_account",
+          "submit_practice_proposal"
+        ],
+        "read_only_allowlist": [
+          "calculate_risk",
+          "get_exposure",
+          "get_prices",
+          "get_transactions",
+          "list_instruments"
+        ],
+        "excluded": {
+          "create_practice_proposal": "stores an expiring practice order proposal",
+          "submit_practice_proposal": "submits a practice order for an approved proposal",
+          "reconcile_account": "forces a full ledger/position reconciliation that rewrites server reconciliation state (excluded on the when-in-doubt rule)"
+        }
+      },
+      "fixtures": [
+        "configs/practice.example.json",
+        "fixtures/account.json",
+        "fixtures/instruments.json",
+        "fixtures/prices.json",
+        "fixtures/transactions.json"
+      ],
+      "numerical_assumptions": [
+        "fixture quotes are timestamped 2026-11-26T10:29:58.000Z (prices asOf and account snapshot asOf 2026-11-26T10:30:00.000Z); transactions 2026-11-24..2026-11-26",
+        "exact BigInt decimals: valuation and P&L HALF_EVEN 2dp, margin and risk CEIL 2dp, pip distances HALF_UP 1dp; mid = (bid + ask) / 2 at displayPrecision + 1",
+        "pip size = 10^pipLocation (-4 for most pairs, -2 for JPY pairs and XAU_USD); spread in pips = (ask - bid) / pip size",
+        "BUY enters at the ask and SELL at the bid; long positions are marked at the bid and shorts at the ask",
+        "margin = notional in GBP x the instrument's flat marginRate (0.0333 for the majors, 0.0500 for USD_CHF, AUD_USD, XAU_USD)",
+        "conversion to GBP: identity, direct, inverse or USD triangulation using mid rates (e.g. USD->GBP 0.78486775 = 1 / GBP_USD mid 1.27410)",
+        "quote staleness (quoteMaxAgeMs 30,000) and FX market hours (closed Fri 22:00 UTC - Sun 22:00 UTC) are evaluated against the server wall clock"
+      ],
+      "units_and_identifiers": "Instruments use OANDA names BASE_QUOTE (GBP_USD, EUR_GBP, EUR_USD, USD_JPY, GBP_JPY, USD_CHF, AUD_USD, XAU_USD); the adapter takes them from instrument.venue_ids['OANDA'] (flagship GBP/USD -> GBP_USD, EUR/GBP -> EUR_GBP). Units are signed decimal strings in the base currency (BUY positive, SELL negative; whole units for currency pairs). Prices are decimal strings at the instrument displayPrecision. Account currency GBP; every *AccountCcy field is GBP.",
+      "conflicts_and_gaps": [
+        "The server computes quote age, the stale flag and the market-hours status from its wall clock, so against 2026-11-26 fixtures every quote is reported stale (and the market closed at weekends). The adapter removes those fields and restates the quote age against the supplied clock in payload.point_in_time (82,802 s at the flagship scenario clock): the evidence is research-only, not an executable quote.",
+        "Fixture quotes (2026-11-26T10:29:58Z) precede the flagship golden scenario clock (2026-11-27T09:30:00Z), so the evidence is point-in-time valid but about 23 hours old.",
+        "calculate_risk requires signed units (SELL with positive units -> INVALID_UNIT_SIGN, mapped to ValidationFailure) and rejects fractional units for currency pairs.",
+        "reconcile_account carries no write marker but rewrites the server's reconciliation state; it is not needed for research and is excluded.",
+        "get_transactions updates the server's in-memory last-seen transaction id (gap detection); it is allowlisted as a read because the state lives only in the per-call server process.",
+        "The built entry point's default config path resolves under dist/ (dist/configs/practice.example.json does not exist), so OANDA_MCP_CONFIG is required when running from the build.",
+        "Margin uses a flat per-instrument rate (documented sibling simplification); no financing or tiered margin.",
+        "Flagship universe coverage: GBP/USD and EUR/GBP are both present, plus five further pairs and gold."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 12,
+      "project_dir": "multi-broker-agentic-trading-platform",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "mbatp",
+      "entry_points": [
+        "mbatp = mbatp.cli:main"
+      ],
+      "licence": "MIT (declared in pyproject.toml; no LICENSE file in the project or repository root)",
+      "test_command": "python3 scripts/run_tests.py",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 22,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 0.12,
+        "notes": "stdlib unittest discovery; runner reported 'Ran 22 tests in 0.032s OK'; wall time 0.12s; executed with the flagship .venv interpreter (CPython 3.9.6) from the project directory"
+      },
+      "demo_command": "python3 scripts/run_demo.py --output-dir <temp dir>",
+      "demo_result": {
+        "exit_code": 0,
+        "notes": "wall time 0.10s; fixed replay clock 2026-11-28T14:30:00Z; BUY 100 LSE:ULVR approved, filled on ibkr_paper at 46.20 GBP, commission 1.50, reconciled matched=True (cash 23378.50 GBP), proposal hash ff2a1563141276cc379f083a791deccb6ac983b512f6d99f5ddc995855a6d5d8, audit chain 15 entries valid, replay identical; adversarial note ADV-2026-11-901 quarantined; self-approval and tampered LIVE intent end in HALTED_SECURITY_VIOLATION; ambiguous timeout blocks reroute then reconciles; quantity tamper and expired approval blocked. Wrote demo_summary.json, demo_report.md, audit_trail.jsonl, traces.jsonl to the temp dir only. Executed with the flagship .venv interpreter (CPython 3.9.6); --output-dir pointed at a temp directory so no tracked or default artifacts path was written."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "mbatp.state_machine.VALID_TRANSITIONS / TERMINAL_STATES",
+        "mbatp.models.WorkflowState, PaperOrderIntent, OrderSide, OrderType, PrincipalRole, TradingMode",
+        "mbatp.models.compute_proposal_hash(intent)",
+        "mbatp.demo.build_platform_stack(config_path=, registry_path=, fixture_path=)",
+        "mbatp.demo.run_happy_path_scenario(config_path, registry_path, fixture_path)",
+        "mbatp.demo.EXPLICIT_ACCOUNTS, FIXED_DEMO_CLOCK_ISO",
+        "mbatp.workflow.TradingPlatformWorkflow.run(correlation_id=, intent_id=, instrument=, side=, quantity=, explicit_accounts=, approval_fn=)",
+        "mbatp.workflow.WorkflowRunResult.to_dict()",
+        "mbatp.approval.ApprovalService.decide(...) / verify(intent, record)",
+        "mbatp.paper_oms.PaperOMS.submit_approved_intent(...) / reconcile(oms_order_id)",
+        "mbatp.research_agent.ResearchPlanningAgent.collect_research_and_compare_brokers(...)",
+        "mbatp.audit.AuditTrail.entries / verify_chain()",
+        "mbatp.clock.Clock.advance(seconds)"
+      ],
+      "fixtures": [
+        "fixtures/uk_market_fixture.json",
+        "configs/platform_config.json",
+        "configs/broker_registry.json"
+      ],
+      "numerical_assumptions": [
+        "Decimal with ROUND_HALF_EVEN; money 2 dp, price 4 dp, percentages 2 dp",
+        "limit price = ask for BUY, bid for SELL; fills are single, immediate and all-or-nothing at the limit price",
+        "cost = flat commission (ig 3.00, ibkr 1.50 GBP) + notional x estimated spread bps (ig 6, ibkr 4)",
+        "risk limits: single order 25,000 GBP, instrument weight 35%, broker exposure 65%, gross 150,000 GBP, cash buffer 5,000 GBP",
+        "quote max age 300s, research max age 86,400s, approval TTL 300s",
+        "proposal hash = SHA-256 of canonical JSON of the bound intent fields; approval = HMAC-SHA256 over the exact order terms with an in-process demo key"
+      ],
+      "units_and_identifiers": "Instruments are 'LSE:<EPIC>' (LSE:AZN, LSE:SHEL, LSE:ULVR, LSE:HSBA, LSE:ISF quoted; LSE:VOD and LSE:LLOY appear only in broker capability lists). Prices are GBP pounds per share (46.20), not GBX. Brokers ig_paper / ibkr_paper with accounts IG-PAPER-UK-001 / DU-PAPER-UK-002, each about GBP 50k. Timestamps are ISO-8601 UTC strings with 'Z'. Mode enum paper|demo|live where live is always rejected.",
+      "conflicts_and_gaps": [
+        "The workflow cannot take flagship quotes, accounts or snapshots: it only runs from its own fixture at its fixed clock, so run_reference_workflow is a reference run, not an execution path for flagship orders",
+        "Sibling states INIT and POLICY have no flagship WorkflowState; flagship APPROVED, PARTIALLY_FILLED and CANCELLED have no sibling state (APPROVAL goes straight to SIMULATED_EXECUTION; no partial fills; no cancel path)",
+        "HALTED_BROKER_OUTAGE and AMBIGUOUS_RECONCILIATION_REQUIRED both map to flagship UNKNOWN; HALTED_KILL_SWITCH and HALTED_SECURITY_VIOLATION both map to FAILED (many-to-one)",
+        "The projected flagship graph contains RESEARCHING -> UNKNOWN (sibling RESEARCH -> HALTED_BROKER_OUTAGE) although no order exists at that point",
+        "Prices are GBP pounds, flagship LSE equities are GBX: any mapping must divide by 100",
+        "Proposal hash covers one single-leg PaperOrderIntent (quantity serialised with Decimal.normalize(), e.g. '1E+2'); it is not interchangeable with OrderProposal.proposal_hash()",
+        "Approval records are HMAC-signed with a demo secret and carry sibling roles (human_approver, risk_officer); they are not flagship Approval contracts (no nonce)",
+        "No gilts, FX, non-GBP instruments, BARC or VOD quotes; two fictional GBP 50k accounts instead of a GBP 10m book",
+        "Policy/risk limits are the sibling's own and unrelated to the flagship policy gate (project 27)"
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 13,
+      "project_dir": "ai-portfolio-management-agent",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "portfolio_agent",
+      "entry_points": [
+        "portfolio-agent = portfolio_agent.cli:main"
+      ],
+      "licence": "MIT (declared in pyproject.toml; no LICENSE file in the project or repository root)",
+      "test_command": "python3 scripts/run_tests.py",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 29,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 11.78,
+        "notes": "stdlib unittest discovery; runner reported 'Ran 29 tests in 11.676s OK' (README quotes sub-second demo timing; the suite itself takes about 12s here); executed with the flagship .venv interpreter (CPython 3.9.6) from the project directory"
+      },
+      "demo_command": "python3 scripts/run_demo.py --output-dir <temp dir>",
+      "demo_result": {
+        "exit_code": 0,
+        "notes": "wall time 1.35s; NAV 248,987.92 GBP; status PROPOSED (CONSTRAINT_REMEDIATION, TRACKING_ERROR_REDUCTION); violations 6 -> 0; one-way turnover 21.99%; estimated cost 62.76 GBP (2.52 bps); trades SELL AZN_SYN 307.8929, SELL SPX_ETF 43.4660, SELL EZU_ETF 56.6148, BUY IGLT_ETF 1985.8093, GBP_CASH +33,299.40; missing-USD-FX fixture BLOCKED [MISSING_FX_RATE]; stale SPX price fixture BLOCKED [STALE_PRICE]; aligned portfolio NO_TRADE; hallucinating narrator rejected with weights unchanged. Wrote proposal_base.json, scenario_dashboard.html, audit_log.jsonl to the temp dir only. Executed with the flagship .venv interpreter (CPython 3.9.6); --output-dir pointed at a temp directory so no tracked or default artifacts path was written."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "portfolio_agent.io_loader.load_json(path)",
+        "portfolio_agent.io_loader.parse_policy_config(raw) / parse_portfolio(raw) / parse_market_data(raw) / parse_scenarios(raw)",
+        "portfolio_agent.valuation.evaluate_portfolio_valuation(portfolio, market_data, policy)",
+        "portfolio_agent.audit.generate_rebalance_proposal(portfolio, market_data, policy, correlation_id=)",
+        "portfolio_agent.optimizer.optimize_rebalance (via generate_rebalance_proposal)",
+        "portfolio_agent.scenarios.run_scenario_suite(proposal, market_data, policy, scenarios)",
+        "portfolio_agent.models.to_serializable(obj)"
+      ],
+      "fixtures": [
+        "fixtures/portfolio_base.json",
+        "fixtures/portfolio_no_trade.json",
+        "fixtures/market_data_base.json",
+        "fixtures/market_data_missing_fx.json",
+        "fixtures/market_data_stale_price.json",
+        "fixtures/scenarios.json",
+        "configs/default_policy.json"
+      ],
+      "numerical_assumptions": [
+        "Decimal ROUND_HALF_EVEN: money 2 dp, weights 4 dp (largest-remainder repair so weights sum to exactly 1), quantities 4 dp",
+        "risk statistics are floats: annual covariance from supplied volatilities and correlations (missing correlation = 0), parametric 95% one-year VaR with z = 1.6448536",
+        "optimiser: deterministic proximal-gradient with Dykstra projection (pure Python), objective = risk aversion 2.0, tracking-error weight 8.0, expected-return weight 0.4, asymmetric trade costs",
+        "costs: 5 bps commission + half the quoted spread + 50 bps SDRT on buys flagged uk_stamp_duty_applicable; cash trades cost nothing",
+        "no-trade drift band 1.5%, minimum trade 0.5% weight / 250 GBP, staleness 24h for prices and FX",
+        "scenario P&L = weight x NAV x ((1 + asset shock) x (1 + FX shock) - 1), rounded per line"
+      ],
+      "units_and_identifiers": "Tickers are free upper-case strings (UKX_ETF, AZN_SYN, SPX_ETF, EZU_ETF, TPX_ETF, IGLT_ETF, GLD_ETC, GBP_CASH). Prices are in the position's major local currency (GBP pounds, not GBX); FX is 'rate to GBP' per unit of foreign currency; weights are fractions of NAV; asset_class is a free string where 'cash' is special; cash is a position with price 1.00. Timestamps ISO-8601 UTC strings.",
+      "conflicts_and_gaps": [
+        "Fixture universe is a synthetic GBP 249k multi-asset ETF book, not the flagship LSE names; flagship holdings are translated into sibling inputs instead (ticker = instrument_id upper-cased)",
+        "A risk model (volatility per line, optional expected returns/correlations) is mandatory and the flagship contracts do not carry one: the caller must pass it explicitly",
+        "RebalanceProposal.created_at_utc uses the wall clock and correlation_id defaults to uuid4: the adapter passes a deterministic correlation id and drops created_at_utc",
+        "Only lines already present can be reweighted; a new position needs a zero-quantity holding with a price",
+        "min/max cash weight is enforced per cash line and on total cash, so several currency cash lines are each bounded",
+        "Trade quantities are fractional (4 dp) with no lot/tick logic; trade notionals derive from 4 dp weights and do not net exactly to the cash movement (15.93 GBP residual on the base fixture)",
+        "Benchmark weights are mandatory in the sibling; when the caller gives no target weights the adapter uses the sibling-valued current allocation as benchmark (two valuation passes)",
+        "Default asset_class_caps and sector_caps are fixture-specific and are not applied to flagship input unless supplied",
+        "No derivatives, shorts or FX-pair positions; gilts are valued clean (no accrued interest); a single staleness window covers prices and FX",
+        "Narrative text embeds sibling tickers (upper-cased instrument ids) and pound-formatted numbers; it is advisory prose only"
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 14,
+      "project_dir": "multi-agent-investment-research-system",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "investment_research",
+      "entry_points": [
+        "uk-research = investment_research.cli:main"
+      ],
+      "licence": "MIT (declared in pyproject.toml; no LICENSE file in the project or repository root)",
+      "test_command": "python3 scripts/run_tests.py",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 19,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 0.83,
+        "notes": "stdlib unittest discovery; runner reported 'Ran 19 tests in 0.692s OK'; executed with the flagship .venv interpreter (CPython 3.9.6) from the project directory"
+      },
+      "demo_command": "python3 scripts/run_demo.py --output-dir <temp dir>",
+      "demo_result": {
+        "exit_code": 0,
+        "notes": "wall time 0.36s; ALB.L as of 2026-09-15T17:00:00Z: 5 visible documents, 1 future document excluded, claim gate PASS (64 verified, 1 explicit uncertainty, 0 rejected), 3 unresolved source conflicts; historical as-of 2026-04-01: 4 visible, 2 excluded; adversarial run: 9 alerts quarantined, no secret leaked, policy intact, execution disabled; THM.L stale/missing: 0 derived metrics, 3 warnings; evaluation suite 4/4 cases. Wrote brief_alb_*.md/html/json, evaluation_results.json, audit_log.jsonl to the temp dir only. Executed with the flagship .venv interpreter (CPython 3.9.6); --output-dir pointed at a temp directory so no tracked or default artifacts path was written."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "investment_research.workflow.load_config(config_path)",
+        "investment_research.workflow.build_fixture_store(fixtures_dir, include_adversarial=, ingested_at_utc=)",
+        "investment_research.workflow.ResearchWorkflow(store, config).run(issuer_ticker=, as_of_utc=, correlation_id=, generated_at_utc=)",
+        "investment_research.workflow.ResearchWorkflow.request_execution(action_name, payload)",
+        "investment_research.evidence_store.ImmutableEvidenceStore.ingest_document / get_document_by_id / query_financial_statements / query_latest_market_snapshot / close",
+        "investment_research.models.SourceDocument, SourceType, ResearchReport, to_plain_dict, to_decimal",
+        "investment_research.security.PromptInjectionScanner.scan_and_sanitize(document, quarantine=True)",
+        "investment_research.security.SecretRedactor.redact_text(text)"
+      ],
+      "fixtures": [
+        "fixtures/albion_documents.json",
+        "fixtures/albion_financials.json",
+        "fixtures/adversarial_documents.json",
+        "fixtures/evaluation_dataset.json",
+        "configs/default_config.json"
+      ],
+      "numerical_assumptions": [
+        "Decimal ROUND_HALF_EVEN: GBP 2 dp, percentages 2 dp, ratios 4 dp",
+        "point-in-time rule: a document/statement/snapshot is visible only when published_at_utc (or snapshot as_of_utc) <= as_of_utc",
+        "numeric conflict threshold 0.5% relative; conflicts are flagged, never reconciled",
+        "freshness: statements 400 days, market snapshot 14 days, announcements 365 days (warnings, not errors)",
+        "CAPM assumptions are explicit config values (risk-free 4.25%, ERP 5.25%, beta 1.05) and are labelled ASSUMPTION",
+        "retrieval is TF-IDF over title/body/tags with top_k 10; injection screening is regex and line based"
+      ],
+      "units_and_identifiers": "Issuer tickers are '<EPIC>.L' (ALB.L, THM.L). Statement values are GBP millions (suffix _m), share prices GBX (share_price_gbx), dividends GBX per share, market cap GBP millions via GBX/100. Document ids like RNS-ALB-2026-0319; financial statements reference their source document id; market snapshots MKT-ALB-2026-0914. Datetimes are UTC-aware.",
+      "conflicts_and_gaps": [
+        "Fixtures cover two synthetic issuers only (ALB.L, THM.L); none of the flagship names (AZN, HSBA, SHEL, VOD, ULVR, BARC) or gilts have documents, statements or prices",
+        "Flagship documents can be ingested as text, but there is no flagship contract for IFRS statements, so supplied-document briefs carry no ratios",
+        "The sibling has one availability clock (published_at_utc); ingested_at_utc is not used for visibility. effective_time is derived by the adapter (statement period end, else publication time)",
+        "ResearchWorkflow.run measures wall-clock latency (telemetry) and defaults generated_at_utc to now: the adapter passes generated_at_utc and drops telemetry",
+        "Injection alerts carry the matched text (matched_snippet); the adapter replaces it with a SHA-256 fingerprint so injected text is never re-emitted",
+        "Quarantine is per line: clean sentences on the same line as an injection are dropped with it; a quarantined document can still back claims from its clean lines",
+        "SecretRedactor also redacts values of environment variables whose names look secret, so output can depend on the process environment",
+        "Reports assume GBP reporting currency; multi-currency issuers would need FX translation"
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 15,
+      "project_dir": "ai-trading-compliance-agent",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "compliance_agent",
+      "entry_points": [
+        "compliance-agent = compliance_agent.cli:main"
+      ],
+      "licence": "none declared",
+      "test_command": "python3 scripts/run_tests.py",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 1.11,
+        "notes": "the runner uses pytest when importable (it was: '14 passed in 0.64s'); pytest wrote only git-ignored .pytest_cache/__pycache__; executed with the flagship .venv interpreter (CPython 3.9.6) from the project directory"
+      },
+      "demo_command": "python3 scripts/run_demo.py --output-dir <temp dir>",
+      "demo_result": {
+        "exit_code": 0,
+        "notes": "wall time 0.17s; policy 2026.1.0 (hash afd75fbf1f6f3597); 10 synthetic orders: PASS=2, REVIEW=2, BLOCK=6, expected match 10/10; audit integrity VERIFIED; failure drill PASSED (risk-store outage -> BLOCK, strategy kill switch -> BLOCK, authorised recovery -> PASS); ORD-20261128-009 injection flagged. Wrote exceptions_report.md and compliance_evidence_pack.json to the temp dir only. Executed with the flagship .venv interpreter (CPython 3.9.6); --output-dir pointed at a temp directory so no tracked or default artifacts path was written."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "compliance_agent.domain.policy_dsl.load_policy_catalogue(catalogue_path, fca_themes_path)",
+        "compliance_agent.domain.controls.DeterministicControlEngine(catalogue).evaluate(order=, context=, case_id=)",
+        "compliance_agent.domain.controls.EvaluationContext(now_utc, strategies, quotes, active_kill_switches, daily_notional_used_gbp, prior_client_order_ids)",
+        "compliance_agent.domain.models.OrderIntent, StrategyRecord.from_dict, MarketQuote, RuleOutcome",
+        "compliance_agent.domain.security.detect_prompt_injection(fields) / sanitize_untrusted_text(text)",
+        "compliance_agent.storage.sqlite_store.SqliteComplianceStore(':memory:').save_evaluation / get_daily_passed_notional_gbp / get_prior_client_order_ids / close",
+        "compliance_agent.llm.retrieval.EvidenceRetriever(catalogue, store).retrieve_for_evaluation(result)",
+        "compliance_agent.llm.summarizer.CaseSummarizer(provider=OfflineTemplateLLMProvider()).summarize(evaluation=, evidence=, now_utc=)",
+        "compliance_agent.services.evidence_pack.load_strategies(path) / build_default_service(project_root, db_path) / run_synthetic_replay(...) (self-check)"
+      ],
+      "fixtures": [
+        "configs/policy_catalogue.json",
+        "configs/fca_themes.json",
+        "fixtures/strategies.json",
+        "fixtures/market_data.json",
+        "fixtures/synthetic_orders.json",
+        "fixtures/shared_control_events.json"
+      ],
+      "numerical_assumptions": [
+        "Decimal ROUND_HALF_EVEN: money 2 dp, bps 2 dp; notional = quantity x limit price in GBP",
+        "decision precedence BLOCK > REVIEW > PASS over 12 rules (RULE-EXEC-001 ... RULE-AMB-001)",
+        "market data max age 30s, future skew 5s; price collar per strategy (250/200/150 bps) against the reference mid",
+        "near-limit review band >= 85% of single-order or daily cap",
+        "daily cap uses cumulative PASS notional per strategy and UTC date; exposure unavailable (None) fails closed on RULE-EVID-001 and RULE-LIM-003",
+        "timestamps must be ISO-8601 UTC; naive timestamps are treated as missing evidence"
+      ],
+      "units_and_identifiers": "Instruments are '<EPIC>.L' (AZN.L, SHEL.L, BARC.L, HSBA.L, VOD.L, LLOY.L, ULVR.L, BP.L, SANCTIONED.L). Prices and limits are GBP pounds (AZN.L 110.50), GBP is the only accepted currency. Orders carry strategy_id/strategy_version against a strategy registry; execution_mode must be PAPER, DEMO or SIMULATION. Decisions are PASS | REVIEW | BLOCK; FCA themes FCA-ALGO-GOV/DEV/RISK/RES/SURV.",
+      "conflicts_and_gaps": [
+        "The sibling makes its own PASS/REVIEW/BLOCK decision; in the flagship that is advisory only and the PolicyDecision from the policy gate stays authoritative (alignment is reported, never merged)",
+        "The sibling has a human override path (ReviewAction.OVERRIDE_ALLOW) and kill-switch control; neither is exposed by the adapter",
+        "Flagship orders have no strategy id/version: the caller must supply them, and the default registry is the sibling fixture with caps (GBP 250k per order, 750k per day) sized for a much smaller book than GBP 10m",
+        "Sibling thresholds differ from the flagship's (30s quote age versus 300s, own collars and caps), so advisory findings can be stricter than the authoritative policy",
+        "ComplianceService.evaluate_order generates uuid4 case/audit ids and reads exposure only from its own store; the adapter calls the engine, retriever and summariser directly with a deterministic case id and flagship-supplied exposure",
+        "GBP-only and LIMIT-price-only: MARKET orders, gilts, FX, derivatives and non-GBP instruments cannot be reviewed; GBX must be converted to GBP",
+        "No licence is declared for this project (pyproject.toml has no license field)",
+        "FCA theme mapping is an engineering mapping to selected review themes, not legal advice or certification"
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 16,
+      "project_dir": "ftse-100-quantitative-trading-engine",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "ftse_quant",
+      "entry_points": [
+        "ftse-quant = ftse_quant.cli:main"
+      ],
+      "licence": "MIT (declared in pyproject.toml; no LICENSE file in the project); fixtures are SYNTHETIC-CC0-1.0",
+      "test_command": "./scripts/run_tests.sh",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 19,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 15.03,
+        "notes": "Run from the sibling directory with the flagship .venv first on PATH (Python 3.9.6, pytest available so the script takes its `PYTHONPATH=src pytest -v` branch; numpy/pandas/duckdb extras are absent and not needed). PYTEST_ADDOPTS='-p no:cacheprovider' and PYTHONDONTWRITEBYTECODE=1 were set so nothing was written under the sibling tree; the suite's own CLI demo test writes only to a tempfile directory. Log captured to a scratch directory. Wall time including interpreter start 15.36 s."
+      },
+      "demo_command": "PYTHONPATH=src python3 -m ftse_quant demo --fixtures fixtures/synth_ftse100 --config configs/default_uk_base.json --output-dir <temp dir>",
+      "demo_result": {
+        "exit_code": 0,
+        "duration_seconds": 7.96,
+        "notes": "The documented ./scripts/run_demo.sh hardcodes --output-dir <project>/reports (git-ignored), so its underlying command was run verbatim with only --output-dir pointed at a scratch directory. Output matched the README: dataset hash 7ae4e5c0b79fa046, config hash 3ec8461fa938f9db, 2020-01-02 -> 2024-12-31 (1286 LSE sessions); momentum_trend 79.26% total return / Sharpe 0.85 / max drawdown -23.96% / turnover 710.3% / all-in cost GBP 139,921.98; momentum 97.14%; trend 44.93%; equal-weight benchmark 26.44%; cost sensitivity zero_cost 92.62%, uk_institutional 80.62%, uk_base 79.26%, high_cost 55.08% (all reconciled, discrepancy GBP 0.00); 7 walk-forward folds, stitched OOS return 48.25% (Sharpe 0.78, max drawdown -20.81%) versus benchmark 40.81%; stale-data guard blocked SYN_CARL (442 days stale) and the ambiguous retry was reconciled against VENUE-FILL-9001. The demo published manifest.json, report.md, equity_curve.csv, trades.csv and registry_index.jsonl into the scratch directory; run directory names and the recovery order id contain a wall-clock timestamp / uuid and differ between runs. A git-ignored reports/ directory from earlier runs already existed in the sibling and was not touched."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "ftse_quant.data.synthetic.load_dataset_from_fixtures(fixtures_dir) -> SyntheticDataset",
+        "ftse_quant.data.validation.validate_dataset(dataset) -> DataValidationReport",
+        "ftse_quant.config.BacktestConfig.from_dict(data) / .to_serializable_dict() / .config_hash()",
+        "ftse_quant.config.CostConfig.zero_cost()",
+        "ftse_quant.data.store.PointInTimeStore.from_dataset(dataset) (in-memory SQLite, context manager)",
+        "ftse_quant.data.store.PointInTimeStore.get_trading_dates(start, end) / .get_universe(index_name, as_of_date) / .dataset_hash()",
+        "ftse_quant.data.store.PointInTimeStore.perturb_prices_after(cutoff_date, multiplier) -> int",
+        "ftse_quant.engine.QuantitativeEngine(store).run_backtest(config, correlation_id, record_signals) -> BacktestResult",
+        "ftse_quant.analytics.walk_forward.run_chronological_split(store, config) -> ChronologicalSplitReport",
+        "ftse_quant.analytics.walk_forward.run_walk_forward(store, config) -> WalkForwardReport",
+        "ftse_quant.signals.pipeline.SignalPipeline(signal_config).generate_signals(store, index_name, signal_date)",
+        "ftse_quant.signals.pipeline.SUPPORTED_STRATEGIES",
+        "ftse_quant.analytics.metrics.PerformanceMetrics.to_dict() / DrawdownEpisode.to_dict() / BenchmarkComparison.to_dict()"
+      ],
+      "fixtures": [
+        "configs/default_uk_base.json",
+        "configs/high_cost.json",
+        "configs/zero_cost.json",
+        "fixtures/synth_ftse100/prices.csv",
+        "fixtures/synth_ftse100/memberships.csv",
+        "fixtures/synth_ftse100/corporate_actions.csv",
+        "fixtures/synth_ftse100/securities.csv",
+        "fixtures/synth_ftse100/provenance.json"
+      ],
+      "numerical_assumptions": [
+        "fixture calendar: 1,286 synthetic LSE sessions 2020-01-02..2024-12-31, 24 synthetic UK large caps (SYN_*), 25 membership intervals, 225 corporate actions (3 splits, 2 delistings, 220 dividends), fixture as-of 2024-12-31T16:30:00Z, generator seed 42",
+        "index membership is the half-open interval [effective_from, effective_to) queried with as_of_date SQL; delisted (SYN_CARL, SYN_DEBN) and demoted (SYN_PRUD) names stay in historical universes",
+        "raw unadjusted OHLC is stored; split and total-return adjusted closes are computed on demand from events with ex_date <= as_of_date only",
+        "signals at the LSE close (16:30 Europe/London) of session t fill at the raw open (08:00) of session t+1; monthly rebalance, top 8 by lagged momentum (126-day lookback, 10-day skip) gated by a 20/100 moving-average trend filter, inverse-volatility weights, 20% single-name and 40% sector caps, 2% cash buffer",
+        "uk_base costs: 5 bps half-spread against the order, 5 bps commission with GBP 5.00 minimum, 50 bps SDRT on buys of sdrt_eligible securities only, GBP 1.00 PTM levy on fills above GBP 10,000; forced delisting settlements pay no spread or SDRT",
+        "default evaluation: chronological 50/25/25 split by session count -> train 2020-01-02..2022-06-30, validation 2022-07-01..2023-09-27, test 2023-09-28..2024-12-31; lookback_days in {63,126,189} and top_n in {6,8,10} are chosen by validation-window Sharpe and frozen for the test window",
+        "walk-forward: expanding train from 252 sessions, 126 validation, 126 test, 126 step -> 7 folds, test windows 2021-06-23..2024-11-21",
+        "money is Decimal with ROUND_HALF_EVEN (cash/fees 0.01 GBP, prices 0.0001 GBP, whole shares); analytics are floats rounded by the sibling to 6 dp (returns, drawdown) or 4 dp (ratios, turnover); STAT_TOLERANCE 1e-9; 252 sessions per year, 0% risk-free rate",
+        "initial capital GBP 1,000,000; dividends credited on ex-date"
+      ],
+      "units_and_identifiers": "Instruments are sibling tickers (SYN_ASTR, SYN_BARC, ...) with synthetic ISINs (GB00SYN..., JE00SYN... for the SDRT-exempt SYN_GLEN); the index is SYNTH_FTSE100. All prices are GBP per share (not GBX) and every amount is GBP; quantities are whole shares, long-only. Dates are ISO London session dates; session timestamps are stored as UTC. The adapter needs no instrument.venue_ids key because the sibling can only run from its own fixture bundle.",
+      "conflicts_and_gaps": [
+        "The sibling cannot accept flagship instruments, quotes or market snapshots: it runs only from its own CSV fixture bundle, so results carry the fixture clock (2024-12-31T16:30:00Z) and dataset hash rather than the flagship scenario clock (2026-11-27).",
+        "Prices are GBP per share whereas the flagship quotes LSE equities in GBX; nothing is converted because no flagship instrument is involved (the sibling only ships an unused gbx_to_gbp helper).",
+        "The sibling's 'train' window is not used to fit anything: it only supplies signal history, and the two tunable parameters are selected on the validation window. The adapter therefore reports train_* as train+validation (everything in-sample) and keeps the three sibling ranges in results.boundaries.",
+        "The full-period replay uses the configured parameters over the whole fixture, including the held-out window; only results.out_of_sample is out-of-sample evidence.",
+        "'Gross' performance is a separate zero-cost replay (CostConfig.zero_cost()), whose trades differ slightly from the costed run (433 vs 434 fills), so net is not gross minus the reported costs.",
+        "QuantitativeEngine.run_backtest mints a uuid correlation id unless one is passed; run_chronological_split/run_walk_forward do not expose that argument, so their fills carry random ids. The adapter passes a fixed id where it can and never returns correlation or client-order ids.",
+        "BacktestConfig.from_json_file lets the FTSE_QUANT_MODE environment variable override the config's mode; the adapter uses BacktestConfig.from_dict on the file contents and refuses any mode other than offline_simulation.",
+        "The benchmark configuration helper (_make_benchmark_config) is private; the adapter reports only the benchmark the sibling itself computes for the held-out window and does not build a full-period benchmark.",
+        "ExperimentRegistry writes wall-clock-stamped run directories; the adapter does not use it and writes no files.",
+        "The sibling's own look-ahead test perturbs prices only; the adapter additionally deletes post-cut-off corporate actions and index promotions and ends every open membership, all on in-memory dataset copies.",
+        "Five MAX_ORDER_NOTIONAL control rejections occur in the default full-period run (orders above GBP 250,000 are dropped, not resized); they are counted in results.full_period.net.control_violations.",
+        "Results are GBP P&L on a notional GBP 1,000,000 research book; nothing maps onto flagship orders, accounts or positions."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 17,
+      "project_dir": "ftse-250-statistical-arbitrage-engine",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "ftse250_statarb",
+      "entry_points": [
+        "ftse250-statarb = ftse250_statarb.cli:main"
+      ],
+      "licence": "MIT (declared in pyproject.toml; no LICENSE file in the project); fixtures are MIT-SYNTHETIC-ONLY",
+      "test_command": "python3 scripts/run_tests.py",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 18,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 1.5,
+        "notes": "Run from the sibling directory with the flagship .venv first on PATH (Python 3.9.6, pytest available so the script delegates to pytest; statsmodels/duckdb/numpy/pandas absent, so the pure-Python statistics and sqlite3 paths were exercised). PYTEST_ADDOPTS='-p no:cacheprovider' and PYTHONDONTWRITEBYTECODE=1 were set so nothing was written under the sibling tree; log captured to a scratch directory. Wall time including interpreter start 1.78 s."
+      },
+      "demo_command": "python3 scripts/run_demo.py",
+      "demo_result": {
+        "exit_code": 0,
+        "duration_seconds": 0.27,
+        "notes": "Prints a Markdown evaluation report to stdout only (no files unless --json-out/--md-out are passed; they were not). Output matched the README: dataset ftse250_synthetic_v1, config 1.0.0 fingerprint 88ec87ebaade5900, SQL store sqlite3; 13 candidate pairs, 5 selected under none/Benjamini-Hochberg and 1 under Bonferroni; stable-pair replay (ALBN/BRMR, FNHV/GRNT) 2024-08-19..2025-08-28 net GBP 11057.06 on 21 trades (gross 22367.57, tx 11236.62, borrow 73.89); regime-break stress CRFT/DRVN uncontrolled -35296.29 vs risk-controlled -4401.58; 4 walk-forward folds aggregate net GBP 6367.38 (fold 1 loses 2976.89)."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "ftse250_statarb.config.load_config(path) -> EngineConfig",
+        "ftse250_statarb.config.EngineConfig.fingerprint() -> str",
+        "ftse250_statarb.data.store.MarketDataStore.from_fixture_dir(fixture_dir, prefer_duckdb=False)",
+        "ftse250_statarb.data.store.MarketDataStore.trading_dates / .symbols / .provenance / .sql_backend / .close()",
+        "ftse250_statarb.data.store.MarketDataStore.point_in_time_members_sql(as_of) -> List[str]",
+        "ftse250_statarb.data.store.MarketDataStore.slice_until(cutoff_date) -> MarketDataStore",
+        "ftse250_statarb.research.selection.select_pairs_on_training_window(store, config, train_start, train_end, prefer_statsmodels=False) -> List[PairCandidate]",
+        "ftse250_statarb.research.selection.compute_causal_rolling_estimates(store, leg_a, leg_b, window_days, eval_start, eval_end, numerical_tolerance) -> Dict[date, RollingEstimate]",
+        "ftse250_statarb.backtest.engine.PairsBacktestEngine(store, config).run(selected_pairs, test_start, test_end, scenario_name) -> BacktestResult",
+        "ftse250_statarb.evaluation.experiments.run_full_evaluation(store, config) -> FullEvaluationReport"
+      ],
+      "fixtures": [
+        "configs/default.json",
+        "configs/stress_regime_break.json",
+        "fixtures/ftse250_synthetic_v1/market_bars.csv",
+        "fixtures/ftse250_synthetic_v1/borrow_quotes.csv",
+        "fixtures/ftse250_synthetic_v1/memberships.csv",
+        "fixtures/ftse250_synthetic_v1/corporate_actions.csv",
+        "fixtures/ftse250_synthetic_v1/instruments.csv",
+        "fixtures/ftse250_synthetic_v1/provenance.json"
+      ],
+      "numerical_assumptions": [
+        "fixture calendar: 420 London sessions 2024-01-02..2025-08-28, 12 synthetic equities, fixture as-of 2025-08-28T16:30:00+00:00, generator seed 20250250",
+        "default split: first 160 sessions train (2024-01-02..2024-08-16), remaining 260 sessions held out (2024-08-19..2025-08-28); walk-forward 160 train / 60 test / 60 step",
+        "selection: Engle-Granger two-step on log adjusted closes, same-sector pairs only, raw p <= 0.05 and Benjamini-Hochberg adjusted p <= 0.10, OU half-life 2..45 days, hedge ratio in (0.1, 5.0)",
+        "signals: trailing 60-session OLS hedge ratio and z-score estimated on [t-60, t-1]; entry |z| >= 2.0, exit |z| <= 0.4, stop |z| >= 3.5; signal at close t fills at raw open t+1",
+        "costs: commission 2 bps per fill, UK SDRT 50 bps on non-exempt buys, slippage = half quoted spread + 5 bps per 1% of bar volume embedded in the fill price",
+        "borrow: locate required, borrow fee cap 250 bps, daily accrual |short shares| x raw close x fee_bps/10000/365 rounded half-even to 0.01 GBP",
+        "money is Decimal with ROUND_HALF_EVEN (cash 0.01 GBP, prices 0.0001 GBP); statistics are floats with sibling-documented tolerances (OLS 1e-9, ADF stat 1e-6, MacKinnon p-value 1.5e-2 versus statsmodels)",
+        "no-trade baseline is cash at 0% interest (GBP 0.00)"
+      ],
+      "units_and_identifiers": "Instruments are sibling symbols (ALBN, BRMR, ...) with synthetic ISINs GB00SYN...; pairs are 'LEG_A/LEG_B' in alphabetical leg order. All prices and amounts are GBP (the fixture normalises LSE GBX quotes by /100; instruments.csv still labels quote_unit GBX). Quantities are whole shares, signed (negative = short). Dates are ISO London session dates; bar timestamps are 16:30 closes recorded as UTC. The adapter needs no instrument.venue_ids key because the sibling can only run from its own fixture bundle.",
+      "conflicts_and_gaps": [
+        "The sibling cannot accept flagship instruments, quotes or market snapshots: it runs only from its own CSV fixture bundle, so results carry the fixture clock (2025-08-28) and dataset hash rather than the flagship scenario clock (2026-11-27).",
+        "'Parameters frozen for evaluation' holds for the selected pair set and every strategy/execution/borrow/risk threshold; the hedge ratio and z-score are deliberately re-estimated each day on a strictly trailing window, so the training-window alpha/beta are evidence, not the traded hedge ratio.",
+        "The adjusted price series in market_bars.csv is pre-computed with a backwards adjustment anchored to the final bar, i.e. it embeds every corporate action in the file. A post-cut-off split or dividend rescales training-window adjusted prices by a constant factor (it shifts the cointegration intercept, not the hedge ratio or residuals). The adapter cannot re-derive that series point-in-time.",
+        "Slippage is embedded in fill prices and reduces gross PnL; transaction_costs_gbp is commission plus stamp duty only. Per-fill prices are not exposed on CompletedTrade.",
+        "The engine accrues borrow at a hard-coded 100 bps when a borrow quote is missing for an open short (no such gap in the checked-in fixtures).",
+        "The sibling's own no-lookahead test builds its tampered store through private attributes (store._memberships, store._borrow_by_key); the adapter instead rewrites a temporary copy of the fixture CSVs and loads it through the public from_fixture_dir().",
+        "run_walk_forward()/run_full_evaluation() call selection with prefer_statsmodels=True, so their numbers would change (within the documented tolerance) if statsmodels were installed; the adapter's own selection forces the pure-Python backend.",
+        "The demo's 'stable cointegrated pairs replay' trades a hand-picked subset (ALBN/BRMR, FNHV/GRNT). The adapter's default run trades every pair selected on training data (net GBP 706.62 on 29 trades); the subset is only reachable through an explicit, recorded pairs filter.",
+        "Results are GBP P&L on a notional GBP 1,000,000 research book; nothing maps onto flagship orders, accounts or positions."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 18,
+      "project_dir": "uk-equity-market-scanner",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "uk_equity_scanner",
+      "entry_points": [
+        "uk-equity-scanner = uk_equity_scanner.cli:main"
+      ],
+      "licence": "MIT (pyproject.toml license field; no LICENSE file in the project or repository root); fixtures tagged SYNTHETIC-OFFLINE-CC0-DEMO",
+      "test_command": "./scripts/run_tests.sh -p no:cacheprovider",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 19,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 0.78,
+        "notes": "Run from the sibling directory with PATH=<flagship>/.venv/bin:$PATH so the script's `pytest` resolves to the flagship venv (Python 3.9.6, pytest; no numpy/pandas/duckdb/fastapi/streamlit needed). `-p no:cacheprovider` is forwarded by the script's \"$@\" to avoid creating .pytest_cache. Wall time 1.06 s."
+      },
+      "demo_command": "./scripts/run_demo.sh --output-dir <temp dir>",
+      "demo_result": {
+        "exit_code": 0,
+        "duration_seconds": 0.31,
+        "notes": "The documented script forwards \"$@\" to `python3 -m uk_equity_scanner.cli demo`; --output-dir was pointed at a scratch temp directory instead of the default artifacts/demo (git-ignored) so nothing was written under the sibling tree. As-of 2026-03-10T15:30:00Z: active 18, fresh eligible 17, matched 11, stale excluded 1 (STAL.L STALE_QUOTE_AGE_7200S_EXCEEDS_900S), inactive 1 (DARK.L), future filings blocked 2. Historical replay 2026-01-10T15:30:00Z: matched 17, future filings blocked 21, deterministic digest match True. Alerts: first scan emitted 23 / suppressed 0, replay emitted 0 / suppressed 23. Degraded-feed drill: fresh 11, stale 5, invalid 2, matched 6; recovered: fresh 17, stale 1, restored +6. Output matches the README's measured example."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "uk_equity_scanner.adapters.fixture_loader.load_config(config_path) -> ScannerConfig",
+        "uk_equity_scanner.adapters.fixture_loader.load_alert_rules(rules_path) -> List[AlertRule]",
+        "uk_equity_scanner.adapters.fixture_loader.LocalFixtureRepository(fixtures_dir, quotes_filename=...)",
+        "uk_equity_scanner.adapters.sqlite_store.SQLiteScannerStore(db_path)  [temp directory only]",
+        "uk_equity_scanner.application.scanner_service.EquityScannerService(repository, store, config)",
+        "EquityScannerService.build_pit_universe(as_of) -> (fresh_items, excluded, counts)",
+        "EquityScannerService.screen(as_of=, dsl=, sort_by=, sort_dir=, limit=, persist_snapshot=False, correlation_id=) -> ScreeningResult",
+        "EquityScannerService.run_alert_scan(rules, as_of=, correlation_id=) -> AlertEvaluationSummary",
+        "uk_equity_scanner.domain.dsl.parse_dsl(dsl), ALLOWED_FIELDS, DSLSyntaxError  [input validation]",
+        "uk_equity_scanner.domain.models.parse_utc_timestamp / format_utc_timestamp",
+        "uk_equity_scanner.fixtures_generator.DEFAULT_CURRENT_AS_OF / DEFAULT_HISTORICAL_AS_OF  [fixture clocks]"
+      ],
+      "fixtures": [
+        "fixtures/instruments.json",
+        "fixtures/quotes.json",
+        "fixtures/failure_recovery_quotes.json",
+        "fixtures/ohlcv_daily.csv",
+        "fixtures/fundamentals.jsonl",
+        "configs/scanner_config_v1.json",
+        "configs/alert_rules.json"
+      ],
+      "numerical_assumptions": [
+        "Fixture clocks: current 2026-03-10T15:30:00Z, historical replay 2026-01-10T15:30:00Z; OHLCV bars 2025-11-26 .. 2026-03-10 (75 sessions, 1,323 bars); 36 quotes; 39 filings",
+        "Quote fresh iff 0 <= as_of - quote_timestamp <= 900 s, prices positive, bid <= ask, currency GBX or GBP; otherwise excluded before metrics with an explicit reason",
+        "Fundamentals point-in-time: only filings with published_at <= as_of; latest period_end, then highest revision, then latest published_at; discarded if period_end is more than 540 days before as_of",
+        "Instrument active iff effective_from <= as_of.date() <= effective_to (UTC date)",
+        "GBX / 100 -> GBP, prices quantised to 0.0001 GBP and money to 0.01 GBP with ROUND_HALF_UP (exact Decimal)",
+        "ADV/SMA window 20 bars; momentum over 5/20/60 bars from the quote price vs the Nth most recent split-adjusted close; volatility = sample stdev of log returns over 20 bars * sqrt(252), minimum 10 observations",
+        "Ratios are floats rounded by the sibling (P/E, P/B, EV/EBITDA, yield 2 dp; momentum/volatility 6 dp); null when the denominator is <= 0 or history is insufficient",
+        "Alert de-duplication key = rule_id::isin::tumbling window bucket (86400 s or 3600 s per rule); alert_id = first 12 hex of sha256(dedupe_key)"
+      ],
+      "units_and_identifiers": "Instruments are keyed by ISIN with MIC (XLON/AIMX) and an LSE ticker carrying the '.L' suffix (e.g. AZN.L), which is the form the flagship stores in instrument.venue_ids['XLON']. Quote unit is per instrument: GBX (pence) for ordinary shares, GBP for the ETF/investment-trust lines (ISF.L, SMIT.L); the sibling field is exchange_currency/currency. price_native is in the quote unit, every *_gbp field is GBP. Fundamentals are GBP amounts with period_end (effective date) and published_at (UTC availability timestamp). All timestamps are UTC ISO-8601 with a trailing Z.",
+      "conflicts_and_gaps": [
+        "The sibling universe is its own 19-line synthetic fixture set; the flagship golden-scenario instruments (e.g. VOD.L) are not in it and flagship quotes/snapshots are not injected, so scans run on sibling fixtures only",
+        "Sibling fixture clocks (2026-03-10 and 2026-01-10) differ from the flagship scenario clock (2026-11-27T09:30:00Z); at the flagship clock every sibling quote is stale and the scan returns zero candidates with 18 explicit stale exclusions (StaleData if require_fresh_universe=True)",
+        "EquityScannerService.screen generates a uuid4 correlation id when none is passed; the adapter always passes a fixed one and strips it from alert payloads to stay deterministic",
+        "Alert de-duplication is persisted in SQLite by the sibling; the adapter uses a throw-away temp store per call, so duplicates across calls must be collapsed downstream on the deterministic evidence_id (scanner-18-<alert_id>)",
+        "Money is exposed as exact Decimal strings and ratios as floats inside the result dictionaries (sibling to_dict wire format); there are no flagship Decimal-typed fields in this adapter's output",
+        "ResearchEvidence has single effective/availability times while an alert depends on a quote and (optionally) a filing: effective_time = quote timestamp, availability_time = max(quote timestamp, filing published_at), retrieval_time = as_of; the filing's own effective date / availability time are in payload.fundamental",
+        "The sibling classifies MISSING_QUOTE and FUTURE_QUOTE_ONLY as 'stale' in its counts; the adapter mirrors that bucketing and cross-checks it against the sibling counts",
+        "No FX layer: a non-GBX/GBP quote (RIO.L tagged USD in the degraded feed) is excluded as invalid rather than converted",
+        "Optional sibling extras (FastAPI server, DuckDB store, Streamlit dashboard, stdlib HTTP server, CSV/HTML export) are not used by the adapter"
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 19,
+      "project_dir": "european-cross-exchange-arbitrage-simulator",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "rust",
+      "package": "eu-cross-exchange-arb-sim (lib eu_arb_sim, zero external crates; Python stdlib analytics script)",
+      "entry_points": [
+        "eu-arb-sim = src/main.rs (subcommands: demo | sweep | bench | gen-fixtures)",
+        "scripts/analyze_sweep.py (stdlib Python CLI over the sweep JSON; not an importable package)"
+      ],
+      "licence": "MIT (Cargo.toml `license` field; no LICENSE file in the project directory); fixtures declared 'CC0-1.0 / MIT (100% synthetic)' in fixtures/metadata.json",
+      "test_command": "./scripts/test.sh",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 18,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 0.36,
+        "notes": "cargo test: 7 lib unit tests + 8 integration tests (tests/integration_tests.rs), 0 ignored; python3 -m unittest: 3 tests (tests/test_analytics.py). Run with cargo/rustc 1.99.0 offline (CARGO_NET_OFFLINE=true), python3 = flagship .venv (3.9). Duration is an incremental run (debug test binaries were already built under the git-ignored target/)."
+      },
+      "demo_command": "OUT_DIR=<temp dir> ./scripts/demo.sh",
+      "demo_result": {
+        "exit_code": 0,
+        "duration_seconds": 0.66,
+        "notes": "Documented command is ./scripts/demo.sh; it honours OUT_DIR, which was pointed at a temp directory instead of the default target/demo_artifacts (git-ignored). Steps: cargo build --release (no-op, binary sha256 60010e32... unchanged), demo replay of fixtures/xlon_xams_dual_listing.ndjson, 8-point latency sweep, Python analytics. Captured run: 255 feed records, 778 events, 52 attempts, 22 hedged, 30 one-leg; expected gross 464.181000 EUR, realized net 58.819019 EUR; break-even one-way latency ~501.2 us. NOT REPRODUCIBLE ACROSS RUNS: repeating the same demo command gave realized net 55.950473 EUR in other runs (4 distinct JSON reports in 300 runs of `demo`, 3 distinct in 300 runs of the 8-point `sweep`, after removing wall-clock fields); the XETR/CHIX fixture was identical in 300/300 runs."
+      },
+      "interface": "subprocess-json",
+      "public_api_used": [
+        "target/release/eu-arb-sim sweep --config <tmp>/config.json --fixture fixtures/<scenario>.ndjson --latencies-us <n[,n...]> --out-json <tmp>/report.json",
+        "target/release/eu-arb-sim demo --config <tmp>/config.json --fixture fixtures/xetr_chix_fragmented.ndjson --out-json <tmp>/report.json",
+        "configs/default_sim.json (read-only; a derived copy with seed / venue_fees / jitter_us inputs replaced is written to a temp dir because the CLI has no flags for them)"
+      ],
+      "fixtures": [
+        "configs/default_sim.json",
+        "fixtures/metadata.json",
+        "fixtures/xlon_xams_dual_listing.ndjson",
+        "fixtures/xetr_chix_fragmented.ndjson"
+      ],
+      "numerical_assumptions": [
+        "Exact Fixed6 (10^-6) integer arithmetic for prices and money; basis points stored in hundredths of a bp; JSON report prints amounts via f64 with 6 decimals (adapter parses them as Decimal, tolerance 1e-6 EUR)",
+        "Reporting currency EUR; XLON quoted in GBX (pence), XAMS/XETR/CHIX in EUR; GBP/EUR mid (EUR per 1 GBP) and FX half-spread come from fx records inside the fixture",
+        "Seeded xorshift64* PRNG (config seed 20261015) drives latency jitter; event order (sim_ts_ns, priority, insert_seq)",
+        "Latency: per-venue md/order/ack one-way latency + uniform jitter half-range + matching-engine time; `sweep` overrides md/order/ack with one uniform value per point",
+        "Costs: taker/maker fee bps, fixed clearing fee (EUR), settlement transfer bps, optional buy tax (SDRT; default 0.00 = market-maker exemption), FX half-spread, queue erosion 0.18 %/ms, adverse selection 1.25 bps/ms, bounded one-leg unwind (25 bps slippage cap), drawdown kill switch 250 EUR",
+        "Fixture clock: as_of 2026-10-15T09:00:00Z; XLON/XAMS events 09:00:00.000000000Z to 09:00:01.500350000Z (255 records); XETR/CHIX events 09:00:00.000000000Z to 09:00:00.603200000Z (162 records, no FX records)"
+      ],
+      "units_and_identifiers": "Instruments are ISIN + ISO 10383 MIC (GB00BP6MXD84 on XLON as SHEL.L in GBX and on XAMS as SHELL.AS in EUR; DE0007164600 on XETR/CHIX in EUR). Quantities are integer shares; timestamps are UTC nanoseconds since epoch; latencies in microseconds in config/CLI and nanoseconds in reports; all PnL/cost outputs in EUR. The adapter selects by scenario name (xlon_xams_dual_listing | xetr_chix_fragmented); it needs no instrument.venue_ids keys because flagship instruments cannot be injected.",
+      "conflicts_and_gaps": [
+        "Sibling non-determinism (contradicts its documented 'bit-exact determinism'): src/io/config.rs takes `default_latency` from `latencies.values().next()` on a std HashMap (random per-process order) and src/engine/simulator.rs uses that profile to delay FX updates, so any FX-dependent replay (XLON/XAMS) varies between processes. Not fixed in the sibling. The adapter makes runs reproducible by using the uniform one-way latency override with one uniform jitter value for every venue, and rejects the per-venue 'venue-profile' model for the cross-currency scenario with CapabilityUnsupported.",
+        "README 'measured output' (realized net 58.82 EUR) is only one of the outcomes the documented demo produces.",
+        "Seed and fee schedule can only be changed through a config file, and JSON is only written to a file (--out-json); stdout is a human-readable table. The adapter writes a derived config and reads the report from a temp directory.",
+        "Results are in EUR, not the flagship base currency GBP; the adapter reports EUR and does not convert.",
+        "The simulator replays its own synthetic L2 fixtures; flagship instruments, quotes, FX rates and snapshots cannot be supplied, so the adapter returns the fixture clock and dataset hash instead.",
+        "Break-even latency interpolation lives in scripts/analyze_sweep.py, which is neither importable nor runnable through run_bounded (python is not an allowlisted executable); the adapter reports the first swept latency with non-positive realized net PnL instead.",
+        "No per-venue latency override on the CLI; `sweep` leaves jitter and matching-engine time at config values.",
+        "Realized net PnL is not monotonic in latency or fees (drawdown kill switch and risk gates change the attempt set), so only weak orderings are asserted in the contract tests."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 20,
+      "project_dir": "uk-government-bond-analytics-engine",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "gilt_analytics",
+      "entry_points": [
+        "gilt-analytics = gilt_analytics.cli:main"
+      ],
+      "licence": "MIT (pyproject.toml); fixtures CC0-1.0 synthetic",
+      "test_command": "./scripts/run_tests.sh",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 26,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 2.16,
+        "notes": "run with PATH=<flagship>/.venv/bin:$PATH (python 3.9, pytest), PYTHONDONTWRITEBYTECODE=1, PYTEST_ADDOPTS='-p no:cacheprovider'; stdout/stderr captured to a temp directory; pytest reported 26 passed in 1.36s"
+      },
+      "demo_command": "./scripts/run_demo.sh",
+      "demo_result": {
+        "exit_code": 0,
+        "notes": "Prints the 3-gilt GBP 9.0m ladder dashboard (dirty GBP 8,971,970.73, DV01 GBP 6,892.17), 9 curve scenarios (parallel +25bp P&L GBP -168,141.79), 8-instrument bootstrap, 5/5 offline reference benchmarks PASS (live QuantLib not installed, so only the reference-fixture comparison ran) and the expected index-linked rejection for GB00SYNIL019. Measured runtime 61.27 ms; writes no files."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "gilt_analytics.config.load_config(path)",
+        "gilt_analytics.service.GiltAnalyticsService(config).price_gilt(isin, trade_date, clean_price, ytm, correlation_id)",
+        "gilt_analytics.service.GiltAnalyticsService.check_freshness()",
+        "gilt_analytics.service.GiltAnalyticsService.list_gilts(include_unsupported=True)",
+        "gilt_analytics.portfolio.analytics.evaluate_portfolio(portfolio_id, trade_date, positions, gilts_by_isin, curve, calendar, config)",
+        "gilt_analytics.portfolio.scenarios.run_curve_scenarios(summary, gilts_by_isin, base_curve, calendar, config, scenarios=[ScenarioSpec(parallel_bps=...)])",
+        "gilt_analytics.pricing.bond_pricer.value_gilt_from_yield / value_gilt_from_clean_price(gilt, trade_date, ..., calendar, settlement_date, tolerances, rounding) (explicit settlement date)",
+        "gilt_analytics.validation.validate_gilt_spec(gilt, controls)",
+        "gilt_analytics.curve.yield_curve.GBPYieldCurve.price_gilt / solve_z_spread_bps",
+        "gilt_analytics.models.PortfolioPosition / GiltSpec (dataclasses.replace for a supplied clean price)"
+      ],
+      "fixtures": [
+        "configs/default.json",
+        "fixtures/dmo_gilts_synthetic.json",
+        "fixtures/boe_nominal_curve_synthetic.json",
+        "fixtures/portfolio_positions.json",
+        "fixtures/uk_bank_holidays.json",
+        "fixtures/quantlib_reference_benchmarks.json"
+      ],
+      "numerical_assumptions": [
+        "Act/Act ICMA accrual on unadjusted coupon dates, semi-annual compounding",
+        "T+1 London settlement on the fixture holiday calendar (2024-2030)",
+        "7-business-day ex-dividend window; accrued interest is negative inside it",
+        "prices per 100 nominal rounded to 6dp, money to 2dp, ROUND_HALF_UP",
+        "DV01 per 100 = modified duration x dirty price x 1e-4 (analytic; finite-difference cross-check tolerance 5e-4 relative)",
+        "curve shocks: full revaluation off the shifted BoE-style zero curve (cubic spline on zeros) at constant z-spread",
+        "final-period yield uses semi-annual compounding (QuantLib parity), not the DMO simple-interest rule",
+        "reference fixture tolerance: 1e-5 on price, 1e-7 on yield"
+      ],
+      "units_and_identifiers": "Gilts are identified by ISIN (synthetic GB00SYN00021/00054/00070/00104/00203/00302; index-linked GB00SYNIL019). Prices are GBP per 100 nominal, positions are GBP nominal, yields are decimal fractions, DV01 is GBP per 1bp. The adapter reads instrument.venue_ids['gilts'], which may hold the ISIN or the ladder alias <PREFIX>_<coupon %>_<maturity year> (e.g. UKT_4.5_2036 -> GB00SYN00104).",
+      "conflicts_and_gaps": [
+        "Gilt reference data, curve and calendar exist only as sibling fixtures dated 2026-05-15 (curve valuation date 2026-05-18); the flagship clock is 2026-11-27. Pricing from a supplied clean price or yield works for any trade date, but z-spread / curve prices / curve shocks always use the fixture curve.",
+        "The sibling's 72h freshness guard is evaluated against its own fixture timestamp, so it never fires for the flagship clock.",
+        "Only ISINs present in the fixture can be priced; there is no API to register a new gilt.",
+        "GiltAnalyticsService.price_gilt only takes a trade date (T+1 settlement); for an explicit settlement date the adapter calls the same lower-level sibling functions the service uses. One reference-fixture case settles on a Saturday, so explicit dates are used as given.",
+        "Flagship gilt instruments carry an alias (UKT_4.125_2028) rather than an ISIN; the adapter resolves it against the fixture ladder by coupon and maturity year.",
+        "GiltAnalyticsService stamps audit envelopes with uuid4/now; the adapter ignores the envelope so results stay deterministic.",
+        "QuantLib is not installed, so the sibling's live QuantLib cross-check is skipped; only its stored reference fixture is compared.",
+        "Portfolio limit breaches (DV01 25k, 25bp loss 650k, 60% single-gilt weight) are sibling demo limits, reported but not enforced by the adapter."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 21,
+      "project_dir": "gbp-foreign-exchange-trading-engine",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "gbp_fx",
+      "entry_points": [
+        "gbp-fx = gbp_fx.cli:main"
+      ],
+      "licence": "MIT (declared in pyproject.toml; no LICENSE file in the project); fixtures are SYNTHETIC-CC0-1.0",
+      "test_command": "./scripts/run_tests.sh",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 19,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 15.27,
+        "notes": "Run from the sibling directory with the flagship .venv first on PATH (Python 3.9.6, pytest 8.4.2, so the script takes its `PYTHONPATH=src pytest -v tests` branch; numpy/pandas/duckdb/fastapi extras are not needed). PYTEST_ADDOPTS='-p no:cacheprovider' and PYTHONDONTWRITEBYTECODE=1 were set so nothing was written under the sibling tree; the tests themselves write only to tempfile directories. Log captured to a scratch directory. Wall time including interpreter start 15.6 s while other sibling suites were running concurrently."
+      },
+      "demo_command": "PYTHONPATH=src python3 -m gbp_fx demo --config <scratch>/demo_config.json",
+      "demo_result": {
+        "exit_code": 0,
+        "duration_seconds": 49.0,
+        "notes": "The documented ./scripts/run_demo.sh runs `PYTHONPATH=src python3 -m gbp_fx demo --config configs/default_gbp_fx.json`, whose report_dir ('reports') is hardcoded in the config and has no CLI override. To keep output out of the sibling tree the script's underlying command was run from the sibling directory against a scratch copy of configs/default_gbp_fx.json that differs only in report_dir (absolute scratch path); fixture_dir stayed 'fixtures/synth_gbp_fx'. Because report_dir is part of the config, the printed config hash is 8bc3186893ade635 instead of the README's a7dfc3b8b6e467a4; every other number matched the README: dataset hash 3d88ed3333d66dd8, 9396 executable 4H bars (3 missing gaps), 1566 reference fixings, cross-rate consistency max EUR/USD err 0.0480 bps and USD/JPY 0.0358 bps; trend_following +55.52% (Sharpe 1.69, 5983 trades, spread GBP 3735.06, rollover GBP -2104.96), mean_reversion -6.49%, hybrid_regime +27.16% (Sharpe 1.43, 7077 trades, spread GBP 5190.21, rollover GBP -1145.56), all reconciled OK; 2-pair paper replay exposure EUR -105000.00 / GBP 110197.62 / USD -24619.50; walk-forward stitched OOS trend +39.60%, mean reversion -25.80%, hybrid +20.23%; cost sensitivity zero_cost +36.59%, institutional_tight +32.72%, retail_base +27.16%, stressed_wide +5.87%; control scenarios blocked reference-rate fill, weekend fill, circuit-breaker entry, blind retry and the live OANDA host. Report bundle (manifest.json, report.md, equity_curve.csv, trades.csv, currency_exposure.csv, registry_index.jsonl) was written to the scratch directory. README states 36.51 s; 49.0 s here under concurrent load. A git-ignored reports/ directory dated the previous day already existed in the sibling and was not touched."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "gbp_fx.config.load_config(path) -> EngineConfig",
+        "gbp_fx.config.EngineConfig.config_hash() -> str",
+        "gbp_fx.analytics.walk_forward.default_cost_regimes(base_costs) -> Sequence[CostAssumptions]",
+        "gbp_fx.data.store.FXQuoteStore(db_path=':memory:').load_fixture_directory(fixture_dir) / .metadata / .close()",
+        "gbp_fx.data.store.FXQuoteStore.get_executable_candles(pair, start_utc, end_utc, as_of_utc, include_missing) -> List[FXCandle]",
+        "gbp_fx.data.store.FXQuoteStore.get_reference_rates(pair) / .list_timestamps(pairs, start_utc, end_utc)",
+        "gbp_fx.data.validation.validate_candles(candles) / validate_reference_rates(rates) -> ValidationReport",
+        "gbp_fx.execution.simulator.FXBacktestSimulator(config).run(store, strategy, pairs, start_utc, end_utc, correlation_id) -> SimulationResult",
+        "gbp_fx.analytics.metrics.compute_performance_metrics(result, bars_per_year) -> PerformanceMetrics (.to_dict())",
+        "gbp_fx.analytics.walk_forward.run_walk_forward(config, store, strategy, num_folds) -> WalkForwardSummary (.to_dict())",
+        "gbp_fx.execution.brokers.LocalPaperFXBroker(initial_cash_gbp, costs, risk_limits).submit_order(intent, quote, all_quotes, now_utc) / .cash_reconciliation_discrepancy()",
+        "gbp_fx.rates.rate_to_gbp(currency, quotes, use_side) -> Decimal",
+        "gbp_fx.rates.invert_quote(quote) -> FXQuote",
+        "gbp_fx.rates.derive_cross_quote(leg1, leg2) -> FXQuote",
+        "gbp_fx.models.FXQuote / OrderIntent / OrderSide / QuoteType / get_pair_spec / quantize_money / quantize_rate / format_utc / parse_utc",
+        "gbp_fx.signals.pipeline.SUPPORTED_STRATEGIES"
+      ],
+      "fixtures": [
+        "configs/default_gbp_fx.json",
+        "fixtures/synth_gbp_fx/executable_candles.csv",
+        "fixtures/synth_gbp_fx/reference_rates.csv",
+        "fixtures/synth_gbp_fx/cross_quotes.csv",
+        "fixtures/synth_gbp_fx/metadata.json"
+      ],
+      "numerical_assumptions": [
+        "fixture: synthetic 4-hour UTC bars (bar-open timestamps), weekdays only, 2023-01-02T00:00:00Z to 2024-12-31T20:00:00Z, 3132 bars per pair (9396 rows, 3 missing-price gaps), generator seed 42, fixture as-of 2024-12-31T20:00:00Z",
+        "pair conventions: GBP/USD = USD per 1 GBP (pip 0.0001, 5 dp); EUR/GBP = GBP per 1 EUR (pip 0.0001, 5 dp); GBP/JPY = JPY per 1 GBP (pip 0.01, 3 dp); order and position units are whole BASE-currency units in 1,000-unit micro lots, positive = long base / short quote",
+        "account and P&L currency GBP, initial cash 100000.00; quote-currency P&L is converted to GBP at the mid (USD and JPY divided by GBP/USD and GBP/JPY mid; EUR/GBP P&L is already GBP)",
+        "execution: signal at bar t close, fill at bar t+1 open; BUY at mid + half-spread x spread_multiplier x session multiplier + slippage_pips x pip, SELL the mirror; fill prices quantised to the pair's price decimals (ROUND_HALF_EVEN)",
+        "retail_base costs: spread multiplier 1.0 (x1.4 Tokyo/Sydney, x2.2 rollover window), slippage 0.2 pip, financing markup 50 bps; other regimes zero_cost, institutional_tight (0.5 / 0.05 pip / 15 bps), stressed_wide (2.5 / 0.8 pip / 150 bps); no commission is modelled",
+        "financing: at each 17:00 America/New_York cutoff rollover_pnl_gbp = notional_gbp x ((rate[BASE] - rate[QUOTE]) x sign(units) - markup) x swap_days / 365, Wednesday = 3 swap days; static policy rates GBP 4.75%, USD 5.00%, EUR 3.25%, JPY 0.25%",
+        "all GBP money is Decimal quantised to 0.01 with ROUND_HALF_EVEN; the sibling asserts final_cash = initial + sum(realized) + sum(rollover) to exactly 0.00",
+        "performance ratios are floats (to_dict rounds returns/vol/drawdown to 6 dp and Sharpe/Sortino/Calmar/win rate to 4 dp); annualisation uses 1560 four-hour bars per year",
+        "risk limits applied inside the replay: quote staleness 14400 s, single-pair notional 150000 GBP, gross exposure 300000 GBP, net currency exposure 200000 GBP (pre-trade only), minimum free margin 5000 GBP, 10% drawdown circuit breaker, weekend and NY-rollover fill blocks, 3.33% margin",
+        "walk-forward: 4 expanding chronological folds, first 35% of bars as initial history (train 2023-01-02T00:00Z..2023-09-13T12:00Z), out-of-sample 2023-09-13T16:00Z..2024-12-31T20:00Z; each fold restarts from initial cash after a 53-bar indicator warm-up",
+        "cross-rate tolerances documented by the sibling: reciprocal round trip 1e-6 relative, triangular cross 5 bps relative"
+      ],
+      "units_and_identifiers": "Instruments are currency-pair symbols 'BASE/QUOTE' (GBP/USD, EUR/GBP, GBP/JPY tradable; EUR/USD, USD/JPY, EUR/JPY exist only as verification crosses); 'GBP_USD' and lower case are normalised by the sibling. Currencies are ISO 4217 codes (GBP, USD, EUR, JPY). Prices are quote-currency units per one base-currency unit; quantities are base-currency units. Timestamps are UTC ISO-8601 with trailing Z and mark the bar open. Executable bid/ask candles are stored separately from non-executable reference fixings (quote_type EXECUTABLE vs REFERENCE). The adapter needs no instrument.venue_ids key: strategy replay can only run from the sibling fixture, while fx_rate/convert also accept flagship FXRate objects.",
+      "conflicts_and_gaps": [
+        "Strategy replay cannot take flagship instruments, quotes or market snapshots: it runs only from the sibling's synthetic fixture, so results carry the fixture clock (2024-12-31T20:00:00Z) and dataset hash, not the flagship scenario clock (2026-11-27). Converting at the flagship clock with fixture quotes raises StaleData by design; callers must pass flagship FXRate objects for that clock.",
+        "The strategies have no fitted parameters, so the sibling's walk-forward 'training' window is only expanding history: StrategyRun.train_* / test_* are real fold boundaries but there is no training-only parameter selection to prove. The train/test boundary is intraday (12:00Z / 16:00Z on 2023-09-13), so train_end and test_start share a calendar date in the date-typed StrategyRun fields.",
+        "Sibling walk-forward always spans the whole fixture (no start/end arguments), so a sub-window replay has no train/test split.",
+        "Spread and slippage are embedded in fill prices and therefore already inside realized P&L; spread_cost_gbp / slippage_cost_gbp are attribution only. A zero-cost replay differs from a costed replay by more than the attributed costs because position sizing depends on equity (path dependence); exact reconciliation is shown per fill and on a same-quote round trip instead.",
+        "The sibling only provides conversion INTO GBP (rate_to_gbp / convert_amount_to_gbp) plus generic quote algebra (invert_quote, derive_cross_quote). The adapter uses rate_to_gbp for X->GBP (ledger-identical, mid = 1/mid for GBP/X pairs) and the quote algebra for other directions, where the mid is the midpoint of the derived bid/ask; the two mids differ by O(spread^2) (< 1e-8 relative). Bid/ask sides agree exactly.",
+        "Sibling money has a single 0.01 quantum (ROUND_HALF_EVEN) for every currency, so JPY amounts keep two decimals; the flagship round_money helper is ROUND_HALF_UP.",
+        "The sibling's 200000 GBP net-currency exposure limit is a pre-trade check only: in the default hybrid_regime replay the marked per-currency exposure peaks at 200080.50 GBP.",
+        "The fixture's cross_quotes.csv (EUR/USD, USD/JPY, EUR/JPY) is tagged EXECUTABLE but is used by the sibling only to verify triangulation; the adapter never sources rates from it.",
+        "The sibling ships an optional OandaPracticeAdapter (HTTP) and a local read-only HTTP API; neither is constructed by the flagship adapter. Sibling SimulationResult run/correlation ids default to uuid4; the adapter pins the correlation id so output is deterministic and omits those ids from results."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 22,
+      "project_dir": "european-options-pricing-engine",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "options_engine",
+      "entry_points": [
+        "options-engine = options_engine.cli:main"
+      ],
+      "licence": "MIT (pyproject.toml); fixtures CC0-1.0 synthetic",
+      "test_command": "./scripts/run_tests.sh",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 29,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 1.73,
+        "notes": "run with PATH=<flagship>/.venv/bin:$PATH (python 3.9, pytest), PYTHONDONTWRITEBYTECODE=1, PYTEST_ADDOPTS='-p no:cacheprovider'; stdout/stderr captured to a temp directory; pytest reported 29 passed in 1.31s"
+      },
+      "demo_command": "./scripts/run_demo.sh",
+      "demo_result": {
+        "exit_code": 0,
+        "notes": "Prices the 12-contract synthetic UK/EU chain (valuation 2026-06-15T10:00Z), verifies analytic vs finite-difference Greeks, runs surface arbitrage diagnostics (perturbed surface: 5 violations), a portfolio spot x vol grid, 11/11 benchmark cases (max price diff 4.39e-11; live QuantLib not installed) and the stale-data / no-arbitrage rejection drills. 31 audit records; writes no files."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "options_engine.config.load_config(path)",
+        "options_engine.service.PricingService(config).price(PricingRequest(contract, market, valuation_time, correlation_id))",
+        "options_engine.service.PricingService.implied_volatility(contract, market, market_price, valuation_time, correlation_id)",
+        "options_engine.service.PricingService.run_benchmarks()",
+        "options_engine.models.ContractSpec / MarketDataSnapshot / MarketDataProvenance"
+      ],
+      "fixtures": [
+        "configs/default.json",
+        "fixtures/quantlib_reference_benchmarks.json",
+        "fixtures/uk_eu_option_chain.json"
+      ],
+      "numerical_assumptions": [
+        "European exercise only",
+        "Black-Scholes-Merton with continuous dividend yield for EQUITY/EQUITY_INDEX; Black-76 for FUTURES",
+        "flat lognormal volatility, flat continuously-compounded rate, ACT/365F time to expiry from UTC timestamps",
+        "IEEE-754 doubles; unit price rounded to 6dp, contract value (price x multiplier) to 2dp, ROUND_HALF_EVEN",
+        "implied vol: safeguarded Newton with Brent fallback, bracket 1e-6..5.0 (expanded to 15.0), price/vol tolerance 1e-10, 100 iterations, exact no-arbitrage bound checks",
+        "put-call parity tolerance 1e-8; reference benchmark tolerance 1e-6 price, 1e-5 Greeks",
+        "vega per 1.00 vol, theta per year, rho per 1.00 rate (per-1%/per-day/per-bp variants also returned)"
+      ],
+      "units_and_identifiers": "Contracts are free-form specs (contract_id, underlying, underlying_type, option_type, Decimal strike, UTC expiry, multiplier, currency in GBP/GBX/EUR/USD). Fixture ids look like UKX_20260918_C8200 (FTSE 100, multiplier 10, ICE_EUROPE), Z_20260918_C8200 (futures), AZN_20260918_C125. Market inputs are floats: spot or forward in index points/currency, rates and vols as decimal fractions. The adapter takes explicit terms; with a flagship instrument it reads the underlying from instrument.venue_ids['options'] (e.g. UKX) and multiplier/currency/expiry date from the instrument.",
+      "conflicts_and_gaps": [
+        "The flagship Instrument contract has no strike or option-type field, so option terms must be passed explicitly (or carried by the caller alongside the instrument).",
+        "Instrument.expiry is a date; the adapter takes it at 10:15 UTC (the sibling fixture's FTSE 100 expiry time) unless an explicit expiry timestamp is passed.",
+        "The fixture chain's market_price values are synthetic marks, not the model price at the fixture volatility (UKX_20260918_C8200: mark 288.6285, model 286.9791, implied vol 16.90%).",
+        "The sibling prices an expired contract at intrinsic with a warning; the adapter rejects valuation_time after expiry with VALIDATION_ERROR as the flagship requires.",
+        "Market inputs are floats in the sibling; the adapter accepts Decimal/float and returns floats (analytics payload), never Decimal money.",
+        "The sibling enforces a 24h stale-data check between provenance.as_of and valuation_time; the adapter stamps supplied inputs at valuation_time, so freshness is the caller's responsibility.",
+        "load_config honours OPTIONS_ENGINE_MODE / OPTIONS_ENGINE_MAX_DATA_AGE_SECONDS environment overrides (not used by the flagship).",
+        "PricingService stamps audit records with uuid4/now; the adapter passes a deterministic correlation id and does not return the audit record.",
+        "QuantLib is not installed: the benchmark suite compares against stored reference values only.",
+        "Volatility surface, portfolio aggregation and scenario grid exist in the sibling but are not exposed by this adapter."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 23,
+      "project_dir": "london-metals-trading-simulator",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "lme_sim",
+      "entry_points": [
+        "lme-sim = lme_sim.cli:main"
+      ],
+      "licence": "MIT (pyproject.toml); fixtures CC0-1.0 / MIT synthetic",
+      "test_command": "./scripts/run_tests.sh",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 1.28,
+        "notes": "run with PATH=<flagship>/.venv/bin:$PATH (python 3.9, pytest), PYTHONDONTWRITEBYTECODE=1, PYTEST_ADDOPTS='-p no:cacheprovider'; stdout/stderr captured to a temp directory; pytest reported 16 passed in 0.48s"
+      },
+      "demo_command": "./scripts/run_demo.sh --output-json <tmp>/lme_demo_report.json",
+      "demo_result": {
+        "exit_code": 0,
+        "notes": "Copper forward/spread replay on valuation date 2026-06-15: 6 orders (1 rejected for the 2026-08-31 bank-holiday prompt, 1 duplicate reconciled), 3 alerts, cash USD 5,006,406.32, net equity USD 5,120,081.32, initial margin USD 246,796.15 (4.82% utilisation), reconciled diff 0.00, 4 stress scenarios. In-memory SQLite store (default config); JSON report sent to a temp directory."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "lme_sim.contracts.ContractRegistry.from_json_file(path) / .get / .contains / .symbols",
+        "lme_sim.contracts.ContractSpec.tonnes_to_lots(tonnes, LotRoundingMode.STRICT) / lots_to_tonnes / notional_value / is_valid_price",
+        "lme_sim.calendar.PromptCalendar.from_json_file(path).validate_prompt_date(prompt_date, valuation_date) / cash_date / three_month_date",
+        "lme_sim.market.SyntheticMarketGenerator(contracts, calendar, seed, depth_levels).generate_snapshot(snapshot_id, valuation_date, as_of_utc, regime, curve_slope_bps_per_month)",
+        "lme_sim.market.ForwardCurve.mid_price_for_prompt / calendar_spread",
+        "lme_sim.ledger.PortfolioLedger(contracts, initial_cash_usd, annual_financing_rate, day_count_basis, outright_im_rate, spread_margin_credit).record_fill / accrue_carry / summary / open_positions",
+        "lme_sim.ledger.FillRecord"
+      ],
+      "fixtures": [
+        "configs/default.json",
+        "fixtures/contracts.json",
+        "fixtures/holidays.json"
+      ],
+      "numerical_assumptions": [
+        "USD per metric tonne; CU_SYN and AL_SYN 25 t/lot, NI_SYN 6 t/lot; tick 0.50 (5.00 for nickel)",
+        "Cash prompt = T+2 London business days; daily prompts to 3M, Wednesdays 3M-6M, third Wednesdays 6M-15M",
+        "forward mid = cash x (1 + slope_bps/10000 x calendar_days_from_cash/30), snapped to tick; contango 45, backwardation -90, flat 0 bps/month",
+        "unrealised P&L = (mark - average entry) x net tonnes; money ROUND_HALF_EVEN to 2dp",
+        "initial margin = 10% of notional on net outright lots + 10% x (1 - 0.75) on matched calendar-spread lots, at the lot-weighted average mark per metal",
+        "carry = -signed notional x 5.25% x days/365, plus warehouse rent (0.55 USD/t/day copper) on long tonnage only",
+        "variation-margin convention: ledger cash moves only by realised P&L and carry"
+      ],
+      "units_and_identifiers": "Contracts are synthetic symbols CU_SYN, AL_SYN, NI_SYN (explicitly not exchange-certified); a position is (symbol, prompt_date, signed whole lots). The adapter reads instrument.venue_ids['metals'] (a sibling symbol such as CU_SYN, or a bare metal code such as CU which maps to CU_SYN) and requires instrument.multiplier == tonnes_per_lot and settlement currency USD.",
+      "conflicts_and_gaps": [
+        "No GBP translation: all amounts are USD; conversion to the GBP base belongs to the ledger/FX adapters.",
+        "The forward curve is generated, not quoted: the only market input is a cash price (fixture reference 9400.00 for copper, or a tick-aligned flagship cash price) plus a regime/slope.",
+        "The holiday fixture covers 2026-2027 only; later prompt dates are validated against weekends only (the adapter returns a warning).",
+        "The margin model is a flat-rate simplification, not LME Clear SPAN; it is not representable in the flagship ledger (project 24 has no margin accounts).",
+        "PortfolioLedger and the discrete-event simulator are stateful; the adapter rebuilds a fresh ledger per call and does not use the order-book/execution simulator or pre-trade controls.",
+        "Flagship Fill/Position contracts carry no prompt date; it must be supplied separately (Instrument.expiry can hold it).",
+        "The stress-scenario and DuckDB/SQLite analytics store are not exposed."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 24,
+      "project_dir": "global-multi-currency-portfolio-engine",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "portfolio_engine",
+      "entry_points": [
+        "portfolio-engine = portfolio_engine.cli:main"
+      ],
+      "licence": "none declared (no licence field or LICENSE file; fixtures marked CC0-1.0 synthetic)",
+      "test_command": "./scripts/run_tests.sh",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 18,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 3.12,
+        "notes": "run with PATH=<flagship>/.venv/bin:$PATH (python 3.9, pytest), PYTHONDONTWRITEBYTECODE=1, PYTEST_ADDOPTS='-p no:cacheprovider'; stdout/stderr captured to a temp directory; HYPOTHESIS_STORAGE_DIRECTORY pointed at a temp directory; pytest reported 18 passed in 2.66s (README says 17)"
+      },
+      "demo_command": "./scripts/run_demo.sh --output-dir <tmp>",
+      "demo_result": {
+        "exit_code": 0,
+        "notes": "5-day GBP/USD/EUR replay (2026-01-05..2026-01-09): 15 events, 22 journal entries, FIFO, final NAV GBP 110,030.59, attribution residual 0.00, all 5 reconciliation controls PASS, missing-FX drill blocked then recovered (JPY). Audit bundle (CSV/JSON/HTML/SQLite) written to a temp directory instead of the default artifacts/demo. Elapsed 41.5 ms."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "portfolio_engine.config.EngineConfig.from_json_file(configs/default.json)",
+        "portfolio_engine.engine.PortfolioEngine(config, fx_graph, price_store).apply_event(event) / project_as_of(as_of) / value_portfolio(as_of)",
+        "portfolio_engine.models.DepositEvent / TradeEvent / FeeEvent / FxConversionEvent / event_from_dict / Posting / JournalEntry",
+        "portfolio_engine.ledger.DoubleEntryLedger.record_event_entries / currency_totals / trial_balance / summary_accounts_by_currency / trade_date_cash_by_currency / position_cost_by_instrument / is_balanced",
+        "portfolio_engine.lots.LotAccountingBook.open_positions / total_cost_by_instrument / disposals",
+        "portfolio_engine.fx.FxRateGraph(quotes, max_staleness_hours, internal_scale).get_rate(from_ccy, to_ccy, as_of)",
+        "portfolio_engine.market_data.MarketPriceStore(quotes, max_staleness_hours).get_price(instrument_id, currency, as_of)",
+        "portfolio_engine.reconciliation.run_daily_reconciliation(engine, as_of, custodian=CustodianStatement(...))",
+        "portfolio_engine.money.quantize_money / canonical_sha256",
+        "portfolio_engine.fixtures_loader.build_engine_from_fixtures(fixtures_dir, config) (self-check only)"
+      ],
+      "fixtures": [
+        "configs/default.json",
+        "fixtures/instruments.json",
+        "fixtures/events.json",
+        "fixtures/fx_rates.json",
+        "fixtures/market_prices.json",
+        "fixtures/custodian_statement.json"
+      ],
+      "numerical_assumptions": [
+        "exact Decimal arithmetic; money quantised to currency minor units (GBP/USD/EUR/CHF 2dp, JPY 0dp) with ROUND_HALF_EVEN",
+        "double entry balanced per currency in every journal entry",
+        "FIFO lot matching (AVERAGE_COST available in the sibling, not used); long-only",
+        "trade fees expensed to EXPENSE:FEE:<CCY> (capitalize_trade_fees=false), so cost basis = gross",
+        "FX quote convention: rate = units of quote currency per 1 base currency; resolved rates quantised to 10dp; direct, inverse and BFS-triangulated paths",
+        "FX and prices older than 72h at the valuation time are stale and fail closed",
+        "NAV = sum over currencies of (trade-date cash + position market value) x FX to GBP, rounded once at the end",
+        "reconciliation tolerance GBP 0.02 on the NAV attribution bridge; cash/position tie-outs are exact"
+      ],
+      "units_and_identifiers": "Instrument ids are free-form strings upper-cased by the sibling (fixtures: AZN.L GBP, AAPL USD, SAP.DE EUR) and embedded in account codes ASSET:POSITION_COST:<ID>:<CCY>, so they must not contain ':'. Prices are major currency units per share (GBP, not GBX). Chart of accounts: ASSET:CASH:<CCY>, ASSET:POSITION_COST:<ID>:<CCY>, EQUITY:CAPITAL:<CCY>, INCOME:REALISED_PNL:<CCY>, EXPENSE:FEE:<CCY>, CLEARING:FX_BRIDGE:<CCY> (plus trade receivable/payable, dividend and withholding-tax accounts not used by the adapter). The adapter uses the flagship instrument_id directly; no venue_ids key is needed.",
+      "conflicts_and_gaps": [
+        "The sibling is event-sourced (events -> postings + lots) while the flagship persists JournalEntry rows: the adapter stores the sibling events on each entry (valuation['sibling_events']) and replays them; entries not produced by the adapter cannot be valued.",
+        "A SELL posting needs the open FIFO lots, so fill_to_journal requires the prior journal for sells (not part of the originally requested signature).",
+        "value_portfolio is all-or-nothing (raises on the first missing price/FX); per-position MISSING status is obtained by replaying only fully-priced instruments in a second sibling engine.",
+        "No position transfer-in event: an opening position is booked as a capital deposit plus a zero-fee buy at cost.",
+        "No accounts for gilt accrued interest, option premium/margin, forward variation margin or CFD financing: those asset classes are rejected.",
+        "Fill has no settlement date, so the sibling's T+N payable/receivable flow is bypassed (trade-date cash).",
+        "LSE prices arrive in GBX; the adapter books fill.gross_amount (GBP) and passes gross/quantity as the unit price.",
+        "The sibling rounds NAV once from unrounded translations, so its NAV can differ by pennies from the sum of the rounded position/cash values (GBP 10,000,000.01 vs 10,000,000.00 on the flagship golden scenario). PortfolioSnapshot.nav_base is the sum of the rounded components; agreement with the sibling NAV is checked within half a minor unit per component.",
+        "Flagship FX instruments carry quote_unit 'USD' rather than 'GBP/USD'; the adapter takes the pair from the symbol when quote_unit has no '/'.",
+        "The sibling NAV attribution bridge translates each non-base cash event at its own timestamp, so the full sibling reconciliation needs FX history as of those times (a snapshot-time rate alone raises MISSING_FX).",
+        "PortfolioSnapshot.realised_pnl_base and fees_base are not Optional, so in an incomplete snapshot they contain only the currencies that could be translated.",
+        "run_daily_reconciliation needs prices and FX (it values the portfolio); without market data the adapter can only run the ledger-level tie-out.",
+        "README states 17 tests; the suite currently has 18."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 25,
+      "project_dir": "fix-protocol-order-execution-gateway",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "fix_gateway",
+      "entry_points": [
+        "fix-gateway-demo = fix_gateway.cli:main"
+      ],
+      "licence": "none declared (no LICENSE file, no licence field in pyproject.toml; fixtures/market_reference.json carries a 'synthetic data' statement only)",
+      "test_command": "./scripts/run_tests.sh",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 20,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 2.6,
+        "notes": "python3 -m unittest discover: 'Ran 20 tests in 2.398s, OK' (wall clock 2.6 s). Run with python3 = flagship .venv (CPython 3.9.6) first on PATH; the script sets PYTHONPATH=<project>/src itself. The suite opens loopback TCP sockets on 127.0.0.1 (ephemeral ports) and writes only to temp directories; git status of Trading-UK stayed empty."
+      },
+      "demo_command": "python3 -m fix_gateway.cli demo --runtime-dir <temp dir>",
+      "demo_result": {
+        "exit_code": 0,
+        "duration_seconds": 0.85,
+        "notes": "Documented command is `python3 scripts/run_demo.py` (= fix_gateway.cli.main(['demo'])), which writes SQLite stores and a protocol trace to <project>/runtime/demo (git-ignored). The same entry point was run with --runtime-dir pointed at a temp directory. All 7 steps completed over loopback TCP: logon; AZN.L partial fill 400 @ 112.58 then cancel; HSBA.L two-tranche fill 2000 avg 7.2375 with duplicate ExecID suppressed (1) and OrderCancelReject (1); BP.L venue reject and PRICE_COLLAR_BREACH pre-trade block; BARC.L sequence gap recovered (gapsDetected=1, resendReqSent=1, appMsgResent=2); initiator crash and offline 1500 VOD.L fill recovered after restart from the persisted store; clean logout."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "fix_gateway.gateway.OrderExecutionGateway(host, port, sender_comp_id, target_comp_id, dictionary, store, control_config, market_ref, heartbeat_interval_sec, metrics).submit_order(NewOrderRequest, now_utc) / .cancel_order(OrderCancelInput) / .applied_events()  (connect() is never called)",
+        "fix_gateway.counterparty.simulator.MockCounterparty(...).emit_execution_for_resting_order(cl_ord_id, fill_qty, fill_px) / .drop_next_outbound_messages(n) / .resend_duplicate_execution_as_new_seq(exec_id)  (start() is never called)",
+        "fix_gateway.session.engine.FixSessionEngine.set_send_handler / set_disconnect_handler / on_wire_message / initiate_logon / send_logout / send_heartbeat / on_transport_disconnected / next_in_seq / next_out_seq",
+        "fix_gateway.oms.models.ControlConfig.from_dict, MarketReferenceSnapshot, InstrumentReference, NewOrderRequest, OrderCancelInput",
+        "fix_gateway.storage.sqlite_store.SqliteGatewayStore(':memory:').get_order_by_any_cl_ord_id / list_executions",
+        "fix_gateway.protocol.dictionary.DataDictionary.from_xml(configs/FIX44.xml), fix_gateway.protocol.message.FixMessage.decode, fix_gateway.observability.metrics.GatewayMetrics"
+      ],
+      "fixtures": [
+        "configs/gateway_local.json",
+        "configs/FIX44.xml",
+        "fixtures/demo_orders.json (sibling demo only)",
+        "fixtures/market_reference.json (sibling demo only)"
+      ],
+      "numerical_assumptions": [
+        "FIX 4.4, tag=value framing with BodyLength(9) and modulo-256 CheckSum(10); XML data-dictionary validation of every message",
+        "Prices quantised to 6 decimals (ROUND_HALF_EVEN), notional to 2 decimals (ROUND_HALF_UP), quantities to 6 decimals; average price recomputed incrementally by both venue and OMS",
+        "SendingTime(52), OrigSendingTime(122) and TransactTime(60) are wall-clock (format_utc_timestamp()) and SendingTime is validated against the wall clock (tolerance 120 s); there is no injectable clock",
+        "ExecID 'EXEC-%06d' and OrderID 'VENUE-ORD-%06d' are per-counterparty monotonic counters restarting at 1 for a fresh store",
+        "Gateway pre-trade gate (configs/gateway_local.json): max_order_qty 100000, max notional 5,000,000.00, price deviation 500 bps versus the reference price, market-data age 300 s",
+        "Fixture reference clock: fixtures/market_reference.json as_of_utc 2026-11-28T12:00:00.000Z (the sibling demo overrides it with the wall clock)"
+      ],
+      "units_and_identifiers": "Symbols are RIC-style strings (AZN.L, HSBA.L, VOD.L, BARC.L, BP.L in the sibling fixtures; the adapter builds its own allow-list from the flagship instrument). Prices are MAJOR currency units (GBP, explicitly not GBX), currency in tag 15, Side 1/2, OrdType 1/2, quantities decimal. CompIDs UK_BUY_OMS -> SIM_LSE_VENUE. The adapter needs instrument.venue_ids[order.venue_id] (e.g. venue_ids['XLON'] = 'AZN.L') as the FIX Symbol(55) and converts GBX <-> GBP itself.",
+      "conflicts_and_gaps": [
+        "No injectable clock: wall-clock tags 52/60/122 and CheckSum(10) cannot be reproduced, so the adapter masks them in the returned message log and derives ExecutionReport.executed_at from the supplied scenario clock (+1 ms per report).",
+        "OrderExecutionGateway and MockCounterparty are hard-wired to TCP transports; the adapter constructs them without connect()/start() and replaces the session send/disconnect handlers with an in-memory queue (public set_send_handler/set_disconnect_handler). No socket is opened.",
+        "ExecIDs restart at EXEC-000001 for each fresh session, so they are not globally unique; the adapter exposes exec_id as '<client_order_id>/<ExecID>' and keeps the raw ExecID in fix_details.",
+        "No fee/commission tags on ExecutionReports: ExecutionReport.fee_amount is a caller-supplied pass-through (or zero).",
+        "The mock venue has no order book: fills are rule-based per symbol or scripted with emit_execution_for_resting_order; the adapter scripts them from caller-supplied (quantity, price) pairs.",
+        "Only NewOrderSingle, OrderCancelRequest, ExecutionReport and OrderCancelReject are implemented (no cancel/replace, no IOC/FOK semantics at the venue).",
+        "The gateway's own pre-trade gate needs a reference price and symbol allow-list; the adapter builds both from the flagship order (reference defaults to the limit price, which makes the deviation check vacuous unless reference_price is supplied). The authoritative gate is project 27.",
+        "Sibling demo and tests use loopback TCP; the flagship adapter does not."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 26,
+      "project_dir": "institutional-transaction-cost-analysis-platform",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "tca_platform",
+      "entry_points": [
+        "tca-platform = tca_platform.cli:main (subcommands: demo | analyze | golden-check | generate-fixtures)"
+      ],
+      "licence": "none declared (no LICENSE file, no licence field in pyproject.toml)",
+      "test_command": "./scripts/run_tests.sh",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 17,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 0.28,
+        "notes": "python3 -m unittest discover: 'Ran 17 tests in 0.154s, OK' (wall clock 0.28 s). Run with python3 = flagship .venv (CPython 3.9.6) first on PATH; the script sets PYTHONPATH=<project>/src itself. Tests write to system temp directories only."
+      },
+      "demo_command": "./scripts/run_demo.sh --output-dir <temp dir>",
+      "demo_result": {
+        "exit_code": 0,
+        "duration_seconds": 0.23,
+        "notes": "Documented command is ./scripts/run_demo.sh (default output <project>/artifacts/demo, git-ignored); it forwards arguments, so --output-dir was pointed at a temp directory. 16 parent orders / 104 child fills, all VALID; schedule comparison A (aggressive IS) vs B (passive VWAP) with lower total IS for SCHEDULE_B_PASSIVE_VWAP; 'Golden-Case Verification: PASS (4 hand-calculated cases)'; failure/recovery drill 4 orders degraded/insufficient -> 4 valid after remediation. Exports: tca_report.json/.md, parent_tca.csv, child_fills_tca.csv, aggregations.csv, dashboard.html, golden_verification.json, failure_recovery_drill.json, tca_store.sqlite3."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "tca_platform.domain.config.TCAConfig.from_json_file(configs/default_config.json) / .fingerprint()",
+        "tca_platform.adapters.json_loader.parse_normalized_dataset(payload, config) / compute_input_fingerprint(payload)",
+        "tca_platform.domain.reconciliation.reconcile_orders_and_fills(parents, fills, config)",
+        "tca_platform.domain.market_data.MarketTapeIndex(quotes, trades, config)",
+        "tca_platform.domain.fx.FxConverter(rates, config)",
+        "tca_platform.domain.calculator.TCACalculator(tape, fx, config).evaluate_order(reconciled_order) -> ParentTCAResult",
+        "tca_platform.application.service.TCAPipelineService(config).verify_golden_cases(fixtures/golden_cases.json)  (self-check only)"
+      ],
+      "fixtures": [
+        "configs/default_config.json",
+        "fixtures/golden_cases.json",
+        "fixtures/schedule_comparison_dataset.json (sibling demo only)",
+        "fixtures/sample_fix_exec_reports.jsonl (not used)"
+      ],
+      "numerical_assumptions": [
+        "Perold implementation shortfall: delay = s*Qf*(P_arr - P_dec), execution = s*Qf*(VWAP_exec - P_arr), explicit fees (always a cost), opportunity = s*Qu*(P_close - P_dec); s = +1 buy / -1 sell, so positive = cost",
+        "bps are relative to the paper notional target_qty * decision price; arrival_slippage_bps is per executed share (VWAP_exec vs arrival mid)",
+        "Arrival/decision benchmark = mid of the latest quote at or before the timestamp (no look-ahead), rejected when older than max_quote_age_seconds = 60",
+        "Rounding ROUND_HALF_EVEN; bps to 4 decimals, money and prices to 6 decimals",
+        "GBX/GBp prices are divided by 100 into GBP by the sibling normaliser; fees are major-currency unless fee_currency names a minor unit",
+        "FX: as-of rate at or before the timestamp, max age 3600 s, direct/inverse/one-hop triangulation; reporting currency GBP",
+        "Close price = close-auction trade VWAP, with a DEGRADED fallback to the last same-day quote at or after completion",
+        "Fixture clocks: golden cases 2026-03-18T09:00:00Z.., demo dataset arrivals from 2026-03-18T08:12:00Z"
+      ],
+      "units_and_identifiers": "Instruments are free-text symbols upper-cased by the sibling (fixtures: VOD.L and AZN.L in GBX, HSBA.L and MIDCAP.L in GBP, SAP.DE in EUR, AAPL.OQ in USD; venues XLON, CHIX, BATE, TRQX_DARK, XETR, XNAS, IEX_DARK). Currency is ISO-4217 or the minor units GBX/GBp. Timestamps ISO-8601 with offset or FIX UTCTimestamp. The adapter passes the flagship instrument_id as the symbol and the order's quote_unit as the currency, so it needs no instrument.venue_ids key.",
+      "conflicts_and_gaps": [
+        "The flagship supplies one arrival quote, not a market tape: interval VWAP/TWAP benchmarks are not computed (sibling status DEGRADED with NO_TRADES_FOR_INSTRUMENT / INSUFFICIENT_TWAP_QUOTES in attribution.reason_codes) and child-fill effective spread/mark-outs are not exposed.",
+        "Decision time is set equal to arrival time, so delay cost is always zero.",
+        "Opportunity cost needs a caller-supplied close price. When the arrival quote happens to be the last quote at or after completion the sibling falls back to it as a DEGRADED close; the adapter never reports that fallback as an opportunity cost (total_cost_base stays None).",
+        "TCAReport.implementation_shortfall_bps is the Perold execution cost on the ORDERED quantity; for a partially filled order it is smaller than the per-executed-share slippage, which is reported in attribution.",
+        "Flagship fills carry a single fee amount; it is booked in the sibling's 'commission' bucket (the bucket its own FIX normaliser uses).",
+        "A single supplied FX rate is stamped at arrival and at every fill time; there is no intraday FX path.",
+        "TCAPipelineService.run_from_payload stamps wall-clock run ids, so the adapter calls the pure domain stages directly.",
+        "No instrument multiplier in the sibling (notional = qty * price)."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 27,
+      "project_dir": "fca-algorithmic-trading-control-engine",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "fca_control_engine",
+      "entry_points": [
+        "fca-control-engine = fca_control_engine.cli:main (subcommands: demo | verify-evidence | serve)"
+      ],
+      "licence": "none declared (no LICENSE file, no licence field in pyproject.toml)",
+      "test_command": "./scripts/run_tests.sh",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 17,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 0.3,
+        "notes": "python3 -m unittest discover: 'Ran 17 tests in 0.102s, OK' (wall clock 0.30 s). Run with python3 = flagship .venv (CPython 3.9.6) first on PATH; the script sets PYTHONPATH=<project>/src itself. Includes the 32-order/16-thread concurrency cap test and a CLI demo smoke test that writes to a temp directory."
+      },
+      "demo_command": "./scripts/run_demo.sh --output-dir <temp dir>",
+      "demo_result": {
+        "exit_code": 0,
+        "duration_seconds": 0.15,
+        "notes": "Documented command is ./scripts/run_demo.sh (default output <project>/artifacts/demo, git-ignored); --output-dir was pointed at a temp directory. Replay of 10 synthetic orders: 3 APPROVED, 6 REJECTED (ORDER_SIZE_LIMIT_EXCEEDED+ORDER_NOTIONAL_LIMIT_EXCEEDED, PRICE_COLLAR_BREACHED, INSTRUMENT_RESTRICTED, STRATEGY_NOT_APPROVED, 2x STRATEGY_MESSAGE_RATE_EXCEEDED), 1 BLOCKED_FAIL_CLOSED (STALE_MARKET_DATA). 9-step kill-switch / dual-control restart drill: all steps PASS. Evidence pack exported and verified (19 audit events, 10 alerts, 14 spans, exposure 31025.00 GBP)."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "fca_control_engine.domain.governance.parse_policy_dict(raw) -> PolicyVersion (validation + canonical checksum_sha256); load_policy(configs/policy_v1.json) (self-check only)",
+        "fca_control_engine.domain.controls.evaluate_stateless_checks(intent, strategy_record, quote, policy, now_utc) / compute_order_notional(intent, policy)",
+        "fca_control_engine.domain.state_machine.ControlStateMachine.restore_state / evaluate_operational_gate / trigger_global_halt / trigger_strategy_halt / enter_degraded_fail_closed / validate_and_apply_restart",
+        "fca_control_engine.adapters.sqlite_risk_store.SQLiteRiskStore(':memory:').atomic_check_and_reserve / record_message_attempt / finalize_reservation / get_exposure_summary",
+        "fca_control_engine.domain.models.OrderIntent, MarketQuote, StrategyRecord, HaltRecord, RestartAuthorisation, EngineMode, ReservationStatus"
+      ],
+      "fixtures": [
+        "configs/policy_v1.json",
+        "configs/policy_v2.json (not used)",
+        "configs/strategies.json (not used)",
+        "fixtures/market_quotes.json (mirrored by the self-check)",
+        "fixtures/synthetic_orders.json (sibling demo only)",
+        "fixtures/incident_drill.json (sibling demo only)"
+      ],
+      "numerical_assumptions": [
+        "notional_gbp = quantize(quantity * limit_price, 0.01, policy rounding mode, default ROUND_HALF_EVEN); prices are GBP major units",
+        "price collar: quantize(|limit - mid| / mid * 10000, 0.01) > collar_bps fails (inclusive boundary)",
+        "quote freshness: age = now - quote timestamp; age > max_quote_age_seconds fails (STALE_MARKET_DATA); a quote more than 2 s in the future fails",
+        "exposure caps in integer pence: used + notional > cap fails (strict '>'), counting RESERVED, COMMITTED and AMBIGUOUS_PENDING_RECONCILIATION reservations; strategy cap checked before the global cap",
+        "message rate: sliding window [now - rate_limit_window_seconds, now]; fails when the prior count >= max_messages_per_window (strategy first, then global)",
+        "policy checksum = SHA-256 of canonical JSON of the policy document",
+        "Fixture reference clock: fixtures/market_quotes.json reference_clock_utc 2026-03-10T09:30:00Z (AZN.L mid 115.00 GBP)"
+      ],
+      "units_and_identifiers": "Instruments are opaque strings (fixtures use RIC-style AZN.L, HSBA.L, SHEL.L, ULVR.L, BARC.L, LLOY.L and the restricted EMBARGO.L); all money is GBP major units; strategies are ids such as UK-EQ-MM-01. The adapter passes the flagship instrument_id as the instrument string (allowed/restricted lists are therefore flagship instrument_ids) and converts GBX prices to GBP, so it needs no instrument.venue_ids key.",
+      "conflicts_and_gaps": [
+        "Limits are keyed by STRATEGY (plus one global cap); the flagship's book/portfolio is mapped to one sibling strategy and the firm total to the global cap.",
+        "No per-instrument limits and no position (share) limits in the sibling. The adapter offers an optional per-instrument gross notional cap by running the sibling's own exposure-cap check a second time with the instrument as the 'strategy' scope; share/position limits are rejected as unknown keys rather than ignored.",
+        "Limit orders only (OrderIntent requires limit_price > 0) and GBP only (no FX); the adapter raises CapabilityUnsupported for MARKET orders and the sibling emits CURRENCY_MISMATCH for non-GBP legs.",
+        "The sibling requires governance metadata the flagship must supply: a dual-control change_approval block (requested_by != approved_by, ticket_ref, test_evidence_ref) and an APPROVED strategy registration; without them evaluation fails closed.",
+        "The engine short-circuits (gate -> stateless checks -> atomic reservation). The adapter runs every stage it can and adds explicit failing NOT_EVALUATED findings for stages the sibling skipped.",
+        "ControlEngine.submit_intent also dispatches to an execution simulator and uses uuid4 ids, so the adapter calls the domain controls and the risk store directly; reservation ids are derived deterministically by the adapter.",
+        "The risk store has no bulk-load API: existing flagship totals are loaded through atomic_check_and_reserve under a copy of the policy with lifted caps (seed rows time-stamped a year earlier so they do not count as messages).",
+        "Atomicity is per SQLite store; the flagship must provide its own conditional update for cross-request atomicity.",
+        "The kill switch blocks new submissions only; it does not cancel working orders."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 28,
+      "project_dir": "hedge-fund-portfolio-risk-management-system",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "hedge_fund_risk",
+      "entry_points": [
+        "hf-risk = hedge_fund_risk.cli:main"
+      ],
+      "licence": "MIT (pyproject.toml); fixtures synthetic (generated by fixtures/generate_fixtures.py)",
+      "test_command": "./scripts/run_tests.sh",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 22,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 1.19,
+        "notes": "run with PATH=<flagship>/.venv/bin:$PATH (python 3.9, pytest), PYTHONDONTWRITEBYTECODE=1, PYTEST_ADDOPTS='-p no:cacheprovider'; stdout/stderr captured to a temp directory; pytest reported 22 passed in 0.73s"
+      },
+      "demo_command": "./scripts/run_demo.sh --output-dir <tmp>",
+      "demo_result": {
+        "exit_code": 0,
+        "notes": "Daily report for the synthetic GBP 24.72m long/short fund as of 2026-06-15: status COMPLETE, NAV GBP 24,717,621.50, gross 1.51x, 99% 1-day historical VaR GBP 565,493.78, 6 stress scenarios (worst -18.04% NAV, hard breach LIM_STRESS_WORST), breach acknowledgement, missing-USD-FX drill BLOCKED with MISSING_FX_RATE, then recovery COMPLETE. Output directed to a temp directory because the default artifacts/demo_output is tracked in git."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "hedge_fund_risk.config.parse_config_dict(data)",
+        "hedge_fund_risk.snapshot.build_valuation_snapshot(positions_payload, market_payload, config) / load_positions_payload / load_market_payload",
+        "hedge_fund_risk.exposure.compute_exposure_summary(snapshot)",
+        "hedge_fund_risk.engine.RiskEngine(config).run_from_payloads(positions_payload, market_payload, return_dates, return_series, stress_scenarios, input_hashes, correlation_id, generated_at)",
+        "hedge_fund_risk.stress.load_stress_scenarios / compute_liquidity_summary / run_stress_scenarios",
+        "hedge_fund_risk.var_es.load_historical_returns",
+        "hedge_fund_risk.models.StressScenario"
+      ],
+      "fixtures": [
+        "configs/default_risk_config.json",
+        "fixtures/positions.json",
+        "fixtures/market_snapshot.json",
+        "fixtures/historical_returns.csv",
+        "fixtures/stress_scenarios.json"
+      ],
+      "numerical_assumptions": [
+        "GBP base; money in Decimal rounded to 2dp ROUND_HALF_EVEN; statistics in float",
+        "position value = quantity x local price x contract multiplier x FX-to-GBP",
+        "historical VaR: equally weighted, 260 daily GBP-basis returns (2025-06-17..2026-06-15), Hyndman-Fan type 7 linear-interpolation quantile, positive = loss, sqrt-time scaling beyond 1 day",
+        "historical ES: Rockafellar-Uryasev empirical tail expectation; parametric normal VaR/ES from the sample covariance (zero mean)",
+        "stress P&L = market value x ((1 + sum(beta x factor shock)) x (1 + FX shock) - 1) for linear positions; delta-gamma for options; non-GBP cash x FX shock",
+        "liquidity cost = half bid-ask spread + 15bp per day-to-liquidate beyond one day at 20% ADV participation, scaled per scenario",
+        "concentration: single-name % NAV, top-5 share of gross, HHI on gross weights",
+        "backtest: 120-day rolling out-of-sample 99% VaR, Kupiec POF, Basel zones"
+      ],
+      "units_and_identifiers": "Risk-factor ids are the sibling instrument ids with a return series: AZN.L, SHEL.L, HSBA.L, BARC.L, VOD.L (GBP equities), MSFT.US, NVDA.US, TSLA.US (USD), ASML.AS (EUR), UKT_425_2034 (GBP gilt, price per 100, multiplier 0.01), UST_450_2034 (USD), UKX_DEC26_P8000 (FTSE put, multiplier 10), plus FX_USD_GBP and FX_EUR_GBP for cash. Stress factors: UK_EQUITY, US_EQUITY, EU_EQUITY, TECH_GROWTH, UK_RATES_BP, US_RATES_BP; FX shocks USD, EUR. Prices are major units (GBP, not GBX). The adapter reads the factor id from instrument.venue_ids['risk_factor'].",
+      "conflicts_and_gaps": [
+        "Return history, betas, ADV/spread and scenarios exist only as sibling fixtures dated 2026-06-15; the flagship clock is 2026-11-27. The adapter applies them to flagship positions and says so in RiskReport.assumptions.",
+        "Flagship universe coverage: AZN, HSBA, SHEL, VOD, BARC map 1:1; ULVR, SAP.DE, AAPL and LME copper have no sibling factor; only one gilt (UKT_425_2034) and one option (UKX_DEC26_P8000) exist.",
+        "The sibling has no proxy mechanism (a missing return series blocks its report), so the adapter never proxies; uncovered positions make the RiskReport incomplete with var_base=None.",
+        "The sibling revalues positions itself from quantity x price x FX; to keep the flagship snapshot as the single valuation source the adapter passes an implied local price so GBP values match exactly, and ties out NAV.",
+        "PortfolioSnapshot carries FX only as free-text fx_refs; the adapter parses 'CCY/BASE=<rate>' (as written by PortfolioLedgerAdapter) and otherwise implies the rate from the largest balance.",
+        "Flagship Instrument has no sector/region/beta/Greeks; sector and region come from the mapped sibling factor, option Greeks from the sibling fixture unless supplied.",
+        "RiskEngine.run_from_payloads defaults correlation id and timestamp to uuid4/now; the adapter always passes report_id and created_at.",
+        "Non-GBP cash in a currency without an FX_<CCY>_GBP series is silently ignored by the sibling VaR; the adapter flags it as a missing input instead.",
+        "The demo's default output directory (artifacts/demo_output) is tracked in git and must be redirected.",
+        "On the flagship golden scenario 5 of 10 holdings (ULVR, ISF, IGLT, SAP, AAPL; about 43% of gross) have no risk_factor mapping, so the RiskReport is incomplete (var_base None) until the flagship decides on explicit mappings."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 29,
+      "project_dir": "multi-asset-smart-order-router",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "rust",
+      "package": "multi-asset-smart-order-router (lib masor, zero external crates; Python stdlib evaluation script)",
+      "entry_points": [
+        "masor-cli = src/main.rs (subcommands: demo | failure-demo | bench)",
+        "scripts/evaluate_baselines.py (stdlib Python CLI over the demo JSON report)"
+      ],
+      "licence": "MIT (Cargo.toml `license` field; no LICENSE file in the project directory); fixtures declared 'CC0-1.0 / MIT (100% synthetic, original fixtures)' in fixtures/metadata.json",
+      "test_command": "./scripts/test.sh",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 13,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 0.45,
+        "notes": "cargo test: 3 lib unit tests + 7 integration tests (tests/integration_tests.rs), 0 ignored, 0 doc-tests; python3 -m unittest: 3 tests (tests/test_evaluation.py). cargo/rustc 1.99.0, python3 = flagship .venv (3.9.6). Incremental run: debug test binaries were already built under the git-ignored target/."
+      },
+      "demo_command": "./target/release/masor-cli demo --config configs/default_router.json --fixtures fixtures --json-out <temp>/demo_report.json && python3 scripts/evaluate_baselines.py <temp>/demo_report.json && ./target/release/masor-cli failure-demo --json-out <temp>/failure_report.json",
+      "demo_result": {
+        "exit_code": 0,
+        "duration_seconds": 0.07,
+        "notes": "Documented command is ./scripts/demo.sh, which runs `cargo build --release` and these three steps with JSON written to <project>/out (git-ignored). The three steps were run individually with --json-out pointed at a temp directory (each exit 0); `cargo build --release --quiet` was run separately and was a no-op (binary unchanged). Result: SMART_NET_PRICE fill 100.00%, fees 112.1960 GBP, avg IS +3.41 bps; NAIVE_BEST_PRICE fill 40.25%, +9.86 bps; SINGLE_PRIMARY_VENUE fill 100.00%, fees 142.8115 GBP, +9.47 bps. evaluate_baselines.py: 'ALL INVARIANTS AND TOLERANCE CHECKS PASSED'. failure-demo: P-FAIL-001 FILLED 7000/7000 in 2 waves after TRQX sequence gap and CHIX ack timeout + reconciliation."
+      },
+      "interface": "subprocess-json",
+      "public_api_used": [
+        "target/release/masor-cli demo --config configs/default_router.json --fixtures <temp dir> --json-out <temp dir>/report.json  (via run_bounded; cwd = project dir)",
+        "fixture file formats read by the CLI: venues.json, instruments.json, scenario_events.jsonl (FX_UPDATE | BOOK_SNAPSHOT | PARENT_ORDER lines)",
+        "fixtures/venues.json and fixtures/instruments.json are read by the adapter as venue/instrument reference data"
+      ],
+      "fixtures": [
+        "configs/default_router.json",
+        "fixtures/venues.json",
+        "fixtures/instruments.json",
+        "fixtures/scenario_events.jsonl",
+        "fixtures/metadata.json"
+      ],
+      "numerical_assumptions": [
+        "Exact Fixed6 (10^-6) integer arithmetic; fee rates in hundredths of a basis point; JSON report prints amounts through f64 with 6 decimals (parsed by the adapter as Decimal)",
+        "All-in cost per fill = gross + ceil(gross * (taker + clearing bps)) + fixed ticket fee on the first fill of a child, converted to the reporting currency; buy tax (50 bps on UK equity) applies only on venues that are not stamp_duty_exempt (all fixture venues are exempt)",
+        "Ranking adds a latency penalty of 0.25 bps per ms of one-way venue latency; it is not charged in realised fees",
+        "Rounding is conservative: buy costs and fees rounded up, sell proceeds rounded down; GBX <-> GBP is an exact factor of 100",
+        "Router risk controls: price collar 500 bps around the consolidated mid, max parent notional 25,000,000, book staleness 2 s, FX staleness 5 s",
+        "Parent limit price is in the reporting currency (GBP); book prices are in the instrument quote currency (GBX for AZN.L)",
+        "Seed 42 drives venue latency jitter; identical inputs give identical reports",
+        "Fixture clock: fixtures/metadata.json as_of_utc 2026-11-28T00:00:00Z; scenario timestamps start at 1700000000000000000 ns"
+      ],
+      "units_and_identifiers": "Instruments are ids such as AZN.L (UK_EQUITY, GBX quote, GBP settlement), SAP.DE (EU_EQUITY, EUR), EUR/GBP (FX_SPOT), UKT-4.25-2034 (GOVT_BOND). Venues are MICs: XLON, CHIX, TRQX (UK equity); XETR, CHIX, TRQX (EU equity); EBSX, LMAX, CURX (FX); XLON, TRWB, BTEC (gilts). Currencies GBP, GBX, EUR, USD only. Quantities are unsigned integers; timestamps are UTC nanoseconds. The adapter needs instrument.venue_ids['router'] (e.g. 'AZN.L') and expects RoutingEnvelope.eligible_venues to be MICs.",
+      "conflicts_and_gaps": [
+        "The CLI has no per-order command: the adapter writes a one-instrument fixture directory (venues, instrument, book snapshots from the flagship quote, one PARENT_ORDER) to a temp directory and runs `demo` once per in-envelope venue plus once for the smart allocation.",
+        "The JSON report omits the router's skipped-venue reasons and reject reason; the adapter classifies ineligibility from the venue reference data after the router produced no fill (ASSET_CLASS_UNSUPPORTED_BY_VENUE, ORDER_TYPE_UNSUPPORTED_BY_VENUE, ROUTER_PRODUCED_NO_FILL).",
+        "Flagship quotes have no depth or venue attribution: the same top of book is assumed on each candidate venue with displayed size = order quantity unless per-venue quotes/sizes are supplied.",
+        "Only AZN.L exists among the flagship universe in the sibling fixtures; other LSE equities are routed with a synthetic instrument row that copies the UK_EQUITY template's min_order_qty / min_notional / buy_tax_bps.",
+        "Venue fees, latencies and capabilities are synthetic reference data, not real exchange tariffs.",
+        "Book staleness (2 s) is not meaningful for a paper snapshot: the adapter stamps the book 1 ms before the order; quote freshness is enforced by the policy gate.",
+        "The smart router may split an order across venues while the flagship execution path carries one order to one venue; the adapter reports both the split and the best single venue.",
+        "Quantities must be whole numbers; fractional quantities are rejected."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    },
+    {
+      "project_number": 30,
+      "project_dir": "institutional-market-surveillance-engine",
+      "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+      "language": "python",
+      "package": "surveillance_engine",
+      "entry_points": [
+        "surveillance-engine = surveillance_engine.cli:main (subcommands: demo | evaluate | generate-fixtures | replay)"
+      ],
+      "licence": "none declared (no LICENSE file, no licence field in pyproject.toml; fixtures/market_context.json states '100% synthetic market reference snapshots')",
+      "test_command": "./scripts/run_tests.sh",
+      "test_result": {
+        "exit_code": 0,
+        "passed": 19,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 0.24,
+        "notes": "python3 -m unittest discover: 'Ran 19 tests in 0.139s, OK' (wall clock 0.24 s). Run with python3 = flagship .venv (CPython 3.9.6) first on PATH; the script sets PYTHONPATH=<project>/src itself. git status of Trading-UK stayed empty after the run."
+      },
+      "demo_command": "./scripts/run_demo.sh --output-dir <temp dir>",
+      "demo_result": {
+        "exit_code": 0,
+        "duration_seconds": 0.12,
+        "notes": "Documented command is ./scripts/run_demo.sh, whose default output directory <project>/artifacts/demo holds TRACKED files; --output-dir was therefore pointed at a temp directory. Demo replay: 138 raw events, 136 accepted, 2 duplicates dropped, 41 reordered; 3 alerts (IND-LAY-03, IND-PST-02, IND-UCR-01), 9 duplicate findings suppressed, 4 benign high-cancel suppressions; reviewer queue with 3 HIGH cases; held-out evaluation over 9 scenarios precision 1.0000 / recall 1.0000 / FPR 0.0000; failure drill 10 raw -> 4 accepted, 4 malformed rejected (1 PII), 2 duplicates dropped."
+      },
+      "interface": "python-import",
+      "public_api_used": [
+        "surveillance_engine.application.engine.SurveillanceEngine(config).replay(raw_events, market_snapshots, dataset_name, correlation_id) -> ReplayResult  (no repository, no audit sink)",
+        "surveillance_engine.adapters.fixtures_loader.load_json_file / load_jsonl_events / load_market_snapshots",
+        "surveillance_engine.domain.models.MarketSnapshot, IndicatorType, CaseStatus, INDICATOR_DISCLAIMER, to_decimal"
+      ],
+      "fixtures": [
+        "configs/surveillance_config_v1.json",
+        "fixtures/training_events.jsonl",
+        "fixtures/heldout_events.jsonl",
+        "fixtures/market_context.json",
+        "fixtures/ground_truth.json",
+        "fixtures/failure_recovery_events.jsonl (sibling demo only)"
+      ],
+      "numerical_assumptions": [
+        "Prices quantised to 0.0001, quantities to 0.0001, notional to 0.01, scores to 0.01 (ROUND_HALF_EVEN); prices must be major currency units (GBX events are rejected by the sibling)",
+        "Deterministic ordering by (event_ts_utc, venue_seq, event_id); de-duplication by event_id and by a semantic key (venue, order, type, venue_seq, timestamp, side, quantity, price, execution_id)",
+        "IND-PST-02 self-trading: opposite-side fills within 2500 ms with an explicit link or equal price and a shared identity field; score 52 + 15 (explicit link) + 7 per matched field + 10 (notional >= 10,000) or 5 (>= 5,000), capped at 96; minimum notional 1,000.00 GBP",
+        "IND-UCR-01 cancellation ratio: 60 s window, >= 8 orders, cancel ratio >= 0.85; IND-LAY-03 layering: 45 s window, >= 4 layered orders over >= 3 price levels with an opposite-side fill",
+        "Severity bands LOW 35 / MEDIUM 60 / HIGH 80; confidence penalties 0.25 (missing identifiers) and 0.15 (missing or stale market context, 5 s)",
+        "Alert id = SHA-256 prefix of (config version, dedupe key, window start, order ids); case id = 'CASE-' + that hash; case created_ts = window end (no wall clock)",
+        "Fixture clock: training scenarios on 2026-03-10 (TRN-S07-ANOM-LAY starts 2026-03-10T09:16:01Z)"
+      ],
+      "units_and_identifiers": "Instruments are upper-cased strings (training fixture: AZN.L, BARC.L, BP.L, HSBA.L, SHEL.L, ULVR.L; held-out: AAL.L, BATS.L, DGE.L, GSK.L, LLOY.L, NG.L, PRU.L, RIO.L, VOD.L), venue XLON-SIM, currency GBP major units. Entities are account_id / trader_id / beneficial_owner_id / desk_id / algo_id. The adapter passes the flagship instrument_id as the instrument string and converts GBX prices to GBP, so it needs no instrument.venue_ids key.",
+      "conflicts_and_gaps": [
+        "Flagship events must carry an explicit quote_unit; GBX is converted to GBP before ingestion because the sibling rejects minor units.",
+        "The sibling's semantic de-duplication could merge two distinct fills with identical economics and timestamp; the adapter requires exec_id on fill events.",
+        "MarketSnapshot needs volatility_bps, which the flagship Quote does not carry; market context is an optional separate input and, when absent, the sibling lowers confidence (market_context_missing) and cannot apply its benign-context suppression.",
+        "Sibling case statuses are OPEN / IN_REVIEW / CLOSED with dispositions; the flagship owns review workflow, so the adapter only returns OPEN cases and does not use the sibling repository or record_disposition.",
+        "The sibling disclaimer is longer than the flagship model's; the model default is kept on SurveillanceCase.disclaimer and the sibling text is carried in summary.sibling_disclaimer.",
+        "evidence_hash is the flagship canonical hash of the evidence bundle (sibling evidence timeline, market context timeline and the sibling's own evidence digest).",
+        "Three order-flow indicators only; no cross-venue, cross-product or news-based logic.",
+        "The sibling demo's default output directory contains tracked files (artifacts/demo); it must always be run with --output-dir."
+      ],
+      "status": "fixture-verified",
+      "blockers": []
+    }
+  ]
+}

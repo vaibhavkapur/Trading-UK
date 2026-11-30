@@ -1,0 +1,249 @@
+{
+  "generated_at": "2026-11-29T16:15:14Z",
+  "platform_version": "0.1.0",
+  "mode": "OFFLINE_SIMULATION",
+  "scenario_id": "golden-2026-11-30",
+  "scenario_clock": "2026-11-30T09:30:00+00:00",
+  "seed": 31,
+  "synthetic_data": true,
+  "disclaimer": "Machine-specific measurements of a simulation on synthetic fixtures. Not exchange, broker or network latency; not a low-latency or production performance claim. Targets are not set until a baseline has been reviewed.",
+  "environment": {
+    "machine": "arm64",
+    "processor": "arm",
+    "cpu_count": 10,
+    "os": "Darwin 25.5.0",
+    "python": "3.9.6",
+    "node": "v20.20.2",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "database": "sqlite (file, WAL, synchronous=FULL)",
+    "sibling_revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+    "seed": 31,
+    "scenario_id": "golden-2026-11-30",
+    "measurement": "time.perf_counter around each call, single process, sequential"
+  },
+  "quick_mode": false,
+  "benchmarks": {
+    "router": {
+      "workload": "BUY 1,500 AZN, three UK lit venues, top of book replicated per venue",
+      "correctness": {
+        "passed": true,
+        "chosen_venue": "TRQX",
+        "chosen_all_in_gbp": "156215.354930",
+        "single_primary_all_in_gbp": "156219.091550"
+      },
+      "decision": {
+        "samples": 100,
+        "min_ms": 12.5335,
+        "max_ms": 15.4151,
+        "mean_ms": 13.3819,
+        "p50_ms": 13.2713,
+        "p95_ms": 14.1638,
+        "p99_ms": 14.961,
+        "throughput_per_s": 74.73,
+        "errors": 0,
+        "warmup": 2,
+        "repetitions": 100
+      },
+      "baseline_always_primary": {
+        "samples": 100,
+        "min_ms": 0.0,
+        "max_ms": 0.0002,
+        "mean_ms": 0.0001,
+        "p50_ms": 0.0001,
+        "p95_ms": 0.0001,
+        "p99_ms": 0.0002,
+        "throughput_per_s": 11994722.32,
+        "errors": 0,
+        "warmup": 2,
+        "repetitions": 100
+      },
+      "note": "each decision is 4 bounded Rust subprocess runs (3 venues + smart route); the baseline is an in-process constant and exists to show the cost of the comparison, not a fair race"
+    },
+    "adapters": {
+      "policy_gate_evaluate": {
+        "correctness": {
+          "passed": true,
+          "rules": 10
+        },
+        "latency": {
+          "samples": 200,
+          "min_ms": 0.2393,
+          "max_ms": 0.4229,
+          "mean_ms": 0.2735,
+          "p50_ms": 0.27,
+          "p95_ms": 0.305,
+          "p99_ms": 0.3965,
+          "throughput_per_s": 3656.6,
+          "errors": 0,
+          "warmup": 2,
+          "repetitions": 200
+        }
+      },
+      "ibkr_paper_order": {
+        "correctness": {
+          "passed": true,
+          "reports": 3
+        },
+        "latency": {
+          "samples": 100,
+          "min_ms": 0.9103,
+          "max_ms": 7.8595,
+          "mean_ms": 1.065,
+          "p50_ms": 0.9924,
+          "p95_ms": 1.1108,
+          "p99_ms": 1.2859,
+          "throughput_per_s": 938.93,
+          "errors": 0,
+          "warmup": 2,
+          "repetitions": 100
+        }
+      },
+      "fix_order_lifecycle": {
+        "correctness": {
+          "passed": true
+        },
+        "latency": {
+          "samples": 100,
+          "min_ms": 1.7616,
+          "max_ms": 8.6622,
+          "mean_ms": 1.9901,
+          "p50_ms": 1.9196,
+          "p95_ms": 2.1806,
+          "p99_ms": 2.3246,
+          "throughput_per_s": 502.48,
+          "errors": 0,
+          "warmup": 2,
+          "repetitions": 100
+        }
+      },
+      "mcp_stdio_round_trip": {
+        "correctness": {
+          "passed": true
+        },
+        "latency": {
+          "samples": 20,
+          "min_ms": 80.826,
+          "max_ms": 89.1549,
+          "mean_ms": 83.9,
+          "p50_ms": 83.8472,
+          "p95_ms": 87.7124,
+          "p99_ms": null,
+          "note": "p99 omitted: fewer than 100 samples",
+          "throughput_per_s": 11.92,
+          "errors": 0,
+          "warmup": 1,
+          "repetitions": 20
+        },
+        "note": "includes starting a fresh node process for every call"
+      }
+    },
+    "risk": {
+      "workload": "7 positions, 3 cash currencies, 260-day history, 6 scenarios",
+      "correctness": {
+        "passed": true,
+        "var_base": "193426.62"
+      },
+      "latency": {
+        "samples": 50,
+        "min_ms": 2.525,
+        "max_ms": 2.9207,
+        "mean_ms": 2.6742,
+        "p50_ms": 2.6603,
+        "p95_ms": 2.8492,
+        "p99_ms": null,
+        "note": "p99 omitted: fewer than 100 samples",
+        "throughput_per_s": 373.95,
+        "errors": 0,
+        "warmup": 2,
+        "repetitions": 50
+      }
+    },
+    "end_to_end": {
+      "workload": "40 sequential 1,000-share LSE buy tickets, each filled in two executions",
+      "correctness": {
+        "passed": true,
+        "orders_filled_and_reconciled": 40,
+        "fills": 80,
+        "journal_entries_added": 80,
+        "held_reservations": 0,
+        "policy_denied": 0
+      },
+      "proposal_build_and_policy": {
+        "samples": 40,
+        "min_ms": 40.3909,
+        "max_ms": 59.1721,
+        "mean_ms": 48.9838,
+        "p50_ms": 48.7133,
+        "p95_ms": 57.4736,
+        "p99_ms": null,
+        "note": "p99 omitted: fewer than 100 samples",
+        "throughput_per_s": 20.41
+      },
+      "approval_to_reconciliation": {
+        "samples": 40,
+        "min_ms": 65.5135,
+        "max_ms": 129.1754,
+        "mean_ms": 92.1143,
+        "p50_ms": 89.6674,
+        "p95_ms": 118.7451,
+        "p99_ms": null,
+        "note": "p99 omitted: fewer than 100 samples",
+        "throughput_per_s": 10.86
+      },
+      "note": "approval-to-reconciliation covers pre-submission recheck, reservation, routing (Rust), FIX and broker simulation, fills, ledger posting, TCA, surveillance and reconciliation"
+    },
+    "ledger_replay": {
+      "workload": "full journal replay and GBP valuation over 90 journal entries",
+      "correctness": {
+        "passed": true,
+        "journal_entries": 90
+      },
+      "latency": {
+        "samples": 50,
+        "min_ms": 14.8323,
+        "max_ms": 24.1079,
+        "mean_ms": 16.1494,
+        "p50_ms": 15.7718,
+        "p95_ms": 19.2777,
+        "p99_ms": null,
+        "note": "p99 omitted: fewer than 100 samples",
+        "throughput_per_s": 61.92,
+        "errors": 0,
+        "warmup": 2,
+        "repetitions": 50
+      }
+    },
+    "agent_orchestration": {
+      "workload": "golden request, deterministic planner, nine roles plus compliance explanation",
+      "correctness": {
+        "passed": true,
+        "state": "AWAITING_APPROVAL"
+      },
+      "research_to_proposal_cold_ms": 8813.77,
+      "research_to_proposal_warm": {
+        "samples": 8,
+        "min_ms": 970.8887,
+        "max_ms": 1046.6845,
+        "mean_ms": 1000.4622,
+        "p50_ms": 1000.8184,
+        "p95_ms": null,
+        "p99_ms": null,
+        "note": "p95/p99 omitted: fewer than 20 samples",
+        "throughput_per_s": 1.0
+      },
+      "tool_calls": 24,
+      "tool_calls_denied": 0,
+      "schema_pass_rate": "all outputs validated at construction (typed models)",
+      "grounded_evidence_rate": 1.0,
+      "abstention_rate": 0.0,
+      "note": "cold includes every research backtest once (the FX replay dominates); warm reuses the in-process research cache. No model is called, so no tokens or provider cost exist."
+    }
+  },
+  "all_correctness_checks_passed": true,
+  "not_measured": [
+    "UI render responsiveness (see the browser tests)",
+    "PostgreSQL profile",
+    "memory use",
+    "concurrent load"
+  ]
+}

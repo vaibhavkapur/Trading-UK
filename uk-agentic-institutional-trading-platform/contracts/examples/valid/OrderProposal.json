@@ -1,0 +1,49 @@
+{
+  "contract": "OrderProposal",
+  "document": {
+    "proposal_id": "prop-example-1",
+    "version": 1,
+    "account_id": "ACC-DEMO-GBP-001",
+    "portfolio_id": "PF-DEMO-001",
+    "proposer_id": "demo.trader",
+    "created_at": "2026-11-27T09:30:00Z",
+    "expires_at": "2026-11-27T10:00:00Z",
+    "snapshot_id": "MS-golden-2026-11-27",
+    "snapshot_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "legs": [
+      {
+        "leg_id": "leg-1",
+        "instrument_id": "EQ.AZN.XLON",
+        "side": "BUY",
+        "quantity": "1500",
+        "order_type": "LIMIT",
+        "limit_price": "10414",
+        "quote_unit": "GBX",
+        "settlement_currency": "GBP"
+      }
+    ],
+    "evidence_ids": [
+      "ev-1"
+    ],
+    "estimated_notional_base": "156210.00",
+    "estimated_costs_base": "25.00",
+    "policy_version": "pol-0123456789abcdef",
+    "routing_envelope": {
+      "eligible_venues": [
+        "XLON"
+      ],
+      "eligible_brokers": [
+        "ibkr"
+      ],
+      "max_quantity": "1500",
+      "max_notional_base": "160000",
+      "max_cost_base": "500",
+      "limit_price_bound": "10414",
+      "expires_at": "2026-11-27T10:00:00Z"
+    },
+    "rationale": "Example proposal",
+    "assumptions": [],
+    "correlation_id": "corr-example-1",
+    "mode": "OFFLINE_SIMULATION"
+  }
+}

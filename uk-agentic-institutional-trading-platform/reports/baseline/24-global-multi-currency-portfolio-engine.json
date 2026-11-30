@@ -1,0 +1,74 @@
+{
+  "project_number": 24,
+  "project_dir": "global-multi-currency-portfolio-engine",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "portfolio_engine",
+  "entry_points": [
+    "portfolio-engine = portfolio_engine.cli:main"
+  ],
+  "licence": "none declared (no licence field or LICENSE file; fixtures marked CC0-1.0 synthetic)",
+  "test_command": "./scripts/run_tests.sh",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 3.12,
+    "notes": "run with PATH=<flagship>/.venv/bin:$PATH (python 3.9, pytest), PYTHONDONTWRITEBYTECODE=1, PYTEST_ADDOPTS='-p no:cacheprovider'; stdout/stderr captured to a temp directory; HYPOTHESIS_STORAGE_DIRECTORY pointed at a temp directory; pytest reported 18 passed in 2.66s (README says 17)"
+  },
+  "demo_command": "./scripts/run_demo.sh --output-dir <tmp>",
+  "demo_result": {
+    "exit_code": 0,
+    "notes": "5-day GBP/USD/EUR replay (2026-01-05..2026-01-09): 15 events, 22 journal entries, FIFO, final NAV GBP 110,030.59, attribution residual 0.00, all 5 reconciliation controls PASS, missing-FX drill blocked then recovered (JPY). Audit bundle (CSV/JSON/HTML/SQLite) written to a temp directory instead of the default artifacts/demo. Elapsed 41.5 ms."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "portfolio_engine.config.EngineConfig.from_json_file(configs/default.json)",
+    "portfolio_engine.engine.PortfolioEngine(config, fx_graph, price_store).apply_event(event) / project_as_of(as_of) / value_portfolio(as_of)",
+    "portfolio_engine.models.DepositEvent / TradeEvent / FeeEvent / FxConversionEvent / event_from_dict / Posting / JournalEntry",
+    "portfolio_engine.ledger.DoubleEntryLedger.record_event_entries / currency_totals / trial_balance / summary_accounts_by_currency / trade_date_cash_by_currency / position_cost_by_instrument / is_balanced",
+    "portfolio_engine.lots.LotAccountingBook.open_positions / total_cost_by_instrument / disposals",
+    "portfolio_engine.fx.FxRateGraph(quotes, max_staleness_hours, internal_scale).get_rate(from_ccy, to_ccy, as_of)",
+    "portfolio_engine.market_data.MarketPriceStore(quotes, max_staleness_hours).get_price(instrument_id, currency, as_of)",
+    "portfolio_engine.reconciliation.run_daily_reconciliation(engine, as_of, custodian=CustodianStatement(...))",
+    "portfolio_engine.money.quantize_money / canonical_sha256",
+    "portfolio_engine.fixtures_loader.build_engine_from_fixtures(fixtures_dir, config) (self-check only)"
+  ],
+  "fixtures": [
+    "configs/default.json",
+    "fixtures/instruments.json",
+    "fixtures/events.json",
+    "fixtures/fx_rates.json",
+    "fixtures/market_prices.json",
+    "fixtures/custodian_statement.json"
+  ],
+  "numerical_assumptions": [
+    "exact Decimal arithmetic; money quantised to currency minor units (GBP/USD/EUR/CHF 2dp, JPY 0dp) with ROUND_HALF_EVEN",
+    "double entry balanced per currency in every journal entry",
+    "FIFO lot matching (AVERAGE_COST available in the sibling, not used); long-only",
+    "trade fees expensed to EXPENSE:FEE:<CCY> (capitalize_trade_fees=false), so cost basis = gross",
+    "FX quote convention: rate = units of quote currency per 1 base currency; resolved rates quantised to 10dp; direct, inverse and BFS-triangulated paths",
+    "FX and prices older than 72h at the valuation time are stale and fail closed",
+    "NAV = sum over currencies of (trade-date cash + position market value) x FX to GBP, rounded once at the end",
+    "reconciliation tolerance GBP 0.02 on the NAV attribution bridge; cash/position tie-outs are exact"
+  ],
+  "units_and_identifiers": "Instrument ids are free-form strings upper-cased by the sibling (fixtures: AZN.L GBP, AAPL USD, SAP.DE EUR) and embedded in account codes ASSET:POSITION_COST:<ID>:<CCY>, so they must not contain ':'. Prices are major currency units per share (GBP, not GBX). Chart of accounts: ASSET:CASH:<CCY>, ASSET:POSITION_COST:<ID>:<CCY>, EQUITY:CAPITAL:<CCY>, INCOME:REALISED_PNL:<CCY>, EXPENSE:FEE:<CCY>, CLEARING:FX_BRIDGE:<CCY> (plus trade receivable/payable, dividend and withholding-tax accounts not used by the adapter). The adapter uses the flagship instrument_id directly; no venue_ids key is needed.",
+  "conflicts_and_gaps": [
+    "The sibling is event-sourced (events -> postings + lots) while the flagship persists JournalEntry rows: the adapter stores the sibling events on each entry (valuation['sibling_events']) and replays them; entries not produced by the adapter cannot be valued.",
+    "A SELL posting needs the open FIFO lots, so fill_to_journal requires the prior journal for sells (not part of the originally requested signature).",
+    "value_portfolio is all-or-nothing (raises on the first missing price/FX); per-position MISSING status is obtained by replaying only fully-priced instruments in a second sibling engine.",
+    "No position transfer-in event: an opening position is booked as a capital deposit plus a zero-fee buy at cost.",
+    "No accounts for gilt accrued interest, option premium/margin, forward variation margin or CFD financing: those asset classes are rejected.",
+    "Fill has no settlement date, so the sibling's T+N payable/receivable flow is bypassed (trade-date cash).",
+    "LSE prices arrive in GBX; the adapter books fill.gross_amount (GBP) and passes gross/quantity as the unit price.",
+    "The sibling rounds NAV once from unrounded translations, so its NAV can differ by pennies from the sum of the rounded position/cash values (GBP 10,000,000.01 vs 10,000,000.00 on the flagship golden scenario). PortfolioSnapshot.nav_base is the sum of the rounded components; agreement with the sibling NAV is checked within half a minor unit per component.",
+    "Flagship FX instruments carry quote_unit 'USD' rather than 'GBP/USD'; the adapter takes the pair from the symbol when quote_unit has no '/'.",
+    "The sibling NAV attribution bridge translates each non-base cash event at its own timestamp, so the full sibling reconciliation needs FX history as of those times (a snapshot-time rate alone raises MISSING_FX).",
+    "PortfolioSnapshot.realised_pnl_base and fees_base are not Optional, so in an incomplete snapshot they contain only the currencies that could be translated.",
+    "run_daily_reconciliation needs prices and FX (it values the portfolio); without market data the adapter can only run the ledger-level tie-out.",
+    "README states 17 tests; the suite currently has 18."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

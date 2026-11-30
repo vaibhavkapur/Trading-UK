@@ -1,0 +1,14 @@
+# DEV-ONLY demo identities for the offline simulation. These are fictional
+# users, not credentials for any real system. Sessions are issued by the
+# dev-only endpoint POST /v1/dev/session and signed with a per-process secret.
+# The proposer (demo.trader) and approver (demo.approver) are deliberately
+# separate people; no model role has approval or execution rights.
+users:
+  - {user_id: demo.researcher, display_name: "Demo Researcher", role: researcher, accounts: [ACC-DEMO-GBP-001]}
+  - {user_id: demo.trader, display_name: "Demo Trader (proposer)", role: trader, accounts: [ACC-DEMO-GBP-001]}
+  - {user_id: demo.approver, display_name: "Demo Approver", role: approver, accounts: [ACC-DEMO-GBP-001]}
+  - {user_id: demo.riskadmin, display_name: "Demo Risk Administrator", role: risk_admin, accounts: [ACC-DEMO-GBP-001]}
+  - {user_id: demo.reviewer, display_name: "Demo Surveillance Reviewer", role: reviewer, accounts: [ACC-DEMO-GBP-001]}
+  - {user_id: demo.trader2, display_name: "Demo Trader (other account)", role: trader, accounts: [ACC-DEMO-GBP-002]}
+  - {user_id: demo.approver2, display_name: "Demo Approver (other account)", role: approver, accounts: [ACC-DEMO-GBP-002]}
+  - {user_id: agent.copilot, display_name: "AI Copilot (read-only tools)", role: agent, accounts: [ACC-DEMO-GBP-001]}

@@ -1,0 +1,63 @@
+{
+  "project_number": 29,
+  "project_dir": "multi-asset-smart-order-router",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "rust",
+  "package": "multi-asset-smart-order-router (lib masor, zero external crates; Python stdlib evaluation script)",
+  "entry_points": [
+    "masor-cli = src/main.rs (subcommands: demo | failure-demo | bench)",
+    "scripts/evaluate_baselines.py (stdlib Python CLI over the demo JSON report)"
+  ],
+  "licence": "MIT (Cargo.toml `license` field; no LICENSE file in the project directory); fixtures declared 'CC0-1.0 / MIT (100% synthetic, original fixtures)' in fixtures/metadata.json",
+  "test_command": "./scripts/test.sh",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 0.45,
+    "notes": "cargo test: 3 lib unit tests + 7 integration tests (tests/integration_tests.rs), 0 ignored, 0 doc-tests; python3 -m unittest: 3 tests (tests/test_evaluation.py). cargo/rustc 1.99.0, python3 = flagship .venv (3.9.6). Incremental run: debug test binaries were already built under the git-ignored target/."
+  },
+  "demo_command": "./target/release/masor-cli demo --config configs/default_router.json --fixtures fixtures --json-out <temp>/demo_report.json && python3 scripts/evaluate_baselines.py <temp>/demo_report.json && ./target/release/masor-cli failure-demo --json-out <temp>/failure_report.json",
+  "demo_result": {
+    "exit_code": 0,
+    "duration_seconds": 0.07,
+    "notes": "Documented command is ./scripts/demo.sh, which runs `cargo build --release` and these three steps with JSON written to <project>/out (git-ignored). The three steps were run individually with --json-out pointed at a temp directory (each exit 0); `cargo build --release --quiet` was run separately and was a no-op (binary unchanged). Result: SMART_NET_PRICE fill 100.00%, fees 112.1960 GBP, avg IS +3.41 bps; NAIVE_BEST_PRICE fill 40.25%, +9.86 bps; SINGLE_PRIMARY_VENUE fill 100.00%, fees 142.8115 GBP, +9.47 bps. evaluate_baselines.py: 'ALL INVARIANTS AND TOLERANCE CHECKS PASSED'. failure-demo: P-FAIL-001 FILLED 7000/7000 in 2 waves after TRQX sequence gap and CHIX ack timeout + reconciliation."
+  },
+  "interface": "subprocess-json",
+  "public_api_used": [
+    "target/release/masor-cli demo --config configs/default_router.json --fixtures <temp dir> --json-out <temp dir>/report.json  (via run_bounded; cwd = project dir)",
+    "fixture file formats read by the CLI: venues.json, instruments.json, scenario_events.jsonl (FX_UPDATE | BOOK_SNAPSHOT | PARENT_ORDER lines)",
+    "fixtures/venues.json and fixtures/instruments.json are read by the adapter as venue/instrument reference data"
+  ],
+  "fixtures": [
+    "configs/default_router.json",
+    "fixtures/venues.json",
+    "fixtures/instruments.json",
+    "fixtures/scenario_events.jsonl",
+    "fixtures/metadata.json"
+  ],
+  "numerical_assumptions": [
+    "Exact Fixed6 (10^-6) integer arithmetic; fee rates in hundredths of a basis point; JSON report prints amounts through f64 with 6 decimals (parsed by the adapter as Decimal)",
+    "All-in cost per fill = gross + ceil(gross * (taker + clearing bps)) + fixed ticket fee on the first fill of a child, converted to the reporting currency; buy tax (50 bps on UK equity) applies only on venues that are not stamp_duty_exempt (all fixture venues are exempt)",
+    "Ranking adds a latency penalty of 0.25 bps per ms of one-way venue latency; it is not charged in realised fees",
+    "Rounding is conservative: buy costs and fees rounded up, sell proceeds rounded down; GBX <-> GBP is an exact factor of 100",
+    "Router risk controls: price collar 500 bps around the consolidated mid, max parent notional 25,000,000, book staleness 2 s, FX staleness 5 s",
+    "Parent limit price is in the reporting currency (GBP); book prices are in the instrument quote currency (GBX for AZN.L)",
+    "Seed 42 drives venue latency jitter; identical inputs give identical reports",
+    "Fixture clock: fixtures/metadata.json as_of_utc 2026-11-28T00:00:00Z; scenario timestamps start at 1700000000000000000 ns"
+  ],
+  "units_and_identifiers": "Instruments are ids such as AZN.L (UK_EQUITY, GBX quote, GBP settlement), SAP.DE (EU_EQUITY, EUR), EUR/GBP (FX_SPOT), UKT-4.25-2034 (GOVT_BOND). Venues are MICs: XLON, CHIX, TRQX (UK equity); XETR, CHIX, TRQX (EU equity); EBSX, LMAX, CURX (FX); XLON, TRWB, BTEC (gilts). Currencies GBP, GBX, EUR, USD only. Quantities are unsigned integers; timestamps are UTC nanoseconds. The adapter needs instrument.venue_ids['router'] (e.g. 'AZN.L') and expects RoutingEnvelope.eligible_venues to be MICs.",
+  "conflicts_and_gaps": [
+    "The CLI has no per-order command: the adapter writes a one-instrument fixture directory (venues, instrument, book snapshots from the flagship quote, one PARENT_ORDER) to a temp directory and runs `demo` once per in-envelope venue plus once for the smart allocation.",
+    "The JSON report omits the router's skipped-venue reasons and reject reason; the adapter classifies ineligibility from the venue reference data after the router produced no fill (ASSET_CLASS_UNSUPPORTED_BY_VENUE, ORDER_TYPE_UNSUPPORTED_BY_VENUE, ROUTER_PRODUCED_NO_FILL).",
+    "Flagship quotes have no depth or venue attribution: the same top of book is assumed on each candidate venue with displayed size = order quantity unless per-venue quotes/sizes are supplied.",
+    "Only AZN.L exists among the flagship universe in the sibling fixtures; other LSE equities are routed with a synthetic instrument row that copies the UK_EQUITY template's min_order_qty / min_notional / buy_tax_bps.",
+    "Venue fees, latencies and capabilities are synthetic reference data, not real exchange tariffs.",
+    "Book staleness (2 s) is not meaningful for a paper snapshot: the adapter stamps the book 1 ms before the order; quote freshness is enforced by the policy gate.",
+    "The smart router may split an order across venues while the flagship execution path carries one order to one venue; the adapter reports both the split and the best single venue.",
+    "Quantities must be whole numbers; fractional quantities are rejected."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

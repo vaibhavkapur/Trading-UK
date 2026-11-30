@@ -1,0 +1,71 @@
+{
+  "project_number": 18,
+  "project_dir": "uk-equity-market-scanner",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "uk_equity_scanner",
+  "entry_points": ["uk-equity-scanner = uk_equity_scanner.cli:main"],
+  "licence": "MIT (pyproject.toml license field; no LICENSE file in the project or repository root); fixtures tagged SYNTHETIC-OFFLINE-CC0-DEMO",
+  "test_command": "./scripts/run_tests.sh -p no:cacheprovider",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 0.78,
+    "notes": "Run from the sibling directory with PATH=<flagship>/.venv/bin:$PATH so the script's `pytest` resolves to the flagship venv (Python 3.9.6, pytest; no numpy/pandas/duckdb/fastapi/streamlit needed). `-p no:cacheprovider` is forwarded by the script's \"$@\" to avoid creating .pytest_cache. Wall time 1.06 s."
+  },
+  "demo_command": "./scripts/run_demo.sh --output-dir <temp dir>",
+  "demo_result": {
+    "exit_code": 0,
+    "duration_seconds": 0.31,
+    "notes": "The documented script forwards \"$@\" to `python3 -m uk_equity_scanner.cli demo`; --output-dir was pointed at a scratch temp directory instead of the default artifacts/demo (git-ignored) so nothing was written under the sibling tree. As-of 2026-03-10T15:30:00Z: active 18, fresh eligible 17, matched 11, stale excluded 1 (STAL.L STALE_QUOTE_AGE_7200S_EXCEEDS_900S), inactive 1 (DARK.L), future filings blocked 2. Historical replay 2026-01-10T15:30:00Z: matched 17, future filings blocked 21, deterministic digest match True. Alerts: first scan emitted 23 / suppressed 0, replay emitted 0 / suppressed 23. Degraded-feed drill: fresh 11, stale 5, invalid 2, matched 6; recovered: fresh 17, stale 1, restored +6. Output matches the README's measured example."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "uk_equity_scanner.adapters.fixture_loader.load_config(config_path) -> ScannerConfig",
+    "uk_equity_scanner.adapters.fixture_loader.load_alert_rules(rules_path) -> List[AlertRule]",
+    "uk_equity_scanner.adapters.fixture_loader.LocalFixtureRepository(fixtures_dir, quotes_filename=...)",
+    "uk_equity_scanner.adapters.sqlite_store.SQLiteScannerStore(db_path)  [temp directory only]",
+    "uk_equity_scanner.application.scanner_service.EquityScannerService(repository, store, config)",
+    "EquityScannerService.build_pit_universe(as_of) -> (fresh_items, excluded, counts)",
+    "EquityScannerService.screen(as_of=, dsl=, sort_by=, sort_dir=, limit=, persist_snapshot=False, correlation_id=) -> ScreeningResult",
+    "EquityScannerService.run_alert_scan(rules, as_of=, correlation_id=) -> AlertEvaluationSummary",
+    "uk_equity_scanner.domain.dsl.parse_dsl(dsl), ALLOWED_FIELDS, DSLSyntaxError  [input validation]",
+    "uk_equity_scanner.domain.models.parse_utc_timestamp / format_utc_timestamp",
+    "uk_equity_scanner.fixtures_generator.DEFAULT_CURRENT_AS_OF / DEFAULT_HISTORICAL_AS_OF  [fixture clocks]"
+  ],
+  "fixtures": [
+    "fixtures/instruments.json",
+    "fixtures/quotes.json",
+    "fixtures/failure_recovery_quotes.json",
+    "fixtures/ohlcv_daily.csv",
+    "fixtures/fundamentals.jsonl",
+    "configs/scanner_config_v1.json",
+    "configs/alert_rules.json"
+  ],
+  "numerical_assumptions": [
+    "Fixture clocks: current 2026-03-10T15:30:00Z, historical replay 2026-01-10T15:30:00Z; OHLCV bars 2025-11-26 .. 2026-03-10 (75 sessions, 1,323 bars); 36 quotes; 39 filings",
+    "Quote fresh iff 0 <= as_of - quote_timestamp <= 900 s, prices positive, bid <= ask, currency GBX or GBP; otherwise excluded before metrics with an explicit reason",
+    "Fundamentals point-in-time: only filings with published_at <= as_of; latest period_end, then highest revision, then latest published_at; discarded if period_end is more than 540 days before as_of",
+    "Instrument active iff effective_from <= as_of.date() <= effective_to (UTC date)",
+    "GBX / 100 -> GBP, prices quantised to 0.0001 GBP and money to 0.01 GBP with ROUND_HALF_UP (exact Decimal)",
+    "ADV/SMA window 20 bars; momentum over 5/20/60 bars from the quote price vs the Nth most recent split-adjusted close; volatility = sample stdev of log returns over 20 bars * sqrt(252), minimum 10 observations",
+    "Ratios are floats rounded by the sibling (P/E, P/B, EV/EBITDA, yield 2 dp; momentum/volatility 6 dp); null when the denominator is <= 0 or history is insufficient",
+    "Alert de-duplication key = rule_id::isin::tumbling window bucket (86400 s or 3600 s per rule); alert_id = first 12 hex of sha256(dedupe_key)"
+  ],
+  "units_and_identifiers": "Instruments are keyed by ISIN with MIC (XLON/AIMX) and an LSE ticker carrying the '.L' suffix (e.g. AZN.L), which is the form the flagship stores in instrument.venue_ids['XLON']. Quote unit is per instrument: GBX (pence) for ordinary shares, GBP for the ETF/investment-trust lines (ISF.L, SMIT.L); the sibling field is exchange_currency/currency. price_native is in the quote unit, every *_gbp field is GBP. Fundamentals are GBP amounts with period_end (effective date) and published_at (UTC availability timestamp). All timestamps are UTC ISO-8601 with a trailing Z.",
+  "conflicts_and_gaps": [
+    "The sibling universe is its own 19-line synthetic fixture set; the flagship golden-scenario instruments (e.g. VOD.L) are not in it and flagship quotes/snapshots are not injected, so scans run on sibling fixtures only",
+    "Sibling fixture clocks (2026-03-10 and 2026-01-10) differ from the flagship scenario clock (2026-11-27T09:30:00Z); at the flagship clock every sibling quote is stale and the scan returns zero candidates with 18 explicit stale exclusions (StaleData if require_fresh_universe=True)",
+    "EquityScannerService.screen generates a uuid4 correlation id when none is passed; the adapter always passes a fixed one and strips it from alert payloads to stay deterministic",
+    "Alert de-duplication is persisted in SQLite by the sibling; the adapter uses a throw-away temp store per call, so duplicates across calls must be collapsed downstream on the deterministic evidence_id (scanner-18-<alert_id>)",
+    "Money is exposed as exact Decimal strings and ratios as floats inside the result dictionaries (sibling to_dict wire format); there are no flagship Decimal-typed fields in this adapter's output",
+    "ResearchEvidence has single effective/availability times while an alert depends on a quote and (optionally) a filing: effective_time = quote timestamp, availability_time = max(quote timestamp, filing published_at), retrieval_time = as_of; the filing's own effective date / availability time are in payload.fundamental",
+    "The sibling classifies MISSING_QUOTE and FUTURE_QUOTE_ONLY as 'stale' in its counts; the adapter mirrors that bucketing and cross-checks it against the sibling counts",
+    "No FX layer: a non-GBX/GBP quote (RIO.L tagged USD in the degraded feed) is excluded as invalid rather than converted",
+    "Optional sibling extras (FastAPI server, DuckDB store, Streamlit dashboard, stdlib HTTP server, CSV/HTML export) are not used by the adapter"
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

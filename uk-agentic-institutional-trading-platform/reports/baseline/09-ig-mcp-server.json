@@ -1,0 +1,88 @@
+{
+  "project_number": 9,
+  "project_dir": "ig-mcp-server",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "typescript",
+  "package": "ig-mcp-server",
+  "entry_points": [
+    "dist/src/index.js (built stdio MCP entry point used by the adapter: `node dist/src/index.js`)",
+    "npm start = tsx src/index.ts",
+    "package.json \"main\": dist/index.js (does not exist in the build output)"
+  ],
+  "licence": "none declared (package.json is \"private\": true with no license field; no LICENSE file in the project or repository root)",
+  "test_command": "npm test",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 1.22,
+    "notes": "vitest run: 5 test files, 26 tests passed; vitest-reported duration 488 ms, 1.22 s wall. Node v20.20.2 (/opt/homebrew/bin/node), darwin/arm64, existing node_modules/ and dist/ (no npm install or build was run). Output captured to a scratch directory."
+  },
+  "demo_command": "npm run demo",
+  "demo_result": {
+    "exit_code": 0,
+    "duration_seconds": 0.57,
+    "notes": "stdout captured to a scratch directory. NOTE: the demo script has no option to redirect its audit log and appended 14 events to the sibling's git-ignored artifacts/audit.jsonl (.gitignore: artifacts/*.jsonl); `git status --short` stayed empty. Offline fixtures, fixed clock 2026-11-28T10:30:00Z: 7 tools; search FTSE -> 2 markets (bid 8245.5 / offer 8246.5, FRESH); 2 open positions, gross exposure GBP 35,518.65, margin GBP 1,458.17 (5.80%); blocked proposals for closed market, stale quote and too-tight stop; valid proposal sizing riskPerPt GBP 2.00, maxLoss GBP 80.00, notional GBP 16,493.00, margin GBP 824.65, R:R 2.00; model self-approval blocked; broker rejection drill; out-of-band approved demo fill DIAAAA-DEMO-0101 at 8246.5; 14 audit events. Matches the README apart from random ids and timings."
+  },
+  "interface": "mcp-stdio",
+  "public_api_used": [
+    "MCP initialize + tools/list over stdio (protocol 2024-11-05)",
+    "tools/call search_markets {searchTerm?, limit?}",
+    "tools/call get_market {epic}",
+    "tools/call get_positions {}",
+    "tools/call get_sentiment {marketId}",
+    "env IG_MCP_CONFIG=<generated copy of configs/default.offline.json with mode=offline, absolute fixturesDir, auditLogPath in a temp dir>",
+    "bounded `node --input-type=module --eval <fixed program>` in the sibling directory (JSON on stdin/stdout) importing the pure functions dist/src/domain/sizing.js#calculateDeterministicSizing, dist/src/domain/policy.js#evaluateProposalPolicy and dist/src/config/loader.js#loadConfigFile(configs/default.offline.json)",
+    "advertised input schema of create_demo_proposal is used to validate sizing requests; the tool itself is never called"
+  ],
+  "mcp_tools": {
+    "advertised": [
+      "create_demo_proposal",
+      "execute_demo_proposal",
+      "get_deal_confirmation",
+      "get_market",
+      "get_positions",
+      "get_sentiment",
+      "search_markets"
+    ],
+    "read_only_allowlist": [
+      "get_market",
+      "get_positions",
+      "get_sentiment",
+      "search_markets"
+    ],
+    "excluded": {
+      "create_demo_proposal": "stores a proposal awaiting approval and writes an audit event (reviewed: not a pure sizing tool)",
+      "execute_demo_proposal": "submits a demo deal for an approved proposal",
+      "get_deal_confirmation": "reconciles a deal reference and commits the pending position when ACCEPTED"
+    }
+  },
+  "fixtures": [
+    "configs/default.offline.json",
+    "fixtures/markets.json",
+    "fixtures/positions.json",
+    "fixtures/sentiment.json"
+  ],
+  "numerical_assumptions": [
+    "exact BigInt decimal arithmetic, HALF_EVEN rounding of monetary outputs to 2dp",
+    "reference entry price: offer for BUY, bid for SELL; stop/limit levels = entry -/+ distance in points",
+    "risk per point (GBP) = size x valueOfOnePip; max loss = stop distance x risk per point",
+    "notional exposure (GBP) = size x contractSize x entry; required margin = notional x marginFactor; reward:risk = limit distance / stop distance",
+    "policy bounds from configs/default.offline.json: maxPositionSize 25, maxRiskPerTradeGbp 500.00, maxSinglePositionExposureGbp 50,000.00, maxTotalExposureGbp 120,000.00, maxMarginUtilizationPct 60.00, stop required; plus per-market min/max size, size step and stop distance rules",
+    "quote freshness: maxQuoteAgeMs 15,000, staleWarningMs 8,000; fixture quotes carry a relative quoteAgeMs (FTSE bet 1200 ms, FTSE CFD 1500 ms, gold 95,000 ms = stale)",
+    "open positions are marked at bid (BUY) or offer (SELL); gross exposure = sum of size x contractSize x mark"
+  ],
+  "units_and_identifiers": "Markets are IG EPICs (IX.D.FTSE.DAILY.IP spread bet, IX.D.FTSE.CFD.IP CFD, CS.D.GBPUSD.TODAY.IP, CS.D.EURGBP.CFD.IP, KA.D.AZN.DAILY.IP, KA.D.SHEL.DAILY.IP, CS.D.USCGC.TODAY.IP) with a marketId for sentiment (FTSE, GBPUSD, EURGBP, AZN-UK, GOLD); the adapter takes the EPIC from instrument.venue_ids['IG']. Prices are IG points (FX pairs scaled by scalingFactor 10000, e.g. GBP/USD 12684.2). Size is GBP per point for spread bets (valueOfOnePip 1) or contracts for CFDs (FTSE CFD valueOfOnePip 10, contractSize 10). All monetary outputs are GBP strings.",
+  "conflicts_and_gaps": [
+    "The server has no pure sizing tool: create_demo_proposal sizes the trade but also stores a proposal record and an audit event, so it is excluded. The adapter's size_proposal instead feeds read-only get_market/get_positions results into the sibling's own pure sizing and policy modules in a bounded node subprocess; nothing is stored anywhere and no arithmetic is re-implemented in Python.",
+    "The built entry point resolves its project root to dist/ (path.resolve(__dirname, '..') from dist/src), so the default config and fixtures are not found from the build; IG_MCP_CONFIG with an absolute fixturesDir is required. package.json \"main\" names dist/index.js, which the build does not produce (the file is dist/src/index.js).",
+    "Market fixtures carry relative quote ages instead of absolute timestamps and the server uses its wall clock; evidence effective time is the supplied clock minus the fixture quote age, and sentiment/positions evidence uses the supplied clock. Wall-clock fields are removed from evidence payloads.",
+    "Flagship universe coverage: FTSE 100 spread bet and CFD (the IG FTSE 100 product), GBP/USD and EUR/GBP, AZN (market CLOSED in the fixture) and SHEL (no sentiment). HSBA, VOD, ULVR and BARC are absent.",
+    "Exposure and margin arithmetic assumes GBP-denominated contracts only (documented sibling limitation).",
+    "The default config appends an audit JSONL under the sibling's artifacts/; the adapter redirects it into a per-session temp directory.",
+    "size_proposal returns policy_passed=false with failed_rules for out-of-bounds requests rather than raising, so the caller sees every bound that was breached; a missing two-way quote raises MissingMarketData."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

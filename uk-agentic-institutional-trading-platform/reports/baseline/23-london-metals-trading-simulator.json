@@ -1,0 +1,61 @@
+{
+  "project_number": 23,
+  "project_dir": "london-metals-trading-simulator",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "lme_sim",
+  "entry_points": [
+    "lme-sim = lme_sim.cli:main"
+  ],
+  "licence": "MIT (pyproject.toml); fixtures CC0-1.0 / MIT synthetic",
+  "test_command": "./scripts/run_tests.sh",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 1.28,
+    "notes": "run with PATH=<flagship>/.venv/bin:$PATH (python 3.9, pytest), PYTHONDONTWRITEBYTECODE=1, PYTEST_ADDOPTS='-p no:cacheprovider'; stdout/stderr captured to a temp directory; pytest reported 16 passed in 0.48s"
+  },
+  "demo_command": "./scripts/run_demo.sh --output-json <tmp>/lme_demo_report.json",
+  "demo_result": {
+    "exit_code": 0,
+    "notes": "Copper forward/spread replay on valuation date 2026-06-15: 6 orders (1 rejected for the 2026-08-31 bank-holiday prompt, 1 duplicate reconciled), 3 alerts, cash USD 5,006,406.32, net equity USD 5,120,081.32, initial margin USD 246,796.15 (4.82% utilisation), reconciled diff 0.00, 4 stress scenarios. In-memory SQLite store (default config); JSON report sent to a temp directory."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "lme_sim.contracts.ContractRegistry.from_json_file(path) / .get / .contains / .symbols",
+    "lme_sim.contracts.ContractSpec.tonnes_to_lots(tonnes, LotRoundingMode.STRICT) / lots_to_tonnes / notional_value / is_valid_price",
+    "lme_sim.calendar.PromptCalendar.from_json_file(path).validate_prompt_date(prompt_date, valuation_date) / cash_date / three_month_date",
+    "lme_sim.market.SyntheticMarketGenerator(contracts, calendar, seed, depth_levels).generate_snapshot(snapshot_id, valuation_date, as_of_utc, regime, curve_slope_bps_per_month)",
+    "lme_sim.market.ForwardCurve.mid_price_for_prompt / calendar_spread",
+    "lme_sim.ledger.PortfolioLedger(contracts, initial_cash_usd, annual_financing_rate, day_count_basis, outright_im_rate, spread_margin_credit).record_fill / accrue_carry / summary / open_positions",
+    "lme_sim.ledger.FillRecord"
+  ],
+  "fixtures": [
+    "configs/default.json",
+    "fixtures/contracts.json",
+    "fixtures/holidays.json"
+  ],
+  "numerical_assumptions": [
+    "USD per metric tonne; CU_SYN and AL_SYN 25 t/lot, NI_SYN 6 t/lot; tick 0.50 (5.00 for nickel)",
+    "Cash prompt = T+2 London business days; daily prompts to 3M, Wednesdays 3M-6M, third Wednesdays 6M-15M",
+    "forward mid = cash x (1 + slope_bps/10000 x calendar_days_from_cash/30), snapped to tick; contango 45, backwardation -90, flat 0 bps/month",
+    "unrealised P&L = (mark - average entry) x net tonnes; money ROUND_HALF_EVEN to 2dp",
+    "initial margin = 10% of notional on net outright lots + 10% x (1 - 0.75) on matched calendar-spread lots, at the lot-weighted average mark per metal",
+    "carry = -signed notional x 5.25% x days/365, plus warehouse rent (0.55 USD/t/day copper) on long tonnage only",
+    "variation-margin convention: ledger cash moves only by realised P&L and carry"
+  ],
+  "units_and_identifiers": "Contracts are synthetic symbols CU_SYN, AL_SYN, NI_SYN (explicitly not exchange-certified); a position is (symbol, prompt_date, signed whole lots). The adapter reads instrument.venue_ids['metals'] (a sibling symbol such as CU_SYN, or a bare metal code such as CU which maps to CU_SYN) and requires instrument.multiplier == tonnes_per_lot and settlement currency USD.",
+  "conflicts_and_gaps": [
+    "No GBP translation: all amounts are USD; conversion to the GBP base belongs to the ledger/FX adapters.",
+    "The forward curve is generated, not quoted: the only market input is a cash price (fixture reference 9400.00 for copper, or a tick-aligned flagship cash price) plus a regime/slope.",
+    "The holiday fixture covers 2026-2027 only; later prompt dates are validated against weekends only (the adapter returns a warning).",
+    "The margin model is a flat-rate simplification, not LME Clear SPAN; it is not representable in the flagship ledger (project 24 has no margin accounts).",
+    "PortfolioLedger and the discrete-event simulator are stateful; the adapter rebuilds a fresh ledger per call and does not use the order-book/execution simulator or pre-trade controls.",
+    "Flagship Fill/Position contracts carry no prompt date; it must be supplied separately (Instrument.expiry can hold it).",
+    "The stress-scenario and DuckDB/SQLite analytics store are not exposed."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

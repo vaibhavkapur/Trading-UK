@@ -1,0 +1,18 @@
+{
+  "contract": "EventEnvelope",
+  "document": {
+    "schema_version": "1.0.0",
+    "event_id": "evt-1",
+    "event_type": "FillRecorded",
+    "aggregate_id": "ord-1",
+    "aggregate_version": 3,
+    "occurred_at": "2026-11-27T09:30:00Z",
+    "recorded_at": "2026-11-27T09:30:00Z",
+    "correlation_id": "corr-example-1",
+    "causation_id": null,
+    "mode": "OFFLINE_SIMULATION",
+    "payload": {
+      "fill_id": "fill-1"
+    }
+  }
+}

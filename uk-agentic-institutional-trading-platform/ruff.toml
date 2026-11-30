@@ -1,0 +1,12 @@
+# One lint configuration for backend, tests, scripts and benchmarks (Python 3.9 target).
+line-length = 120
+target-version = "py39"
+src = ["backend/src", "."]
+extend-exclude = ["frontend", "var", ".venv"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "S102", "S307", "S602", "S604", "S605"]
+ignore = ["E501", "B008"]
+
+[lint.isort]
+known-first-party = ["uk_trading", "tests"]

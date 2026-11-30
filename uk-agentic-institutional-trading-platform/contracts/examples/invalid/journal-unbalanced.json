@@ -1,0 +1,26 @@
+{
+  "name": "journal-unbalanced",
+  "contract": "JournalEntry",
+  "layer": "semantic",
+  "reason": "postings do not balance per currency",
+  "document": {
+    "entry_id": "je-1",
+    "posting_id": "fill:fill-1",
+    "effective_time": "2026-11-27T09:30:00Z",
+    "description": "BUY 600 EQ.AZN.XLON",
+    "postings": [
+      {
+        "account": "ASSET:CASH:GBP",
+        "currency": "GBP",
+        "amount": "-100.00"
+      },
+      {
+        "account": "ASSET:CASH:USD",
+        "currency": "USD",
+        "amount": "126.50"
+      }
+    ],
+    "fill_ref": "fill-1",
+    "valuation": {}
+  }
+}

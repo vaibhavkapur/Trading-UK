@@ -1,0 +1,66 @@
+{
+  "project_number": 15,
+  "project_dir": "ai-trading-compliance-agent",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "compliance_agent",
+  "entry_points": [
+    "compliance-agent = compliance_agent.cli:main"
+  ],
+  "licence": "none declared",
+  "test_command": "python3 scripts/run_tests.py",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 1.11,
+    "notes": "the runner uses pytest when importable (it was: '14 passed in 0.64s'); pytest wrote only git-ignored .pytest_cache/__pycache__; executed with the flagship .venv interpreter (CPython 3.9.6) from the project directory"
+  },
+  "demo_command": "python3 scripts/run_demo.py --output-dir <temp dir>",
+  "demo_result": {
+    "exit_code": 0,
+    "notes": "wall time 0.17s; policy 2026.1.0 (hash afd75fbf1f6f3597); 10 synthetic orders: PASS=2, REVIEW=2, BLOCK=6, expected match 10/10; audit integrity VERIFIED; failure drill PASSED (risk-store outage -> BLOCK, strategy kill switch -> BLOCK, authorised recovery -> PASS); ORD-20261128-009 injection flagged. Wrote exceptions_report.md and compliance_evidence_pack.json to the temp dir only. Executed with the flagship .venv interpreter (CPython 3.9.6); --output-dir pointed at a temp directory so no tracked or default artifacts path was written."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "compliance_agent.domain.policy_dsl.load_policy_catalogue(catalogue_path, fca_themes_path)",
+    "compliance_agent.domain.controls.DeterministicControlEngine(catalogue).evaluate(order=, context=, case_id=)",
+    "compliance_agent.domain.controls.EvaluationContext(now_utc, strategies, quotes, active_kill_switches, daily_notional_used_gbp, prior_client_order_ids)",
+    "compliance_agent.domain.models.OrderIntent, StrategyRecord.from_dict, MarketQuote, RuleOutcome",
+    "compliance_agent.domain.security.detect_prompt_injection(fields) / sanitize_untrusted_text(text)",
+    "compliance_agent.storage.sqlite_store.SqliteComplianceStore(':memory:').save_evaluation / get_daily_passed_notional_gbp / get_prior_client_order_ids / close",
+    "compliance_agent.llm.retrieval.EvidenceRetriever(catalogue, store).retrieve_for_evaluation(result)",
+    "compliance_agent.llm.summarizer.CaseSummarizer(provider=OfflineTemplateLLMProvider()).summarize(evaluation=, evidence=, now_utc=)",
+    "compliance_agent.services.evidence_pack.load_strategies(path) / build_default_service(project_root, db_path) / run_synthetic_replay(...) (self-check)"
+  ],
+  "fixtures": [
+    "configs/policy_catalogue.json",
+    "configs/fca_themes.json",
+    "fixtures/strategies.json",
+    "fixtures/market_data.json",
+    "fixtures/synthetic_orders.json",
+    "fixtures/shared_control_events.json"
+  ],
+  "numerical_assumptions": [
+    "Decimal ROUND_HALF_EVEN: money 2 dp, bps 2 dp; notional = quantity x limit price in GBP",
+    "decision precedence BLOCK > REVIEW > PASS over 12 rules (RULE-EXEC-001 ... RULE-AMB-001)",
+    "market data max age 30s, future skew 5s; price collar per strategy (250/200/150 bps) against the reference mid",
+    "near-limit review band >= 85% of single-order or daily cap",
+    "daily cap uses cumulative PASS notional per strategy and UTC date; exposure unavailable (None) fails closed on RULE-EVID-001 and RULE-LIM-003",
+    "timestamps must be ISO-8601 UTC; naive timestamps are treated as missing evidence"
+  ],
+  "units_and_identifiers": "Instruments are '<EPIC>.L' (AZN.L, SHEL.L, BARC.L, HSBA.L, VOD.L, LLOY.L, ULVR.L, BP.L, SANCTIONED.L). Prices and limits are GBP pounds (AZN.L 110.50), GBP is the only accepted currency. Orders carry strategy_id/strategy_version against a strategy registry; execution_mode must be PAPER, DEMO or SIMULATION. Decisions are PASS | REVIEW | BLOCK; FCA themes FCA-ALGO-GOV/DEV/RISK/RES/SURV.",
+  "conflicts_and_gaps": [
+    "The sibling makes its own PASS/REVIEW/BLOCK decision; in the flagship that is advisory only and the PolicyDecision from the policy gate stays authoritative (alignment is reported, never merged)",
+    "The sibling has a human override path (ReviewAction.OVERRIDE_ALLOW) and kill-switch control; neither is exposed by the adapter",
+    "Flagship orders have no strategy id/version: the caller must supply them, and the default registry is the sibling fixture with caps (GBP 250k per order, 750k per day) sized for a much smaller book than GBP 10m",
+    "Sibling thresholds differ from the flagship's (30s quote age versus 300s, own collars and caps), so advisory findings can be stricter than the authoritative policy",
+    "ComplianceService.evaluate_order generates uuid4 case/audit ids and reads exposure only from its own store; the adapter calls the engine, retriever and summariser directly with a deterministic case id and flagship-supplied exposure",
+    "GBP-only and LIMIT-price-only: MARKET orders, gilts, FX, derivatives and non-GBP instruments cannot be reviewed; GBX must be converted to GBP",
+    "No licence is declared for this project (pyproject.toml has no license field)",
+    "FCA theme mapping is an engineering mapping to selected review themes, not legal advice or certification"
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

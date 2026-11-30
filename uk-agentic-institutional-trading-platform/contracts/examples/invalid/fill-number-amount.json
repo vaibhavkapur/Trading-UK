@@ -1,0 +1,23 @@
+{
+  "name": "fill-number-amount",
+  "contract": "Fill",
+  "layer": "semantic",
+  "reason": "a non-finite amount is not a valid decimal",
+  "document": {
+    "fill_id": "fill-1",
+    "exec_id": "exec-1",
+    "order_id": "ord-1",
+    "instrument_id": "EQ.AZN.XLON",
+    "side": "BUY",
+    "quantity": "600",
+    "price": "10412",
+    "quote_unit": "GBX",
+    "gross_amount": "NaN",
+    "fee_amount": "5.00",
+    "fee_currency": "GBP",
+    "settlement_currency": "GBP",
+    "executed_at": "2026-11-27T09:30:00Z",
+    "venue_id": "XLON",
+    "broker_id": "ibkr"
+  }
+}

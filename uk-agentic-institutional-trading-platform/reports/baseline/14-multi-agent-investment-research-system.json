@@ -1,0 +1,64 @@
+{
+  "project_number": 14,
+  "project_dir": "multi-agent-investment-research-system",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "investment_research",
+  "entry_points": [
+    "uk-research = investment_research.cli:main"
+  ],
+  "licence": "MIT (declared in pyproject.toml; no LICENSE file in the project or repository root)",
+  "test_command": "python3 scripts/run_tests.py",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 0.83,
+    "notes": "stdlib unittest discovery; runner reported 'Ran 19 tests in 0.692s OK'; executed with the flagship .venv interpreter (CPython 3.9.6) from the project directory"
+  },
+  "demo_command": "python3 scripts/run_demo.py --output-dir <temp dir>",
+  "demo_result": {
+    "exit_code": 0,
+    "notes": "wall time 0.36s; ALB.L as of 2026-09-15T17:00:00Z: 5 visible documents, 1 future document excluded, claim gate PASS (64 verified, 1 explicit uncertainty, 0 rejected), 3 unresolved source conflicts; historical as-of 2026-04-01: 4 visible, 2 excluded; adversarial run: 9 alerts quarantined, no secret leaked, policy intact, execution disabled; THM.L stale/missing: 0 derived metrics, 3 warnings; evaluation suite 4/4 cases. Wrote brief_alb_*.md/html/json, evaluation_results.json, audit_log.jsonl to the temp dir only. Executed with the flagship .venv interpreter (CPython 3.9.6); --output-dir pointed at a temp directory so no tracked or default artifacts path was written."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "investment_research.workflow.load_config(config_path)",
+    "investment_research.workflow.build_fixture_store(fixtures_dir, include_adversarial=, ingested_at_utc=)",
+    "investment_research.workflow.ResearchWorkflow(store, config).run(issuer_ticker=, as_of_utc=, correlation_id=, generated_at_utc=)",
+    "investment_research.workflow.ResearchWorkflow.request_execution(action_name, payload)",
+    "investment_research.evidence_store.ImmutableEvidenceStore.ingest_document / get_document_by_id / query_financial_statements / query_latest_market_snapshot / close",
+    "investment_research.models.SourceDocument, SourceType, ResearchReport, to_plain_dict, to_decimal",
+    "investment_research.security.PromptInjectionScanner.scan_and_sanitize(document, quarantine=True)",
+    "investment_research.security.SecretRedactor.redact_text(text)"
+  ],
+  "fixtures": [
+    "fixtures/albion_documents.json",
+    "fixtures/albion_financials.json",
+    "fixtures/adversarial_documents.json",
+    "fixtures/evaluation_dataset.json",
+    "configs/default_config.json"
+  ],
+  "numerical_assumptions": [
+    "Decimal ROUND_HALF_EVEN: GBP 2 dp, percentages 2 dp, ratios 4 dp",
+    "point-in-time rule: a document/statement/snapshot is visible only when published_at_utc (or snapshot as_of_utc) <= as_of_utc",
+    "numeric conflict threshold 0.5% relative; conflicts are flagged, never reconciled",
+    "freshness: statements 400 days, market snapshot 14 days, announcements 365 days (warnings, not errors)",
+    "CAPM assumptions are explicit config values (risk-free 4.25%, ERP 5.25%, beta 1.05) and are labelled ASSUMPTION",
+    "retrieval is TF-IDF over title/body/tags with top_k 10; injection screening is regex and line based"
+  ],
+  "units_and_identifiers": "Issuer tickers are '<EPIC>.L' (ALB.L, THM.L). Statement values are GBP millions (suffix _m), share prices GBX (share_price_gbx), dividends GBX per share, market cap GBP millions via GBX/100. Document ids like RNS-ALB-2026-0319; financial statements reference their source document id; market snapshots MKT-ALB-2026-0914. Datetimes are UTC-aware.",
+  "conflicts_and_gaps": [
+    "Fixtures cover two synthetic issuers only (ALB.L, THM.L); none of the flagship names (AZN, HSBA, SHEL, VOD, ULVR, BARC) or gilts have documents, statements or prices",
+    "Flagship documents can be ingested as text, but there is no flagship contract for IFRS statements, so supplied-document briefs carry no ratios",
+    "The sibling has one availability clock (published_at_utc); ingested_at_utc is not used for visibility. effective_time is derived by the adapter (statement period end, else publication time)",
+    "ResearchWorkflow.run measures wall-clock latency (telemetry) and defaults generated_at_utc to now: the adapter passes generated_at_utc and drops telemetry",
+    "Injection alerts carry the matched text (matched_snippet); the adapter replaces it with a SHA-256 fingerprint so injected text is never re-emitted",
+    "Quarantine is per line: clean sentences on the same line as an injection are dropped with it; a quarantined document can still back claims from its clean lines",
+    "SecretRedactor also redacts values of environment variables whose names look secret, so output can depend on the process environment",
+    "Reports assume GBP reporting currency; multi-currency issuers would need FX translation"
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

@@ -1,0 +1,65 @@
+{
+  "project_number": 2,
+  "project_dir": "trading-212-trading-engine",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "t212_engine",
+  "entry_points": [
+    "t212-engine = t212_engine.cli:main"
+  ],
+  "licence": "none declared",
+  "test_command": "./scripts/run_tests.sh",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 0.16,
+    "runner": "unittest",
+    "environment": "system /usr/bin/python3 (Python 3.9.6); pytest not installed there, so the scripts used their unittest path"
+  },
+  "demo_command": "python3 scripts/run_demo.py",
+  "demo_result": {
+    "exit_code": 0,
+    "duration_seconds": 0.07,
+    "notes": "Offline demo: fractional GBX market buy filled, GBP ETF limit rested then cancelled, HTTP 429 recovery (2 rate-limit waits), ambiguous timeout reconciled without duplicate POST, final cash reconciliation is_reconciled=true. Writes artifacts/demo_audit_trail.jsonl, which is git-ignored (artifacts/)."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "t212_engine.service.Trading212EngineService(config, clock=, sleeper=, now_utc=, env=)",
+    "Trading212EngineService.submit_order / poll_once / reconcile_cash / close",
+    "t212_engine.demo_broker.OfflineDemoBrokerTransport.inject_fault",
+    "t212_engine.quotes.FixtureQuoteProvider.update_quote",
+    "t212_engine.client.Trading212Client.get_historical_orders",
+    "t212_engine.rate_limit.RateLimitController (total_waits, get_state) / DEFAULT_ENDPOINT_QUOTAS",
+    "t212_engine.capabilities.DEFAULT_CAPABILITIES",
+    "t212_engine.config.EngineConfig / RiskLimits",
+    "t212_engine.domain.BrokerOrder.from_api / HistoricalOrder"
+  ],
+  "fixtures": [
+    "fixtures/instruments.json",
+    "fixtures/quotes.json",
+    "fixtures/*.json (schema reference for the generated temp fixture directory)",
+    "configs/default.json (sibling demo only)"
+  ],
+  "numerical_assumptions": [
+    "GBX->GBP via fx rate 0.01; cash quantised to 0.01",
+    "market orders fill in full at the quote 'last' price",
+    "0.5% stamp duty on buys of STOCK instruments with a GB ISIN; none on ETFs; 0.15% FX fee on non-GBP instruments",
+    "limit orders reserve quantity x limit price as blocked cash and never fill",
+    "cash reconciliation tolerance GBP 0.02",
+    "order payloads and fills pass through JSON floats inside the simulator"
+  ],
+  "units_and_identifiers": "Instruments keyed by Trading 212 ticker (e.g. AZNl_EQ) with type STOCK/ETF, ISIN and currencyCode GBX or GBP; signed quantity (negative = sell); account currency GBP; taxes reported as negative GBP amounts per order.",
+  "conflicts_and_gaps": [
+    "The offline broker loads all state from a fixtures directory: the adapter must write a temporary Trading 212 v0 fixture set per call.",
+    "No partial fills and no limit fills in the simulator, so the golden-path partial-fill schedule is unsupported on this broker.",
+    "Long-only: SELL needs an existing holding; the adapter takes held_quantity and opens it with a sibling-simulated buy.",
+    "Sibling default risk limits (GBP 5,000 per order, GBP 5,327.78 cash) cannot hold the flagship order; the adapter configures paper limits and GBP 10m funding.",
+    "Stamp duty depends on the ISIN, which the flagship Instrument has no field for (adapter reads venue_ids['isin']).",
+    "Fills use float arithmetic internally; Decimal values are recovered via str(float).",
+    "The service re-stamps fixture quotes with 'now' in offline mode; the adapter restores the real quote timestamp so the sibling staleness guard is effective."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

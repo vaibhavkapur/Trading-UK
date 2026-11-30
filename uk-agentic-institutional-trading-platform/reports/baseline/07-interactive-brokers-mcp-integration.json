@@ -1,0 +1,68 @@
+{
+  "project_number": 7,
+  "project_dir": "interactive-brokers-mcp-integration",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "ibkr_mcp_client",
+  "entry_points": [
+    "ibkr-mcp-workflow = ibkr_mcp_client.cli:main"
+  ],
+  "licence": "MIT (declared in pyproject.toml; no LICENSE file in the project or repository root)",
+  "test_command": "python3 scripts/run_tests.py",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 0.11,
+    "notes": "Run from the sibling directory with the flagship .venv interpreter (Python 3.9). stdlib unittest runner: 'Ran 26 tests in 0.019s / OK'; 0.11 s wall including interpreter start. Output captured to a scratch directory; only git-ignored __pycache__ was touched."
+  },
+  "demo_command": "python3 scripts/run_demo.py",
+  "demo_result": {
+    "exit_code": 0,
+    "duration_seconds": 0.08,
+    "notes": "Prints to stdout only (the tracked artifacts/demo_output.txt is not rewritten). Mode offline_mock, config 2026.11.1, evaluation clock 2026-11-28T14:30:00Z. 4 allowlisted read-only tools verified; NAV 114,640.00 GBP, HHI 0.2153, 4 concentration breaches; research 6 accepted / 0 quarantined; paper proposal PENDING_HUMAN_REVIEW, policy passed, legs SELL 119 AZN.L, SELL 27 MSFT, BUY 138 VWRL.L, BUY 1080 ISF.L, post-trade HHI 0.1527 with 0 breaches; failure drills (expired auth, live order tool denied, 2 injected research items quarantined, LIVE_EXECUTION intent blocked) all behaved as documented; 15 audit events. Matches the README apart from the random correlation id. The documented evaluation suite `python3 scripts/run_eval.py` also exits 0 with 6/6 cases passed (0.10 s)."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "ibkr_mcp_client.config.load_config(path) -> AppConfig  [configs/default_offline.json only]",
+    "ibkr_mcp_client.audit.AuditRecorder(config_version, correlation_id)  [fixed correlation id for determinism]",
+    "ibkr_mcp_client.security.auth.UserMediatedAuthorizer(auth_config, clock).create_offline_demo_session(principal, now_utc) -> AuthSession",
+    "ibkr_mcp_client.mcp.transport.FakeIBKRMCPTransport.from_fixture_config(fixtures)  [in-process synthetic test double; OfficialIBKRMCPTransport is never constructed]",
+    "ibkr_mcp_client.mcp.client.MCPClient(config, transport, authorizer, audit, clock).initialize / .discover_and_verify_tools / .call_tool",
+    "ibkr_mcp_client.adapters.portfolio_research.ReadOnlyPortfolioResearchAdapter.fetch_account_summary / fetch_positions / fetch_market_snapshots",
+    "ibkr_mcp_client.workflows.analytics.analyze_portfolio(account, positions, positions_citation, positions_as_of_utc, market, policy, evaluated_at_utc) -> PortfolioAnalyticsReport",
+    "ibkr_mcp_client.workflows.research.run_research_workflow(adapter, symbols, session) -> ResearchReport",
+    "ibkr_mcp_client.workflows.rebalance.generate_paper_rebalance_proposal(report, market, config, audit, extra_citations) -> PaperRebalanceProposal  [intent mode is never overridden]",
+    "ibkr_mcp_client.models.parse_utc_timestamp, OrderIntentMode"
+  ],
+  "fixtures": [
+    "configs/default_offline.json",
+    "fixtures/portfolio_uk_concentrated.json",
+    "fixtures/market_snapshots.json",
+    "fixtures/research_notes.json",
+    "fixtures/malicious_tool_outputs.json  [contract test of the quarantine path only]"
+  ],
+  "numerical_assumptions": [
+    "all money, quantities, FX and weights are decimal.Decimal with ROUND_HALF_EVEN: money 0.01, weights 0.0001; floats are rejected by the sibling",
+    "sibling fixture clock clock_override_utc = 2026-11-28T14:30:00Z; portfolio as of 14:28:30Z, market bundle 14:29:15Z (per-symbol 14:29:05Z-14:29:15Z), research feed 14:25:00Z (notes 14:20:00Z-14:24:00Z)",
+    "freshness policy max_data_age_seconds = 300 measured against the fixture clock, which is why analytics and the proposal are evaluated at the fixture clock and not the flagship clock",
+    "FX to GBP base from the fixture: USD 0.800000, EUR 0.850000",
+    "risk policy: max single name 20%, max sector 35%, min cash 3%, max HHI 0.2000, max single order 25,000 GBP, max turnover 35%",
+    "HHI (NAV) is the sum of squared exact holding weights (market value / NAV, cash excluded), quantised to 4dp",
+    "rebalance trims use whole shares rounded up (ceil) for sells and down (floor) for buys"
+  ],
+  "units_and_identifiers": "Symbols are IBKR-style with exchange suffix (AZN.L, HSBA.L, SHEL.L, VWRL.L, ISF.L, MSFT, ASML.AS) plus a synthetic conid; the adapter takes them from instrument.venue_ids['IBKR']. Account id DU9990001 (paper simulation), base currency GBP. LSE prices in the fixtures are GBP (pounds) per share, not GBX (AZN.L 120.00, HSBA.L 7.00, ISF.L 8.20). Quantities are whole shares. Timestamps are UTC ISO-8601 with trailing Z.",
+  "conflicts_and_gaps": [
+    "There is no live IBKR MCP session: every result comes from the sibling's in-process synthetic test double (serverInfo.name 'synthetic-offline-mcp-test-double'). The adapter states this in limitations and in every result (live_mcp_session=false, server_mode=offline_mock).",
+    "The sibling can only run from its own fixture files; flagship instruments, quotes and snapshots are not injected. Results carry the sibling fixture clock and fixture hashes.",
+    "Sibling fixtures (2026-11-28T14:20Z-14:30Z) are dated after the flagship golden scenario clock (2026-11-27T09:30Z). Research evidence retrieved at the flagship clock is therefore marked point_in_time.valid_for_supplied_clock=false with an explicit LOOK-AHEAD limitation.",
+    "Fixture coverage of the flagship universe: AZN, HSBA, SHEL and the ETFs VWRL/ISF (ISF has a market snapshot but no research note). VOD, ULVR and BARC have no data; ULVR.L appears only in the allowed-rebalance list. Non-UK holdings MSFT (USD) and ASML.AS (EUR) are part of the fixture account.",
+    "LSE prices are quoted in GBP, not GBX; they must be converted before any comparison with flagship GBX quotes.",
+    "The paper rebalance proposal is the sibling's own PAPER_PROPOSAL_ONLY object (legs, policy checks, citations). It is returned as a non-executing dictionary and is not a flagship OrderProposal; mapping it into the flagship proposal/approval workflow is left to the workflow layer.",
+    "The fake transport advertises only the four read-only tools, so 'excluded' is empty; write-tool denial is proven with representative write tool names against the sibling allowlist (denied before the transport is reached).",
+    "An unknown account id is rejected by the adapter (ValidationFailure) before calling the sibling, because the sibling test double reports it as a schema violation rather than a not-found error."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

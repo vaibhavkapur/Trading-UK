@@ -1,0 +1,483 @@
+{
+  "generated_at": "2026-11-30T07:29:55Z",
+  "environment": {
+    "os": "Darwin 25.5.0",
+    "machine": "arm64",
+    "python": "3.9.6",
+    "node": "v20.20.2",
+    "npm": "10.8.2",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "docker": "Docker version 29.8.0, build 88096ef",
+    "postgres_tests": "run"
+  },
+  "summary": {
+    "gates_passed": 22,
+    "gates_failed": [],
+    "gates_not_run": [
+      {
+        "name": "cargo-audit",
+        "reason": "cargo-audit is not installed on this machine"
+      },
+      {
+        "name": "gitleaks",
+        "reason": "gitleaks is not installed on this machine"
+      }
+    ],
+    "gates_with_findings": [
+      "pip-audit",
+      "npm-audit"
+    ],
+    "pytest_totals": {
+      "tests": 832,
+      "passed": 832,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "gates": [
+    {
+      "command": ".venv/bin/ruff check backend/src tests scripts",
+      "exit_code": 0,
+      "duration_seconds": 0.05,
+      "output_tail": [
+        "All checks passed!"
+      ],
+      "name": "ruff",
+      "covers": "lint: backend, tests, scripts",
+      "status": "passed"
+    },
+    {
+      "command": ".venv/bin/mypy --config-file backend/mypy.ini backend/src/uk_trading",
+      "exit_code": 0,
+      "duration_seconds": 2.06,
+      "output_tail": [
+        "Success: no issues found in 83 source files"
+      ],
+      "name": "mypy",
+      "covers": "type check of the flagship package",
+      "status": "passed",
+      "excluded_modules": [
+        "uk_trading.integrations.analytics.options",
+        "uk_trading.integrations.brokers.ig",
+        "uk_trading.integrations.brokers.saxo",
+        "uk_trading.integrations.mcp.oanda",
+        "uk_trading.integrations.portfolio.ledger",
+        "uk_trading.integrations.portfolio.proposal",
+        "uk_trading.integrations.research.ftse250_pairs",
+        "uk_trading.integrations.research.scanner"
+      ],
+      "note": "sibling packages are untyped; the listed adapter modules are excluded from type checking"
+    },
+    {
+      "command": ".venv/bin/python scripts/export_schemas.py --check",
+      "exit_code": 0,
+      "duration_seconds": 0.17,
+      "output_tail": [
+        "23 schemas verified (version 1.0.0)"
+      ],
+      "name": "schemas",
+      "covers": "published JSON Schemas match the Python contracts",
+      "status": "passed"
+    },
+    {
+      "command": ".venv/bin/python scripts/generate_fixtures.py --check",
+      "exit_code": 0,
+      "duration_seconds": 0.03,
+      "output_tail": [
+        "fixtures match the generator"
+      ],
+      "name": "fixtures",
+      "covers": "committed fixtures match the deterministic generator",
+      "status": "passed"
+    },
+    {
+      "command": ".venv/bin/python scripts/generate_contract_examples.py --check",
+      "exit_code": 0,
+      "duration_seconds": 0.03,
+      "output_tail": [
+        "11 valid and 17 invalid contract examples verified"
+      ],
+      "name": "contract-examples",
+      "covers": "cross-language contract examples match the generator",
+      "status": "passed"
+    },
+    {
+      "command": ".venv/bin/python scripts/check_release_bundle.py",
+      "exit_code": 0,
+      "duration_seconds": 2.79,
+      "output_tail": [
+        "release bundle scan: 364 files, 0 finding(s)"
+      ],
+      "name": "release-bundle",
+      "covers": "no live configuration, live hosts or credential-shaped strings in shipped files",
+      "status": "passed"
+    },
+    {
+      "command": ".venv/bin/python scripts/collect_baseline.py --check",
+      "exit_code": 0,
+      "duration_seconds": 77.4,
+      "output_tail": [
+        "[ok] 26 institutional-transaction-cost-analysis-platform (0.2s)",
+        "[ok] 27 fca-algorithmic-trading-control-engine (0.16s)",
+        "[ok] 28 hedge-fund-portfolio-risk-management-system (0.63s)",
+        "[ok] 29 multi-asset-smart-order-router (0.55s)",
+        "[ok] 30 institutional-market-surveillance-engine (0.2s)",
+        "baseline: 30 projects, 636 sibling tests passed, 0 failed; revision 1c599aabe069; sibling directories clean: True"
+      ],
+      "name": "sibling-baseline",
+      "covers": "all 30 sibling test suites re-run; sibling project directories unchanged",
+      "status": "passed"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/unit -q -p no:cacheprovider --junitxml=reports/junit-unit.xml",
+      "exit_code": 0,
+      "duration_seconds": 2.15,
+      "output_tail": [
+        "........................................................................ [ 75%]",
+        ".......................                                                  [100%]",
+        "- generated xml file: ./reports/junit-unit.xml -"
+      ],
+      "name": "pytest:unit",
+      "covers": "contracts, units, calendar, events, audit, RBAC, OMS",
+      "counts": {
+        "tests": 95,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 95
+      },
+      "status": "passed"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/contract -q -p no:cacheprovider --junitxml=reports/junit-contract.xml",
+      "exit_code": 0,
+      "duration_seconds": 101.68,
+      "output_tail": [
+        "........................................................................ [ 58%]",
+        "........................................................................ [ 69%]",
+        "........................................................................ [ 81%]",
+        "........................................................................ [ 93%]",
+        "..........................................                               [100%]",
+        "- generated xml file: ./reports/junit-contract.xml -"
+      ],
+      "name": "pytest:contract",
+      "covers": "30 sibling adapters against real sibling code",
+      "counts": {
+        "tests": 618,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 618
+      },
+      "status": "passed"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/security -q -p no:cacheprovider --junitxml=reports/junit-security.xml",
+      "exit_code": 0,
+      "duration_seconds": 23.38,
+      "output_tail": [
+        ".......................................                                  [100%]",
+        "- generated xml file: ./reports/junit-security.xml -"
+      ],
+      "name": "pytest:security",
+      "covers": "critical controls C01-C28 and gate mutations",
+      "counts": {
+        "tests": 39,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 39
+      },
+      "status": "passed"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/replay -q -p no:cacheprovider --junitxml=reports/junit-replay.xml",
+      "exit_code": 0,
+      "duration_seconds": 45.21,
+      "output_tail": [
+        "........                                                                 [100%]",
+        "- generated xml file: ./reports/junit-replay.xml -"
+      ],
+      "name": "pytest:replay",
+      "covers": "restart recovery, outbox replay, determinism",
+      "counts": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 8
+      },
+      "status": "passed"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/scenarios -q -p no:cacheprovider --junitxml=reports/junit-scenarios.xml",
+      "exit_code": 0,
+      "duration_seconds": 119.22,
+      "output_tail": [
+        ".............................................                            [100%]",
+        "- generated xml file: ./reports/junit-scenarios.xml -"
+      ],
+      "name": "pytest:scenarios",
+      "covers": "golden path, DEMO-B1..B10, safety demo, evaluation",
+      "counts": {
+        "tests": 45,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 45
+      },
+      "status": "passed"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/integration -m not postgres -q -p no:cacheprovider --junitxml=reports/junit-integration-sqlite.xml",
+      "exit_code": 0,
+      "duration_seconds": 23.17,
+      "output_tail": [
+        "....................                                                     [100%]",
+        "- generated xml file: ./reports/junit-integration-sqlite.xml -"
+      ],
+      "name": "pytest:integration-sqlite",
+      "covers": "API authorisation/scoping/consistency, ledger tie-out and properties",
+      "counts": {
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 20
+      },
+      "status": "passed"
+    },
+    {
+      "command": ".venv/bin/python -m pytest tests/integration/test_postgres.py -q -p no:cacheprovider --junitxml=reports/junit-integration-postgres.xml",
+      "exit_code": 0,
+      "duration_seconds": 8.89,
+      "output_tail": [
+        ".......                                                                  [100%]",
+        "- generated xml file: ./reports/junit-integration-postgres.xml -"
+      ],
+      "name": "pytest:integration-postgres",
+      "covers": "transactions, append-only triggers and concurrency on real PostgreSQL",
+      "counts": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 7
+      },
+      "status": "passed"
+    },
+    {
+      "command": ".venv/bin/python -m uk_trading.cli egress-check",
+      "exit_code": 0,
+      "duration_seconds": 0.18,
+      "output_tail": [
+        "1.1.1.1:443 -> DENIED",
+        "  93.184.216.34:80 -> DENIED",
+        "  broker.example.com:443 -> DENIED",
+        "  model.example.org:443 -> DENIED",
+        "  127.0.0.1 loopback -> ALLOWED",
+        "egress guard: PASS (in-process guard; the container network policy is the stronger control)"
+      ],
+      "name": "egress-guard",
+      "covers": "in-process guard refuses outbound connections; loopback allowed",
+      "status": "passed"
+    },
+    {
+      "command": "/opt/homebrew/bin/npm run --silent typecheck",
+      "exit_code": 0,
+      "duration_seconds": 4.62,
+      "output_tail": [],
+      "name": "frontend:typecheck",
+      "covers": "TypeScript strict type check",
+      "status": "passed"
+    },
+    {
+      "command": "/opt/homebrew/bin/npm run --silent lint",
+      "exit_code": 0,
+      "duration_seconds": 1.93,
+      "output_tail": [],
+      "name": "frontend:lint",
+      "covers": "eslint with jsx-a11y",
+      "status": "passed"
+    },
+    {
+      "command": "/opt/homebrew/bin/npm run --silent test",
+      "exit_code": 0,
+      "duration_seconds": 4.54,
+      "output_tail": [
+        "   \u2713 proposal review (a) > renders a server refusal (hash mismatch 409, forbidden 403) without crashing 319ms",
+        "",
+        " Test Files  10 passed (10)",
+        "      Tests  102 passed (102)",
+        "   Start at  12:58:55",
+        "   Duration  4.18s (transform 1.53s, setup 2.94s, collect 5.00s, tests 14.90s, environment 5.55s, prepare 841ms)"
+      ],
+      "name": "frontend:test",
+      "covers": "component tests, UI/API consistency, Ajv contracts",
+      "status": "passed"
+    },
+    {
+      "command": "/opt/homebrew/bin/npm run --silent build",
+      "exit_code": 0,
+      "duration_seconds": 5.62,
+      "output_tail": [
+        "rendering chunks...",
+        "computing gzip size...",
+        "dist/index.html                   0.63 kB \u2502 gzip:   0.38 kB",
+        "dist/assets/index-BuVRkCJC.css   19.28 kB \u2502 gzip:   4.84 kB",
+        "dist/assets/index-5aOvJygS.js   353.26 kB \u2502 gzip: 106.73 kB",
+        "\u2713 built in 934ms"
+      ],
+      "name": "frontend:build",
+      "covers": "production bundle",
+      "status": "passed"
+    },
+    {
+      "command": "/opt/homebrew/bin/npm run --silent e2e",
+      "exit_code": 0,
+      "duration_seconds": 20.21,
+      "output_tail": [
+        "Running 1 test using 1 worker",
+        "",
+        "  \u2713  1 [chromium] \u203a e2e/golden.spec.ts:22:1 \u203a golden path: research -> approval -> paper fill -> TCA -> kill switch -> rejection -> audit (11.6s)",
+        "",
+        "  1 passed (19.5s)"
+      ],
+      "name": "frontend:e2e",
+      "covers": "Playwright: trader -> copilot -> approver -> fill -> TCA -> kill switch -> rejection -> audit, on a fresh database",
+      "status": "passed"
+    },
+    {
+      "command": ".venv/bin/pip-audit --requirement backend/requirements.lock --progress-spinner off",
+      "exit_code": 1,
+      "duration_seconds": 19.04,
+      "output_tail": [
+        "{\"dependencies\": [{\"name\": \"annotated-doc\", \"version\": \"0.0.5\", \"vulns\": []}, {\"name\": \"annotated-types\", \"version\": \"0.7.0\", \"vulns\": []}, {\"name\": \"anyio\", \"version\": \"4.12.1\", \"vulns\": [{\"id\": \"PYSEC-2026-4025\", \"fix_versions\": [\"4.14.2\"], \"aliases\": [\"CVE-2026-63374\", \"GHSA-82r6-8w77-94w6\"], \"description\": \"### Impact Services using internationalized (non-ASCII) domain names are potentially vulnerable to TLS connections made from AnyIO's `connect_tcp()` or directly via `TLSStream.wrap()` where the connection has (through other means) been hijacked and redirected to a malicious server. The attacker would obtain a legitimate certificate using the IDNA 2003 encoded version of the domain name and offer it to the connecting client, making the certificate validate properly on the client's end.  ### Patches The vulnerability will be patched in v4.14.2.  ### Workarounds Encode host names via the `idna` package prior to connecting.\"}, {\"id\": \"PYSEC-2026-4024\", \"fix_versions\": [\"4.14.2\"], \"aliases\": [\"GHSA-5p39-cfhj-2xmp\", \"CVE-2026-64847\"], \"description\": \"### Impact AnyIO starts process-pool workers with stderr connected to a pipe but never drains that pipe. The worker redirects stdin and stdout to /dev/null to protect its protocol, but does not redirect stderr even though the documentation says all three standard streams are redirected. Worker code that writes enough attacker-influenced data to stderr can fill the pipe, block before returning the stdout protocol response, and wedge the awaiting process-pool call.  Anyone who runs untrusted or faulty code that writes too much to `stderr` is at risk.  ### Patches This vulnerability will be patched in v4.14.2.  ### Workarounds Closing `sys.stderr` in the target function should at least prevent the deadlock.\"}]}, {\"name\": \"attrs\", \"version\": \"26.1.0\", \"vulns\": []}, {\"name\": \"certifi\", \"version\": \"2026.11.20\", \"vulns\": []}, {\"name\": \"click\", \"version\": \"8.1.8\", \"vulns\": []}, {\"name\": \"exceptiongroup\", \"version\": \"1.3.2\", \"vulns\": []}, {\"name\": \"fastapi\", \"version\": \"0.128.8\", \"vulns\": []}, {\"name\": \"starlette\", \"version\": \"0.49.3\", \"vulns\": [{\"id\": \"PYSEC-2026-161\", \"fix_versions\": [\"1.0.1\"], \"aliases\": [\"X41-2026-002\", \"CVE-2026-48710\", \"GHSA-86qp-5c8j-p5mr\"], \"description\": \"Starlette reconstructs the requested URL based on the HTTP Host request header and requested path, but does not perform any validation of the Host header value. This allows attackers to inject paths into the host part, prepending the actual path. However, routing in Starlette is based on the actual request path. This inconsistent interpretation of HTTP requests may lead to issues such as authentication bypass when the authentication depends on the reconstructed URL\\u2019s path.\"}, {\"id\": \"PYSEC-2026-249\", \"fix_versions\": [\"1.3.1\"], \"aliases\": [\"CVE-2026-54283\", \"GHSA-82w8-qh3p-5jfq\"], \"description\": \"Starlette is a lightweight ASGI framework/toolkit. From 0.4.1 until 1.3.1, request.form() accepts max_fields and max_part_size to bound resource consumption while parsing form data. These limits are enforced for multipart/form-data, but silently ignored for application/x-www-form-urlencoded. An unauthenticated attacker can therefore send a urlencoded body with an arbitrarily large number of fields or an arbitrarily large field, even when the application configured limits it believed would apply. This vulnerability is fixed in 1.3.1.\"}, {\"id\": \"PYSEC-2026-248\", \"fix_versions\": [\"1.3.0\"], \"aliases\": [\"GHSA-jp82-jpqv-5vv3\", \"CVE-2026-54282\"], \"description\": \"Starlette is a lightweight ASGI framework/toolkit. Prior to 1.3.0, the HTTP request path is not validated before being used to reconstruct request.url. Because request.url is rebuilt by concatenating {scheme}://{host}{path} and re-parsing the result, a path that does not begin with / (for example @google.com) moves the authority boundary during re-parsing, so request.url.hostname and request.url.netloc become attacker-controlled. Code that reads request.url.hostname (rather than the Host header or scope) can therefore be misled into trusting an attacker-supplied host. This vulnerability is fixed in 1.3.0.\"}, {\"id\": \"PYSEC-2026-2281\", \"fix_versions\": [\"1.1.0\"], \"aliases\": [\"GHSA-wqp7-x3pw-xc5r\", \"CVE-2026-48818\"], \"description\": \"Starlette is a lightweight ASGI framework/toolkit. In versions 1.0.1 and earlier, StaticFiles on Windows is vulnerable to SSRF. An UNC path such as \\\\\\\\attacker.com\\\\share can cause os.path.realpath to initiate an outbound SMB connection before the path is rejected, exposing the service account\\u2019s NTLMv2 credentials for offline cracking or relay even though the HTTP response is only a 404. The issue affects default follow_symlink=False deployments, including frameworks built on Starlette such as FastAPI; POSIX systems and follow_symlink=True are unaffected. The issue is fixed in 1.1.0.\"}, {\"id\": \"PYSEC-2026-2280\", \"fix_versions\": [\"1.1.0\"], \"aliases\": [\"CVE-2026-48817\", \"GHSA-x746-7m8f-x49c\"], \"description\": \"Starlette is a lightweight ASGI framework/toolkit. In versions 1.0.1 and below, when dispatching a request, HTTPEndpoint selects the handler by lowercasing the HTTP method and looking it up as an attribute with getattr, without restricting the lookup to a known set of HTTP verbs. When an HTTPEndpoint subclass is registered through Route(...) without an explicit methods= argument, the route does not constrain the method and every method reaches the endpoint. If a non-standard HTTP method whose lowercased name matches an attribute on the endpoint subclass reaches the endpoint, that attribute is invoked as if it were a request handler. An attacker can use this to reach methods that were never meant to be HTTP handlers, such as internal helpers, without the authorization checks applied by the intended public handler. An application (including Starlette-based frameworks like FastAPI) is affected if it registers an HTTPEndpoint subclass via Route(...) without explicitly setting methods=, and that subclass includes extra methods named like non-standard HTTP verbs that take one request argument and return a response. This issue has been fixed in version 1.1.0.\"}]}, {\"name\": \"h11\", \"version\": \"0.16.0\", \"vulns\": []}, {\"name\": \"httpcore\", \"version\": \"1.0.9\", \"vulns\": []}, {\"name\": \"httpx\", \"version\": \"0.28.1\", \"vulns\": []}, {\"name\": \"hypothesis\", \"version\": \"6.141.1\", \"vulns\": []}, {\"name\": \"sortedcontainers\", \"version\": \"2.4.0\", \"vulns\": []}, {\"name\": \"idna\", \"version\": \"3.20\", \"vulns\": []}, {\"name\": \"iniconfig\", \"version\": \"2.1.0\", \"vulns\": []}, {\"name\": \"jsonschema\", \"version\": \"4.25.1\", \"vulns\": []}, {\"name\": \"jsonschema-specifications\", \"version\": \"2025.9.1\", \"vulns\": []}, {\"name\": \"librt\", \"version\": \"0.16.0\", \"vulns\": []}, {\"name\": \"mypy\", \"version\": \"1.19.1\", \"vulns\": []}, {\"name\": \"mypy-extensions\", \"version\": \"1.1.0\", \"vulns\": []}, {\"name\": \"pathspec\", \"version\": \"1.1.1\", \"vulns\": []}, {\"name\": \"pluggy\", \"version\": \"1.6.0\", \"vulns\": []}, {\"name\": \"psycopg\", \"version\": \"3.2.13\", \"vulns\": []}, {\"name\": \"psycopg-binary\", \"version\": \"3.2.13\", \"vulns\": []}, {\"name\": \"pydantic\", \"version\": \"2.13.5\", \"vulns\": []}, {\"name\": \"pydantic-core\", \"version\": \"2.46.5\", \"vulns\": []}, {\"name\": \"pygments\", \"version\": \"2.21.0\", \"vulns\": []}, {\"name\": \"pytest\", \"version\": \"8.4.2\", \"vulns\": [{\"id\": \"PYSEC-2026-1845\", \"fix_versions\": [\"9.0.3\"], \"aliases\": [\"CVE-2025-71176\", \"GHSA-6w46-j5rx-g56g\"], \"description\": \"pytest through 9.0.2 on UNIX relies on directories with the `/tmp/pytest-of-{user}` name pattern, which allows local users to cause a denial of service or possibly gain privileges.\"}]}, {\"name\": \"pyyaml\", \"version\": \"6.0.3\", \"vulns\": []}, {\"name\": \"referencing\", \"version\": \"0.36.2\", \"vulns\": []}, {\"name\": \"rpds-py\", \"version\": \"0.27.1\", \"vulns\": []}, {\"name\": \"ruff\", \"version\": \"0.17.6\", \"vulns\": []}, {\"name\": \"sqlalchemy\", \"version\": \"2.0.58\", \"vulns\": []}, {\"name\": \"tomli\", \"version\": \"2.5.0\", \"vulns\": []}, {\"name\": \"types-pyyaml\", \"version\": \"6.0.12.20250915\", \"vulns\": []}, {\"name\": \"typing-inspection\", \"version\": \"0.4.2\", \"vulns\": []}, {\"name\": \"typing-extensions\", \"version\": \"4.16.0\", \"vulns\": []}, {\"name\": \"uvicorn\", \"version\": \"0.39.0\", \"vulns\": []}], \"fixes\": []}",
+        "",
+        "./.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020",
+        "  warnings.warn(",
+        "Found 8 known vulnerabilities in 3 packages"
+      ],
+      "name": "pip-audit",
+      "covers": "Python dependency advisories for the locked runtime and dev dependencies",
+      "status": "findings_or_error",
+      "advisory_data": "fetched live from the PyPI advisory service during this run",
+      "findings_note": "Unresolved. The lock file is resolved for Python 3.9 (the only interpreter on this machine); the fixed releases of the affected packages require a newer Python. The API binds to loopback only. Re-resolve the lock on Python >= 3.10 to clear them."
+    },
+    {
+      "command": "/opt/homebrew/bin/npm audit --audit-level=high",
+      "exit_code": 1,
+      "duration_seconds": 1.52,
+      "output_tail": [
+        "",
+        "",
+        "8 vulnerabilities (5 moderate, 1 high, 2 critical)",
+        "",
+        "To address all issues (including breaking changes), run:",
+        "  npm audit fix --force"
+      ],
+      "name": "npm-audit",
+      "covers": "terminal dependency advisories",
+      "status": "findings_or_error",
+      "advisory_data": "fetched live from the npm registry during this run",
+      "production_dependencies_only": {
+        "exit_code": 0,
+        "output_tail": [
+          "  node_modules/react-router-dom",
+          "",
+          "2 moderate severity vulnerabilities",
+          "",
+          "To address all issues (including breaking changes), run:",
+          "  npm audit fix --force"
+        ]
+      },
+      "findings_note": "Unresolved. High/critical findings are in development-only test tooling (vitest and its dependencies); the fix is a breaking major upgrade. See production_dependencies_only for what ships in the bundle."
+    },
+    {
+      "name": "containers",
+      "covers": "container images, internal-network egress policy, PostgreSQL profile and in-container scenarios (scripts/verify_containers.py)",
+      "status": "passed",
+      "recorded_at": "2026-11-29T13:17:29Z",
+      "checks": [
+        {
+          "name": "backend container has no outbound route",
+          "passed": true,
+          "observed": {
+            "1.1.1.1:443": "BLOCKED OSError",
+            "93.184.216.34:80": "BLOCKED OSError",
+            "8.8.8.8:53": "BLOCKED OSError",
+            "dns:example.com": "BLOCKED gaierror"
+          }
+        },
+        {
+          "name": "backend reaches PostgreSQL on the internal network",
+          "passed": true,
+          "observed": "REACHED"
+        },
+        {
+          "name": "backend port is not published to the host",
+          "passed": true,
+          "observed": "invalid IP:0"
+        },
+        {
+          "name": "API healthy through the gateway on PostgreSQL in OFFLINE_SIMULATION",
+          "passed": true,
+          "observed": {
+            "status": "ok",
+            "mode": "OFFLINE_SIMULATION",
+            "database": "postgresql",
+            "policy_version": "pol-03c75212a9b27e1f",
+            "error": null
+          }
+        },
+        {
+          "name": "terminal is served by the gateway",
+          "passed": true,
+          "observed": true
+        },
+        {
+          "name": "golden path, MCP adapters and Rust tools pass inside the container",
+          "passed": true,
+          "observed": [
+            "Scenarios: 3/3 passed",
+            "  [PASS] DEMO-A    23/23 Golden path: multi-asset research to reconciled paper execution",
+            "  [PASS] DEMO-B4   15/15 Five MCP research adapters: validated reads, denied writes",
+            "  [PASS] DEMO-B8    8/8  European fragmented-venue simulation and route comparison"
+          ]
+        }
+      ],
+      "note": "recorded result of a separate run against `docker compose up`; not re-run here"
+    },
+    {
+      "command": ".venv/bin/python scripts/render_inventory.py --check",
+      "exit_code": 0,
+      "duration_seconds": 0.03,
+      "output_tail": [
+        "integration inventory is current"
+      ],
+      "name": "integration-inventory",
+      "covers": "docs/integration_inventory.md matches the recorded evidence",
+      "status": "passed"
+    },
+    {
+      "name": "cargo-audit",
+      "covers": "Rust sibling dependency advisories",
+      "status": "not_run",
+      "reason": "cargo-audit is not installed on this machine"
+    },
+    {
+      "name": "gitleaks",
+      "covers": "dedicated secret scan",
+      "status": "not_run",
+      "reason": "gitleaks is not installed on this machine"
+    }
+  ],
+  "unverified_or_not_implemented": [
+    "no real model provider is implemented; agent evaluation uses the deterministic planner and scripted outputs",
+    "no broker, venue or market-data connectivity exists; every integration is fixture-verified only",
+    "optional read-only/demo broker adapters: none exist, so there was nothing to review",
+    "release verification from a clean checkout: not performed (verified in the working tree only)",
+    "no demo video; screenshots are in docs/screenshots"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "contract": "FXRate",
+  "document": {
+    "base": "GBP",
+    "quote": "USD",
+    "bid": "1.2648",
+    "ask": "1.2652",
+    "mid": "1.2650",
+    "timestamp": "2026-11-27T09:30:00Z",
+    "source_id": "contract-example",
+    "triangulation_path": []
+  }
+}

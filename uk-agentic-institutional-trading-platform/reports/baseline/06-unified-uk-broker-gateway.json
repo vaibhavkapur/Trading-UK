@@ -1,0 +1,67 @@
+{
+  "project_number": 6,
+  "project_dir": "unified-uk-broker-gateway",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "uk_broker_gateway",
+  "entry_points": [
+    "uk-broker-gateway = uk_broker_gateway.cli:main"
+  ],
+  "licence": "none declared",
+  "test_command": "bash scripts/run_tests.sh",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 0.13,
+    "runner": "unittest",
+    "environment": "system /usr/bin/python3 (Python 3.9.6); pytest not installed there, so the scripts used their unittest path"
+  },
+  "demo_command": "python3 scripts/run_demo.py",
+  "demo_result": {
+    "exit_code": 0,
+    "duration_seconds": 0.05,
+    "notes": "Offline multi-broker demo (in-memory SQLite): identical SHEL.L intent filled on ibkr/trading212/saxo and BLOCKED (CAPABILITY_NOT_SUPPORTED) on ig/oanda; product differentiation, fault/recovery and aggregated portfolio sections printed."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "uk_broker_gateway.application.gateway.UnifiedBrokerGateway(config=, fixtures=, clock=)",
+    "UnifiedBrokerGateway.submit_order / reconcile / inject_fault / clear_faults / list_orders / close",
+    "uk_broker_gateway.domain.capabilities.CapabilityRegistry.list_all / get / validate_intent",
+    "uk_broker_gateway.domain.models.OrderState / OrderIntent / Instrument / BrokerInstrumentRef / BrokerId",
+    "uk_broker_gateway.config.load_config / RiskLimitsConfig",
+    "uk_broker_gateway.fixtures_loader.load_fixtures",
+    "uk_broker_gateway.clock.ManualClock",
+    "uk_broker_gateway.ports.broker.FaultType"
+  ],
+  "fixtures": [
+    "fixtures/instruments.json",
+    "fixtures/quotes.json",
+    "fixtures/accounts.json",
+    "fixtures/fx_rates.json",
+    "configs/offline_gateway.json"
+  ],
+  "numerical_assumptions": [
+    "notional = quantity x settlement price x contract multiplier (GBX converted to GBP)",
+    "IBKR fixture: 0.05% commission min GBP 3.00 + 0.5% SDRT on UK equity buys",
+    "Trading 212 fixture: 0 commission + 0.5% SDRT",
+    "Saxo fixture: 0.08% commission min GBP 3.00 + SDRT",
+    "IG / OANDA fixtures: spread-only, quote widened by 2 / 1 bps of the spread width per side",
+    "price collar 500 bps from mid; average fill price quantised to 6 dp"
+  ],
+  "units_and_identifiers": "Canonical symbols (e.g. SHEL.L) with per-broker native refs (conId, ticker, epic, Uic:AssetType, instrument); product classes CASH_EQUITY / CFD / FX; currencies GBP, GBX, USD, EUR, CHF, JPY; canonical OrderState machine.",
+  "conflicts_and_gaps": [
+    "The gateway executes on its own fixture broker doubles, not on sibling projects 1-5 (engine_bridges only probes importability and expects 'trading212_engine' while project 2 is 't212_engine').",
+    "No native-status translation table exists in the sibling: it only defines the canonical OrderState; broker-native aliases live in the flagship adapter.",
+    "No SPREAD_BET, GILT, OPTION or METAL_FORWARD product class; flagship CFD is mapped to CFD_INDEX.",
+    "Fee models differ from the broker siblings (Saxo: 0.08% + SDRT here vs 0.05% and no SDRT in project 4; Trading 212 identical; IBKR identical for a single fill).",
+    "IG/OANDA fixture brokers widen the supplied spread, producing off-tick fill prices.",
+    "Sibling default risk limit (GBP 50,000 per order, 5 s quote age) cannot hold the flagship order; the adapter configures paper limits.",
+    "Order ids and reconciliation run ids are uuid4-based; they are not exposed in adapter output.",
+    "Partial fills exist only as a 50% fault injection.",
+    "Flagship instruments have no margin rate, so sibling CFD/FX margin tracking is zero."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}

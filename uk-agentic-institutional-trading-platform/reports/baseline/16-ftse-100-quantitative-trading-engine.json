@@ -1,0 +1,78 @@
+{
+  "project_number": 16,
+  "project_dir": "ftse-100-quantitative-trading-engine",
+  "revision": "1c599aabe0693f62d6b437237d564d23ff7a9499",
+  "language": "python",
+  "package": "ftse_quant",
+  "entry_points": ["ftse-quant = ftse_quant.cli:main"],
+  "licence": "MIT (declared in pyproject.toml; no LICENSE file in the project); fixtures are SYNTHETIC-CC0-1.0",
+  "test_command": "./scripts/run_tests.sh",
+  "test_result": {
+    "exit_code": 0,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 15.03,
+    "notes": "Run from the sibling directory with the flagship .venv first on PATH (Python 3.9.6, pytest available so the script takes its `PYTHONPATH=src pytest -v` branch; numpy/pandas/duckdb extras are absent and not needed). PYTEST_ADDOPTS='-p no:cacheprovider' and PYTHONDONTWRITEBYTECODE=1 were set so nothing was written under the sibling tree; the suite's own CLI demo test writes only to a tempfile directory. Log captured to a scratch directory. Wall time including interpreter start 15.36 s."
+  },
+  "demo_command": "PYTHONPATH=src python3 -m ftse_quant demo --fixtures fixtures/synth_ftse100 --config configs/default_uk_base.json --output-dir <temp dir>",
+  "demo_result": {
+    "exit_code": 0,
+    "duration_seconds": 7.96,
+    "notes": "The documented ./scripts/run_demo.sh hardcodes --output-dir <project>/reports (git-ignored), so its underlying command was run verbatim with only --output-dir pointed at a scratch directory. Output matched the README: dataset hash 7ae4e5c0b79fa046, config hash 3ec8461fa938f9db, 2020-01-02 -> 2024-12-31 (1286 LSE sessions); momentum_trend 79.26% total return / Sharpe 0.85 / max drawdown -23.96% / turnover 710.3% / all-in cost GBP 139,921.98; momentum 97.14%; trend 44.93%; equal-weight benchmark 26.44%; cost sensitivity zero_cost 92.62%, uk_institutional 80.62%, uk_base 79.26%, high_cost 55.08% (all reconciled, discrepancy GBP 0.00); 7 walk-forward folds, stitched OOS return 48.25% (Sharpe 0.78, max drawdown -20.81%) versus benchmark 40.81%; stale-data guard blocked SYN_CARL (442 days stale) and the ambiguous retry was reconciled against VENUE-FILL-9001. The demo published manifest.json, report.md, equity_curve.csv, trades.csv and registry_index.jsonl into the scratch directory; run directory names and the recovery order id contain a wall-clock timestamp / uuid and differ between runs. A git-ignored reports/ directory from earlier runs already existed in the sibling and was not touched."
+  },
+  "interface": "python-import",
+  "public_api_used": [
+    "ftse_quant.data.synthetic.load_dataset_from_fixtures(fixtures_dir) -> SyntheticDataset",
+    "ftse_quant.data.validation.validate_dataset(dataset) -> DataValidationReport",
+    "ftse_quant.config.BacktestConfig.from_dict(data) / .to_serializable_dict() / .config_hash()",
+    "ftse_quant.config.CostConfig.zero_cost()",
+    "ftse_quant.data.store.PointInTimeStore.from_dataset(dataset) (in-memory SQLite, context manager)",
+    "ftse_quant.data.store.PointInTimeStore.get_trading_dates(start, end) / .get_universe(index_name, as_of_date) / .dataset_hash()",
+    "ftse_quant.data.store.PointInTimeStore.perturb_prices_after(cutoff_date, multiplier) -> int",
+    "ftse_quant.engine.QuantitativeEngine(store).run_backtest(config, correlation_id, record_signals) -> BacktestResult",
+    "ftse_quant.analytics.walk_forward.run_chronological_split(store, config) -> ChronologicalSplitReport",
+    "ftse_quant.analytics.walk_forward.run_walk_forward(store, config) -> WalkForwardReport",
+    "ftse_quant.signals.pipeline.SignalPipeline(signal_config).generate_signals(store, index_name, signal_date)",
+    "ftse_quant.signals.pipeline.SUPPORTED_STRATEGIES",
+    "ftse_quant.analytics.metrics.PerformanceMetrics.to_dict() / DrawdownEpisode.to_dict() / BenchmarkComparison.to_dict()"
+  ],
+  "fixtures": [
+    "configs/default_uk_base.json",
+    "configs/high_cost.json",
+    "configs/zero_cost.json",
+    "fixtures/synth_ftse100/prices.csv",
+    "fixtures/synth_ftse100/memberships.csv",
+    "fixtures/synth_ftse100/corporate_actions.csv",
+    "fixtures/synth_ftse100/securities.csv",
+    "fixtures/synth_ftse100/provenance.json"
+  ],
+  "numerical_assumptions": [
+    "fixture calendar: 1,286 synthetic LSE sessions 2020-01-02..2024-12-31, 24 synthetic UK large caps (SYN_*), 25 membership intervals, 225 corporate actions (3 splits, 2 delistings, 220 dividends), fixture as-of 2024-12-31T16:30:00Z, generator seed 42",
+    "index membership is the half-open interval [effective_from, effective_to) queried with as_of_date SQL; delisted (SYN_CARL, SYN_DEBN) and demoted (SYN_PRUD) names stay in historical universes",
+    "raw unadjusted OHLC is stored; split and total-return adjusted closes are computed on demand from events with ex_date <= as_of_date only",
+    "signals at the LSE close (16:30 Europe/London) of session t fill at the raw open (08:00) of session t+1; monthly rebalance, top 8 by lagged momentum (126-day lookback, 10-day skip) gated by a 20/100 moving-average trend filter, inverse-volatility weights, 20% single-name and 40% sector caps, 2% cash buffer",
+    "uk_base costs: 5 bps half-spread against the order, 5 bps commission with GBP 5.00 minimum, 50 bps SDRT on buys of sdrt_eligible securities only, GBP 1.00 PTM levy on fills above GBP 10,000; forced delisting settlements pay no spread or SDRT",
+    "default evaluation: chronological 50/25/25 split by session count -> train 2020-01-02..2022-06-30, validation 2022-07-01..2023-09-27, test 2023-09-28..2024-12-31; lookback_days in {63,126,189} and top_n in {6,8,10} are chosen by validation-window Sharpe and frozen for the test window",
+    "walk-forward: expanding train from 252 sessions, 126 validation, 126 test, 126 step -> 7 folds, test windows 2021-06-23..2024-11-21",
+    "money is Decimal with ROUND_HALF_EVEN (cash/fees 0.01 GBP, prices 0.0001 GBP, whole shares); analytics are floats rounded by the sibling to 6 dp (returns, drawdown) or 4 dp (ratios, turnover); STAT_TOLERANCE 1e-9; 252 sessions per year, 0% risk-free rate",
+    "initial capital GBP 1,000,000; dividends credited on ex-date"
+  ],
+  "units_and_identifiers": "Instruments are sibling tickers (SYN_ASTR, SYN_BARC, ...) with synthetic ISINs (GB00SYN..., JE00SYN... for the SDRT-exempt SYN_GLEN); the index is SYNTH_FTSE100. All prices are GBP per share (not GBX) and every amount is GBP; quantities are whole shares, long-only. Dates are ISO London session dates; session timestamps are stored as UTC. The adapter needs no instrument.venue_ids key because the sibling can only run from its own fixture bundle.",
+  "conflicts_and_gaps": [
+    "The sibling cannot accept flagship instruments, quotes or market snapshots: it runs only from its own CSV fixture bundle, so results carry the fixture clock (2024-12-31T16:30:00Z) and dataset hash rather than the flagship scenario clock (2026-11-27).",
+    "Prices are GBP per share whereas the flagship quotes LSE equities in GBX; nothing is converted because no flagship instrument is involved (the sibling only ships an unused gbx_to_gbp helper).",
+    "The sibling's 'train' window is not used to fit anything: it only supplies signal history, and the two tunable parameters are selected on the validation window. The adapter therefore reports train_* as train+validation (everything in-sample) and keeps the three sibling ranges in results.boundaries.",
+    "The full-period replay uses the configured parameters over the whole fixture, including the held-out window; only results.out_of_sample is out-of-sample evidence.",
+    "'Gross' performance is a separate zero-cost replay (CostConfig.zero_cost()), whose trades differ slightly from the costed run (433 vs 434 fills), so net is not gross minus the reported costs.",
+    "QuantitativeEngine.run_backtest mints a uuid correlation id unless one is passed; run_chronological_split/run_walk_forward do not expose that argument, so their fills carry random ids. The adapter passes a fixed id where it can and never returns correlation or client-order ids.",
+    "BacktestConfig.from_json_file lets the FTSE_QUANT_MODE environment variable override the config's mode; the adapter uses BacktestConfig.from_dict on the file contents and refuses any mode other than offline_simulation.",
+    "The benchmark configuration helper (_make_benchmark_config) is private; the adapter reports only the benchmark the sibling itself computes for the held-out window and does not build a full-period benchmark.",
+    "ExperimentRegistry writes wall-clock-stamped run directories; the adapter does not use it and writes no files.",
+    "The sibling's own look-ahead test perturbs prices only; the adapter additionally deletes post-cut-off corporate actions and index promotions and ends every open membership, all on in-memory dataset copies.",
+    "Five MAX_ORDER_NOTIONAL control rejections occur in the default full-period run (orders above GBP 250,000 are dropped, not resized); they are counted in results.full_period.net.control_violations.",
+    "Results are GBP P&L on a notional GBP 1,000,000 research book; nothing maps onto flagship orders, accounts or positions."
+  ],
+  "status": "fixture-verified",
+  "blockers": []
+}
